@@ -3,7 +3,7 @@
 report/2026_11_18_slides/gen_ref.py clone_tree): circle = one group of cells, arrow = branch, "+N" = sites only
 this group's cells carry.
 
-Source: lab_report/2026-11-22_hg008_sc_independent_tree/tables/clades.tsv (bootstrap >= 0.9 clades, specific
+Source: lab_report/hg008_tree/2026-11-22_hg008_sc_independent_tree/tables/clades.tsv (bootstrap >= 0.9 clades, specific
 sites) and README section 3 (post-hoc mapping to the 11-07 cell groups, used only for color).
 
 Usage:
@@ -103,7 +103,7 @@ def main():
 <h2 style="font-family:'Noto Serif TC', Georgia, serif; font-size:50px; font-weight:700; line-height:1.18">只用單細胞建樹：分出 117 顆一大群和幾個 3–8 顆小群，沒有上週的三層</h2>
 {svg}
 <div style="position:absolute; left:128px; right:128px; bottom:64px; display:flex; justify-content:space-between">
-<p style="font-size:24px; color:#5A6A62">2026-11-22 lab_report/2026-11-22_hg008_sc_independent_tree</p>
+<p style="font-size:24px; color:#5A6A62">2026-11-22 lab_report/hg008_tree/2026-11-22_hg008_sc_independent_tree</p>
 <p style="font-size:24px; color:#5A6A62">Jaccard + UPGMA，124,762 個位置</p>
 </div></section></body></html>"""
     shot = Path.home() / "snap/firefox/common/shot"

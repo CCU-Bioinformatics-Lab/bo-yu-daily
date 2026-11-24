@@ -37,9 +37,9 @@ CONIPHER 格式只會有 ref 36、alt 21（同一列的共用欄位）。頁面�
 | R1 | `diplosim/DECISIONS.md`（參數決策與預設值） |
 | R2 | `diplosim/src/params.rs`（參數列表）、`diplosim/src/hp.rs`（HP 拆分與錯誤） |
 | R3 | CONIPHER 模擬器 `src/conversion.py:31`（24 欄輸出）、`src/simulate.py:186-205`（參數） |
-| R4 | `lab_report/2026-10-31_diplosim_purity_holdout_plan/`（purity 換算：ASCAT purity 0.97、ploidy 3.06） |
-| R5 | `lab_report/2026-11-01_diplosim_detection_curve/*/tables/ppc_stats.tsv` real 欄（真實 HCC1395 數值）。p14 r-targets 自 2026-11-03 起改用 `lab_report/2026-11-03_diplosim_mask_ig_loci/*/tables/ppc_stats.tsv`（真實端排除 IGH、IGK、IGL，模擬端不變） |
-| R6 | `lab_report/2026-10-30_diplosim_ppc_hcc1395/`（2026-11-04 刪除，未進 git，無法取回）；真實資料表的副本在 `lab_report/2026-10-31_diplosim_ppc_hcc1395_lost045/tables/`（真實資料處理：ClairS PASS ∩ HC、longphase haplotag） |
+| R4 | `lab_report/2026-10-31_hcc1395_purity_holdout/2026-10-31_diplosim_purity_holdout_plan/`（purity 換算：ASCAT purity 0.97、ploidy 3.06） |
+| R5 | `lab_report/2026-10-31_hcc1395_purity_holdout/2026-11-01_diplosim_detection_curve/*/tables/ppc_stats.tsv` real 欄（真實 HCC1395 數值）。p14 r-targets 自 2026-11-03 起改用 `lab_report/2026-10-31_hcc1395_purity_holdout/2026-11-03_diplosim_mask_ig_loci/*/tables/ppc_stats.tsv`（真實端排除 IGH、IGK、IGL，模擬端不變） |
+| R6 | `lab_report/2026-10-30_diplosim_ppc_hcc1395/`（2026-11-04 刪除，未進 git，無法取回）；真實資料表的副本在 `lab_report/2026-10-31_hcc1395_ppc_tuning/2026-10-31_diplosim_ppc_hcc1395_lost045/tables/`（真實資料處理：ClairS PASS ∩ HC、longphase haplotag） |
 
 ## 規則檢查
 
@@ -172,7 +172,7 @@ p9：每一項一個小圖示（旋鈕、read、樹＋問號、phase block 色�
 
 - 使用者留言：t1-knobs 的 depth 旋鈕沒有展開頁，要求照 k-allele 版型補一頁。排在 k-cn 之後（面板由右到左展開的最後一組）。
 - 編輯器端先放了一版，左下用「全部 SNV 的 depth 變異÷平均」（9.41…1.68）。這個值大部分來自 CN 之間的差異（總變異 7.0 + 2.4，見 R7），不能支持這個旋鈕，所以改成只看 CN 相同的位點。
-- 左下〔實測〕：`lab_report/2026-10-31_diplosim_ppc_hcc1395_depthdisp0.03/README.md` §2（ASCAT CN 分組；CN 2＋0 1.83、CN 5＋2 3.06，6 組 1.83–3.06）。purity 是 ASCAT 估計 0.97。
+- 左下〔實測〕：`lab_report/2026-10-31_hcc1395_ppc_tuning/2026-10-31_diplosim_ppc_hcc1395_depthdisp0.03/README.md` §2（ASCAT CN 分組；CN 2＋0 1.83、CN 5＋2 3.06，6 組 1.83–3.06）。purity 是 ASCAT 估計 0.97。
 - 旋鈕〔程式〕：`diplosim/src/sequencing.rs:141-160`（每位點 Poisson 平均乘 Gamma(1/φ, φ)）；`diplosim/DECISIONS.md` 2026-10-31 列。預設不設＝Poisson。
 - 右邊 SNV1〔實測〕：貫穿例子參數加 `--depth-dispersion 0.03`（`data/diplosim_seed1_depthdisp003/`）。tree、CN、VAF、allele 與預設 run 相同（第 3 個 SNV）；座標因亂數順序不同而不同，頁面不顯示。depth 57→50，ref 27、alt 23，HP1 4／17、HP2 18／0、unphased 5／6。
 - 中間「本例 CN 1＋1 的 90 個位點變異÷平均 0.85 → 2.54」〔實測〕：同兩個 run 中 CN_A＝CN_B＝1 的位點。
@@ -188,7 +188,7 @@ p9：每一項一個小圖示（旋鈕、read、樹＋問號、phase block 色�
 
 ## 2026-11-03 修改 p14「真實 HCC1395 對 diplosim」（r-targets）：真實端排除抗體基因區
 
-- 原因：LOH 比例在 purity 0.48、0.29、0.14 落在區間外。t10 的 22 個低 minor HP 位點中，19 個在 IGL 基因座；normal（B 淋巴母細胞株）在這段的 depth 只有兩側的一半〔實測〕。推論是 V(D)J 刪除，所以 normal 補不回 minor HP〔推論〕。詳見 `lab_report/2026-11-03_diplosim_mask_ig_loci/`。
+- 原因：LOH 比例在 purity 0.48、0.29、0.14 落在區間外。t10 的 22 個低 minor HP 位點中，19 個在 IGL 基因座；normal（B 淋巴母細胞株）在這段的 depth 只有兩側的一半〔實測〕。推論是 V(D)J 刪除，所以 normal 補不回 minor HP〔推論〕。詳見 `lab_report/2026-10-31_hcc1395_purity_holdout/2026-11-03_diplosim_mask_ig_loci/`。
 - 使用者 2026-11-03 選方案 1：真實端排除 IGH、IGK、IGL（81–114 個 SNV），模擬端沿用原本的 sim 統計量。
 - 頁面改動：標題改成「6 個數值中 5 個在 5 個 purity 都落在模擬區間內，depth 高低程度只在 purity 0.97 略偏」；LOH 小圖變成 5/5；加一行「真實端排除抗體基因區（normal 細胞在此少一條 HP）：81–114 個 SNV」；講稿改寫 LOH 那段，並標出推論（S-8）。
 - `gen_p11.py` 同時對齊線上版編輯器裡的改動：骰子那一行、刪掉橘色「SNV 偏少」那行、講稿開頭的骰子句。

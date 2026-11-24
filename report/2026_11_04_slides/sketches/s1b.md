@@ -33,7 +33,7 @@
 
 | 數字 | 來源 |
 |---|---|
-| 14,707／14,261／49.2% | 〔實測〕`lab_report/2026-11-01_diplosim_detection_curve/t50_n00/tables/real_per_snv.tsv` 重算：alt ≥ 5、VAF ≥ 0.10（purity holdout v2 的硬門檻），tagged alt ≥ 3，alt 在某條 HP ≥ 90%。同表用 alt ≥ 3、VAF ≥ 0.08 是 14,747／14,341（49.3%） |
+| 14,707／14,261／49.2% | 〔實測〕`lab_report/2026-10-31_hcc1395_purity_holdout/2026-11-01_diplosim_detection_curve/t50_n00/tables/real_per_snv.tsv` 重算：alt ≥ 5、VAF ≥ 0.10（purity holdout v2 的硬門檻），tagged alt ≥ 3，alt 在某條 HP ≥ 90%。同表用 alt ≥ 3、VAF ≥ 0.08 是 14,747／14,341（49.3%） |
 | 預設 0.5 | 〔程式〕`diplosim/src/params.rs:112`；DECISIONS 2026-10-30（使用者決定，對稱，不是由資料校正） |
 | CONIPHER 一律 allele A | 〔程式〕DECISIONS 2026-10-30「對稱改名」列 |
 
@@ -71,7 +71,7 @@
 | 數字 | 來源 |
 |---|---|
 | 2.7% | 〔實測〕R5 `split_alt_frac` 0.02717 |
-| 2.4% | 〔實測〕`lab_report/2026-11-01_diplosim_split_alt_mistag/README.md` §3 表 `t50_n00`「O 上 alt ≥ 2 的位點」 |
+| 2.4% | 〔實測〕`lab_report/2026-10-31_hcc1395_purity_holdout/2026-11-01_diplosim_split_alt_mistag/README.md` §3 表 `t50_n00`「O 上 alt ≥ 2 的位點」 |
 | 0.97 | 〔實測〕R5 `VAF_q90` 0.9697 |
 | 錯誤怎麼作用 | 〔程式〕`diplosim/src/hp.rs:117-124`（`base_error` 在 HP 內 ref↔alt 互換；mistag 把 read 換到另一條 HP，`mistag_concentration` 讓每個位點有自己的機率） |
 | 預設都關閉 | 〔程式〕`params.rs:115-117`；DECISIONS 2026-10-31、2026-11-01 |
@@ -92,7 +92,7 @@
 
 | 數字 | 來源 |
 |---|---|
-| 20.7% | 〔實測〕`lab_report/2026-10-31_cn_state_ascat_vs_diplosim/README.md` §1（ASCAT on HCC1395 long read，CN 是工具推論） |
+| 20.7% | 〔實測〕`lab_report/2026-10-31_hcc1395_ppc_tuning/2026-10-31_cn_state_ascat_vs_diplosim/README.md` §1（ASCAT on HCC1395 long read，CN 是工具推論） |
 | 43.9% | 〔實測，粗估〕同檔 §3 摘要表 multiplicity ≥ 2 0.439（round(VAF × total CN)） |
 | 48.2% | 〔實測〕R5 `minorHP_depth_lt_0.1` 0.4822 |
 | LOH → SNV → gain 得到 3 份中 2 份帶 SNV | 〔程式〕DECISIONS 2026-10-31（SNV 可夾在 cnloh 與 gain 之間，(3,0) mutated = 2） |

@@ -8,7 +8,7 @@
 1. **只比 ref／alt 總計數，分不出新舊模擬器。** 同 seed、`--prop-snv-on-b 0`（舊）和 0.5（新）的 `diplosim.tsv` 前 12 欄（含 REF_COUNT、VAR_COUNT、DEPTH）md5 完全相同〔實測〕（3 clones、1000 SNV、深度 60、purity 1、seed 3）。原因：HP 拆分在 CONIPHER 計數之後才做（`diplosim/src/sequencing.rs:144-151`、`src/hp.rs:68-104`）〔程式〕。所以「同一棵樹給新舊模擬器」用同一個 seed 就自動成立，而且兩者的差只在 HP 欄和 `_pairs.tsv`。
 2. **新舊能分出差異的量很少，而且答案幾乎可以預先知道。** 真實 HG008 的 alt read 大多只在一條 HP（見 3），新模擬器一定比「沒有 HP」的舊模擬器像。這個比較資訊量低（B §3）〔推論〕。更有用的問題是：**diplosim 和真實資料還差在哪、差多少**。
 3. **真實資料有 diplosim 刻意不模擬的觀測限制（N1）。** HG008 ONT（`/bip8_disk/boyu114/hg008_haploclone/input/data_hp.tsv`，5,816 SNV，1+1 區）：unphased read 22.8%、兩條 HP 都有 alt 的 SNV 12.2%（709 個）、depth VMR 4.66（Poisson ≈ 1）、中位深度 54〔實測〕。直接比一定「不像」，比較前要先處理這些限制。
-4. **演化層級已有一個反例。** HG008 8 株的樹，末端枝長 CV 0.383 落在 diplosim 分布第 1.2 百分位；內部枝／末端枝 0.241 在第 5.1 百分位；Colless 13 在第 82.9 百分位（不矛盾）〔實測〕`lab_report/2026-11-07_hg008_tree_rebuild/tables/diplosim/comparison.tsv`。限制：一棵樹、細胞株、末端枝含選殖後培養的突變。這一層新舊模擬器相同（樹生成沒改），所以只能說 diplosim／CONIPHER 共同的樹生成模型離真實多遠。
+4. **演化層級已有一個反例。** HG008 8 株的樹，末端枝長 CV 0.383 落在 diplosim 分布第 1.2 百分位；內部枝／末端枝 0.241 在第 5.1 百分位；Colless 13 在第 82.9 百分位（不矛盾）〔實測〕`lab_report/hg008_tree/2026-11-07_hg008_tree_rebuild/tables/diplosim/comparison.tsv`。限制：一棵樹、細胞株、末端枝含選殖後培養的突變。這一層新舊模擬器相同（樹生成沒改），所以只能說 diplosim／CONIPHER 共同的樹生成模型離真實多遠。
 5. **文獻前例很少。** 在 A、E 讀的論文與回顧內，沒找到「同一棵 clone tree 給兩個模擬器，再和真實資料比」的前例；也沒找到有 clone tree 真值、用 long read、又和真實資料量化比對過的腫瘤模擬器。多數模擬器的「真實感」來自輸入（從病人抽參數、用真實 read 當底），有比輸出的也多半只看圖、沒事先定「差多少算一樣」。最接近的量化做法是 Williams 2018 的 ABC＋後驗預測區間（VAF，short read）〔論文〕A §4。
 
 ## 流程圖：兩個問題分開
@@ -30,7 +30,7 @@ flowchart LR
 - **核心想法：** diplosim 用 diplosim 自己的隨機樹（不是 HG008 樹），深度、purity 設成 HG008 的值（54、1.0），跑多棵；在 HG008 過濾後的高信心子集上算同一組統計量；**事先**定「真實值落在模擬 95% 區間內算一樣」。舊模擬器用同 seed，HP 欄改成「alt 隨機分到兩條 HP」的對照。
 - **統計量（候選）：** 同 HP 內 VAF 分布、HP1 depth 比例的離散度、alt 只在一條 HP 的比例、depth VMR、同 HP SNV 對的 11／10／01／00 比例、cis／trans 對的 AA 比例（真實 HG008：trans 6 條 AA，cis 330 條，D 報告，未重算）。**2026-11-18 更新：** 使用者暫時移除 diplosim 的共現程式（`diplosim/DECISIONS.md` 2026-11-18），SNV 對的兩項先不納入，只剩單一 SNV 的 HP 統計量。
 - **觀測限制怎麼處理（要選）：** (a) 真實端過濾：只用 phased read、1+1 區、高信心 PS；(b) 只用對 HP0／mistag 近似不變的比值統計；(c) 另寫觀測層，只套在模擬輸出做比較（不放進模擬器，守 N1）。E、B 都傾向 (a)＋(b)。
-- **改哪裡：** 新寫一支比較腳本（讀 `data_hp.tsv`、`lab_report/2026-11-15_hg008_snv_pairs/pairs.tsv` 和 diplosim 輸出）。不改模擬器。trans 對 diplosim 不輸出（`pairs.rs:75-77`），在腳本裡從 truth 重算。成本約 1–2 小時寫、幾秒跑（D）。
+- **改哪裡：** 新寫一支比較腳本（讀 `data_hp.tsv`、`lab_report/cooccurrence/2026-11-15_hg008_snv_pairs/pairs.tsv` 和 diplosim 輸出）。不改模擬器。trans 對 diplosim 不輸出（`pairs.rs:75-77`），在腳本裡從 truth 重算。成本約 1–2 小時寫、幾秒跑（D）。
 - **能證明：** diplosim 在哪些 SNV／SNV 對層級特徵上和一份真實 long-read 腫瘤一致，哪些不一致。
 - **不能證明：** 樹或演化過程正確（N3）；只有一份樣本，樹形、群數、purity 都是 n=1。過濾後的子集偏向高 VAF。
 - **風險：** 變回 HCC1395 式的「為對上統計量而調參」（已暫停，`DECISIONS.md` 2026-11-04）。要事先寫明：只檢查、不調參。

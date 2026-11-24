@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure for lab_report/2026-11-20_hg008_phase_inheritance: do pairs of truncal SNVs keep the same
+"""Figure for lab_report/hg008_hap_inheritance/2026-11-20_hg008_phase_inheritance: do pairs of truncal SNVs keep the same
 cis/trans relation in all HG008 clones? Reads the tables of tools/hg008_phase_inheritance.py.
 
 Usage: python3 tools/plot_hg008_phase_inheritance.py TABLE_DIR OUT_PNG

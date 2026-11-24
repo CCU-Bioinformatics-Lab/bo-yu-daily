@@ -25,7 +25,7 @@ PAIRS = {
     "chr16": (["haplotype1-0000008", "haplotype1-0000016"],
               ["haplotype2-0000055", "haplotype2-0000046", "haplotype2-0000067", "haplotype2-0000066"]),
 }
-LENGTH_PAIRS_TSV = "lab_report/2026-11-06_colo829_hap_snv_ratio/homolog_pairs.tsv"
+LENGTH_PAIRS_TSV = "lab_report/hp_snv_ratio/2026-11-06_colo829_hap_snv_ratio/homolog_pairs.tsv"
 
 
 def read_vcf(path):

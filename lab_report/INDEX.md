@@ -1,6 +1,18 @@
 # lab_report 索引
 
-一個實驗一個目錄（`YYYY-MM-DD_<主題>/README.md`）。本檔列出每個實驗的一句結論和狀態。整理日期：2026-11-04。
+一個實驗一個目錄（`YYYY-MM-DD_<主題>/README.md`）。同一主題的實驗放在主題資料夾裡（2026-11-24 合併），新實驗放進對應的資料夾：
+
+| 資料夾 | 主題 |
+|---|---|
+| `hp_snv_ratio/` | SNV 在 HP1／HP2 的比例與獨立性（findings Q1、Q2） |
+| `hg008_hap_inheritance/` | 後代是否在同一條 HP 帶著祖先 SNV（Q3） |
+| `sim_vs_real/` | diplosim 和真實資料比（Q4） |
+| `haploclone_reconstruction/` | 模擬 → haploclone 重建（Q5） |
+| `hg008_tree/` | HG008 參考樹與單細胞建樹（Q6） |
+| `cooccurrence/` | 同一條 read 的共現（Q7） |
+| `2026-10-31_hcc1395_ppc_tuning/`、`2026-10-31_hcc1395_purity_holdout/`、`2026-10-26_c4_pair_score/` | 已結束的系列 |
+
+10-22 到 10-30 的早期實驗留在最上層。本檔列出每個實驗的一句結論和狀態。
 
 > **2026-11-21：使用者解除 HCC1395 暫停**（`../diplosim/DECISIONS.md` 2026-11-21）。以下是 11-04 的原註：
 >
@@ -10,8 +22,8 @@
 
 **先看這幾份：**
 
-1. `2026-11-01_diplosim_purity_summary/`：diplosim 在 HCC1395 5 個 purity 上的驗證總結（10-31 到 11-01 的六步）。
-2. `2026-11-03_diplosim_mask_ig_loci/`、`2026-11-03_diplosim_vmr_t50_repeats/`：總結之後還沒解開的兩個差距，原因都在真實端。
+1. `2026-10-31_hcc1395_purity_holdout/2026-11-01_diplosim_purity_summary/`：diplosim 在 HCC1395 5 個 purity 上的驗證總結（10-31 到 11-01 的六步）。
+2. `2026-10-31_hcc1395_purity_holdout/2026-11-03_diplosim_mask_ig_loci/`、`2026-10-31_hcc1395_purity_holdout/2026-11-03_diplosim_vmr_t50_repeats/`：總結之後還沒解開的兩個差距，原因都在真實端。
 3. `../diplosim/DECISIONS.md`：每個實驗最後採用了什麼。
 
 **狀態：**
@@ -28,78 +40,78 @@
 
 | 目錄 | 結論 | 狀態 |
 |---|---|---|
-| `2026-11-12_diplosim_haploclone_first_run/` | 第一次試跑（5 clone、1,000 SNV、1 個 seed）：binomial 下找回 5 群中的 4 群（ARI 0.95）；CCF 夾在中間的 clone 被拆掉。A1（HP）沒有比 base 好；全部 1+1 時 HP 只讓 CCF 稍準，不提供樹形資訊，預期之內。只有一棵樹 | 被下一列取代 |
-| `2026-11-12_diplosim_haploclone_hp_vs_base/` | 10 棵樹 × 2 seed：樹關係正確率 A1 − base −0.011（CI −0.036 到 +0.013），符合事先定的「沒差」；CCF 誤差 A1 略小（−0.002，CI 不含 0）；ARI +0.023（CI 含 0）。haploclone 從 5 群找回 3–5 群。SNV-only、1+1、單一 sample 下沒看到 HP 改善樹形（CI 下限 −0.036，未證明等價；11-13 複查通過，投影片說法見 §7）。11-14 補：和最近 clone 的 CCF 差 ≥ 0.20 全部分好、< 0.10 大多分不好，加不加 HP 一樣（§8） | 現行 |
-| `2026-11-15_diplosim_c4_center/` | 模擬中心點加入 read 共現（A1 vs A1＋共現 vs 共用比例） | 完成：只多找回 0.20 群（1.95 → 2.15），沒過門檻；兄弟 SNV 對有被共現分開，但每對相近 clone 只有 0–7 對 SNV，其他 SNV 仍受 read 計數天花板限制 |
-| `2026-11-15_diplosim_c4_density/` | 掃 SNV 密度（每 Mb 20／50／100／200），看共現要多少 SNV 對才有改善 | 20／50／100 完成：每 Mb 100 個（每棵樹約 1,600 對）才過門檻（1.95 → 3.00 群，3／20 樹全對）；CCF 差 < 0.1 仍只 0–20%。200 因重複位置失敗 |
-| `2026-11-15_cooccurrence_sim_design/` | 模擬 read 共現的設計建議（4 個 subagent 調查整合） | 第 1、2 步已實作（haploclone `--pair-pool`；diplosim `--read-length`、`--snvs-per-mb`），第 3 步掃描未開始。設計重點：haploclone 現行逐對評分讓 HG008 truncal×L111 偏向同一群（−12.6），共用比例則偏向分開（+7.0），所以先修評分；diplosim 建議只模擬 SNV 對＋ read 長度分布＋ SNV 密度旋鈕 |
-| `2026-11-16_cooccurrence_oracle/` | 加了共現以後的天花板（已知真值 CCF 與樹；每 Mb 5.3／20／50／100 個 SNV） | 完成：密度 5.3（HG008 等級）時上限和只看計數相同（2.40 群），逐個 SNV 分對做不到；但相近的 clone 9 對中 7 對，資料支持「是兩群」（兄弟只要 1 對 SNV）。密度 100 時上限 4.00 群，haploclone 3.00，CCF 差 < 0.1 的群上限 50–71% 對 haploclone 0–20%，差距不是資訊不夠造成的 |
-| `2026-11-16_haploclone_truth_score/` | 用 haploclone 自己的評分比真值樹和 MAP 樹（A1＋共現＋共用比例；4 組密度 × 20 次） | 完成：80 次中 78 次真值樹分數較低，所以是評分問題，不是搜尋問題。壓低真值的是 prior 的分群項（中位數 −31 到 −213）；read 計數加共現在 11–15／20 次支持真值，但幅度只有幾到幾十。三種 prior（tau、uniform、Pitman–Yor，8 個設定）離線重算：沒有一種同時偏好真值又擋得住假分群（最好 4／20，門檻 15／20）；假分群靠 read 計數能多拿約 60 分，真的相近群只多幾到幾十分（§8）。共現比例綁到 CCF 差的離線重算（§9）：密度 50 以上擋得住假分群，但最好只有 13／20（密度 100），沒過門檻；密度 5.3 是 0／20。下一步（改成群層級評分，或寫成限制）帶週會 |
-| `2026-11-17_c08_search_vs_score/` | 3 群、60× 的 10 棵樹（c08，加 HP）：重建失敗是資料、評分還是搜尋的問題（只診斷，不改程式） | 完成：三種原因都有。資料分不出來 3 棵（混合模型多分一群只多 0.3–2.7 分）；評分偏好併群 2 棵（資料支持多分一群，prior 扣得更多）；搜尋走不到 3 棵（有比 MAP 高 23–58 分的 3 群樹，取樣器沒走到；第 7 棵要先連續走下坡約 20 步）。修正 11-16「不是搜尋問題」：那次只比真值樹。一條線或分支分數只差 0.7，計數分不出。候選方法（分裂／合併移動、先分群再建樹）帶週會 |
-| `2026-11-16_hp_gain_by_ccf/` | 加 HP 的好處是不是集中在高 CCF 的群（300 棵新樹、已知 CCF 的天花板；§9 另用 60 棵樹跑 haploclone 確認） | 完成：假說部分成立。增益隨 CCF 變大：CCF < 0.3 是 +1 點，0.3–0.6 是 +10，0.6–0.8 是 +36（差 ≥ 0.2 時 3% → 70%）。但 CCF ≥ 0.8（貼近主幹）幾乎都找不回（0% → 1%），CCF 差 < 0.1 的群只從 8.9% 到 10.5%。haploclone 確認（60 棵樹 × 2 seed，§9）：四條預測都成立。CCF 0.6–0.8 是 0% → 35%（+35，區間 +20 到 +53），差 ≥ 0.2 時 0% → 63%；CCF < 0.3 +3、CCF 差 < 0.1 +2、CCF ≥ 0.8 是 0% → 0% |
-| `2026-11-17_clone3_group_level/` | 3 群、20 棵樹：用群層級標準（群數對、樹拓樸全對）看只看計數和加共現 | 完成：拓樸全對 40 次中，只看計數 14、加共現（每 Mb 5.3 個，HG008 等級）19、加共現（每 Mb 50 個）30。CCF 差 < 0.1 的 6 棵樹：只看計數 0／12，每 Mb 50 個也只有 4／12；和主幹差 ≤ 0.05 的群仍分不開。HG008 等級密度下共現讓 1 棵一條線的樹變成分支。模擬共現偏樂觀 |
-| `2026-11-17_cooccur_igv/` | read 共現：HG008 真實 ONT read 和 diplosim 模擬並排畫 IGV 圖（各一對 SNV） | 完成：上下關係的 pattern 一樣（有 11、有 10、沒有 01）。但模擬沒有 read，只有 4 種 pattern 計數；單點計數和共現分開產生、互相不一致（0.36 群 SNV 13% 對 30%）；只有同 HP read、沒有缺失或錯誤（真實 8% 的 read 在位點上是缺失或別的鹼基）。模擬比真實樂觀 |
-| `2026-11-15_hg008_snv_pairs/` | HG008 ONT read 能跨過多少對 somatic SNV（共現值不值得做） | 完成：有標籤的 SNV 對 1,470 對有 read 跨過（約均勻預期的 2.6 倍）；truncal × L111 同 HP 時只有 L111 alt 3 條、只有 truncal alt 38 條，比例 6.2% 對上單細胞 7%，共現能看出 CCF 只差 0.07 的上下關係 |
-| `2026-11-18_trunk_cooccur_ccf/` | 用共現直接估貼近主幹那群的 CCF：先用錨點 EM 定候選集合，再用「只有主幹 alt」的 read 比例估 | 完成，不通過：共現估對 17%，計數 EM 65%；偏差 −0.084。候選集合混了 CCF 0.6–0.9 的其他群（貢獻 30% 的關鍵 read），把估計拉低。另發現錨點 EM 的固定主幹成分 SNV 數中位數是 0，上一列的「分開 67%」大多是假象 |
-| `2026-11-18_trunk_anchor_em/` | 不給分群：共現錨點（帶別的 SNV alt、自己沒 alt 的 read ⇒ 不是主幹）＋計數 EM（主幹固定 CCF 1，BIC 選群數），貼近主幹的群找不找得回 | 完成：照事先判定通過（分開 67% 對無錨點 35%）。事後檢查：有這種群的樹 83% 多出 0.9–1.0 成分、沒有的樹 5%（無錨點 38%／1%）；但那個成分約 79% 是主幹 SNV，看得出「有這一群和 CCF」，分不出它的 SNV。差 0.05–0.1 那層錨點版較低（43% 對 52%）：多出的成分混了主幹 SNV，CCF 偏高（中位數 +0.046），超出容差；差 < 0.05 那層的 85% 有一部分是同一偏差碰巧落在容差內（§8）。**更正（§9）：固定 CCF 1 的主幹成分幾乎是空的，主幹峰整個移到 0.98–0.999，「分開 67%」大多是假象。** 沒有定序錯誤 |
-| `2026-11-20_pure_tumor_baseline/` | 單純條件基準（11-18 待辦 2）：3 群、1,000 SNV、60×、purity 1.0，20 棵樹 × base／加 HP × 2 seed；判定只看 clone 數與樹形；附 diplosim、haploclone 步驟說明（§5） | 完成：clone 數一樣（以樹計）base 6／20、加 HP 13／20 棵（配對 7 比 0）；完整重建 7／40 → 18／40 次，幾乎全來自 clone 數，樹形判斷沒比「全猜直線」好。加 HP 多找回的多是 CCF 偏高（0.56–0.95）的子 clone。單一 sample 時分支樹也能排成直線，計數分不出（推論）；加 HP 偏好直線，來源未查 |
-| `2026-11-19_hg008_vs_diplosim_hp_basic/` | 1+1 區 SNV：真實 HG008 ONT 對 diplosim（深度 54、purity 1.0），HP 分配與計數特徵 | 完成：HP1／HP2 各半一致；模擬比真實乾淨（read 全有 HP、深度 VMR 1 對 4.66），HP 資訊是上限 |
-| `2026-11-19_pure_tumor_vaf/` | 純腫瘤（purity ≈ 1、1+1）VAF 分布：HG008 ONT／PacBio 對 diplosim 200 棵樹 | 完成：真實值都在模擬範圍內，HG008 偏「truncal 多」那端；VAF ≥ 0.9 的少數位點 diplosim 產生不出 |
-| `2026-11-19_hg008_tree_count_check/` | 把 HG008 參考樹給 diplosim 的計數公式（O6 例外，只檢查計數層、不改模擬器），比 VAF | 完成：計數層大致重現（峰偏左 0.02、寬 15%）；差距主要來自樹生成，不是計數模型 |
-| `2026-11-23_hg008_params_diplosim/` | HG008 1+1 參數取整輸入 diplosim（4 群、4,000 SNV、truncal 0.98、深度 56、purity 1），200 次，比 bulk 計數和 HG008 嚴格 1+1 組（3,381 個，8 株都 1+1） | 完成：200 次都 4 群；5 項判定 1 項接近（VAF<0.2，唯一和 subclone 有關、檢驗力弱），4 項範圍外：VAF 中位數 0.481 對 0.500、峰寬 0.076 對 0.067、深度 VMR 1.59 對 1.00、KS 0.114 對 0.020。差距都在觀測層（同 11-19），diplosim 比真實乾淨。purity 改 0.96：VAF 中位數對上（剛好在 95 百分位邊界）、KS 0.114→0.055，峰寬與 VMR 不變。樹形：200 次只有 31% 直線；方案 C 10,000 次挑樹：直線＋SNV 遞減 537（5.4%），再加 CCF ±0.10 只有 22（0.22%）。最像的 seed 5825 跑 haploclone：base 2／4 群（clone 2 CCF 0.93 全併進 main），A1 3／4 群（clone 2 分出 40／71），和 HG008 真實的失敗型態相同 |
-| `2026-11-18_trunk_adjacent_cooccur/` | 貼近主幹的群（1 − CCF < 0.1）：已知真值分群時，共現能不能把它和主幹分開（300 棵樹重產共現，每 Mb 5.3 個） | 完成但沒回答問題：48 群中只用計數 73%、加共現 81% 支持兩群，不在事先定的兩條判定內。檢定先給了分群，計數就夠；真正難的是找出哪些 SNV 屬於該群，這個檢定量不到。和主幹的 SNV 對中位數 10 對（小群 2 對） |
-| `2026-11-18_group_level_by_gap/` | 群層級評分依 CCF 差拆開：CCF 相近的群到底有沒有分開（既有輸出重評，60× 共 70 棵樹） | 完成：60× CCF 差 < 0.1 的相近對，haploclone 分開 0／89（加不加 HP 都是 0）；天花板已知群數 38–42%、BIC 選群數 6–8%。群層級評分沒有改變結論，主要卡在看不出有幾群；400× 時天花板 82–91%、haploclone 約 9% |
-| `2026-11-15_close_ccf_oracle/` | CCF 相近的群：只看 read 計數，已知真值 CCF 時最多能找回幾群（天花板），和 haploclone 比 | 完成：60× 時 CCF 差 < 0.1 的群，天花板也只找回 0–10%，是資料極限；haploclone 加 HP 比天花板少 0.1–0.65 群（中心 0.45），方法空間主要在差 ≥ 0.1 的群。群層級評分（§6）：60× 加 HP，haploclone 2.80、已知群數的天花板 3.50、BIC 選群數的天花板 3.30（群數 0／10 選對）；400× 已知群數 4.90／5 |
-| `2026-11-14_diplosim_haploclone_ofat/` | 一次改一個參數（depth、purity、clone 數、SNV 數，11 組 × 10 棵樹），看 HP 在哪些條件下改善重建 | c01–c10 已整理：加 HP 的增益隨深度下降而變大（30× +0.90 群，過門檻；400× +0.05）；purity 0.3 無差、0.7 過門檻；clone 數各組 +0.3–0.5 未過。60× 時不論加不加 HP 只找回 5 群中約 2 群。c11（5,000 SNV）+0.85 群，過門檻，但樹和中心點不同。群找不找得回主要看和最近一群的 CCF 差（§5.1） |
+| `haploclone_reconstruction/2026-11-12_diplosim_haploclone_first_run/` | 第一次試跑（5 clone、1,000 SNV、1 個 seed）：binomial 下找回 5 群中的 4 群（ARI 0.95）；CCF 夾在中間的 clone 被拆掉。A1（HP）沒有比 base 好；全部 1+1 時 HP 只讓 CCF 稍準，不提供樹形資訊，預期之內。只有一棵樹 | 被下一列取代 |
+| `haploclone_reconstruction/2026-11-12_diplosim_haploclone_hp_vs_base/` | 10 棵樹 × 2 seed：樹關係正確率 A1 − base −0.011（CI −0.036 到 +0.013），符合事先定的「沒差」；CCF 誤差 A1 略小（−0.002，CI 不含 0）；ARI +0.023（CI 含 0）。haploclone 從 5 群找回 3–5 群。SNV-only、1+1、單一 sample 下沒看到 HP 改善樹形（CI 下限 −0.036，未證明等價；11-13 複查通過，投影片說法見 §7）。11-14 補：和最近 clone 的 CCF 差 ≥ 0.20 全部分好、< 0.10 大多分不好，加不加 HP 一樣（§8） | 現行 |
+| `cooccurrence/2026-11-15_diplosim_c4_center/` | 模擬中心點加入 read 共現（A1 vs A1＋共現 vs 共用比例） | 完成：只多找回 0.20 群（1.95 → 2.15），沒過門檻；兄弟 SNV 對有被共現分開，但每對相近 clone 只有 0–7 對 SNV，其他 SNV 仍受 read 計數天花板限制 |
+| `cooccurrence/2026-11-15_diplosim_c4_density/` | 掃 SNV 密度（每 Mb 20／50／100／200），看共現要多少 SNV 對才有改善 | 20／50／100 完成：每 Mb 100 個（每棵樹約 1,600 對）才過門檻（1.95 → 3.00 群，3／20 樹全對）；CCF 差 < 0.1 仍只 0–20%。200 因重複位置失敗 |
+| `cooccurrence/2026-11-15_cooccurrence_sim_design/` | 模擬 read 共現的設計建議（4 個 subagent 調查整合） | 第 1、2 步已實作（haploclone `--pair-pool`；diplosim `--read-length`、`--snvs-per-mb`），第 3 步掃描未開始。設計重點：haploclone 現行逐對評分讓 HG008 truncal×L111 偏向同一群（−12.6），共用比例則偏向分開（+7.0），所以先修評分；diplosim 建議只模擬 SNV 對＋ read 長度分布＋ SNV 密度旋鈕 |
+| `cooccurrence/2026-11-16_cooccurrence_oracle/` | 加了共現以後的天花板（已知真值 CCF 與樹；每 Mb 5.3／20／50／100 個 SNV） | 完成：密度 5.3（HG008 等級）時上限和只看計數相同（2.40 群），逐個 SNV 分對做不到；但相近的 clone 9 對中 7 對，資料支持「是兩群」（兄弟只要 1 對 SNV）。密度 100 時上限 4.00 群，haploclone 3.00，CCF 差 < 0.1 的群上限 50–71% 對 haploclone 0–20%，差距不是資訊不夠造成的 |
+| `haploclone_reconstruction/2026-11-16_haploclone_truth_score/` | 用 haploclone 自己的評分比真值樹和 MAP 樹（A1＋共現＋共用比例；4 組密度 × 20 次） | 完成：80 次中 78 次真值樹分數較低，所以是評分問題，不是搜尋問題。壓低真值的是 prior 的分群項（中位數 −31 到 −213）；read 計數加共現在 11–15／20 次支持真值，但幅度只有幾到幾十。三種 prior（tau、uniform、Pitman–Yor，8 個設定）離線重算：沒有一種同時偏好真值又擋得住假分群（最好 4／20，門檻 15／20）；假分群靠 read 計數能多拿約 60 分，真的相近群只多幾到幾十分（§8）。共現比例綁到 CCF 差的離線重算（§9）：密度 50 以上擋得住假分群，但最好只有 13／20（密度 100），沒過門檻；密度 5.3 是 0／20。下一步（改成群層級評分，或寫成限制）帶週會 |
+| `haploclone_reconstruction/2026-11-17_c08_search_vs_score/` | 3 群、60× 的 10 棵樹（c08，加 HP）：重建失敗是資料、評分還是搜尋的問題（只診斷，不改程式） | 完成：三種原因都有。資料分不出來 3 棵（混合模型多分一群只多 0.3–2.7 分）；評分偏好併群 2 棵（資料支持多分一群，prior 扣得更多）；搜尋走不到 3 棵（有比 MAP 高 23–58 分的 3 群樹，取樣器沒走到；第 7 棵要先連續走下坡約 20 步）。修正 11-16「不是搜尋問題」：那次只比真值樹。一條線或分支分數只差 0.7，計數分不出。候選方法（分裂／合併移動、先分群再建樹）帶週會 |
+| `haploclone_reconstruction/2026-11-16_hp_gain_by_ccf/` | 加 HP 的好處是不是集中在高 CCF 的群（300 棵新樹、已知 CCF 的天花板；§9 另用 60 棵樹跑 haploclone 確認） | 完成：假說部分成立。增益隨 CCF 變大：CCF < 0.3 是 +1 點，0.3–0.6 是 +10，0.6–0.8 是 +36（差 ≥ 0.2 時 3% → 70%）。但 CCF ≥ 0.8（貼近主幹）幾乎都找不回（0% → 1%），CCF 差 < 0.1 的群只從 8.9% 到 10.5%。haploclone 確認（60 棵樹 × 2 seed，§9）：四條預測都成立。CCF 0.6–0.8 是 0% → 35%（+35，區間 +20 到 +53），差 ≥ 0.2 時 0% → 63%；CCF < 0.3 +3、CCF 差 < 0.1 +2、CCF ≥ 0.8 是 0% → 0% |
+| `cooccurrence/2026-11-17_clone3_group_level/` | 3 群、20 棵樹：用群層級標準（群數對、樹拓樸全對）看只看計數和加共現 | 完成：拓樸全對 40 次中，只看計數 14、加共現（每 Mb 5.3 個，HG008 等級）19、加共現（每 Mb 50 個）30。CCF 差 < 0.1 的 6 棵樹：只看計數 0／12，每 Mb 50 個也只有 4／12；和主幹差 ≤ 0.05 的群仍分不開。HG008 等級密度下共現讓 1 棵一條線的樹變成分支。模擬共現偏樂觀 |
+| `cooccurrence/2026-11-17_cooccur_igv/` | read 共現：HG008 真實 ONT read 和 diplosim 模擬並排畫 IGV 圖（各一對 SNV） | 完成：上下關係的 pattern 一樣（有 11、有 10、沒有 01）。但模擬沒有 read，只有 4 種 pattern 計數；單點計數和共現分開產生、互相不一致（0.36 群 SNV 13% 對 30%）；只有同 HP read、沒有缺失或錯誤（真實 8% 的 read 在位點上是缺失或別的鹼基）。模擬比真實樂觀 |
+| `cooccurrence/2026-11-15_hg008_snv_pairs/` | HG008 ONT read 能跨過多少對 somatic SNV（共現值不值得做） | 完成：有標籤的 SNV 對 1,470 對有 read 跨過（約均勻預期的 2.6 倍）；truncal × L111 同 HP 時只有 L111 alt 3 條、只有 truncal alt 38 條，比例 6.2% 對上單細胞 7%，共現能看出 CCF 只差 0.07 的上下關係 |
+| `cooccurrence/2026-11-18_trunk_cooccur_ccf/` | 用共現直接估貼近主幹那群的 CCF：先用錨點 EM 定候選集合，再用「只有主幹 alt」的 read 比例估 | 完成，不通過：共現估對 17%，計數 EM 65%；偏差 −0.084。候選集合混了 CCF 0.6–0.9 的其他群（貢獻 30% 的關鍵 read），把估計拉低。另發現錨點 EM 的固定主幹成分 SNV 數中位數是 0，上一列的「分開 67%」大多是假象 |
+| `cooccurrence/2026-11-18_trunk_anchor_em/` | 不給分群：共現錨點（帶別的 SNV alt、自己沒 alt 的 read ⇒ 不是主幹）＋計數 EM（主幹固定 CCF 1，BIC 選群數），貼近主幹的群找不找得回 | 完成：照事先判定通過（分開 67% 對無錨點 35%）。事後檢查：有這種群的樹 83% 多出 0.9–1.0 成分、沒有的樹 5%（無錨點 38%／1%）；但那個成分約 79% 是主幹 SNV，看得出「有這一群和 CCF」，分不出它的 SNV。差 0.05–0.1 那層錨點版較低（43% 對 52%）：多出的成分混了主幹 SNV，CCF 偏高（中位數 +0.046），超出容差；差 < 0.05 那層的 85% 有一部分是同一偏差碰巧落在容差內（§8）。**更正（§9）：固定 CCF 1 的主幹成分幾乎是空的，主幹峰整個移到 0.98–0.999，「分開 67%」大多是假象。** 沒有定序錯誤 |
+| `haploclone_reconstruction/2026-11-20_pure_tumor_baseline/` | 單純條件基準（11-18 待辦 2）：3 群、1,000 SNV、60×、purity 1.0，20 棵樹 × base／加 HP × 2 seed；判定只看 clone 數與樹形；附 diplosim、haploclone 步驟說明（§5） | 完成：clone 數一樣（以樹計）base 6／20、加 HP 13／20 棵（配對 7 比 0）；完整重建 7／40 → 18／40 次，幾乎全來自 clone 數，樹形判斷沒比「全猜直線」好。加 HP 多找回的多是 CCF 偏高（0.56–0.95）的子 clone。單一 sample 時分支樹也能排成直線，計數分不出（推論）；加 HP 偏好直線，來源未查 |
+| `sim_vs_real/2026-11-19_hg008_vs_diplosim_hp_basic/` | 1+1 區 SNV：真實 HG008 ONT 對 diplosim（深度 54、purity 1.0），HP 分配與計數特徵 | 完成：HP1／HP2 各半一致；模擬比真實乾淨（read 全有 HP、深度 VMR 1 對 4.66），HP 資訊是上限 |
+| `sim_vs_real/2026-11-19_pure_tumor_vaf/` | 純腫瘤（purity ≈ 1、1+1）VAF 分布：HG008 ONT／PacBio 對 diplosim 200 棵樹 | 完成：真實值都在模擬範圍內，HG008 偏「truncal 多」那端；VAF ≥ 0.9 的少數位點 diplosim 產生不出 |
+| `sim_vs_real/2026-11-19_hg008_tree_count_check/` | 把 HG008 參考樹給 diplosim 的計數公式（O6 例外，只檢查計數層、不改模擬器），比 VAF | 完成：計數層大致重現（峰偏左 0.02、寬 15%）；差距主要來自樹生成，不是計數模型 |
+| `sim_vs_real/2026-11-23_hg008_params_diplosim/` | HG008 1+1 參數取整輸入 diplosim（4 群、4,000 SNV、truncal 0.98、深度 56、purity 1），200 次，比 bulk 計數和 HG008 嚴格 1+1 組（3,381 個，8 株都 1+1） | 完成：200 次都 4 群；5 項判定 1 項接近（VAF<0.2，唯一和 subclone 有關、檢驗力弱），4 項範圍外：VAF 中位數 0.481 對 0.500、峰寬 0.076 對 0.067、深度 VMR 1.59 對 1.00、KS 0.114 對 0.020。差距都在觀測層（同 11-19），diplosim 比真實乾淨。purity 改 0.96：VAF 中位數對上（剛好在 95 百分位邊界）、KS 0.114→0.055，峰寬與 VMR 不變。樹形：200 次只有 31% 直線；方案 C 10,000 次挑樹：直線＋SNV 遞減 537（5.4%），再加 CCF ±0.10 只有 22（0.22%）。最像的 seed 5825 跑 haploclone：base 2／4 群（clone 2 CCF 0.93 全併進 main），A1 3／4 群（clone 2 分出 40／71），和 HG008 真實的失敗型態相同 |
+| `cooccurrence/2026-11-18_trunk_adjacent_cooccur/` | 貼近主幹的群（1 − CCF < 0.1）：已知真值分群時，共現能不能把它和主幹分開（300 棵樹重產共現，每 Mb 5.3 個） | 完成但沒回答問題：48 群中只用計數 73%、加共現 81% 支持兩群，不在事先定的兩條判定內。檢定先給了分群，計數就夠；真正難的是找出哪些 SNV 屬於該群，這個檢定量不到。和主幹的 SNV 對中位數 10 對（小群 2 對） |
+| `haploclone_reconstruction/2026-11-18_group_level_by_gap/` | 群層級評分依 CCF 差拆開：CCF 相近的群到底有沒有分開（既有輸出重評，60× 共 70 棵樹） | 完成：60× CCF 差 < 0.1 的相近對，haploclone 分開 0／89（加不加 HP 都是 0）；天花板已知群數 38–42%、BIC 選群數 6–8%。群層級評分沒有改變結論，主要卡在看不出有幾群；400× 時天花板 82–91%、haploclone 約 9% |
+| `haploclone_reconstruction/2026-11-15_close_ccf_oracle/` | CCF 相近的群：只看 read 計數，已知真值 CCF 時最多能找回幾群（天花板），和 haploclone 比 | 完成：60× 時 CCF 差 < 0.1 的群，天花板也只找回 0–10%，是資料極限；haploclone 加 HP 比天花板少 0.1–0.65 群（中心 0.45），方法空間主要在差 ≥ 0.1 的群。群層級評分（§6）：60× 加 HP，haploclone 2.80、已知群數的天花板 3.50、BIC 選群數的天花板 3.30（群數 0／10 選對）；400× 已知群數 4.90／5 |
+| `haploclone_reconstruction/2026-11-14_diplosim_haploclone_ofat/` | 一次改一個參數（depth、purity、clone 數、SNV 數，11 組 × 10 棵樹），看 HP 在哪些條件下改善重建 | c01–c10 已整理：加 HP 的增益隨深度下降而變大（30× +0.90 群，過門檻；400× +0.05）；purity 0.3 無差、0.7 過門檻；clone 數各組 +0.3–0.5 未過。60× 時不論加不加 HP 只找回 5 群中約 2 群。c11（5,000 SNV）+0.85 群，過門檻，但樹和中心點不同。群找不找得回主要看和最近一群的 CCF 差（§5.1） |
 
 ## 真實資料驗證：HG008 bulk → haploclone（11-11 主軸第 4 項）
 
 | 目錄 | 結論 | 狀態 |
 |---|---|---|
-| `2026-11-13_hg008_bulk_rebuild/` | 規劃（流程圖；D1–D4 由使用者 11-13 直接決定）。NIST 名單在參考樹分支上只有 139 個 SNV，幾乎全在最上層（111／119 細胞）那一支，48、16 顆兩層是 0；全基因組 43% 是 1+1。ClairS 從 read call：NIST recall 90.6%，深層兩層只抓到 6/14、3/68；原始 read 數 alt 顯示兩層 SNV 都在 bulk 裡（合併 VAF 0.14、0.057，背景 0.001），漏抓是偵測極限。haploclone 重建（ClairS PASS、1+1、ONT，使用者 11-13 定 D1–D4）：4 次都找回 truncal 群（CCF 0.96）和約 0.45 的次群（48 層 SNV 落在這裡）；111 層沒和 truncal 分開；A1 多分一群但兩個 seed 樹形不同。PacBio 重跑（11-14）：樹變成穩定的鏈 1.00→0.56→0.30（A1 多一個 0.90 群，收了 111 層約 35%），但 48 層 CCF 0.24–0.30 沒對上 0.40 | 第一輪完成 |
-| `2026-11-15_hg008_c4_rebuild/` | HG008 ONT 的 A1 加上同一條 read 的共現（C4），看 L111 能不能和 truncal 分開 | 暫停：使用者 11-15 同意停掉，先做 diplosim 的共現模擬；沒有結果。重跑前要先寫下過濾密集區的規則（§4） |
-| `2026-11-22_hg008_sc_independent_tree/` | 只用 119 顆單細胞建樹（不用 clone 資料）：細胞自己 call 的位置 → 去 gnomAD → normal PacBio BAM 過濾，留 124,762 個；Jaccard + UPGMA + bootstrap | 第一輪失敗：支持度 ≥ 0.9 的只有 117 顆一大群和 3–8 顆的小群，111／48／16 三層沒有出現；雜訊位置（3–9 顆細胞）遠多於分枝 SNV。事後只用 10–110 顆位置，3E4 側 7 顆、EF 約 28／32 顆分得出，CD 和 GAB 混在一起。方案 A 小檢查（11-22，規則事先寫）：陽性對照通過（48 層 Jaccard 1.00、16 層 0.94），陰性對照沒過（打亂後仍有約 6,700 個高頻位置聚成一群），這一版不通過。第二版（加「重疊比隨機多」條件）：陰性 0／3 群、陽性 48 層 0.88、16 層 1.00，兩項通過；排成樹（§11–12）：194 枝只收 8 枝；E F 群自成一枝、H 8 顆同枝，但 C D 16 顆和 48 層因和來源不明的大枝衝突沒收進樹，排樹規則有問題，不能當成兩棵樹不同的證據。§13：74 顆那枝是 chr2 後段＋chr10 丟失的標記（407 個 truncal SNV，約 45 顆細胞沒有），不是分枝；47 顆那枝是丟失的那群細胞，有 94 個 bulk 看得到、8 株沒有的突變。§14–15 排樹規則第二版（事後訂）：找回 111 層和 C D 16 顆，但 E F 被 82 顆的拷貝數相關枝擠掉、H 被「兩條染色體 ≥ 80%」規則誤排除 |
+| `hg008_tree/2026-11-13_hg008_bulk_rebuild/` | 規劃（流程圖；D1–D4 由使用者 11-13 直接決定）。NIST 名單在參考樹分支上只有 139 個 SNV，幾乎全在最上層（111／119 細胞）那一支，48、16 顆兩層是 0；全基因組 43% 是 1+1。ClairS 從 read call：NIST recall 90.6%，深層兩層只抓到 6/14、3/68；原始 read 數 alt 顯示兩層 SNV 都在 bulk 裡（合併 VAF 0.14、0.057，背景 0.001），漏抓是偵測極限。haploclone 重建（ClairS PASS、1+1、ONT，使用者 11-13 定 D1–D4）：4 次都找回 truncal 群（CCF 0.96）和約 0.45 的次群（48 層 SNV 落在這裡）；111 層沒和 truncal 分開；A1 多分一群但兩個 seed 樹形不同。PacBio 重跑（11-14）：樹變成穩定的鏈 1.00→0.56→0.30（A1 多一個 0.90 群，收了 111 層約 35%），但 48 層 CCF 0.24–0.30 沒對上 0.40 | 第一輪完成 |
+| `cooccurrence/2026-11-15_hg008_c4_rebuild/` | HG008 ONT 的 A1 加上同一條 read 的共現（C4），看 L111 能不能和 truncal 分開 | 暫停：使用者 11-15 同意停掉，先做 diplosim 的共現模擬；沒有結果。重跑前要先寫下過濾密集區的規則（§4） |
+| `hg008_tree/2026-11-22_hg008_sc_independent_tree/` | 只用 119 顆單細胞建樹（不用 clone 資料）：細胞自己 call 的位置 → 去 gnomAD → normal PacBio BAM 過濾，留 124,762 個；Jaccard + UPGMA + bootstrap | 第一輪失敗：支持度 ≥ 0.9 的只有 117 顆一大群和 3–8 顆的小群，111／48／16 三層沒有出現；雜訊位置（3–9 顆細胞）遠多於分枝 SNV。事後只用 10–110 顆位置，3E4 側 7 顆、EF 約 28／32 顆分得出，CD 和 GAB 混在一起。方案 A 小檢查（11-22，規則事先寫）：陽性對照通過（48 層 Jaccard 1.00、16 層 0.94），陰性對照沒過（打亂後仍有約 6,700 個高頻位置聚成一群），這一版不通過。第二版（加「重疊比隨機多」條件）：陰性 0／3 群、陽性 48 層 0.88、16 層 1.00，兩項通過；排成樹（§11–12）：194 枝只收 8 枝；E F 群自成一枝、H 8 顆同枝，但 C D 16 顆和 48 層因和來源不明的大枝衝突沒收進樹，排樹規則有問題，不能當成兩棵樹不同的證據。§13：74 顆那枝是 chr2 後段＋chr10 丟失的標記（407 個 truncal SNV，約 45 顆細胞沒有），不是分枝；47 顆那枝是丟失的那群細胞，有 94 個 bulk 看得到、8 株沒有的突變。§14–15 排樹規則第二版（事後訂）：找回 111 層和 C D 16 顆，但 E F 被 82 顆的拷貝數相關枝擠掉、H 被「兩條染色體 ≥ 80%」規則誤排除 |
 
 ## diplosim 驗證：HCC1395 purity holdout（10-31 至 11-03）
 
 | 目錄 | 結論 | 狀態 |
 |---|---|---|
-| `2026-11-03_diplosim_mask_ig_loci` | 低 purity 的 LOH 比例對不上，不是 diplosim 的問題：normal（B 細胞株）在抗體基因區少一條 allele；真實端排除 3 區後對上 | 現行 |
-| `2026-11-03_diplosim_vmr_t50_repeats` | t50 的 depth VMR 只高出模擬區間 0.07，原因是 reference 重複序列 | 現行 |
-| `2026-11-01_diplosim_purity_summary` | 六步後 13 項通過數從 8/6/5/3/1 升到 12/13/12/11/8（t50→t10）；低 purity 的差距多來自量測端 | 現行（總結） |
-| `2026-11-01_diplosim_detection_curve` | 加 ClairS 偵測曲線後，低 purity 明顯改善（步驟 ⑥） | 已整理 → summary |
-| `2026-11-01_diplosim_purity_normal_share` | purity 換算加入 normal 的 tumor 比例 c，t40、t30 各多過 1–2 項（步驟 ⑤） | 已整理 → summary |
-| `2026-11-01_diplosim_matched_normal` | 加配對 normal 與 ClairS normal-AF 規則，通過數幾乎沒變（步驟 ④） | 已整理 → summary |
-| `2026-11-01_diplosim_knob_ranges` | 旋鈕改成範圍抽樣，落在區間內的項數變多（步驟 ③） | 已整理 → summary |
-| `2026-11-01_diplosim_split_alt_mistag` | 用逐位點 mistag 取代大的 base error，「alt 分在兩條 HP」不再隨 purity 變大（步驟 ②） | 已整理 → summary |
-| `2026-11-01_diplosim_phi_from_normal` | 從純 normal 量 depth φ，依估計式在 0.006–0.025 | 已整理 → summary |
-| `2026-11-01_clairs_detection_curve` | ClairS 偵測曲線和 purity 有關，一條共用曲線不夠；曲線檔是 `tools/clairs_detection_curve_hcc1395.tsv` | 現行（偵測曲線的來源） |
-| `2026-10-31_diplosim_purity_holdout_v2` | 修正比較流程後重跑 5 個 purity，VAF 差距大幅縮小（步驟 ①） | 已整理 → summary；取代 v1 |
-| `2026-10-31_diplosim_purity_holdout` | 第一版 holdout：purity 越低差距越大 | 被取代 → v2 |
-| `2026-10-31_diplosim_purity_holdout_plan` | holdout 的計畫與示意圖 | 被取代 → 已執行（v1、v2）；11-04 投影片仍引用 |
-| `2026-10-31_ppc_distance_score` | PPC 改用距離評分；CN 相關 6 項 `--prop-pos-lost` 0.45 與 0.5 最接近 | 現行（評分方法） |
+| `2026-10-31_hcc1395_purity_holdout/2026-11-03_diplosim_mask_ig_loci` | 低 purity 的 LOH 比例對不上，不是 diplosim 的問題：normal（B 細胞株）在抗體基因區少一條 allele；真實端排除 3 區後對上 | 現行 |
+| `2026-10-31_hcc1395_purity_holdout/2026-11-03_diplosim_vmr_t50_repeats` | t50 的 depth VMR 只高出模擬區間 0.07，原因是 reference 重複序列 | 現行 |
+| `2026-10-31_hcc1395_purity_holdout/2026-11-01_diplosim_purity_summary` | 六步後 13 項通過數從 8/6/5/3/1 升到 12/13/12/11/8（t50→t10）；低 purity 的差距多來自量測端 | 現行（總結） |
+| `2026-10-31_hcc1395_purity_holdout/2026-11-01_diplosim_detection_curve` | 加 ClairS 偵測曲線後，低 purity 明顯改善（步驟 ⑥） | 已整理 → summary |
+| `2026-10-31_hcc1395_purity_holdout/2026-11-01_diplosim_purity_normal_share` | purity 換算加入 normal 的 tumor 比例 c，t40、t30 各多過 1–2 項（步驟 ⑤） | 已整理 → summary |
+| `2026-10-31_hcc1395_purity_holdout/2026-11-01_diplosim_matched_normal` | 加配對 normal 與 ClairS normal-AF 規則，通過數幾乎沒變（步驟 ④） | 已整理 → summary |
+| `2026-10-31_hcc1395_purity_holdout/2026-11-01_diplosim_knob_ranges` | 旋鈕改成範圍抽樣，落在區間內的項數變多（步驟 ③） | 已整理 → summary |
+| `2026-10-31_hcc1395_purity_holdout/2026-11-01_diplosim_split_alt_mistag` | 用逐位點 mistag 取代大的 base error，「alt 分在兩條 HP」不再隨 purity 變大（步驟 ②） | 已整理 → summary |
+| `2026-10-31_hcc1395_purity_holdout/2026-11-01_diplosim_phi_from_normal` | 從純 normal 量 depth φ，依估計式在 0.006–0.025 | 已整理 → summary |
+| `2026-10-31_hcc1395_purity_holdout/2026-11-01_clairs_detection_curve` | ClairS 偵測曲線和 purity 有關，一條共用曲線不夠；曲線檔是 `tools/clairs_detection_curve_hcc1395.tsv` | 現行（偵測曲線的來源） |
+| `2026-10-31_hcc1395_purity_holdout/2026-10-31_diplosim_purity_holdout_v2` | 修正比較流程後重跑 5 個 purity，VAF 差距大幅縮小（步驟 ①） | 已整理 → summary；取代 v1 |
+| `2026-10-31_hcc1395_purity_holdout/2026-10-31_diplosim_purity_holdout` | 第一版 holdout：purity 越低差距越大 | 被取代 → v2 |
+| `2026-10-31_hcc1395_purity_holdout/2026-10-31_diplosim_purity_holdout_plan` | holdout 的計畫與示意圖 | 被取代 → 已執行（v1、v2）；11-04 投影片仍引用 |
+| `2026-10-31_hcc1395_ppc_tuning/2026-10-31_ppc_distance_score` | PPC 改用距離評分；CN 相關 6 項 `--prop-pos-lost` 0.45 與 0.5 最接近 | 現行（評分方法） |
 
 ## diplosim 調參：只用 t50_n00（10-31）
 
-結論都已寫進 `../diplosim/DECISIONS.md` 2026-10-31 列。這些目錄的 `tables/real_per_snv.tsv`、`clairs_hc_sites.tsv` 是 HCC1395 t50 真實資料表的副本（內容相同）；目前程式引用 `2026-10-31_diplosim_ppc_hcc1395_lost045/tables/`。
+結論都已寫進 `../diplosim/DECISIONS.md` 2026-10-31 列。這些目錄的 `tables/real_per_snv.tsv`、`clairs_hc_sites.tsv` 是 HCC1395 t50 真實資料表的副本（內容相同）；目前程式引用 `2026-10-31_hcc1395_ppc_tuning/2026-10-31_diplosim_ppc_hcc1395_lost045/tables/`。
 
 | 目錄 | 結論 | 狀態 |
 |---|---|---|
-| `2026-10-31_cn_state_ascat_vs_diplosim` | diplosim 只產生 5 種 CN 狀態，對不上 ASCAT（例如 (3,0)），促成「第二次 truncal CNA」 | 現行（證據） |
-| `2026-10-31_diplosim_ppc_hcc1395_lost045` | `--prop-pos-lost 0.45`：14 項中 7 項在範圍內 | 已整理；真實資料表的引用來源 |
-| `2026-10-31_diplosim_ppc_hcc1395_lost05` | `--prop-pos-lost 0.5`：在範圍內從 5 項變 7 項 | 已整理 |
-| `2026-10-31_diplosim_ppc_hcc1395_wgd_lost045` | 加 clonal WGD 變差（7 → 2 項） | 已整理（未採用） |
-| `2026-10-31_diplosim_ppc_hcc1395_second05` | 加第二次 CNA 0.5，7 → 5 項 | 已整理（單獨用變差；後來和 `mult_t0.8` 一起用） |
-| `2026-10-31_diplosim_ppc_hcc1395_cnloh_second05` | 再加 `cnloh_B`，只剩 4 項 | 已整理（單獨用變差；後來和 `mult_t0.8` 一起用） |
-| `2026-10-31_diplosim_ppc_hcc1395_tagbeta` | 每位點 tag 機率 ~ Beta，tag 相關 3 項都對上 | 已整理（採用，`tag_concentration`） |
-| `2026-10-31_diplosim_ppc_hcc1395_err001` | mistag 與 base error 各 0.01 太多（0.058 對真實 0.028） | 已整理 |
-| `2026-10-31_diplosim_ppc_hcc1395_err0005_pur097` | 錯誤率 0.005 剛好（0.026 對 0.028） | 已整理 |
-| `2026-10-31_diplosim_ppc_hcc1395_base001` | 只把 base error 調到 0.01 也能對上「alt 分在兩條 HP」 | 已整理 |
-| `2026-10-31_diplosim_ppc_hcc1395_pur097_base0005` | mistag 與 base error 的效果大致相加 | 已整理 |
-| `2026-10-31_diplosim_ppc_hcc1395_gainB2` | `gain_B` 比重加倍，HP 內 VAF 中位數差距減半 | 已整理 |
-| `2026-10-31_diplosim_ppc_hcc1395_mult_t0.8` | SNV 可排在兩次 CNA 之間＋truncal 0.8，multiplicity 對上 | 已整理（採用） |
-| `2026-10-31_diplosim_ppc_hcc1395_depthdisp0.03` | depth 改 negative binomial，φ 0.03 時 VMR 對上 | 已整理（採用，`--depth-dispersion`） |
-| `2026-10-31_diplosim_ppc_hcc1395_truncal09` | truncal 0.9 整體變差 | 已整理（未採用） |
+| `2026-10-31_hcc1395_ppc_tuning/2026-10-31_cn_state_ascat_vs_diplosim` | diplosim 只產生 5 種 CN 狀態，對不上 ASCAT（例如 (3,0)），促成「第二次 truncal CNA」 | 現行（證據） |
+| `2026-10-31_hcc1395_ppc_tuning/2026-10-31_diplosim_ppc_hcc1395_lost045` | `--prop-pos-lost 0.45`：14 項中 7 項在範圍內 | 已整理；真實資料表的引用來源 |
+| `2026-10-31_hcc1395_ppc_tuning/2026-10-31_diplosim_ppc_hcc1395_lost05` | `--prop-pos-lost 0.5`：在範圍內從 5 項變 7 項 | 已整理 |
+| `2026-10-31_hcc1395_ppc_tuning/2026-10-31_diplosim_ppc_hcc1395_wgd_lost045` | 加 clonal WGD 變差（7 → 2 項） | 已整理（未採用） |
+| `2026-10-31_hcc1395_ppc_tuning/2026-10-31_diplosim_ppc_hcc1395_second05` | 加第二次 CNA 0.5，7 → 5 項 | 已整理（單獨用變差；後來和 `mult_t0.8` 一起用） |
+| `2026-10-31_hcc1395_ppc_tuning/2026-10-31_diplosim_ppc_hcc1395_cnloh_second05` | 再加 `cnloh_B`，只剩 4 項 | 已整理（單獨用變差；後來和 `mult_t0.8` 一起用） |
+| `2026-10-31_hcc1395_ppc_tuning/2026-10-31_diplosim_ppc_hcc1395_tagbeta` | 每位點 tag 機率 ~ Beta，tag 相關 3 項都對上 | 已整理（採用，`tag_concentration`） |
+| `2026-10-31_hcc1395_ppc_tuning/2026-10-31_diplosim_ppc_hcc1395_err001` | mistag 與 base error 各 0.01 太多（0.058 對真實 0.028） | 已整理 |
+| `2026-10-31_hcc1395_ppc_tuning/2026-10-31_diplosim_ppc_hcc1395_err0005_pur097` | 錯誤率 0.005 剛好（0.026 對 0.028） | 已整理 |
+| `2026-10-31_hcc1395_ppc_tuning/2026-10-31_diplosim_ppc_hcc1395_base001` | 只把 base error 調到 0.01 也能對上「alt 分在兩條 HP」 | 已整理 |
+| `2026-10-31_hcc1395_ppc_tuning/2026-10-31_diplosim_ppc_hcc1395_pur097_base0005` | mistag 與 base error 的效果大致相加 | 已整理 |
+| `2026-10-31_hcc1395_ppc_tuning/2026-10-31_diplosim_ppc_hcc1395_gainB2` | `gain_B` 比重加倍，HP 內 VAF 中位數差距減半 | 已整理 |
+| `2026-10-31_hcc1395_ppc_tuning/2026-10-31_diplosim_ppc_hcc1395_mult_t0.8` | SNV 可排在兩次 CNA 之間＋truncal 0.8，multiplicity 對上 | 已整理（採用） |
+| `2026-10-31_hcc1395_ppc_tuning/2026-10-31_diplosim_ppc_hcc1395_depthdisp0.03` | depth 改 negative binomial，φ 0.03 時 VMR 對上 | 已整理（採用，`--depth-dispersion`） |
+| `2026-10-31_hcc1395_ppc_tuning/2026-10-31_diplosim_ppc_hcc1395_truncal09` | truncal 0.9 整體變差 | 已整理（未採用） |
 | 掃描點（10 個，無 README，只有圖和 `tables/`）：`pur097_noerr`、`pur097_mistag0005`；`early_b0.6`、`early_b0.7`、`early_b0.8`；`gainB3`；`mult_t0.6`、`mult_t0.7`；`depthdisp0.01`、`depthdisp0.02` | 上面幾個實驗的參數掃描。說明分別在 `pur097_base0005`、`gainB2`、`mult_t0.8`、`depthdisp0.03` 的 README。`early_b*` 用的是已撤回的 `prop_snv_before_cna`，現在的 diplosim 無法重跑 | 附屬資料（2026-11-09 補登） |
 | `…_depthdisp0.01`、`…_depthdisp0.02` | — | 原始輸出 → `depthdisp0.03` |
 | `…_mult_t0.6`、`…_mult_t0.7`、`…_early_b0.6`、`…_early_b0.7`、`…_early_b0.8` | — | 原始輸出 → `mult_t0.8`、`gainB2` |
@@ -111,21 +123,21 @@
 
 | 目錄 | 結論 | 狀態 |
 |---|---|---|
-| `2026-11-06_prcgap_hap_snv_ratio/` | PRCGAP 公開結果 8 株：兩條拷貝數相同的 229 個 20 Mb 區段只有 7 個校正後顯著，沒有明顯全面偏向，但差異比純隨機大；逐染色體受拷貝數影響；過濾在 HG008 對 GIAB 吻合 99.9%；不知親源 | 現行 |
-| `2026-11-10_prcgap_snv_vs_hap_depth/` | PRCGAP 8 株：同一 20 Mb 區段，depth 高的 haplotype SNV 較多，但主要來自一條幾乎消失（LOH 類）的區段；兩條 depth 差 2 倍內時，斜率 0.04–0.31（HCC1954 0.71），遠低於「成正比」的 1；拷貝數和偵測力沒有分開 | 現行 |
-| `2026-11-10_colo829_hp_depth_snv/` | COLO829 T2T：VCF 的 DP 是單條 HP 的深度（約 60×／份）。SNV 總數偏向深度高的 HP 只因 LOH；留著的拷貝上每 Mb 密度不隨深度增加（CN1 8.9、CN2 9.1、CN4 9.9），同源對的密度占比接近 50%。推論多數 SNV 在拷貝數變化前 | 現行（使用者指定的單一問題） |
-| `2026-11-07_snv_hp_independence/` | COLO829、HG008：1 kb 以上相鄰 SNV 沒有否定 HP 獨立；1 kb 內局部偏向同一條 HP（配對約占 2.5–4.5%）。COLO829 未通過事先定的對照，事後診斷見報告 | 現行 |
-| `2026-11-07_hg008_giab_hap_concordance/` | HG008：PRCGAP 和 GIAB 的單倍型對調後 97.41% 一致（6,139／6,302），14／23 條染色體編號相反；兩份組裝互相吻合，不是絕對真值，也沒有親源 | 現行 |
-| `2026-11-21_hcc1395_vs_diplosim_1p1/` | HCC1395 ONT 純腫瘤 1+1 區 1,094 SNV 對 diplosim 固定參數 20 棵（深度從 60× 改成 40× 對齊真實，另附 60× 20 棵對照）：VAF 位置、HP 上 VAF、alt 在單一 HP 都在或接近模擬範圍；深度 VMR 5.7 對 1.0、HP 深度比例散布 2 倍、VAF Q3 > 0.5，真實較散。不能證明樹（N3）。追加 haploclone：去掉 104 個 alt=0 SNV 後，base 5 個 seed 都是「主幹 → CCF 0.6 → CCF 0.1」鏈狀 3 群，但 CCF 0.1 群一半只有 1 條 alt read；A1 分群較穩（ARI 0.95 對 0.66）、樹形較不穩；155 個 SNV 在所在 HP 上 VAF 1.0 但該 HP 只佔三分之一深度，base 判 subclone、A1 判主幹 | 現行 |
-| `2026-11-23_hg008_1p1_hap_inheritance/` | HG008 copy number 1+1 區、逐個 SNV 定 HP：main clone SNV 在 8 株 clone 同一條 HP 98.0%（2,433／2,482；隨機 6.2%），8 株都定出的 1,486／1,497 全同；分支 SNV 99.3%（150／151）。119 顆單細胞每顆都查到 71%–94% 的 main clone SNV（繼承），但單細胞 VCF 未定相，看不到 HP。37% 的 main clone SNV 定不出 HP | 現行 |
-| `2026-11-24_hg008_genome_hap_inheritance/` | 同 11-23 的方法改成全基因組（不限 1+1 區）：main clone SNV 在 8 株同一條 HP 97.7%（3,158／3,232；隨機 6.6%），8 株都定出的 1,834／1,849 全同；分支 98.6%（210／213）。59% 的 main clone SNV 定不出 HP（多於 1+1 區的 37%）。投影片 tree_recon_basics 第 16 頁用這組數字 | 現行 |
-| `2026-11-24_diplosim_hg008_like/` | diplosim 照 HG008 設定（4 群、3,988 SNV、main clone 96.4%、40×、purity 1）跑 20 seed：7 棵直線，最像的 seed 15 CCF 1.0／0.96／0.50／0.17（HG008 1.0／0.93／0.40／0.13）；subclone SNV 數 8／39／96（HG008 136／5／2）。只跑 20 seed，結論說過頭 | 被 `2026-11-23_hg008_params_diplosim/` 方案 C 取代 |
-| `2026-11-20_hg008_phase_inheritance/` | HG008 8 株 clone：3,893 對主幹 SNV 中 95.4% 在每一株都是同一種關係（同條或不同條；隨機約 5.7%），兩兩比較 98.8%–99.4%；不一致的集中在遠距離與 LOH 區，像定相誤差。支持「後代繼承 SNV 與它所在的那條染色體」；只有相對關係，不是病人腫瘤 | 現行 |
-| `2026-11-07_hg008_tree_rebuild/` | 8 株重建出二元樹，和 `diplosim` 的樹形不矛盾；主架構有單細胞支持，末端未驗證；拷貝數有不符合樹的區段 | 現行 |
-| `2026-11-07_hg008_sc_check/` | 119 顆單細胞支持 3 層巢狀分枝（111、48、16 顆），事先定的巢狀檢查無違反；{2D6, 2E6} 部分支持，{SC24, SC9} 和多數 private 枝未驗證；少數細胞訊號混合 | 現行 |
-| `2026-11-06_hg008_hap_snv_ratio/` | HG008 long read 組裝的 truncal SNV：原始 hap1:hap2 44:56，有 LOH 的影響；體染色體留著的片段 2.31 比 2.39 個／Mb（比值 0.97，CI 0.93–1.01）；chrX 比值 0.66（inactive X）、chr5 比值 1.32；不知親源，只有一個細胞株 | 現行 |
-| `2026-11-06_colo829_loss_events/` | 用 ONT 深度、雜合位點和同 read 定相驗證：61:39 主要來自 LOH（約 765 Mb 只剩一條，多為多份）；2:1 區分早晚後，1 份那條仍比對稱預測少約 10%（原因未定，不等於爸媽偏向）；三批 COLO829 的 chr1p 拷貝數不同。含 `HANDOFF.md` | 已結案（2026-11-06，不再追查） |
-| `2026-11-06_colo829_hap_snv_ratio/` | COLO829 long read 的 hap1:hap2 原始 61:39，主要因一條流失；扣掉無突變片段、只算體染色體後 9.24 比 9.31 個／Mb（比值 0.993；11-12 更正，原 9.34／9.31 含性染色體），不知親源，只有一個細胞株 | 現行 |
+| `hp_snv_ratio/2026-11-06_prcgap_hap_snv_ratio/` | PRCGAP 公開結果 8 株：兩條拷貝數相同的 229 個 20 Mb 區段只有 7 個校正後顯著，沒有明顯全面偏向，但差異比純隨機大；逐染色體受拷貝數影響；過濾在 HG008 對 GIAB 吻合 99.9%；不知親源 | 現行 |
+| `hp_snv_ratio/2026-11-10_prcgap_snv_vs_hap_depth/` | PRCGAP 8 株：同一 20 Mb 區段，depth 高的 haplotype SNV 較多，但主要來自一條幾乎消失（LOH 類）的區段；兩條 depth 差 2 倍內時，斜率 0.04–0.31（HCC1954 0.71），遠低於「成正比」的 1；拷貝數和偵測力沒有分開 | 現行 |
+| `hp_snv_ratio/2026-11-10_colo829_hp_depth_snv/` | COLO829 T2T：VCF 的 DP 是單條 HP 的深度（約 60×／份）。SNV 總數偏向深度高的 HP 只因 LOH；留著的拷貝上每 Mb 密度不隨深度增加（CN1 8.9、CN2 9.1、CN4 9.9），同源對的密度占比接近 50%。推論多數 SNV 在拷貝數變化前 | 現行（使用者指定的單一問題） |
+| `hp_snv_ratio/2026-11-07_snv_hp_independence/` | COLO829、HG008：1 kb 以上相鄰 SNV 沒有否定 HP 獨立；1 kb 內局部偏向同一條 HP（配對約占 2.5–4.5%）。COLO829 未通過事先定的對照，事後診斷見報告 | 現行 |
+| `hp_snv_ratio/2026-11-07_hg008_giab_hap_concordance/` | HG008：PRCGAP 和 GIAB 的單倍型對調後 97.41% 一致（6,139／6,302），14／23 條染色體編號相反；兩份組裝互相吻合，不是絕對真值，也沒有親源 | 現行 |
+| `sim_vs_real/2026-11-21_hcc1395_vs_diplosim_1p1/` | HCC1395 ONT 純腫瘤 1+1 區 1,094 SNV 對 diplosim 固定參數 20 棵（深度從 60× 改成 40× 對齊真實，另附 60× 20 棵對照）：VAF 位置、HP 上 VAF、alt 在單一 HP 都在或接近模擬範圍；深度 VMR 5.7 對 1.0、HP 深度比例散布 2 倍、VAF Q3 > 0.5，真實較散。不能證明樹（N3）。追加 haploclone：去掉 104 個 alt=0 SNV 後，base 5 個 seed 都是「主幹 → CCF 0.6 → CCF 0.1」鏈狀 3 群，但 CCF 0.1 群一半只有 1 條 alt read；A1 分群較穩（ARI 0.95 對 0.66）、樹形較不穩；155 個 SNV 在所在 HP 上 VAF 1.0 但該 HP 只佔三分之一深度，base 判 subclone、A1 判主幹 | 現行 |
+| `hg008_hap_inheritance/2026-11-23_hg008_1p1_hap_inheritance/` | HG008 copy number 1+1 區、逐個 SNV 定 HP：main clone SNV 在 8 株 clone 同一條 HP 98.0%（2,433／2,482；隨機 6.2%），8 株都定出的 1,486／1,497 全同；分支 SNV 99.3%（150／151）。119 顆單細胞每顆都查到 71%–94% 的 main clone SNV（繼承），但單細胞 VCF 未定相，看不到 HP。37% 的 main clone SNV 定不出 HP | 現行 |
+| `hg008_hap_inheritance/2026-11-24_hg008_genome_hap_inheritance/` | 同 11-23 的方法改成全基因組（不限 1+1 區）：main clone SNV 在 8 株同一條 HP 97.7%（3,158／3,232；隨機 6.6%），8 株都定出的 1,834／1,849 全同；分支 98.6%（210／213）。59% 的 main clone SNV 定不出 HP（多於 1+1 區的 37%）。投影片 tree_recon_basics 第 16 頁用這組數字 | 現行 |
+| `sim_vs_real/2026-11-24_diplosim_hg008_like/` | diplosim 照 HG008 設定（4 群、3,988 SNV、main clone 96.4%、40×、purity 1）跑 20 seed：7 棵直線，最像的 seed 15 CCF 1.0／0.96／0.50／0.17（HG008 1.0／0.93／0.40／0.13）；subclone SNV 數 8／39／96（HG008 136／5／2）。只跑 20 seed，結論說過頭 | 被 `sim_vs_real/2026-11-23_hg008_params_diplosim/` 方案 C 取代 |
+| `hg008_hap_inheritance/2026-11-20_hg008_phase_inheritance/` | HG008 8 株 clone：3,893 對主幹 SNV 中 95.4% 在每一株都是同一種關係（同條或不同條；隨機約 5.7%），兩兩比較 98.8%–99.4%；不一致的集中在遠距離與 LOH 區，像定相誤差。支持「後代繼承 SNV 與它所在的那條染色體」；只有相對關係，不是病人腫瘤 | 現行 |
+| `hg008_tree/2026-11-07_hg008_tree_rebuild/` | 8 株重建出二元樹，和 `diplosim` 的樹形不矛盾；主架構有單細胞支持，末端未驗證；拷貝數有不符合樹的區段 | 現行 |
+| `hg008_tree/2026-11-07_hg008_sc_check/` | 119 顆單細胞支持 3 層巢狀分枝（111、48、16 顆），事先定的巢狀檢查無違反；{2D6, 2E6} 部分支持，{SC24, SC9} 和多數 private 枝未驗證；少數細胞訊號混合 | 現行 |
+| `hp_snv_ratio/2026-11-06_hg008_hap_snv_ratio/` | HG008 long read 組裝的 truncal SNV：原始 hap1:hap2 44:56，有 LOH 的影響；體染色體留著的片段 2.31 比 2.39 個／Mb（比值 0.97，CI 0.93–1.01）；chrX 比值 0.66（inactive X）、chr5 比值 1.32；不知親源，只有一個細胞株 | 現行 |
+| `hp_snv_ratio/2026-11-06_colo829_loss_events/` | 用 ONT 深度、雜合位點和同 read 定相驗證：61:39 主要來自 LOH（約 765 Mb 只剩一條，多為多份）；2:1 區分早晚後，1 份那條仍比對稱預測少約 10%（原因未定，不等於爸媽偏向）；三批 COLO829 的 chr1p 拷貝數不同。含 `HANDOFF.md` | 已結案（2026-11-06，不再追查） |
+| `hp_snv_ratio/2026-11-06_colo829_hap_snv_ratio/` | COLO829 long read 的 hap1:hap2 原始 61:39，主要因一條流失；扣掉無突變片段、只算體染色體後 9.24 比 9.31 個／Mb（比值 0.993；11-12 更正，原 9.34／9.31 含性染色體），不知親源，只有一個細胞株 | 現行 |
 | `2026-10-30_ascat_hcc1395_5khz` | HCC1395 ONT 5kHz 的 ASCAT：purity 0.97、ploidy 3.06；diplosim 的驗證目標，不當輸入 | 現行 |
 | `2026-10-25_seqc2_hcc1395_measured_purity` | `tX_nY` 是 tumor DNA 比例；實測細胞 purity 較低（例：t20 0.32） | 現行（`docs/tumor_sample.md` 引用） |
 | `2026-10-25_hcc1395_hp_split` | 92.2% 的 somatic SNV 的 alt read 集中在同一條 HP | 現行 |
@@ -138,9 +150,9 @@
 | `2026-10-24_hp_truth_tree_phyclone` | HP 設計真值樹的基線：加第二個 sample 後 4 個 clone 全對 | 現行（基線） |
 | `2026-10-25_hp_a1a2_vs_base` | A2（loss-aware emission）解決突變遺失 P3 | 現行（A1／A2 依據） |
 | `2026-10-25_typical_truth_tree` | 典型樹的參數都取自真實 cohort 中位數 | 現行 |
-| `2026-10-26_c4_error_model` | pair score 的錯誤率設成真實值時，模式 1（clone 被拆開）消失 | 依賴已刪（模擬資料） |
-| `2026-10-26_c4_hp_uncertain` | 加 HP 不確定性修好目標錯誤，但整體變差 | 依賴已刪 |
-| `2026-10-26_c4_truth_vs_map` | 129 個 run 幾乎沒有抽樣問題；模式 2 來自 FSCRP prior | 依賴已刪 |
+| `2026-10-26_c4_pair_score/2026-10-26_c4_error_model` | pair score 的錯誤率設成真實值時，模式 1（clone 被拆開）消失 | 依賴已刪（模擬資料） |
+| `2026-10-26_c4_pair_score/2026-10-26_c4_hp_uncertain` | 加 HP 不確定性修好目標錯誤，但整體變差 | 依賴已刪 |
+| `2026-10-26_c4_pair_score/2026-10-26_c4_truth_vs_map` | 129 個 run 幾乎沒有抽樣問題；模式 2 來自 FSCRP prior | 依賴已刪 |
 | `2026-10-27_v4_evaluator` | 評估程式重現論文 2,832 列中的 2,830 列 | 現行（haploclone V4） |
 
 ## 模擬器選擇

@@ -18,15 +18,15 @@
 | # | 步驟 | 程式 | 和真實 long read 資料不同的假設 |
 |---|---|---|---|
 | 1 | 隨機二元樹：把 leaf 隨機切兩半，遞迴，再隨機剪 leaf 到 `n_clones`＋normal | `topology.rs:57-65`（split）、`68-95`、`97-106`（prune）、`109-112`；呼叫 `lib.rs:75` | 樹形只有一種生成規則（CONIPHER），沒有出生／死亡或選擇的過程；clone 大小和樹形無關 |
-| 2 | SNV 分到樹的邊：`prop_truncal_snvs`（預設 0.5）放 trunk，其餘切段分給 subclone 的邊 | `evolution.rs:273-285`（`n_subclonal` 在 :275）、`partition` :255；`lib.rs:76` | SNV 數和邊的長度或時間無關；truncal 比例是固定參數（HG008 實際 truncal 3,845／5,816 ≈ 0.66，`lab_report/2026-11-13_hg008_bulk_rebuild/README.md:115`） |
-| 3 | CN 事件 | `evolution.rs:421-` 等 | SNV-only 預設是 0（`params.rs:17-22`，DECISIONS 2026-11-12），所以全部是 1+1。真實 HG008 只有 43.4% 是 1+1（`lab_report/2026-11-13_hg008_bulk_rebuild/README.md:56`） |
+| 2 | SNV 分到樹的邊：`prop_truncal_snvs`（預設 0.5）放 trunk，其餘切段分給 subclone 的邊 | `evolution.rs:273-285`（`n_subclonal` 在 :275）、`partition` :255；`lib.rs:76` | SNV 數和邊的長度或時間無關；truncal 比例是固定參數（HG008 實際 truncal 3,845／5,816 ≈ 0.66，`lab_report/hg008_tree/2026-11-13_hg008_bulk_rebuild/README.md:115`） |
+| 3 | CN 事件 | `evolution.rs:421-` 等 | SNV-only 預設是 0（`params.rs:17-22`，DECISIONS 2026-11-12），所以全部是 1+1。真實 HG008 只有 43.4% 是 1+1（`lab_report/hg008_tree/2026-11-13_hg008_bulk_rebuild/README.md:56`） |
 | 4 | 每個 SNV 的 HP：每個位置抽一個 uniform，< `prop_snv_on_b` 就是 B（HP2），彼此獨立 | `hp.rs:28-31`；`lib.rs:77` | 獨立 50%（已定案）。沒有 1 kb 內的 cis 聚集（2.5–4.5% 相鄰配對，DECISIONS 2026-11-12） |
 | 5 | 對稱改名：B 位置的 A、B 對調 | `hp.rs:37-54`；`lib.rs:78` | 只改標籤，CN 總數和 mutated 份數不變 |
 | 6 | 樣本：purity ~ U(min, max)；clone 比例 ~ Dirichlet(1,…,1) × purity；normal = 1 − purity | `sequencing.rs:59-67`；`lib.rs:80` | clone 比例和樹形無關（Dirichlet 平坦），所以內部節點也可以有很大的比例；只有一個 sample |
 | 7 | 期望 VAF、CCF | `sequencing.rs:82-129` | — |
 | 8 | **depth ~ Poisson(coverage × CN／平均 CN)**；**alt ~ Binomial(depth, VAF)** | `sequencing.rs:145-151` | Poisson 的 VMR 是 1。真實 HG008 ONT 1+1 區的 ClairS PASS 位點 VMR 4.66，PacBio 2.7〔實測〕§2.4。2026-11-06 移除了 `depth_dispersion`（DECISIONS 2026-11-06）。沒有 mapping、reference bias，也沒有 caller 偵測門檻（真實 SNV 是 ClairS PASS 選出來的） |
 | 9 | **HP 拆分**：alt 全部給 SNV 所在的 HP X；ref 用 1 次 Binomial 拆，另一條 HP 的機率是 F_O／(F_X − M + F_O) | `hp.rs:68-102`（:93）；`lib.rs:96` | 沒有 HP0／unphased（真實 ONT 22.8%、PacBio 25.7% 的 read 判不出 HP，§2.4）；沒有 mistag 或 phase switch（真實 ONT 有 709／5,816 個 SNV 兩條 HP 都有 alt，PacBio 153／4,995）；沒有定序錯誤。這些都是 N1 規定不模擬的觀測限制 |
-| 10 | 位置：染色體依長度抽，位置在染色體內均勻抽；REF／ALT 鹼基隨機 | `output.rs:33-60`（均勻在 :46，鹼基在 :56-57）；`lib.rs:97` | 位置均勻。真實 HG008 有標籤的 SNV 對是均勻預期的 2.6 倍（`lab_report/2026-11-15_hg008_snv_pairs/README.md`「SNV 對的數量」）；沒有突變 signature、三核苷酸背景、chrX |
+| 10 | 位置：染色體依長度抽，位置在染色體內均勻抽；REF／ALT 鹼基隨機 | `output.rs:33-60`（均勻在 :46，鹼基在 :56-57）；`lib.rs:97` | 位置均勻。真實 HG008 有標籤的 SNV 對是均勻預期的 2.6 倍（`lab_report/cooccurrence/2026-11-15_hg008_snv_pairs/README.md`「SNV 對的數量」）；沒有突變 signature、三核苷酸背景、chrX |
 | 11 | （選用，`--read-length L`）SNV 對：只取**同 HP**、同染色體、距離 < L 的 SNV 對；跨過的 read 數 ~ Poisson(cov/2 × (L−d)/L)；每條 read 依細胞比例抽一個細胞 → 11／10／01／00 | `pairs.rs:55-90`；同 HP 篩選在 :75-77、Poisson 在 :79、pattern 機率在 :37-50；`lib.rs:99-103` | **不同 HP 的 SNV 對不輸出**（:75-77）；讀長固定；pair read 和單點計數分開抽，互相不一致（DECISIONS 2026-11-15）；沒有錯誤，所以不該出現的 pattern 一定是 0 |
 
 **輸出欄**（`output.rs:107-111`）：`PATIENT SAMPLE VAR_POS CHR POS REF ALT REF_COUNT VAR_COUNT DEPTH TRUE_VAF VAF_OBS TRUE_CCF TRUE_DCF CCF_OBS MUT_CN CN_A CN_B TOTAL_CN CN_PREVALENCE PURITY PLOIDY CLUSTER ALLELE HP1_REF HP1_ALT HP2_REF HP2_ALT`。另有 `_TX.tsv`（CONIPHER 格式，沒有 HP 欄，:148-174）、`_pairs.tsv`（`VAR_POS_I VAR_POS_J CHR POS_I POS_J DIST HAP N11 N10 N01 N00`，:226）、`_cloneprops.tsv`、`_treeedges.tsv`、`_info.tsv`、`truth/`（genotypes、edges、events，:278-319）。
@@ -58,8 +58,8 @@
 - `_pairs.tsv` 列數：101 vs 55。
 
 **意義〔推論〕：** 「新舊模擬器誰更接近真實」在 SNV-only、1+1 下只剩兩個能區分的地方：
-(a) HP2 比例。真實 HG008 已經量過：0.97（`lab_report/2026-11-06_hg008_hap_snv_ratio/README.md` §1）；ONT 已定相 SNV 中 HP2 占 0.500（§2.4）。這等於重複 11-12 已定案的比例。
-(c) cis／trans 的 SNV 對：真實 HG008 不同 HP 的 truncal × L111 對中，兩個都 alt 只有 6 條，同 HP 是 330 條（`lab_report/2026-11-15_hg008_snv_pairs/README.md`「truncal × L111」表）。沒有 HP 的模型，在 read 層級等於把兩個 SNV 放在同一個分子上，會預測 trans 對也有 11。但 diplosim 現在不輸出 trans 對（`pairs.rs:75-77`），要比 (c)，模擬端要多算 trans 對（新寫，或在比較腳本裡算）。
+(a) HP2 比例。真實 HG008 已經量過：0.97（`lab_report/hp_snv_ratio/2026-11-06_hg008_hap_snv_ratio/README.md` §1）；ONT 已定相 SNV 中 HP2 占 0.500（§2.4）。這等於重複 11-12 已定案的比例。
+(c) cis／trans 的 SNV 對：真實 HG008 不同 HP 的 truncal × L111 對中，兩個都 alt 只有 6 條，同 HP 是 330 條（`lab_report/cooccurrence/2026-11-15_hg008_snv_pairs/README.md`「truncal × L111」表）。沒有 HP 的模型，在 read 層級等於把兩個 SNV 放在同一個分子上，會預測 trans 對也有 11。但 diplosim 現在不輸出 trans 對（`pairs.rs:75-77`），要比 (c)，模擬端要多算 trans 對（新寫，或在比較腳本裡算）。
 其他「資料像不像真實」的差距（depth 變異、unphased、mistag、位置聚集、偵測門檻），新舊模擬器都一樣有，所以只能回答「兩者共同離真實多遠」，不能回答「新的是否比舊的近」。
 
 ---
@@ -72,31 +72,31 @@
 |---|---|---|---|---|---|---|
 | HG008 ONT（p23） | `/bip8_disk/boyu114/hg008_haploclone/input/data_hp.tsv`（＋`data.tsv`、`labels.tsv`） | 5,816 SNV；`ref/alt_hp1`、`ref/alt_hp2`、`ref/alt_unphased`、`snv_hp` | 設 1.0；truncal VAF 中位 × 2 = 0.96 | 中位 54（平均 52.6） | ClairS PASS ∩ NIST CNV v0.6 1+1 區 | 有：8 株參考樹層 `labels.tsv`（truncal 3,845、L111 136、L48 5、L16 2、other 182、none 1,646） |
 | HG008 PacBio（p23） | `/bip8_disk/boyu114/hg008_haploclone_pacbio/input/` | 同上格式，4,995 SNV | 核對 1.00 | 中位 107 | 同上 | 同上（truncal 3,871、L111 137、none 798） |
-| HG008 ONT SNV 對 | `lab_report/2026-11-15_hg008_snv_pairs/pairs.tsv`（4.4 MB） | 58,955 對 ≤ 100 kb；`hp1 hp2 layer1 layer2 reads AA AR RA RR other`，**含不同 HP 的 SNV 對** | 同上 | 每對 read 中位 30–32 | 同上 | 有 layer |
-| HG008 ONT SNV 對（C4 格式） | `/bip8_disk/boyu114/hg008_haploclone/c4/pairs.tsv` | 46,963 對**同 HP**；`hap n11 n10 n01 n00`（和 diplosim `_pairs.tsv` 同口徑） | — | — | 97% 來自沒有標籤的密集區（`lab_report/2026-11-15_hg008_c4_rebuild/README.md:36`） | — |
-| HCC1395（**暫停**） | `lab_report/2026-10-31_diplosim_ppc_hcc1395_lost045/tables/real_per_snv.tsv` | 31,595 SNV；`ref1 alt1 ref2 alt2 ref0 alt0` | ASCAT 0.97（`lab_report/INDEX.md:114`） | t50 | 全基因組，含 CNA（ploidy 3.06） | 沒有 |
+| HG008 ONT SNV 對 | `lab_report/cooccurrence/2026-11-15_hg008_snv_pairs/pairs.tsv`（4.4 MB） | 58,955 對 ≤ 100 kb；`hp1 hp2 layer1 layer2 reads AA AR RA RR other`，**含不同 HP 的 SNV 對** | 同上 | 每對 read 中位 30–32 | 同上 | 有 layer |
+| HG008 ONT SNV 對（C4 格式） | `/bip8_disk/boyu114/hg008_haploclone/c4/pairs.tsv` | 46,963 對**同 HP**；`hap n11 n10 n01 n00`（和 diplosim `_pairs.tsv` 同口徑） | — | — | 97% 來自沒有標籤的密集區（`lab_report/cooccurrence/2026-11-15_hg008_c4_rebuild/README.md:36`） | — |
+| HCC1395（**暫停**） | `lab_report/2026-10-31_hcc1395_ppc_tuning/2026-10-31_diplosim_ppc_hcc1395_lost045/tables/real_per_snv.tsv` | 31,595 SNV；`ref1 alt1 ref2 alt2 ref0 alt0` | ASCAT 0.97（`lab_report/INDEX.md:114`） | t50 | 全基因組，含 CNA（ploidy 3.06） | 沒有 |
 
-來源：`lab_report/2026-11-13_hg008_bulk_rebuild/README.md:110-118, 149-153`；`build_input.py` 檔頭。
+來源：`lab_report/hg008_tree/2026-11-13_hg008_bulk_rebuild/README.md:110-118, 149-153`；`build_input.py` 檔頭。
 
 ### 2.2 只有組裝層級或沒有 read 計數的
 
 | 資料 | 有什麼 | 缺什麼 | 註 |
 |---|---|---|---|
 | HG008 NIST v0.4 | 9,810 SNV，INFO 有 `chrN_hap1/hap2`，TCN、TAC（`README.md:14` of bulk_rebuild） | VAF 來自組裝，偏 truncal；48、16 層是 0 個 | — |
-| HG008 8 株 clone、119 單細胞 | `/big8_disk/boyu114/benchmark_data/GIAB/HG008/`；`lab_report/2026-11-07_hg008_sc_check/tables/sc_calls.tsv.gz` | short read，沒有 HP；是樹的參考，不是 bulk 計數 | 單細胞比例 8／63／32／16（`2026-11-13_hg008_bulk_rebuild/README.md:7`） |
+| HG008 8 株 clone、119 單細胞 | `/big8_disk/boyu114/benchmark_data/GIAB/HG008/`；`lab_report/hg008_tree/2026-11-07_hg008_sc_check/tables/sc_calls.tsv.gz` | short read，沒有 HP；是樹的參考，不是 bulk 計數 | 單細胞比例 8／63／32／16（`2026-11-13_hg008_bulk_rebuild/README.md:7`） |
 | HG008 ONT purity 系列 | `/big8_disk/yungjen114/data/HG008/ONT/subsample/<label>/`＋ClairS-TO（`docs/tumor_sample.md:135`） | 沒有 HP 計數 | 屬於純度分析，暫停到第 2 項做完（CLAUDE.md） |
-| PRCGAP 8 株 | `/big8_disk/boyu114/benchmark_data/prcgap_sakamoto2026/extracted/`；每個突變的單倍型、`Depth`、`VAF`（`lab_report/2026-11-06_prcgap_hap_snv_ratio/README.md:57-61`） | read 對齊到組裝 contig，不是 HP tag 的 ref／alt；`Normal_*` 全 0；過濾偏 clonal；14／23 條染色體 hap 標籤和 GIAB 對調 | 沒有參考樹 |
-| COLO829 T2T（Sohn 2026） | `somatic_snvs.vcf.gz`：DP 是單一 HP 的深度（`lab_report/2026-11-10_colo829_hp_depth_snv/README.md:23`） | 沒有 read 層級 ref／alt，沒有參考樹 | **COLO829 已在 11-06 結案**（CLAUDE.md「目前暫停」） |
+| PRCGAP 8 株 | `/big8_disk/boyu114/benchmark_data/prcgap_sakamoto2026/extracted/`；每個突變的單倍型、`Depth`、`VAF`（`lab_report/hp_snv_ratio/2026-11-06_prcgap_hap_snv_ratio/README.md:57-61`） | read 對齊到組裝 contig，不是 HP tag 的 ref／alt；`Normal_*` 全 0；過濾偏 clonal；14／23 條染色體 hap 標籤和 GIAB 對調 | 沒有參考樹 |
+| COLO829 T2T（Sohn 2026） | `somatic_snvs.vcf.gz`：DP 是單一 HP 的深度（`lab_report/hp_snv_ratio/2026-11-10_colo829_hp_depth_snv/README.md:23`） | 沒有 read 層級 ref／alt，沒有參考樹 | **COLO829 已在 11-06 結案**（CLAUDE.md「目前暫停」） |
 | COLO829／其他細胞株 ONT CRAM | `docs/tumor_sample.md`「六種細胞株」 | 沒有 haplotag | 同上；其他株沒有參考樹 |
 
 ### 2.3 可重用的程式
 
 | 程式 | 做什麼 | 可否直接用 |
 |---|---|---|
-| `lab_report/2026-11-13_hg008_bulk_rebuild/build_input.py` | ClairS PASS ∩ 1+1 → 自己 pileup（MAPQ ≥ 20），用 NIST 已定相 germline het 判 read HP（±20 kb、≥ 2 個、≥ 70% 一致）→ `data_hp.tsv` | 可，已有 ONT／PacBio 參數 |
-| `lab_report/2026-11-15_hg008_snv_pairs/count_pairs.py` | pysam pileup，用 read 名稱接 SNV 對，數 AA／AR／RA／RR | 可 |
-| `lab_report/2026-11-15_hg008_c4_rebuild/build_pairs.py` | 轉成 haploclone `pairs.tsv`（同 HP） | 可 |
-| `lab_report/2026-11-13_hg008_bulk_rebuild/pileup_deep_clades.py` | 指定位點的 samtools mpileup alt 數 | 可 |
+| `lab_report/hg008_tree/2026-11-13_hg008_bulk_rebuild/build_input.py` | ClairS PASS ∩ 1+1 → 自己 pileup（MAPQ ≥ 20），用 NIST 已定相 germline het 判 read HP（±20 kb、≥ 2 個、≥ 70% 一致）→ `data_hp.tsv` | 可，已有 ONT／PacBio 參數 |
+| `lab_report/cooccurrence/2026-11-15_hg008_snv_pairs/count_pairs.py` | pysam pileup，用 read 名稱接 SNV 對，數 AA／AR／RA／RR | 可 |
+| `lab_report/cooccurrence/2026-11-15_hg008_c4_rebuild/build_pairs.py` | 轉成 haploclone `pairs.tsv`（同 HP） | 可 |
+| `lab_report/hg008_tree/2026-11-13_hg008_bulk_rebuild/pileup_deep_clades.py` | 指定位點的 samtools mpileup alt 數 | 可 |
 | `tools/diplosim_ppc_hcc1395.py`（`tools/README.md:13`） | `real`／`sim`／`compare` 三段的 PPC 主程式；`ppc_distance_score.py`（:16）距離評分 | HCC1395 已暫停；依賴 11-06 已移除的雜訊參數（DECISIONS 2026-11-06），只能借**結構**（統計量清單、距離評分），不能直接跑 |
 | `tools/hg008_vs_diplosim.py`（`tools/README.md:89`） | HG008 8 株樹 vs diplosim 樹形統計（Colless 等） | 可；這是樹形比較，不是計數比較 |
 
@@ -122,7 +122,7 @@
 **衝突在哪裡：**
 - 「與真實資料比較」時，真實端在本機實際上只有 HG008 可用（§2.1；HCC1395、COLO829 暫停）。HG008 是唯一有參考樹的資料。
 - 若「同一棵樹」＝HG008 參考樹（加 p23 單細胞比例 8／63／32／16、各層 SNV 數），就是用 HG008 的樹去模擬 HG008，正是 O6 說的「HG008 不模擬」。
-- 混淆的具體風險：(1) 參考樹本身未完全驗證（`lab_report/2026-11-07_hg008_tree_rebuild/README.md:9`：末端未驗證；P1 說篩選細節還說不清），模擬端會繼承它的錯；(2) 如果再用這些模擬資料調 haploclone，或把模擬結果當 HG008 重建成功的證據，兩條路線就合在一起，HG008 不再是獨立佐證（11-11 :89）；(3) 用一個樣本的樹加比例去比，等於只有一個資料點，容易變成對 HG008 調參（memory：simulator-not-overfit、calibrated-defaults-off）。
+- 混淆的具體風險：(1) 參考樹本身未完全驗證（`lab_report/hg008_tree/2026-11-07_hg008_tree_rebuild/README.md:9`：末端未驗證；P1 說篩選細節還說不清），模擬端會繼承它的錯；(2) 如果再用這些模擬資料調 haploclone，或把模擬結果當 HG008 重建成功的證據，兩條路線就合在一起，HG008 不再是獨立佐證（11-11 :89）；(3) 用一個樣本的樹加比例去比，等於只有一個資料點，容易變成對 HG008 調參（memory：simulator-not-overfit、calibrated-defaults-off）。
 
 **設計上要做到的（避免 O6 混淆）〔推論〕：**
 1. 定成**第三個問題**：「模擬資料像不像真實」。它和模擬驗證（已知樹→重建）、HG008 bulk 重建（bulk→參考樹）分開跑、分開報告（P3、O6）。這個比較的輸出不進任何重建評分。

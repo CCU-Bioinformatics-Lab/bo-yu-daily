@@ -61,7 +61,7 @@ v2 → v3：依 `REVIEW_v2.md`（第二輪兩位審查）修正數字定義、�
   - 右（示意）：HP1、HP2 編號跨染色體不對應；chr1 正常、chr4 畫成對調；HG008 對 GIAB 14／23 條對調 → 加總只能參考。
   - N3 亮「觀測特徵」。
 - 舊版內容（COLO829 61:39、約 765 Mb LOH、2:1 區 1,639 比 1,425、少約 10%）不再上頁面，數字仍在 BRIEF 來源 R5。要找回舊頁：`git show a255bb0:report/2026_11_11_slides/project/slides/colo-loh.html`。
-- 來源：`lab_report/2026-11-06_prcgap_hap_snv_ratio/per_chromosome.tsv`、`2026-11-07_hg008_giab_hap_concordance/`。
+- 來源：`lab_report/hp_snv_ratio/2026-11-06_prcgap_hap_snv_ratio/per_chromosome.tsv`、`2026-11-07_hg008_giab_hap_concordance/`。
 
 **p9 只比兩條份數相同的區段，8 株的 HP1、HP2 SNV 數大致相等**（2026-11-08 改版，使用者選方案 A；改版前備份 commit `02798dd`）
 - 圖：
@@ -70,7 +70,7 @@ v2 → v3：依 `REVIEW_v2.md`（第二輪兩位審查）修正數字定義、�
   - 2026-11-08 使用者要求：每格只留實測占比，隨機期望、段數與圖說都拿掉（數字在 BRIEF）。N3 亮「觀測特徵」。
 - 舊版的 COLO829 1.004、HG008 0.97 全基因組密度比不再上頁面（數字仍在 BRIEF 來源 R6、R7）。
 - 不上頁面的但書：PRCGAP 是預印本；7 株區段間差異比純隨機大，7 段校正後顯著，原因沒查；hap 標籤每條染色體可能對調。
-- 來源：`lab_report/2026-11-06_prcgap_hap_snv_ratio/`（`per_window_20mb.tsv`）、`2026-11-07_hg008_giab_hap_concordance/`。
+- 來源：`lab_report/hp_snv_ratio/2026-11-06_prcgap_hap_snv_ratio/`（`per_window_20mb.tsv`）、`2026-11-07_hg008_giab_hap_concordance/`。
 
 **p10 兩個局部例外：很近的 SNV 常在同一條、失活的 X 突變較多**
 - 圖：
@@ -78,7 +78,7 @@ v2 → v3：依 `REVIEW_v2.md`（第二輪兩位審查）修正數字定義、�
   - 右：HG008 chrX 兩條密度 2.46 vs 3.71 個／Mb（比值 0.66）；標「一株；哪條是失活的 X 取自論文」。
   - N3 亮「觀測特徵」。
 - 講稿：雙鹼基突變（例如紫外線的 CC>TT）在同一條 read 上，必然落在同一條，可能撐高 0–100 bp 與 <1 kb 對照；程式沒有分開它們〔推論，待重算〕。但它解釋不了 HG008 在 100–300 bp 仍有 0.96。HG008 的對照通過，也只表示近距離的定相可用，不能證明 1 kb 以上的定相正確。
-- 來源：`lab_report/2026-11-07_snv_hp_independence/`（`control_detail.tsv`、`pairs_by_distance.tsv`）、`2026-11-06_hg008_hap_snv_ratio/`。
+- 來源：`lab_report/hp_snv_ratio/2026-11-07_snv_hp_independence/`（`control_detail.tsv`、`pairs_by_distance.tsv`）、`2026-11-06_hg008_hap_snv_ratio/`。
 
 **p11 HG008 候選樹：單細胞支持 3 層巢狀分枝**
 - 圖第一行：沒有真值樹；樹由 8 株選殖株推論；用 short read 單細胞獨立檢查。
@@ -87,12 +87,12 @@ v2 → v3：依 `REVIEW_v2.md`（第二輪兩位審查）修正數字定義、�
   - 右：119 顆單細胞（BioSkryb PTA、UG100 short read）→ 111 → 48 → 16 顆的巢狀圓。
   - 底部：和樹不符的 chr5、chr12 拷貝數小標籤。N3 亮「克隆結構」。
 - 講稿：細胞株體外演化不等於病人腫瘤；選殖株不等於遺傳 clone；部分選殖株在第 14、19 代分離（3E4、SC6 的代數未查到），單細胞是第 23 代；PTA dropout、約 5 顆疑似混合細胞、SC293 和樹的順序不符；「單細胞衍生」原文待核對。
-- 來源：`lab_report/2026-11-07_hg008_tree_rebuild/`、`2026-11-07_hg008_sc_check/`。
+- 來源：`lab_report/hg008_tree/2026-11-07_hg008_tree_rebuild/`、`2026-11-07_hg008_sc_check/`。
 
 **p12 HG008 和 diplosim 的樹形：分岔形狀在範圍內，枝長在邊緣**
 - 圖：四個指標的 diplosim 分布（從較大的樹抽 8 葉），HG008 落點：Colless 第 87 百分位（範圍內）；末端枝比例第 94、內部／末端枝長比第 6、末端枝變異係數第 3（邊緣；只取剛好 8 葉時第 1.2）。枝長兩項標「受體外培養的新增突變與分離代數影響，證據弱」。小標籤：第一次比法不公平（沒合併單子節點），已修正。小標籤：HG008 是細胞譜系，diplosim 是亞群的 clone tree，兩者不完全是同一種樹。N3 亮「克隆結構（樹形）」。
 - 講稿：diplosim 用了哪組參數（BRIEF）。
-- 來源：`lab_report/2026-11-07_hg008_tree_rebuild/`（`tables/diplosim/comparison.tsv`）。
+- 來源：`lab_report/hg008_tree/2026-11-07_hg008_tree_rebuild/`（`tables/diplosim/comparison.tsv`）。
 
 **p13 還做不到的三件事：COLO829 對照、親源資料、HG008 末端**（2026-11-08 使用者在線上編輯器刪除，不上投影片；舊頁用 `git show a50b238:report/2026_11_11_slides/project/slides/not-yet.html` 找回。結果段的橋接句移到 p12 講稿。）
 - 圖：三格機制示意（F-7）：COLO829 <1 kb 對照沒過，而且對照本身可能被雙鹼基突變撐高〔推論，待重算〕；資料只有組名、沒有爸媽標籤（要親代定序才能定）；HG008 末端：{A, B} 只部分支持，{E, F} 沒有細胞達標，8 條 private 枝只有 1 條有 1 顆帶者細胞。

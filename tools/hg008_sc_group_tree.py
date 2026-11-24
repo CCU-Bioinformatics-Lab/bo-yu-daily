@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Arrange the plan-A site groups (hg008_sc_site_groups.py, cells only) into a tree.
 
-Rules fixed in lab_report/2026-11-22_hg008_sc_independent_tree/README.md section 11:
+Rules fixed in lab_report/hg008_tree/2026-11-22_hg008_sc_independent_tree/README.md section 11:
   1. merge groups whose carrier sets have Jaccard >= 0.8 (union of carriers, sites summed), largest first
   2. two branches (smaller size s): overlap >= 0.9 s nested, <= 0.1 s disjoint, else conflict
   3. by site count, accept a branch only if it conflicts with no accepted branch

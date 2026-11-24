@@ -31,7 +31,7 @@
 | SNV pair co-read 計數 | `data_input.md` §3 | 有 20,470 對，但只涵蓋 CNV 區域、沒依 read 的 HP／PS 篩選，不能直接用 |
 | `tX_nY` subsample 有沒有 HP tag | `data_input.md` §1、§5 | 沒有。subsample 都還沒跑 `somatic_haplotag` |
 | HG008 在哪、有什麼 | `tumor_sample.md`「HG008」 | `/big8_disk/yungjen114/data/HG008/`（共用，只讀）：ONT、ONT-UL、PacBio 的 tumor 與兩個 normal，NIST somatic SNV 與 SV／CNV draft benchmark，ONT purity 系列 subsample 加 ClairS-TO 結果 |
-| HG008 有沒有單細胞 | `lab_report/2026-11-07_hg008_tree_rebuild/README.md` | 共用副本沒有。8 株 clone 分析結果和 119 個單細胞 VCF 在 `/big8_disk/boyu114/benchmark_data/GIAB/HG008/`（2026-11-07 下載）；CRAM 沒下載 |
+| HG008 有沒有單細胞 | `lab_report/hg008_tree/2026-11-07_hg008_tree_rebuild/README.md` | 共用副本沒有。8 株 clone 分析結果和 119 個單細胞 VCF 在 `/big8_disk/boyu114/benchmark_data/GIAB/HG008/`（2026-11-07 下載）；CRAM 沒下載 |
 | 讀 HG008 BAM 用的 reference | `tumor_sample.md`「HG008」 | 用它自帶的 `reference/GRCh38-GIABv3/`，不能換成實驗室常用的 GRCh38 no-alt |
 | PhyClone benchmark、SMC-Het | `tumor_sample.md` 最後兩節 | 本機已刪除；都是 short read，依 2026-10-21 會議不當輸入或真值；只留結構說明 |
 
@@ -39,6 +39,6 @@
 
 - 小檔 benchmark（SEQC2 HCC1395 真值與 CNV、GIAB HG002、T2T Q100、COLO829、CASTLE Wakhan）：`/big8_disk/boyu114/benchmark_data/README.md`。同目錄另有 `PCAWG/`、`TRACERx/`，README 表內沒有列。
 - GIAB HG008 的文獻與資料集調查（含公開的 119 個 PTA 單細胞）：`research/literature/surveys/sc_longread_datasets_2026-10-26/summary.md`。本機副本見上表「HG008」。
-- COLO829 公開體細胞 SNV（Sohn 2026，near-T2T 二倍體座標）：`/big8_disk/boyu114/benchmark_data/colo829_t2t_sohn2026/somatic_snvs.vcf.gz`；來源與用途見 `lab_report/2026-11-06_colo829_hap_snv_ratio/`、`lab_report/2026-11-06_colo829_loss_events/`。衍生資料在同目錄的 `derived/`。
-- PRCGAP 公開結果（Sakamoto 2026；COLO829、HG008、H1437、H2009、H209、H2126、HCC1937、HCC1954 的逐突變單倍型）：`/big8_disk/boyu114/benchmark_data/prcgap_sakamoto2026/`，壓縮檔加 `extracted/`（Zenodo 21271691，只解出部分目錄）；用法見 `lab_report/2026-11-06_prcgap_hap_snv_ratio/`。
+- COLO829 公開體細胞 SNV（Sohn 2026，near-T2T 二倍體座標）：`/big8_disk/boyu114/benchmark_data/colo829_t2t_sohn2026/somatic_snvs.vcf.gz`；來源與用途見 `lab_report/hp_snv_ratio/2026-11-06_colo829_hap_snv_ratio/`、`lab_report/hp_snv_ratio/2026-11-06_colo829_loss_events/`。衍生資料在同目錄的 `derived/`。
+- PRCGAP 公開結果（Sakamoto 2026；COLO829、HG008、H1437、H2009、H209、H2126、HCC1937、HCC1954 的逐突變單倍型）：`/big8_disk/boyu114/benchmark_data/prcgap_sakamoto2026/`，壓縮檔加 `extracted/`（Zenodo 21271691，只解出部分目錄）；用法見 `lab_report/hp_snv_ratio/2026-11-06_prcgap_hap_snv_ratio/`。
 - HCC1395 ASCAT CN：`lab_report/2026-10-30_ascat_hcc1395_5khz/`。

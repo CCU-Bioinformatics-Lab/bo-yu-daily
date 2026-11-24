@@ -33,7 +33,7 @@ Sohn MH, Dubocanin D, Vollger MR, …, Bennett JT, Stergachis AB. **A telomere-t
 
 ## 對本研究的意義
 
-- **作者沒有回答「SNV 偏向哪條 HP」，也沒有親源。** 本 repo 的 COLO829 比例是再分析：扣掉 LOH 後兩條接近各半（比值 1.004）；同源對的密度占比接近 50%。〔repo〕`lab_report/2026-11-06_colo829_hap_snv_ratio/`、`lab_report/2026-11-10_colo829_hp_depth_snv/`
+- **作者沒有回答「SNV 偏向哪條 HP」，也沒有親源。** 本 repo 的 COLO829 比例是再分析：扣掉 LOH 後兩條接近各半（比值 1.004）；同源對的密度占比接近 50%。〔repo〕`lab_report/hp_snv_ratio/2026-11-06_colo829_hap_snv_ratio/`、`lab_report/hp_snv_ratio/2026-11-10_colo829_hp_depth_snv/`
 - **作者的 hVAF 時序是「累積 vs 發生時間」的實例（O4）。** 同一條 haplotype 上，hVAF 可以分出 CN 增加前、後的 SNV。這支持 11-10 的推論「多數 SNV 在拷貝數變化之前」，但只有 chr1q 一處是作者直接分析的。〔論文〕〔repo〕
 - **作者在呼叫時就刪掉 deletion 區段的 SNV。** 刪的是丟失那條 haplotype 座標上的錯放 call，完整那條的 SNV 保留。所以公開 VCF 在丟失區段一定是 0 個（公開 VCF 沒有 `CN=DEL` 紀錄〔實測〕），算兩條比例前要扣掉這些區段。〔論文〕Methods「Diploid variant calling」；〔推論〕
 - 這是**一位病人、一株細胞**，不能單獨決定模擬器參數。〔推論〕（同 `CLAUDE.md`：COLO829 實驗 11-06 結束，讀論文不重開實驗）
@@ -58,4 +58,4 @@ Sohn MH, Dubocanin D, Vollger MR, …, Bennett JT, Stergachis AB. **A telomere-t
 
 **對本 repo 再分析的影響：**
 - 11-06、11-10 用的欄位（VAF＝hVAF、INFO/CN＝該條 hCN）和作者的定義一致。
-- **11-06 的全基因組合計原本沒有排除性染色體，2026-11-12 已重算。** 只算體染色體：hap1 9.24、hap2 9.31 個／Mb，比值 0.993（95% CI 0.974–1.012），結論不變。原本是 9.34 比 9.31（1.004）。成對比較不受影響。〔實測〕`lab_report/2026-11-06_colo829_hap_snv_ratio/haplotype_totals_autosomes.tsv`
+- **11-06 的全基因組合計原本沒有排除性染色體，2026-11-12 已重算。** 只算體染色體：hap1 9.24、hap2 9.31 個／Mb，比值 0.993（95% CI 0.974–1.012），結論不變。原本是 9.34 比 9.31（1.004）。成對比較不受影響。〔實測〕`lab_report/hp_snv_ratio/2026-11-06_colo829_hap_snv_ratio/haplotype_totals_autosomes.tsv`

@@ -3,7 +3,7 @@
 User 2026-11-23: zero text and no numbers on the figure; panel 6 draws the unverified branch dashed.
 Layout: 2 rows x 3 panels, read left to right, bend arrow to the second row. Uses the page-16 three-level example
 (red = old SNV, gold = middle, cyan = newest).
-Steps follow lab_report/2026-11-07_hg008_tree_rebuild/HOW_TREE_WAS_BUILT.md (7)-(8):
+Steps follow lab_report/hg008_tree/2026-11-07_hg008_tree_rebuild/HOW_TREE_WAS_BUILT.md (7)-(8):
   tools/hg008_sc_tree_check.py:39-90 (truncal detection rate = the cell's sensitivity; branch rate / truncal = rel)
   tools/hg008_sc_clade_test.py:4-15 (rel >= 0.5 carrier, <= 0.2 non-carrier; inner carriers must be outer carriers).
 All panels are a schematic.
@@ -170,7 +170,7 @@ s.text(BX, py + 282, "幾乎查不到 → 沒有", "s", "start", "ink")
 # 4  every cell goes into the frames of the colours it carries: green = all, purple = gold carriers,
 #    pink = cyan carriers (same nesting as page 16 panel 5, now filled with cells)
 px, py = PANELS[2]
-# user 2026-11-24: title "細胞分類" and the real counts per frame (lab_report/2026-11-07_hg008_sc_check
+# user 2026-11-24: title "細胞分類" and the real counts per frame (lab_report/hg008_tree/2026-11-07_hg008_sc_check
 # branch_summary: 119 cells; 111 carry the first subclone layer; 48 the next). Frames are nested, so 111 includes 48.
 s.text(px + 14, py + 26, "細胞分類", "b", "start", "ink")
 for x0, y0, x1, y1, col, r in ((px + 6, py + 38, px + 354, py + 284, "c1", 14),

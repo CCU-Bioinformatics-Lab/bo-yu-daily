@@ -4,7 +4,7 @@
 Rules (tools/hg008_sc_clade_test.py:1-35): a cell's truncal detection rate (7,784 sites) is its
 sensitivity; rel = branch detection rate / sensitivity; carrier rel >= 0.5, non-carrier rel <= 0.2.
 Nesting: a carrier of an inner branch must not be a non-carrier of the outer branch.
-Data: lab_report/2026-11-07_hg008_sc_check/tables/cell_by_branch.tsv, branch_summary.tsv, nesting.tsv.
+Data: lab_report/hg008_tree/2026-11-07_hg008_sc_check/tables/cell_by_branch.tsv, branch_summary.tsv, nesting.tsv.
 Example cells SC01 and SC02: called counts = rel x sensitivity x sites (cell_by_branch.tsv).
 Letters: A 2D6, B 2E6, C SC14, D SC28, E SC24, F SC9, G SC6, H 3E4 (report/2026_11_11_slides/BRIEF.md).
 

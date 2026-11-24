@@ -8,7 +8,7 @@
 
 1. diplosim 的演化部分只有 7 個生成假設，全部是「隨機抽樣」，沒有時間、生長或選擇。所以「演化像不像」只能逐個假設去比真實資料的同一個量。〔程式〕〔推論〕
 2. 本機能直接量的真實證據幾乎只有 HG008：8 株 clone 的 SNV 樹、119 顆 PTA 單細胞的分群比例、long-read bulk 的 VAF 和 HP。全部只有 **1 個腫瘤、而且是細胞株**，結果最多寫成「不矛盾／矛盾」，不能寫成「符合真實腫瘤」。〔推論〕
-3. 已有實測裡，最明顯的不一致是**枝長**：HG008 末端枝長度很平均（CV 0.38，在 diplosim 分布的第 1–3 百分位），內部枝相對末端枝很短（第 5–6 百分位）。樹形（Colless 13，第 83–87 百分位）不矛盾。〔實測〕`lab_report/2026-11-07_hg008_tree_rebuild/tables/diplosim/comparison.tsv`
+3. 已有實測裡，最明顯的不一致是**枝長**：HG008 末端枝長度很平均（CV 0.38，在 diplosim 分布的第 1–3 百分位），內部枝相對末端枝很短（第 5–6 百分位）。樹形（Colless 13，第 83–87 百分位）不矛盾。〔實測〕`lab_report/hg008_tree/2026-11-07_hg008_tree_rebuild/tables/diplosim/comparison.tsv`
 4. Clone 比例 Dirichlet(1) 在文獻中沒找到支持；lineage tracing（小鼠／xenograft，short read）顯示 clone 大小極度偏斜。這是背景，不能當驗證參考。〔repo〕`research/literature/surveys/tumor_evolution_history_2026-11-05/05_clone_level_truth.md:31`
 
 ## 1. diplosim 的生成假設（照執行順序）
@@ -40,16 +40,16 @@
 - **單細胞 CN 樹比 Yule 更不平衡**：一篇數千顆單細胞基因體的建樹研究的補充說明寫「三棵真實資料的樹相對 Yule 都不平衡」，算了 Sackin、Colless、Beta。我只讀到搜尋摘要，沒核對主文。〔論文，未核對〕(https://zenodo.org/records/8078323/files/supplemental_text.pdf)
 - **Balance 指標的限制**：Sackin 在 lineage tracing 樹表現差，J1 較穩（2024）；腫瘤 clone tree 常有 linear 段與節點大小，傳統 Colless／Sackin 不適用，需要 J1 這類考慮節點大小的指標。〔論文〕(https://www.biorxiv.org/content/10.1101/2021.08.25.457695.full.pdf)
 - 背景，不可當驗證參考：AML 123 人 55% linear、45% branching；ccRCC clone 數中位 4（1–23）。〔repo〕`research/literature/surveys/tumor_evolution_history_2026-11-05/summary.md:52`
-- **HG008 實測**：8 株重建的樹 Colless 13，diplosim 抽 8 葉時第 83–87 百分位，不矛盾。〔實測〕`comparison.tsv`。單細胞支持 3 層巢狀（111⊃48⊃16 顆），即頂層一個兄弟（3E4 那支）加下面一段 linear 巢狀。〔實測〕`lab_report/2026-11-07_hg008_sc_check/README.md`
+- **HG008 實測**：8 株重建的樹 Colless 13，diplosim 抽 8 葉時第 83–87 百分位，不矛盾。〔實測〕`comparison.tsv`。單細胞支持 3 層巢狀（111⊃48⊃16 顆），即頂層一個兄弟（3E4 那支）加下面一段 linear 巢狀。〔實測〕`lab_report/hg008_tree/2026-11-07_hg008_sc_check/README.md`
 
 ### G2 clone 數
 
 - 真實腫瘤的 clone 數取決於偵測解析度，不是固定生物量。Caravagna（MOBSTER）指出低深度時 neutral tail 會被誤判成多個 subclone；PCAWG 多數樣本解析度不夠。PCAWG 是 short read → **背景，不可當驗證參考**。〔論文〕(https://doi.org/10.1038/s41588-020-0675-5)
-- HG008：119 顆單細胞可以穩定分出的群是 4 群（H 8、GAB 63、EF 32、CD 16 顆），末端分枝沒有單細胞支持。這是「在 119 顆、PTA、23× 的解析度下」的群數，不是真實 clone 數。〔實測〕`lab_report/2026-11-07_hg008_sc_check/README.md`
+- HG008：119 顆單細胞可以穩定分出的群是 4 群（H 8、GAB 63、EF 32、CD 16 顆），末端分枝沒有單細胞支持。這是「在 119 顆、PTA、23× 的解析度下」的群數，不是真實 clone 數。〔實測〕`lab_report/hg008_tree/2026-11-07_hg008_sc_check/README.md`
 
 ### G3 truncal 比例
 
-- HG008 8 株：truncal（8 株共有）7,784／12,580 = 0.62（VAF≥0.25、QUAL≥20）。〔實測〕`lab_report/2026-11-07_hg008_tree_rebuild/tables/pattern_summary_vaf0.25_qual20.tsv`
+- HG008 8 株：truncal（8 株共有）7,784／12,580 = 0.62（VAF≥0.25、QUAL≥20）。〔實測〕`lab_report/hg008_tree/2026-11-07_hg008_tree_rebuild/tables/pattern_summary_vaf0.25_qual20.tsv`
   - 限制：分母含每株 clone 在單細胞選殖後、培養中累積的 private 突變（3,593 個），這些在原腫瘤裡是 CCF≈0 的細胞層級突變；truncal 裡也含病人一生正常組織累積的突變。比例會隨株數和培養時間變。〔推論〕
 - Gerstung 2020（PCAWG timing）：clonal／subclonal 比例因癌別而異。short read → **背景，不可當驗證參考**；而且 timing 是暫停主題，不提新實驗。〔論文〕(https://doi.org/10.1038/s41586-019-1907-7)
 
@@ -65,12 +65,12 @@
 
 - 在 `research/literature/surveys/tumor_evolution_history_2026-11-05/`（97 篇）與本次搜尋（關鍵字 clone size distribution、Dirichlet、tree balance single-cell）內，沒找到支持「clone 比例近似 Dirichlet(1)」的研究。〔repo〕`05_clone_level_truth.md:31`
 - 反向證據（小鼠／xenograft lineage tracing，short read，**背景**；條碼是真值但不是 SNV 樹）：A549 xenograft 植入約 2,150 個 clone，約 100 個長起來；轉移部位 80–90% 細胞來自單一 clone。〔repo〕`05_clone_level_truth.md:30-31,66-74`
-- **HG008 實測**：119 顆單細胞的互斥群比例約 0.07／0.53／0.27／0.13（8／63／32／16 顆）。〔實測〕`lab_report/2026-11-07_hg008_sc_check/README.md`。這是 p23 培養細胞，不是 bulk 抽樣；PTA 有漏測。
+- **HG008 實測**：119 顆單細胞的互斥群比例約 0.07／0.53／0.27／0.13（8／63／32／16 顆）。〔實測〕`lab_report/hg008_tree/2026-11-07_hg008_sc_check/README.md`。這是 p23 培養細胞，不是 bulk 抽樣；PTA 有漏測。
 
 ### G7 HP 50% 獨立
 
-- 已定案（使用者 2026-11-12），不重開。既有實測：HG008 truncal hap1:hap2 片段密度比 0.97（CI 0.93–1.01）；chrX 0.66、chr5 1.32；1 kb 內偏同 HP。〔實測〕`lab_report/2026-11-06_hg008_hap_snv_ratio/`、`2026-11-07_snv_hp_independence/`
-- 逐枝 HP：`branch_hp_split.tsv` 顯示多數枝在同一 phase block 內「兩條 HP 都有」的比例低於隨機（例：7 株共有枝 0.09 對 0.58）。但這張表沒做 QUAL 過濾，而且「7 株共有」多半是 truncal SNV 在 3E4 因 LOH 消失，所以本來就集中在同一條 HP。**不能當反證**。〔實測〕`lab_report/2026-11-07_hg008_tree_rebuild/tables/branch_hp_split.tsv`；〔推論〕
+- 已定案（使用者 2026-11-12），不重開。既有實測：HG008 truncal hap1:hap2 片段密度比 0.97（CI 0.93–1.01）；chrX 0.66、chr5 1.32；1 kb 內偏同 HP。〔實測〕`lab_report/hp_snv_ratio/2026-11-06_hg008_hap_snv_ratio/`、`2026-11-07_snv_hp_independence/`
+- 逐枝 HP：`branch_hp_split.tsv` 顯示多數枝在同一 phase block 內「兩條 HP 都有」的比例低於隨機（例：7 株共有枝 0.09 對 0.58）。但這張表沒做 QUAL 過濾，而且「7 株共有」多半是 truncal SNV 在 3E4 因 LOH 消失，所以本來就集中在同一條 HP。**不能當反證**。〔實測〕`lab_report/hg008_tree/2026-11-07_hg008_tree_rebuild/tables/branch_hp_split.tsv`；〔推論〕
 
 ### G8 位置均勻
 

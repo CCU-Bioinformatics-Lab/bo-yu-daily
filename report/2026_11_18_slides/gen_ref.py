@@ -3,9 +3,9 @@
 ref-tree  (p3): 8 clone lines -> six plain steps -> the tree; resampling check.
 ref-check (p4): 119 single cells -> four plain steps -> 5 clones, single cells in 4; can / cannot prove.
 
-Sources (BRIEF R1): lab_report/2026-11-07_hg008_tree_rebuild/HOW_TREE_WAS_BUILT.md steps 1-9 (7,784 / 1,203 / 3,593;
+Sources (BRIEF R1): lab_report/hg008_tree/2026-11-07_hg008_tree_rebuild/HOW_TREE_WAS_BUILT.md steps 1-9 (7,784 / 1,203 / 3,593;
 301 clean shared SNVs, 261 on the tree; branch SNV counts 127 / 4 / 31 / 14 / 17 / 68; bootstrap 1,000; 5 thresholds);
-lab_report/2026-11-07_hg008_sc_check/ (119 cells; 111 / 48 / 16 carriers, 0 violations; example cell: truncal 89 %
+lab_report/hg008_tree/2026-11-07_hg008_sc_check/ (119 cells; 111 / 48 / 16 carriers, 0 violations; example cell: truncal 89 %
 (6,936 / 7,784), 127-branch 91 % (115 / 127); another cell 14-branch 0 %; clones 8 / 63 / 32 / 16).
 The tree copies report/2026_11_11_slides/gen_res2.py p_tree (user 11-14: draw it as last week); +792 = H private.
 """
@@ -350,7 +350,7 @@ def _sc3(s, xs, cw):
     # 3 (user 11-16: draw it as a tree too) carrier or not: one real cell, SC170, checked branch by branch down
     # the tree. Its rate on the common-ancestor SNVs (6,936 / 7,784 = 89 %) is the baseline; green 127-branch
     # 115 / 127 = 91 % -> carries; purple 14-branch 0 / 14 -> does not; so it sits in the G A B group.
-    # Source: lab_report/2026-11-07_hg008_sc_check/tables/cell_sensitivity.tsv, cell_by_branch.tsv (rel x sensitivity).
+    # Source: lab_report/hg008_tree/2026-11-07_hg008_sc_check/tables/cell_sensitivity.tsv, cell_by_branch.tsv (rel x sensitivity).
     x = xs[2]
     sx = x + 34                       # the tree's spine
     root, mid, low = (sx, 50), (sx, 136), (sx, 190)

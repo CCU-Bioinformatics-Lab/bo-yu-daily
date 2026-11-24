@@ -180,7 +180,7 @@ permalink 基準：`https://github.com/yos-sk/mutation_postprocess/blob/acf833ea
 - 〔外部文件〕hifiasm README（Hi-C 模式）：「contigs from different parental chromosomes are randomly mixed as it is just not possible to phase across chromosomes with Hi-C」，另說「phasing across centromeres is challenging」。來源：`https://github.com/chhylp123/hifiasm` README（2026-11-12 取得）。
 - Verkko README 只寫 Hi-C／Pore-C 模式用 rukki 定相，沒有提到跨染色體編號。〔外部文件〕`https://github.com/marbl/verkko` README，用 `paternal`、`chromosome`、`arbitrar`、`consistent` 搜尋，只找到 trio 段落。
 - 〔推論〕Hi-C／Pore-C 的接觸訊號只能把同一條染色體的片段連在一起，Verkko 也一樣不能跨染色體決定親源。
-- 〔實測〕本 repo 的 HG008 對照：PRCGAP 和 GIAB 的 haplotype，23 條染色體有 14 條編號相反、9 條相同；容許整條對調後 97.4% 一致。`lab_report/2026-11-07_hg008_giab_hap_concordance/`。注意 GIAB 用的是另一份正常組裝（HG008-N v6.3），所以這是兩份組裝互相比，不是和親源比。
+- 〔實測〕本 repo 的 HG008 對照：PRCGAP 和 GIAB 的 haplotype，23 條染色體有 14 條編號相反、9 條相同；容許整條對調後 97.4% 一致。`lab_report/hp_snv_ratio/2026-11-07_hg008_giab_hap_concordance/`。注意 GIAB 用的是另一份正常組裝（HG008-N v6.3），所以這是兩份組裝互相比，不是和親源比。
 - 在 PRCGAP、bam_refiner、mutation_postprocess、assembly_workflow、prcgapdoc 的 README 與程式，用 `paternal`、`maternal`、`parent`、`arbitrar`、`random`、`swap`、`consistent across` 搜尋，沒有找到關於細胞株 hap1／hap2 親源的說明（只有 trio 模式的參數）。〔實測〕
 - 安全的分析單位：**contig 或同一條染色體內**。著絲點兩側也可能斷開（hifiasm README 的說法）。〔推論〕
 

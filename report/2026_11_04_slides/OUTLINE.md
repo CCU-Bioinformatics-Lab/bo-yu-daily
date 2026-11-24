@@ -90,7 +90,7 @@ v3 → v4（使用者 2026-11-01）：HG008 全部不提（還沒考慮）；p8 
 
 **p8 真實目標值頁**
 - 標題：這些是 diplosim 要對上的目標值：unphased 比例幾乎不隨 purity 變，alt 分在兩條 HP、LOH、depth、VAF 都隨 purity 改變
-- 圖：真實 HCC1395 5 個 purity 的數值（只放真實端，標「實際結果」）〔實測，`lab_report/2026-11-01_diplosim_detection_curve/*/tables/ppc_stats.tsv` real 欄〕，畫成 6 張小折線圖（x＝換算 purity，y＝數值，每張一個數值；使用者 2026-11-01 指定）。資料：
+- 圖：真實 HCC1395 5 個 purity 的數值（只放真實端，標「實際結果」）〔實測，`lab_report/2026-10-31_hcc1395_purity_holdout/2026-11-01_diplosim_detection_curve/*/tables/ppc_stats.tsv` real 欄〕，畫成 6 張小折線圖（x＝換算 purity，y＝數值，每張一個數值；使用者 2026-11-01 指定）。資料：
 
   | 數值 | t50 | t40 | t30 | t20 | t10 |
   |---|---:|---:|---:|---:|---:|
@@ -115,7 +115,7 @@ v3 → v4（使用者 2026-11-01）：HG008 全部不提（還沒考慮）；p8 
 
 ## 保留在計畫，不上投影片
 
-- purity holdout 的模擬比較與 6 步改動（`lab_report/2026-11-01_diplosim_purity_summary/`），下次報告。
+- purity holdout 的模擬比較與 6 步改動（`lab_report/2026-10-31_hcc1395_purity_holdout/2026-11-01_diplosim_purity_summary/`），下次報告。
 - φ 從 normal 量測、ClairS 規則與偵測曲線、配對 normal、purity 換算加入 normal 的 tumor 比例。
 - 沿用 CONIPHER 的規則（LOH 丟沒突變的 allele、gain 複製帶突變那份）對 multiplicity 的偏差（教授追問）。
 

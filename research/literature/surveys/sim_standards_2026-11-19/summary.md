@@ -7,7 +7,7 @@
 
 1. **沒有一篇論文能整套證明 diplosim 的標準，領域裡也還沒有公認標準。** Lai 2024 回顧 51 個腫瘤模擬器，建議第 1 條就是需要標準化 protocol（I §2，arXiv 2402.09599）。所以能做的是：每個假設各自交代來源，並寫出已知缺口。
 2. **diplosim 的每個假設都是「同領域常見做法」，不是「已用真實資料驗證」。** 這和其他模擬器一樣（PhyloWGS、CONIPHER、Pairtree）。
-3. **最重要的風險是 inverse crime：** 模擬用 binomial 產生計數，haploclone 的 HP 模式也只用 binomial 擬合〔核對〕`haploclone/rust/src/main.rs:447-448`（a1/a2 只支援 `-d binomial`）。真實資料比 binomial 散（HG008 HP read 分配 2.93×、深度 VMR 4.66〔核對〕`../../../../lab_report/2026-11-19_hg008_vs_diplosim_hp_basic/`），所以模擬驗證可能高估 haploclone 在真實資料上的表現（P3）。
+3. **最重要的風險是 inverse crime：** 模擬用 binomial 產生計數，haploclone 的 HP 模式也只用 binomial 擬合〔核對〕`haploclone/rust/src/main.rs:447-448`（a1/a2 只支援 `-d binomial`）。真實資料比 binomial 散（HG008 HP read 分配 2.93×、深度 VMR 4.66〔核對〕`../../../../lab_report/sim_vs_real/2026-11-19_hg008_vs_diplosim_hp_basic/`），所以模擬驗證可能高估 haploclone 在真實資料上的表現（P3）。
 
 ## 逐項對照
 
@@ -21,7 +21,7 @@
 | truncal 比例固定 0.5 | `params.rs:16` | CONIPHER 的批次模擬從病人摘要表抽（只取 < 0.90）〔核對〕`TRACERx_simulation_tool/src/make_simulation.py:90-92`，附帶的 `TRACERx_data.tsv` 是 2024-01-08 換上的真實 TRACERx 資料（README:48 的「randomly simulated dataset」沒更新；2026-11-21 更正，見 `../truncal_fraction_2026-11-21/summary.md`），H 報告算的中位數 0.69 可以用；0.5 是 `simulate.py` 預設 | HG008 8 株 0.62；Laks 2019 OV2295 28%（H，未核對）→ 隨取樣設計變 | 不是常數 |
 | 枝長：subclonal SNV 隨機切段，和位置、clone 大小無關 | `evolution.rs:255-285` | 搜尋範圍內沒找到支持或否定（H §9）；Petljak 2019：姊妹株 APOBEC 突變量差 > 100 倍（H，未核對） | HG008 末端枝 CV 落在第 1.2 百分位〔核對，11-07〕 | 已有一個不一致例子 |
 | 沒有 neutral tail | — | MOBSTER、Williams 2016／2018：每個 clone 有 1/f 低 VAF 尾巴，約 100× 才測得到（H §10，未核對） | 60× 下影響可能小 | 群數找回可能偏樂觀 |
-| HP 50% 獨立 | `hp.rs` | 見 `../sim_validation_methods_2026-11-18/`、`lab_report/2026-11-19_hg008_vs_diplosim_hp_basic/` | 平均一致；PRCGAP 區段間變異偏大 | 原因未查 |
+| HP 50% 獨立 | `hp.rs` | 見 `../sim_validation_methods_2026-11-18/`、`lab_report/sim_vs_real/2026-11-19_hg008_vs_diplosim_hp_basic/` | 平均一致；PRCGAP 區段間變異偏大 | 原因未查 |
 
 ## 一般準則能怎麼用（I 報告，未逐篇核對）
 

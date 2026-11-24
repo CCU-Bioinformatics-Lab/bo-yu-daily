@@ -1,7 +1,7 @@
 """HG008 results: hg-clairs (SNVs from reads: deep-branch SNVs are in the reads, few are called) and
 hg-rebuild (the rebuilt trees against the reference layers, ONT and PacBio, with and without HP).
 
-Sources (BRIEF R5, R6): lab_report/2026-11-13_hg008_bulk_rebuild/README.md sections 「ClairS」「原始 read 逐點數 alt」
+Sources (BRIEF R5, R6): lab_report/hg008_tree/2026-11-13_hg008_bulk_rebuild/README.md sections 「ClairS」「原始 read 逐點數 alt」
 「重建結果」「PacBio 結果」; pileup_deep_clades.txt (per-site status), clairs_branch_pacbio.txt,
 haploclone_eval.txt, haploclone_eval_pacbio.txt (clone CCF, parent, SNV counts per layer).
 """

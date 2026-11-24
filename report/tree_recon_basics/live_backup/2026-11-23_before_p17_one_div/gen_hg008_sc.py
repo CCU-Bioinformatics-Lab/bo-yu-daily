@@ -3,7 +3,7 @@
 User 2026-11-23: zero text and no numbers on the figure; panel 6 draws the unverified branch dashed.
 Layout: 2 rows x 3 panels, read left to right, bend arrow to the second row. Uses the page-16 three-level example
 (red = old SNV, gold = middle, cyan = newest).
-Steps follow lab_report/2026-11-07_hg008_tree_rebuild/HOW_TREE_WAS_BUILT.md (7)-(8):
+Steps follow lab_report/hg008_tree/2026-11-07_hg008_tree_rebuild/HOW_TREE_WAS_BUILT.md (7)-(8):
   tools/hg008_sc_tree_check.py:39-90 (truncal detection rate = the cell's sensitivity; branch rate / truncal = rel)
   tools/hg008_sc_clade_test.py:4-15 (rel >= 0.5 carrier, <= 0.2 non-carrier; inner carriers must be outer carriers).
 All panels are a schematic.

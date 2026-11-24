@@ -1,13 +1,13 @@
 """Page 16 (isa-evidence): HG008 -- the main clone's SNV1 is on HP1, and all 8 descendant clones keep it on HP1.
 
 Redrawn 2026-11-24 (user sketch A: one real SNV on the real HG008 tree; single-cell panel removed).
-Numbers switched to whole genome 2026-11-24 (user: 不是1+1區的，我要整體的): lab_report/2026-11-24_hg008_genome_hap_inheritance/.
+Numbers switched to whole genome 2026-11-24 (user: 不是1+1區的，我要整體的): lab_report/hg008_hap_inheritance/2026-11-24_hg008_genome_hap_inheritance/.
 Redrawn again 2026-11-24 (user: use the fixed tree shape) -> page-17 linear tree.
 SNV1 = chr11:29,255,159 (copy number 1+1 in every clone), a main clone SNV called in all 8 clones; HiPhase + anchors
-put it on hap1 in 8 of 8 clones (lab_report/2026-11-23_hg008_1p1_hap_inheritance/tables/snv_hap.tsv). It is one of
+put it on hap1 in 8 of 8 clones (lab_report/hg008_hap_inheritance/2026-11-23_hg008_1p1_hap_inheritance/tables/snv_hap.tsv). It is one of
 669 main clone SNVs with the same property (8/8 oriented, all hap1, PURPLE 1+1 in all carriers, agrees with GIAB).
 Totals (tables/summary.tsv): main clone SNVs with HP in >= 2 clones: 2,433 / 2,482 same HP (98.0%, chance 6.2%).
-Tree shape: lab_report/2026-11-07_hg008_tree_rebuild/tables/clades_vaf0.25_qual20.tsv, leaf order
+Tree shape: lab_report/hg008_tree/2026-11-07_hg008_tree_rebuild/tables/clades_vaf0.25_qual20.tsv, leaf order
 3E4, SC6, 2D6, 2E6, SC24, SC9, SC14, SC28 (clone names stay off the page, T-3).
 Drawing language from page 15 (gen_isa.py): cell = circle, HP1 blue bar, HP2 orange bar, green star = SNV1.
 """

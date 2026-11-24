@@ -228,7 +228,7 @@ diplosim 現況的依據：
 | # | 事實 | 來源 | 範圍 | diplosim 假設 | 對照 |
 |---|---|---|---|---|---|
 | 1 | 整體 HP 比數 14,443：14,120（2026-10-25）；本次由 `real_per_snv.tsv` 得 14,747：14,341（50.7%） | 〔實測〕`lab_report/2026-10-25_hcc1395_hp_split/`；`scripts/hpcis.py` | 本株，未分 | 獨立 50% | **相符，但不是檢驗**：HP1／HP2 在 phase block 之間是任意標籤，也沒有分離親源 |
-| 2 | 平衡 CN 相鄰 SNV 同 HP：< 100 bp 98.2%（54/55）；100 bp–1 kb 70.5%（55/78）；1–5 kb 58.8%（151/257）；5–20 kb 50.1%（358/714）；20–100 kb 49.8%（966/1,939） | 〔實測〕`scripts/hpcis.py`，表 `lab_report/2026-10-31_diplosim_ppc_hcc1395_mult_t0.8/tables/real_per_snv.tsv` | 本株，未分 | 相鄰獨立 | **< 1 kb 不符；≥ 5 kb 相符；1–5 kb 未定**（未校正、未排除 foci、沒限制同一 PS block，和 11-07 的方法不同） |
+| 2 | 平衡 CN 相鄰 SNV 同 HP：< 100 bp 98.2%（54/55）；100 bp–1 kb 70.5%（55/78）；1–5 kb 58.8%（151/257）；5–20 kb 50.1%（358/714）；20–100 kb 49.8%（966/1,939） | 〔實測〕`scripts/hpcis.py`，表 `lab_report/2026-10-31_hcc1395_ppc_tuning/2026-10-31_diplosim_ppc_hcc1395_mult_t0.8/tables/real_per_snv.tsv` | 本株，未分 | 相鄰獨立 | **< 1 kb 不符；≥ 5 kb 相符；1–5 kb 未定**（未校正、未排除 foci、沒限制同一 PS block，和 11-07 的方法不同） |
 | 3 | 間距 < 1 kb 的配對 3.78%，隨機 1.56%；foci 占 0.59% | 〔實測〕§2.3 | 本株 HC 區域 | SNV 沒有座標 | **不符**（真值無此結構），但影響的 SNV 很少 |
 | 4 | Kataegis 型 foci 有 strand 一致 | 〔實測〕§2.3 | 未分 | 無 | **不符**；帶 LOH 的 foci HP 同一沒有資訊 |
 | 5 | CCF ≥ 0.8 約 75% | 〔實測〕`clon/result.json`；Fig. 4a 和 PhyloWGS 無直接比例 | 本株，未分 | `prop_truncal_snvs` 預設 0.5 | **不符預設**。但 CCF ≥ 0.8 含 S1 以外的高 CCF 枝，且偵測截斷會抬高這個比例。2026-10-31 的 `mult_t0.8` 是舊實驗設定，不是真值 |

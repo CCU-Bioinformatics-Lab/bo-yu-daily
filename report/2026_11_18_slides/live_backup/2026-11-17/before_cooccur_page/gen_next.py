@@ -1,5 +1,5 @@
 """2026-11-17 new slide next-steps (sketch approved by the user 11-17, BRIEF.md "每頁草圖：新增第 12 頁").
-Numbers: lab_report/2026-11-17_c08_search_vs_score (3/2/3/2 trees, +167/-346 tree 3, -27/+35 tree 7, 0.7),
+Numbers: lab_report/haploclone_reconstruction/2026-11-17_c08_search_vs_score (3/2/3/2 trees, +167/-346 tree 3, -27/+35 tree 7, 0.7),
 2026-11-16_cooccurrence_oracle §4.2 and §8 (1-2 pairs, ~80 pairs, ~2%), 2026-11-15_hg008_snv_pairs (5,816),
 2026-11-15_close_ccf_oracle §6 (5 clones: right count 0/10). Run once; edit the HTML after."""
 from pathlib import Path

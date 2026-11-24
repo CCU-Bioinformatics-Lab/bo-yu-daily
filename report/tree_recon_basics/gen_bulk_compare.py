@@ -1,6 +1,6 @@
 """Page 22 (bulk-compare, user 2026-11-24): HG008 1+1 real bulk vs diplosim bulk -- VAF and per-site depth.
 
-Data (no new run), lab_report/2026-11-23_hg008_params_diplosim/:
+Data (no new run), lab_report/sim_vs_real/2026-11-23_hg008_params_diplosim/:
   HG008: hg008_strict.tsv (ONT bulk, 8 lines all 1+1, on the reference-tree trunk; 3,381 SNVs).
   diplosim: select/seed5825/diplosim.tsv (the tree shown on page 20; 4,000 SNVs, coverage 56, purity 1).
   Same filter as 11-23 (run_compare.py): alt >= 3 and VAF >= 0.07 -> 3,381 and 3,999 SNVs.
@@ -13,7 +13,7 @@ from pathlib import Path
 
 from slidekit import S, page, write_page, tag
 
-D = Path(__file__).resolve().parents[2] / "lab_report/2026-11-23_hg008_params_diplosim"
+D = Path(__file__).resolve().parents[2] / "lab_report/sim_vs_real/2026-11-23_hg008_params_diplosim"
 
 
 def load(path, rk, ak):

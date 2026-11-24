@@ -5,7 +5,7 @@ Two checks in tools/hg008_tree_rebuild.py:
   bootstrap (lines 190-194): resample the 301 CN-clean SNVs with replacement, rerun best_laminar,
     1,000 times; count how often each branch comes back.
   thresholds (line 40): rerun the whole analysis with 5 VAF / QUAL settings.
-Numbers: lab_report/2026-11-07_hg008_tree_rebuild/tables/clades_vaf*_qual*.tsv, tree_summary.tsv.
+Numbers: lab_report/hg008_tree/2026-11-07_hg008_tree_rebuild/tables/clades_vaf*_qual*.tsv, tree_summary.tsv.
 Letters: A 2D6, B 2E6, C SC14, D SC28, E SC24, F SC9, G SC6, H 3E4 (report/2026_11_11_slides/BRIEF.md).
 
 Usage: python3 tools/plot_hg008_tree_stability.py OUT.png

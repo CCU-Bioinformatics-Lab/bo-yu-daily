@@ -1,10 +1,10 @@
 """Closing pages: decide (p10, what the advisor is asked to decide) and ai-env (p11, AI environment changes).
 
-Sources: decide -> lab_report/2026-11-13_hg008_bulk_rebuild/README.md (four questions, 1+1 share 43.4 %),
-lab_report/2026-11-12_diplosim_haploclone_hp_vs_base/README.md §6-§7 (HP needs copy-number differences or
+Sources: decide -> lab_report/hg008_tree/2026-11-13_hg008_bulk_rebuild/README.md (four questions, 1+1 share 43.4 %),
+lab_report/haploclone_reconstruction/2026-11-12_diplosim_haploclone_hp_vs_base/README.md §6-§7 (HP needs copy-number differences or
 same-read co-occurrence), CLAUDE.md 「研究範圍」(11-11 SNV only) 「研究目標」(11-04 co-occurrence not a requirement),
 haploclone rust/docs/plan.md header (A2 and the read-pair term already ported),
-lab_report/2026-11-14_diplosim_haploclone_ofat/README.md §5 (② premise, 11-15: HP helps clustering only at low depth).
+lab_report/haploclone_reconstruction/2026-11-14_diplosim_haploclone_ofat/README.md §5 (② premise, 11-15: HP helps clustering only at low depth).
 ai-env -> BRIEF.md 「AI 環境」 (three items, all effective; no open problems, user 11-13).
 """
 import sys

@@ -3,8 +3,8 @@ sim-why  (merged old sim-shape + sim-why): the data cannot tell close clones apa
 sim-stuck: the search stops changing the clone count after burn-in
 decide   : what the meeting should decide (M1)
 
-Sources (BRIEF 11-16 row): lab_report/2026-11-14_diplosim_haploclone_ofat (README §5 clones cut 2.7/3.1, exact tree
-3/20 and 1/20 at 400x; per_clone_c01-c10.tsv), lab_report/2026-11-15_close_ccf_oracle (§3 ceiling by gap),
+Sources (BRIEF 11-16 row): lab_report/haploclone_reconstruction/2026-11-14_diplosim_haploclone_ofat (README §5 clones cut 2.7/3.1, exact tree
+3/20 and 1/20 at 400x; per_clone_c01-c10.tsv), lab_report/haploclone_reconstruction/2026-11-15_close_ccf_oracle (§3 ceiling by gap),
 haploclone logs and traces /bip8_disk/boyu114/diplosim_ofat_2026-11-14/c01_center/work/ (60x center).
 """
 import csv

@@ -1,5 +1,5 @@
 """Page 11 (hcc1395): real HCC1395 ONT pure-tumour counts (ASCAT 1+1, 1,094 SNVs, 40x) vs diplosim fixed parameters
-at 40x (20 trees). Numbers from lab_report/2026-11-21_hcc1395_vs_diplosim_1p1/per_tree_40x.tsv (實際結果).
+at 40x (20 trees). Numbers from lab_report/sim_vs_real/2026-11-21_hcc1395_vs_diplosim_1p1/per_tree_40x.tsv (實際結果).
 Rule set before looking: real value inside the simulated min-max of 20 trees = same range.
 HP1 share of SNVs (0.440) left off the slide: HP1/HP2 labels are arbitrary per phase block (README §解讀).
 Depth median left off: aligned on purpose (40 vs 40).

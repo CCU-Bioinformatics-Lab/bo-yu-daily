@@ -13,7 +13,7 @@ from pathlib import Path
 
 from slidekit import S, page, write_page, tag
 
-D = Path(__file__).resolve().parents[2] / "lab_report/2026-11-23_hg008_params_diplosim"
+D = Path(__file__).resolve().parents[2] / "lab_report/sim_vs_real/2026-11-23_hg008_params_diplosim"
 
 
 def keep(ref, alt):

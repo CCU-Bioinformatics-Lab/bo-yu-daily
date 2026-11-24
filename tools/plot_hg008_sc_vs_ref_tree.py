@@ -3,7 +3,7 @@
 clone_tree, as on the 11-18 ref-check page) and this week's single-cell-only tree (plan A v2, README section 12),
 drawn in the same language and colors (G A B green, E F purple, C D gold, H gray).
 
-Sources: right panel from lab_report/2026-11-22_hg008_sc_independent_tree/tables/planA_v2_branches.tsv and
+Sources: right panel from lab_report/hg008_tree/2026-11-22_hg008_sc_independent_tree/tables/planA_v2_branches.tsv and
 README section 12 (branch sizes, site counts, post-hoc composition vs the 11-07 cell groups).
 
 Usage:
@@ -233,7 +233,7 @@ def main():
 {right}
 </div></div>
 <div style="position:absolute; left:64px; right:64px; bottom:48px; display:flex; justify-content:space-between">
-<p style="font-size:22px; color:#5A6A62">左：report/2026_11_18_slides ref-check 頁原圖　右：lab_report/2026-11-22_hg008_sc_independent_tree {sect}</p>
+<p style="font-size:22px; color:#5A6A62">左：report/2026_11_18_slides ref-check 頁原圖　右：lab_report/hg008_tree/2026-11-22_hg008_sc_independent_tree {sect}</p>
 <p style="font-size:22px; color:#5A6A62">2026-11-22</p>
 </div></section></body></html>"""
     shot = Path.home() / "snap/firefox/common/shot"

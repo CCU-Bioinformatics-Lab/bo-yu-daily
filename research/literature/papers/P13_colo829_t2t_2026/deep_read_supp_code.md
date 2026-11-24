@@ -162,8 +162,8 @@ hap × CN 交叉：〔實測〕
 
 ### 4.2 本 repo 再分析用的欄位和作者定義對不對得上
 
-- **11-06**（`lab_report/2026-11-06_colo829_hap_snv_ratio/`）：用 CHROM 前綴分 haplotype、用 INFO/CN 標主要 CN。和作者定義一致。〔程式〕`tools/colo829_hap_snv_ratio.py:34-44,94-95`
-- **11-10**（`lab_report/2026-11-10_colo829_hp_depth_snv/`）：用 DP 當單條 haplotype 深度，用 INFO/CN 切片段。和作者定義一致（DP、VAF 是 haplotype 層級，作者也這樣用）。
+- **11-06**（`lab_report/hp_snv_ratio/2026-11-06_colo829_hap_snv_ratio/`）：用 CHROM 前綴分 haplotype、用 INFO/CN 標主要 CN。和作者定義一致。〔程式〕`tools/colo829_hap_snv_ratio.py:34-44,94-95`
+- **11-10**（`lab_report/hp_snv_ratio/2026-11-10_colo829_hp_depth_snv/`）：用 DP 當單條 haplotype 深度，用 INFO/CN 切片段。和作者定義一致（DP、VAF 是 haplotype 層級，作者也這樣用）。
 - **11-06 的 README 第一句**把兩條寫成「一條來自爸爸，一條來自媽媽」。生物上對，但檔案裡的 hap1／hap2 不能對到爸爸或媽媽；README 後面也寫了這點。
 
 ### 4.3 「刪 DEL 區段」等步驟對兩條比例的影響

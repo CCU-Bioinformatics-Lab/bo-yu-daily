@@ -51,13 +51,13 @@
 
 | 代號 | 來源 |
 |---|---|
-| R1 | `lab_report/2026-11-07_hg008_tree_rebuild/HOW_TREE_WAS_BUILT.md`、`2026-11-07_hg008_sc_check/` |
+| R1 | `lab_report/hg008_tree/2026-11-07_hg008_tree_rebuild/HOW_TREE_WAS_BUILT.md`、`2026-11-07_hg008_sc_check/` |
 | R2 | `research/literature/papers/P12_prcgap_8lines_2026/`、`P13_colo829_t2t_2026/`（summary「深讀結果」） |
 | R3 | `diplosim/DECISIONS.md` 2026-11-12 兩列 |
-| R4 | `lab_report/2026-11-12_diplosim_haploclone_hp_vs_base/`（§7 是投影片說法） |
-| R5 | `lab_report/2026-11-13_hg008_bulk_rebuild/` |
+| R4 | `lab_report/haploclone_reconstruction/2026-11-12_diplosim_haploclone_hp_vs_base/`（§7 是投影片說法） |
+| R5 | `lab_report/hg008_tree/2026-11-13_hg008_bulk_rebuild/` |
 | R6 | ClairS 輸出 `/bip8_disk/boyu114/hg008_clairs_ont/out/output.vcf.gz`、`/bip8_disk/boyu114/hg008_clairs_pacbio/out/output.vcf.gz`；haploclone trace `/bip8_disk/boyu114/hg008_haploclone{,_pacbio}/` |
-| R7 | `lab_report/2026-11-14_diplosim_haploclone_ofat/`（`summary_c01-c11.txt`；第 7 頁，11-15。`per_clone_c01-c10.tsv`，§5.1；第 8 頁，11-15） |
+| R7 | `lab_report/haploclone_reconstruction/2026-11-14_diplosim_haploclone_ofat/`（`summary_c01-c11.txt`；第 7 頁，11-15。`per_clone_c01-c10.tsv`，§5.1；第 8 頁，11-15） |
 
 ## 數字（實際結果，E-3）
 
@@ -145,7 +145,7 @@
 
 - deck id 順序：outline、tasks、ref-tree、papers、sim-method、sim-result、sim-why、hg-plan、hg-nist、decide、ai-env（11 頁）。ClairS 頁（hg-clairs）等結果出來再加，加入時重跑 `gen_open.py`（第 2 頁頁碼）並更新全部頁尾。
 - 產生程式：`gen_open.py`（1–2）、`gen_bg.py`（3–4）、`gen_sim.py`（5–7）、`gen_hg.py`（8–9）、`gen_close.py`（10–11）；預覽 `preview.py`。
-- 主控修正：第 10 頁原寫「HG008 有 57% 不是 1+1」當加拷貝數的好處，錯（多數是只剩一條，HP 用不上）；改為缺點「兩條份數不同只占約 2%」（1+2 1.4%＋2+1 0.5%，`lab_report/2026-11-13_hg008_bulk_rebuild/README.md`）。兩個選項傾向原為 subagent 自定「先做拷貝數」，改「未定」。共現圖「兩個都是 alt」改標「同一條線」（祖先或同群），不是「同一支」。
+- 主控修正：第 10 頁原寫「HG008 有 57% 不是 1+1」當加拷貝數的好處，錯（多數是只剩一條，HP 用不上）；改為缺點「兩條份數不同只占約 2%」（1+2 1.4%＋2+1 0.5%，`lab_report/hg008_tree/2026-11-13_hg008_bulk_rebuild/README.md`）。兩個選項傾向原為 subagent 自定「先做拷貝數」，改「未定」。共現圖「兩個都是 alt」改標「同一條線」（祖先或同群），不是「同一支」。
 - 「SNV 從哪來」傾向由「先用 NIST」改為「從 read 找、NIST 核對」，因為第 9 頁結果顯示只用 NIST 比不到分支（第 8、10 頁一致）。
 - 全冊檢查（subagent）修正：第 2、3 頁標題縮成一行；127 那支改綠色與第 9 頁一致；第 4 頁範圍改「扣掉丟失一條的區域」（實際分析範圍）；第 7 頁 purity 改「推測約 1，未實測」、0.42 群被拆開標「第一次試跑所見」；講稿補術語與橋接。
 
@@ -203,7 +203,7 @@
 - 還沒改（C-1，改主軸前要先問）：大綱頁標題與內文、任務頁標題仍提 HG008。
 
 ### 保留在計畫，不上投影片（11-15 刪除）
-- HG008 bulk 驗證四頁（方案、NIST 名單、從 read 找 SNV、重建結果）：來源 R5 `lab_report/2026-11-13_hg008_bulk_rebuild/`。
+- HG008 bulk 驗證四頁（方案、NIST 名單、從 read 找 SNV、重建結果）：來源 R5 `lab_report/hg008_tree/2026-11-13_hg008_bulk_rebuild/`。
 - 請老師決定：① 深層 SNV 怎麼補（放寬門檻／119 顆單細胞核對）；② SNV-only 時 HP 只在低深度幫分群，要改哪個舊決定（拷貝數變化／同 read 共現）。
 - AI 環境改善：三項工作規則調整都有效。
 
@@ -212,7 +212,7 @@
 - 使用者 11-16：第 9 頁改講「只模擬 SNV、全部 1+1，樹就難完整重建；加 HP 補不回來；CCF 相近的群分不好；還有低深度問題」。
 - 新標題：「只有 SNV、全部 1+1，樹就重建不完整：／CCF 相近與深度低都分不開，加 HP 補不回來」（冒號後換行）。
 - 三格＋能／不能證明：
-  - ① CCF 相近（計算值）：第 7 棵樹 0.49、0.42 兩群，purity 0.9，不加 HP 的 VAF＝purity×CCF÷2（0.22／0.19）；60×、400× 的 VAF 浮動用二項分布的常態近似（SD 0.052、0.020）。曲線高度只為好看，未標縱軸。下方數字取 `lab_report/2026-11-15_close_ccf_oracle/` §3「依 CCF 差距」天花板列：差 < 0.1 的群，60× 0%–10%，400× 20%–57%（加 HP）。
+  - ① CCF 相近（計算值）：第 7 棵樹 0.49、0.42 兩群，purity 0.9，不加 HP 的 VAF＝purity×CCF÷2（0.22／0.19）；60×、400× 的 VAF 浮動用二項分布的常態近似（SD 0.052、0.020）。曲線高度只為好看，未標縱軸。下方數字取 `lab_report/haploclone_reconstruction/2026-11-15_close_ccf_oracle/` §3「依 CCF 差距」天花板列：差 < 0.1 的群，60× 0%–10%，400× 20%–57%（加 HP）。
   - ② 深度低（實際結果）：同一 README §3 表，c02／c01／c03／c04 的 haploclone 不加／加 HP 與天花板（加 HP），80/80 規則：30× 0.60／1.50／1.70，60× 1.60／1.95／2.40，120× 2.10／2.35／3.00，400× 3.55／3.60／3.70。頁面「已知真值 CCF」＝逐個 SNV 天花板；README 寫明它不是嚴格上限（4 個例外），頁面不寫「上限」。
   - ③ 加 HP 補不回來（計算值）：加 HP 只用 SNV 所在 HP 的 read（haploclone A1，`haploclone/rust/src/data/hp.rs:290-345`），1+1 時約一半深度；VAF 變兩倍（0.44／0.38）。分開程度＝兩群 VAF 差 ÷ 二項 SD：60× 不加 0.60、60× 加 HP 0.70、400× 不加 1.56〔推論：常態近似，非模擬實測〕。
 - 拿掉舊版內容：第 7 棵樹 0.42 群被拆開的示意（第一次試跑所見）、兄弟／一條線兩種排法（推論）、400× 能／不能證明。舊版存 `live_backup/sim-why_2026-11-16.html`（改版前讀線上版，和本地相同）。本地改版前沒有 commit（CLAUDE.md：只在使用者要求時 commit）。
@@ -341,7 +341,7 @@
 
 - 使用者 11-17：第 9 頁後加一頁，顯示分得好與分不好的樹拓樸；第二版要求分成「SNV 分群分得好」與「能完美重建樹拓樸」；第三版要求再加分群分不好、樹拓樸重建不好的案例。草圖（2×2）使用者同意後才畫（F-1）。
 - 產生：`gen_cases_1117.py`（跑一次；之後直接改 HTML）。頁序插在 sim-result 之後，全冊 11 頁，頁尾 n / 11；第 2 頁「為什麼難重建 → 第 10 頁」改第 11 頁。
-- 數字〔實測〕：400×＝`lab_report/2026-11-14_diplosim_haploclone_ofat/` c04_depth400。逐次重建的併群與接錯位置，是 11-17 重新讀 `/bip8_disk/boyu114/diplosim_ofat_2026-11-14/c04_depth400/work/run_s*_map.{tsv,nwk}` 得到（scratchpad 腳本 topo.py、merge.py，用 summarize_ofat.py 的同一套 80/80 規則）。
+- 數字〔實測〕：400×＝`lab_report/haploclone_reconstruction/2026-11-14_diplosim_haploclone_ofat/` c04_depth400。逐次重建的併群與接錯位置，是 11-17 重新讀 `/bip8_disk/boyu114/diplosim_ofat_2026-11-14/c04_depth400/work/run_s*_map.{tsv,nwk}` 得到（scratchpad 腳本 topo.py、merge.py，用 summarize_ofat.py 的同一套 80/80 規則）。
   - ① 第 1 棵（1.00→0.78→0.59→{0.34, 0.08}）：4 次都 5／5 群。
   - ② 第 10 棵（1.00→0.71→0.24；1.00→0.28→0.01）：4 次都把 0.24（46 個 SNV）和 0.28（39 個）併成一群，找回 3／5。重建圖畫成 1.00→0.71→併群→0.01 一條線（4 次裡 2 次是這個形狀，另 2 次 0.01 和併群是兄弟）。
   - ③④ 第 1 棵 0.59 以下：base h2、A1 h1 樹拓樸完全對；base h1、A1 h2 把 0.08 接到 0.34 底下。
@@ -381,7 +381,7 @@
 ```
 
 - 圖示：演化樹節點、兩群 CCF 差 < 0.1 的紅虛線、半邊一色的圓（併群）、紅星（SNV）、✓／✗：都在 ICONS.md。**新圖示（要使用者同意）：** read 畫成灰色橫條，上面實心紅點＝alt、空心白點＝ref（照 BIO_DRAWING_RULES A 節）；② 的兩條長條（標「資料支持多分一群 +167 分」「分群的扣分 −346 分」）；③ 的小曲線（橫軸「搬到新群的 SNV 數」、縱軸「分數」）。
-- 數字：3／10、2／10、3／10 棵（`lab_report/2026-11-17_c08_search_vs_score/`）；+167、−346（第 3 棵）；−27、+35（第 7 棵）；0.7（樹形分數差）；約 80 對 SNV、5,816 個 SNV、約 2%（`lab_report/2026-11-16_cooccurrence_oracle/` §8、`2026-11-15_hg008_snv_pairs/`）；5 群群數 10 次全錯（`2026-11-15_close_ccf_oracle/` §6）。
+- 數字：3／10、2／10、3／10 棵（`lab_report/haploclone_reconstruction/2026-11-17_c08_search_vs_score/`）；+167、−346（第 3 棵）；−27、+35（第 7 棵）；0.7（樹形分數差）；約 80 對 SNV、5,816 個 SNV、約 2%（`lab_report/cooccurrence/2026-11-16_cooccurrence_oracle/` §8、`2026-11-15_hg008_snv_pairs/`）；5 群群數 10 次全錯（`2026-11-15_close_ccf_oracle/` §6）。
 - 不放：進行中的 3 群＋共現重跑（沒有結果，C-8）；「每個 SNV 分對」的數字。
 - 全冊頁尾改 n / 12（P-4）。
 
@@ -398,5 +398,5 @@
 - 使用者要求：不說做了共現實驗；下一步只提「加入 read 共現」，其他方向都不提；要說明共現為什麼能改進。草圖使用者同意（「可以，照草圖做」），含新圖示「read＝細橫線＋實心／空心紅點」（已加進 ICONS.md）。
 - 內容：左「現在的問題」（CCF 0.47／0.38 只差 0.09，VAF 重疊）；右 HP1 上兩個 SNV、一條 read 跨過兩個；三欄（同一群／上下：A 在 B 上／兄弟）小樹＋「會看到這種 read 嗎」✓／✗ 表；底部重點句與條件。沒有實驗數字。舊頁備份 `live_backup/2026-11-17/before_cooccur_page/`（含線上版 `live/`）。deck.json 段落 s5 改「下一步：改進方向」。
 - 冷讀測試（P-7）：圖示、數字、結論都讀對。依意見改：欄名「上下（一條線）」→「上下：A 在 B 上」；重點句改成「三種情況不會出現的 read 都不同」；標題「也分得出」→「也有機會分出」（頁面沒有證據）。沒改：「真實資料有定序錯誤」「要多少條 read」（條件句已寫要夠多 read）。
-- 講稿備用（不上頁面）：老師若問共現實際幫多少——3 群模擬中，SNV 密度約 HG008 時樹拓樸全對 40 次中 19 次（只看計數 14）；CCF 差 < 0.1 的樹每 Mb 50 個 SNV 也只 4／12（`lab_report/2026-11-17_clone3_group_level/` §6）。
+- 講稿備用（不上頁面）：老師若問共現實際幫多少——3 群模擬中，SNV 密度約 HG008 時樹拓樸全對 40 次中 19 次（只看計數 14）；CCF 差 < 0.1 的樹每 Mb 50 個 SNV 也只 4／12（`lab_report/cooccurrence/2026-11-17_clone3_group_level/` §6）。
 - 發佈前讀線上版（1794915030-3c86），除第 12 頁與段落名外 11 頁逐檔相同。check_slides 12 頁 0 錯誤；截圖看過。線上 Version 19。

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Paired summary of tools/run_diplosim_haploclone_batch.py results (2026-11-12).
 
-Rule set before the batch ran (lab_report/2026-11-12_diplosim_haploclone_hp_vs_base/README.md):
+Rule set before the batch ran (lab_report/haploclone_reconstruction/2026-11-12_diplosim_haploclone_hp_vs_base/README.md):
   per tree, average the haploclone seeds within each mode, then take A1 - base;
   report the mean difference over trees with a t 95% CI;
   "no difference" on pair_acc = the CI contains 0 and |mean| < 0.02.

@@ -28,7 +28,7 @@ AUTHOR_PAIRS = {"chr1": ("haplotype1-0000012", "haplotype2-0000059"), "chr3": ("
 CHR16 = (["haplotype1-0000008", "haplotype1-0000016"], ["haplotype2-0000055", "haplotype2-0000046", "haplotype2-0000067", "haplotype2-0000066"])
 # Sex chromosomes (male donor): chrX only on hap1, chrY only on hap2, so they are left out of the autosome totals.
 # chrX = haplotype1-0000027 (155.6 Mb, no hap2 partner by length); chrY = haplotype2-0000062 (24.5 Mb, 0 SNVs; BL depth half,
-# tumour depth 0 in lab_report/2026-11-06_colo829_loss_events). Preprint Table 1: hap1 carries X, hap2 carries Y.
+# tumour depth 0 in lab_report/hp_snv_ratio/2026-11-06_colo829_loss_events). Preprint Table 1: hap1 carries X, hap2 carries Y.
 SEX_CONTIGS = {"haplotype1-0000027", "haplotype2-0000062"}
 MIN_LEN = 20_000_000
 MAX_LEN_DIFF = 0.01

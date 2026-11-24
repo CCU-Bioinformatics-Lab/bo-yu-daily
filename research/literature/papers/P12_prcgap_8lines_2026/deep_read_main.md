@@ -57,7 +57,7 @@
 5. liftover 後兩條 haplotype 落在同一位置的 SNV，也標為 homozygous。
 
 - 〔推論〕hap1／hap2 是組裝輸出的 haplotype 編號。只有 trio 樣本的編號等於父／母。Fig. 1f 圖說寫 "hap1)/paternal (pat)"，這只適用 trio 樣本。8 株細胞株都不是 trio。
-- 〔推論〕作者沒有說明 Hi-C／Pore-C 定相的 hap1 是否跨染色體指同一位親代。主文沒寫。依 hifiasm／Verkko 的一般行為，跨染色體一致性不保證。repo 的 HG008 比對（23 條中 14 條編號和 GIAB 相反，`lab_report/2026-11-07_hg008_giab_hap_concordance/`，本筆記未重新核對）也支持這點。
+- 〔推論〕作者沒有說明 Hi-C／Pore-C 定相的 hap1 是否跨染色體指同一位親代。主文沒寫。依 hifiasm／Verkko 的一般行為，跨染色體一致性不保證。repo 的 HG008 比對（23 條中 14 條編號和 GIAB 相反，`lab_report/hp_snv_ratio/2026-11-07_hg008_giab_hap_concordance/`，本筆記未重新核對）也支持這點。
 - 〔推論〕「兩條都有 → homozygous」這條規則，會把真正的 cn-LOH 後雙份突變，和少數 read 被錯指 haplotype 的情況，都歸到同一類。主文沒有拆開討論。
 
 ## 3. Results 逐節
@@ -199,7 +199,7 @@
 
 **和 HP 比例的直接答案：無關。** 作者問的是「個人參考能不能做完整的 haplotype 解析、找回 dark matter 變異」，不是「SNV 偏向哪條 haplotype」。
 
-**仍值得讀。** 我們的 8 株 hap 比例再分析（`lab_report/2026-11-06_prcgap_hap_snv_ratio/`、`lab_report/2026-11-10_prcgap_snv_vs_hap_depth/`）直接用它的輸出。不讀 Methods，就不知道 hap 標籤的來源、homozygous 標籤的意義、VAF ≥ 0.05 的過濾，也不知道結果只有 trio 樣本能當親源。週會報告時應寫：「作者沒有分析 SNV 的 haplotype 比例；我們的數字是再分析。」
+**仍值得讀。** 我們的 8 株 hap 比例再分析（`lab_report/hp_snv_ratio/2026-11-06_prcgap_hap_snv_ratio/`、`lab_report/hp_snv_ratio/2026-11-10_prcgap_snv_vs_hap_depth/`）直接用它的輸出。不讀 Methods，就不知道 hap 標籤的來源、homozygous 標籤的意義、VAF ≥ 0.05 的過濾，也不知道結果只有 trio 樣本能當親源。週會報告時應寫：「作者沒有分析 SNV 的 haplotype 比例；我們的數字是再分析。」
 
 ## 6. 和 11-11 `summary.md` 的差異與不確定處
 

@@ -1,5 +1,5 @@
 """2026-11-17 new slide sim-cases (user-approved sketch): SNV clustering good/bad, topology perfect/wrong, 400x.
-Numbers: lab_report/2026-11-14_diplosim_haploclone_ofat (c04_depth400 trees 1 and 10; per-run parents read
+Numbers: lab_report/haploclone_reconstruction/2026-11-14_diplosim_haploclone_ofat (c04_depth400 trees 1 and 10; per-run parents read
 from /bip8_disk/boyu114/diplosim_ofat_2026-11-14/c04_depth400/work run_s*_map.{tsv,nwk}). Run once; edit HTML after."""
 from pathlib import Path
 OUT = Path(__file__).parent / "project/slides/sim-cases.html"

@@ -1,6 +1,6 @@
 """Neighbour-SNV HP concordance in HCC1395 from the existing real_per_snv table (t50, ref1/alt1/ref2/alt2 HP counts)."""
 import sys,gzip,collections
-T='/bip8_disk/boyu114/main_work/lab_report/2026-10-31_diplosim_ppc_hcc1395_mult_t0.8/tables/real_per_snv.tsv'
+T='/bip8_disk/boyu114/main_work/lab_report/2026-10-31_hcc1395_ppc_tuning/2026-10-31_diplosim_ppc_hcc1395_mult_t0.8/tables/real_per_snv.tsv'
 CCF=sys.argv[1]
 cn={}
 for i,l in enumerate(open(CCF)):

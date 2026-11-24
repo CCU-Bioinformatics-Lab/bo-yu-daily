@@ -4,7 +4,7 @@
 
 ## 1. 問題與證據
 
-**現象：失效模式 2（C1／C2 合併，C3 變成第二個 root）由 FSCRP prior 主導。** 〔實測，`lab_report/2026-10-26_c4_truth_vs_map/`〕
+**現象：失效模式 2（C1／C2 合併，C3 變成第二個 root）由 FSCRP prior 主導。** 〔實測，`lab_report/2026-10-26_c4_pair_score/2026-10-26_c4_truth_vs_map/`〕
 
 - 5 個模式 2 的失敗 run 中，4 個的 pair term 偏好真值（+0.3 到 +7.0），data 也大致中立；MAP 勝出靠的是 prior（MAP 高 2.1–14.9）。
 - prior 的來源是 CRP 的 node 大小項 Σ log(n_k − 1)!，它偏好「一個很大的 node 加一個很小的 node」：

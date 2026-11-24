@@ -7,7 +7,7 @@ set -euo pipefail
 N=$1; P=$2; COV=$3
 H=/big8_disk/boyu114/hcc1395_hp_split
 CRAM=/big8_disk/data/HCC1395/ONT/subsample/$N/HCC1395_$N.cram
-D=lab_report/2026-10-31_diplosim_purity_holdout/$N
+D=lab_report/2026-10-31_hcc1395_purity_holdout/2026-10-31_diplosim_purity_holdout/$N
 K="--prop-pos-lost 0.45 --loss-events cnloh_B --prop-pos-second-cna 0.5 --gain-events gain_A,gain_B,gain_B,gain_both \
    --prop-truncal-snvs 0.8 --depth-dispersion 0.03 --base-error 0.01 --mistag-rate 0.005 --prop-tagged 0.862 --tag-concentration 1"
 mkdir -p $D/tables

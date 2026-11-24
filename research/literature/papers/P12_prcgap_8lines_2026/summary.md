@@ -30,8 +30,8 @@ Sakamoto Y, Ochi Y, Kogure Y, …, Kato M, Shiraishi Y. **Personalized reference
 
 ## 對本研究的意義
 
-- **作者沒有回答「SNV 偏向哪條 HP」。** 本 repo 的 8 株比例是再分析，不是作者結論。〔repo〕`lab_report/2026-11-06_prcgap_hap_snv_ratio/`、`lab_report/2026-11-10_prcgap_snv_vs_hap_depth/`
-- **hap1／hap2 不能跨染色體加總成父源／母源（O1）。** 沒有親代資料，編號在每條染色體各自決定。HG008 和 GIAB 比對，23 條有 14 條編號相反。〔實測〕`lab_report/2026-11-07_hg008_giab_hap_concordance/`
+- **作者沒有回答「SNV 偏向哪條 HP」。** 本 repo 的 8 株比例是再分析，不是作者結論。〔repo〕`lab_report/hp_snv_ratio/2026-11-06_prcgap_hap_snv_ratio/`、`lab_report/hp_snv_ratio/2026-11-10_prcgap_snv_vs_hap_depth/`
+- **hap1／hap2 不能跨染色體加總成父源／母源（O1）。** 沒有親代資料，編號在每條染色體各自決定。HG008 和 GIAB 比對，23 條有 14 條編號相反。〔實測〕`lab_report/hp_snv_ratio/2026-11-07_hg008_giab_hap_concordance/`
 - **SNV 的 haplotype 是累積結果（O4）。** 作者只看細胞株最後的狀態，不能直接推每次突變發生時選哪條的機率。拷貝數變化、LOH 會改變一條 haplotype 上能看到的 SNV 數。〔推論〕
 - **作者的 iDMR 甲基化方法可以替 contig 指定親源**，正常樣本也有甲基化資料。理論上可用在細胞株，把 hap1／hap2 換成爸／媽。作者沒有對細胞株做，可行性未查。〔論文〕Methods；〔推論〕
 - 著絲點 CDR 的 SNV 富集是位置效應，和 HP 選擇無關；第一階段 SNV-only 模擬不需要。〔推論〕
@@ -54,5 +54,5 @@ Sakamoto Y, Ochi Y, Kogure Y, …, Kato M, Shiraishi Y. **Personalized reference
 
 **對本 repo 再分析的影響：**
 - 再分析用的 Zenodo 欄位，和作者程式的定義一致。〔程式〕
-- 再分析多加了 `GRCh38_flag=True`，所以排除了只有 PRCGAP 找到的 SNV（約 23%，集中在著絲點和 segdup）。這要在 `lab_report/2026-11-06_prcgap_hap_snv_ratio/` 註明。〔推論〕
+- 再分析多加了 `GRCh38_flag=True`，所以排除了只有 PRCGAP 找到的 SNV（約 23%，集中在著絲點和 segdup）。這要在 `lab_report/hp_snv_ratio/2026-11-06_prcgap_hap_snv_ratio/` 註明。〔推論〕
 - Zenodo 檔可能由 `mutation_postprocess` v0.1.2 產生（有 `homozygous` 標籤），Methods 寫的是 v0.1.3。〔程式〕〔推論〕

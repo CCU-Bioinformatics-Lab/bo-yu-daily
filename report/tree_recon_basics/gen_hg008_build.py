@@ -5,7 +5,7 @@ read left to right, then a bend arrow to the second row.
 Second version (2026-11-23, user: the first version was unreadable): each panel shows ONE large, concrete action
 with at most a few SNVs - big cells with stars, a magnifier and a trash can for the filter, one side-by-side
 chromosome comparison, one big tree, and a die with three identical trees for the resampling check.
-Steps follow lab_report/2026-11-07_hg008_tree_rebuild/HOW_TREE_WAS_BUILT.md (1)-(6); all panels are a schematic.
+Steps follow lab_report/hg008_tree/2026-11-07_hg008_tree_rebuild/HOW_TREE_WAS_BUILT.md (1)-(6); all panels are a schematic.
 Leaf order in the tree: 3E4, SC6, 2D6, 2E6, SC24, SC9, SC14, SC28.
 """
 import math

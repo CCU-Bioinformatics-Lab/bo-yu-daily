@@ -132,7 +132,7 @@
 - 「真樹被刪」是示意推論（CCF 誤差讓真樹在某樣本違反 sum rule）；CONIPHER 的 sum rule 留容許值（trunk 上界＋10）正是為了減少這種誤刪（筆記 `:125`）。
 - 本研究只優化單一 bulk 樣本，多樣本只當上限參考（CLAUDE.md）；這頁是複習一般工具做法，不是研究方向。
 - 2026-11-21 改版（使用者：刪第三步；1 加耗費時間與論文時間；2 加真實資料只有一份樣本、使用者困惑哪棵是真的）：
-  - 刪「真樹被刪」那一格。原因：三組 subagent 調查（論文、筆記、lab_report）都沒有直接證據，只有間接（SPRUCE `M09/fulltext.md:68-70` 無誤差才一一對應；PhyClone `M01/fulltext.md:398-400` 違反假設時列舉合法樹失敗）；repo 實測是「真樹合法但沒被選中」（`lab_report/2026-11-16_haploclone_truth_score/README.md:47`、`2026-11-20_pure_tumor_baseline/README.md:64`）。
+  - 刪「真樹被刪」那一格。原因：三組 subagent 調查（論文、筆記、lab_report）都沒有直接證據，只有間接（SPRUCE `M09/fulltext.md:68-70` 無誤差才一一對應；PhyClone `M01/fulltext.md:398-400` 違反假設時列舉合法樹失敗）；repo 實測是「真樹合法但沒被選中」（`lab_report/haploclone_reconstruction/2026-11-16_haploclone_truth_score/README.md:47`、`2026-11-20_pure_tumor_baseline/README.md:64`）。
   - 時間〔論文〕：PhyloWGS 比其他方法慢 10 倍以上（`M01/fulltext.md:420-423`）；CONIPHER 平均不到 1.5 小時（PubMed 摘要，PMID 38017136）；PhyClone 論文比較實驗每方法每次上限 48 小時（`M01/fulltext.md:319-321`）。上限不是實際耗時。
   - 「真實資料通常只有 1 份樣本」：使用者原話「不可能支援多份輸入」，頁面寫「通常」，因為多區域資料存在（TRACERx）。本研究也只優化單一 bulk 樣本（CLAUDE.md）。
   - 新圖示：時鐘（論文寫的時間）、人像＋問號（使用者不知道哪棵是真的）；需要的話加進 ICONS.md。
@@ -195,7 +195,7 @@
 
 ### （已刪除 2026-11-21）原第 11 頁 hcc1395：HCC1395 真實 BAM，模擬計數的中心對得上，散布不夠（2026-11-21）
 
-- 數字〔實測〕：`lab_report/2026-11-21_hcc1395_vs_diplosim_1p1/per_tree_40x.tsv`。真實＝HCC1395 ONT `tagged_t50_n00.cram` 的 ASCAT 1+1 區 1,094 SNV（中位深度 40×、purity 約 0.99）；模擬＝固定參數、深度 40×、seed 1–20。判準（事先定）：真實值在 20 棵模擬的最小–最大內＝同範圍。
+- 數字〔實測〕：`lab_report/sim_vs_real/2026-11-21_hcc1395_vs_diplosim_1p1/per_tree_40x.tsv`。真實＝HCC1395 ONT `tagged_t50_n00.cram` 的 ASCAT 1+1 區 1,094 SNV（中位深度 40×、purity 約 0.99）；模擬＝固定參數、深度 40×、seed 1–20。判準（事先定）：真實值在 20 棵模擬的最小–最大內＝同範圍。
 - 圖：每列一個統計量，灰條＝模擬最小–最大、黑線＝中位數、紅點＝真實值；上 3 列中心位置 ✓，下 4 列散布 ✗。
 - 沒上頁面：中位深度（刻意對齊 40）；HP1 的 SNV 比例 0.440（HP 標號每個 phase block 任意，不能解讀，O1）。
 - HCC1395 暫停 2026-11-21 由使用者解除（`diplosim/DECISIONS.md`）。頁底寫明統計相近不代表樹正確（N3）。
@@ -444,7 +444,7 @@
 
 使用者原話（2026-11-23）：「把建樹步驟，只使用圖示化來表達流程，完全不可使用文字來描述，畫之前使用多subagent參考該流程的圖示化參考」。放最後一頁（使用者選）。
 - **本頁例外（使用者 2026-11-23 選「這頁完全無字」）：** 圖面零文字、零數字，不放標題與區段標籤；說明只放講稿。和 F-2【必要】「圖示旁要有白話標籤」衝突，只適用本頁，不改 F-2。頁尾頁碼（P-4）是否保留，待使用者確認。
-- 範圍：只畫建樹 ①–⑥（`lab_report/2026-11-07_hg008_tree_rebuild/HOW_TREE_WAS_BUILT.md`），不畫單細胞檢查 ⑦–⑨。
+- 範圍：只畫建樹 ①–⑥（`lab_report/hg008_tree/2026-11-07_hg008_tree_rebuild/HOW_TREE_WAS_BUILT.md`），不畫單細胞檢查 ⑦–⑨。
 - 這張圖要讓人看懂：8 株各自的 SNV → 去掉不可靠的 → 依哪幾株有分組 → 去掉染色體丟失造成的假缺失 → 選互相相容的分組排成樹 → 重抽看樹穩不穩。
 
 參考（subagent 2026-11-23，三個平行）：
@@ -507,7 +507,7 @@
 ### 第 17 頁 hg008-sc（2026-11-23 新頁）：用 119 顆單細胞檢查 HG008 參考樹，只用圖示
 
 使用者原話：「模仿第16頁的風格，製作17頁使用單細胞來驗證這棵樹是真的有這樣的演化路徑」；草圖確認後「零文字，第六格畫虛線，開始做」。
-- 範圍：`lab_report/2026-11-07_hg008_tree_rebuild/HOW_TREE_WAS_BUILT.md` 第 ⑦⑧ 步。程式：`tools/hg008_sc_tree_check.py:39-90`（truncal 偵測率＝細胞眼力；分支偵測率 ÷ truncal＝rel）、`tools/hg008_sc_clade_test.py:4-15`（rel ≥ 0.5 帶、≤ 0.2 不帶；內層帶者必須是外層帶者）。
+- 範圍：`lab_report/hg008_tree/2026-11-07_hg008_tree_rebuild/HOW_TREE_WAS_BUILT.md` 第 ⑦⑧ 步。程式：`tools/hg008_sc_tree_check.py:39-90`（truncal 偵測率＝細胞眼力；分支偵測率 ÷ truncal＝rel）、`tools/hg008_sc_clade_test.py:4-15`（rel ≥ 0.5 帶、≤ 0.2 不帶；內層帶者必須是外層帶者）。
 - 六格（2 × 3，同第 16 頁）：① 上一頁的三層樹＋一群單細胞 ② 放大一顆細胞，查紅星（每顆細胞都該有），虛線空星＝漏測，紅條＝眼力 ③ 金黃星查到的比例≈紅星 → ✓ 帶；幾乎沒有 → ✗ 不帶 ④ 細胞依帶的顏色放進三層框 ⑤ 有藍綠、沒金黃的細胞落在紫框外 → ✗；實際都套在框內 → ✓ ⑥ 每個節點上方掛一群細胞 ✓；沒有細胞帶的末端分支畫虛線（未驗證）。
 - 實測數字只在講稿：眼力 0.70–0.94、中位 0.873；三層 111 ⊃ 48 ⊃ 16 顆，違反 0。N3：能證明主架構三層在另一批細胞（p23）也成立；不能證明末端分支，也不等於病人腫瘤。
 - 這頁的單細胞只用於驗證；用 119 顆細胞獨立建樹是待辦 3（P2），不在本頁。
@@ -553,7 +553,7 @@
 圖例：HP1 藍、HP2 橘、未定相 灰（模擬沒有未定相 → 斜線底，F-4）
 ```
 
-- 左邊數字〔實測〕：`/bip8_disk/boyu114/hg008_haploclone/input/data_hp.tsv`（ONT 54×、ClairS PASS、1+1）× `labels.tsv` 的 layer；HP＝`snv_hp`，NA＝灰。CCF＝單細胞比例（`lab_report/2026-11-07_hg008_sc_check/`、`2026-11-19_hg008_tree_count_check/`）。
+- 左邊數字〔實測〕：`/bip8_disk/boyu114/hg008_haploclone/input/data_hp.tsv`（ONT 54×、ClairS PASS、1+1）× `labels.tsv` 的 layer；HP＝`snv_hp`，NA＝灰。CCF＝單細胞比例（`lab_report/hg008_tree/2026-11-07_hg008_sc_check/`、`2026-11-19_hg008_tree_count_check/`）。
 - 左邊沒畫：182 個只在一株丟失的 SNV（p23 細胞都有；其中 chrX 146 個偏 HP2）、1,646 個不在 8 株名單、分不到枝的 SNV。放講稿。
 - clone 2 枝 HP1 37 對 HP2 78：其中 chr11 有 51 個（HP2 48）集中在一段；去掉 chr11 是 34 對 30。跨染色體加總的 HP1／HP2 不是父源／母源（O1）。放講稿。
 - 右邊〔實測〕：同第 9 頁，`/bip8_disk/boyu114/pure_tumor_baseline_2026-11-20/work/in6/truth.tsv`（真值與深度無關，40×／60× 相同）。只是 1 棵模擬樹；別的種子也會產生直線樹（第 14 頁）。
@@ -569,7 +569,7 @@
 ### 新第 16 頁 isa-evidence（2026-11-23）：ISA 的證據，HG008 1+1 區後代 clone 的 SNV 留在同一條 HP
 
 使用者原話：「做成第 15 頁後面的證據頁，簡單畫出和15頁風格的示意圖就好，不用過多文字」；看過草圖後「不用那麼多的文字，留下重要的資訊就好」（視為同意草圖方向、要求再減字）。
-- 數字：`lab_report/2026-11-23_hg008_1p1_hap_inheritance/`。8 株 main clone SNV 98.0%（2,433／2,482，隨機 6.2%）、分支 99.3%（150／151）；119 顆單細胞都帶（每顆查到 71%–94%），單細胞未定相看不到 HP。
+- 數字：`lab_report/hg008_hap_inheritance/2026-11-23_hg008_1p1_hap_inheritance/`。8 株 main clone SNV 98.0%（2,433／2,482，隨機 6.2%）、分支 99.3%（150／151）；119 顆單細胞都帶（每顆查到 71%–94%），單細胞未定相看不到 HP。
 - 畫法沿用第 15 頁：圓＝細胞／clone，HP1 藍條、HP2 橘條，星色＝在哪個 clone 發生（綠 clone 1、紫分支）。8 株中 7 株帶紫星在 HP2（111 層分支，3E4 沒有）；單細胞兩條灰條。
 - 但書（37% 定不出 HP、HP1 不是親源、8 株也是建樹資料）只放講稿。
 - deck.json 以線上 Version 82 為底，isa 後插入 isa-evidence（s19「ISA 的證據」）；全冊頁尾「/ 19」。備份 `live_backup/2026-11-23_before_isa_evidence/`。
@@ -589,15 +589,15 @@ HG008 演化樹（8 株，long read）                 [實際結果]   圖例 H
 ★ 不只 SNV1：98.0% 各株同一條 HP（2,433／2,482 個；隨機 6.2%）   [✓ diplosim 採用 ISA：有實測支持]
 ```
 - 這張圖要讓人看懂：一個真實的 main clone SNV 在 HP1，樹上 8 株後代全都還在 HP1。
-- SNV1＝chr11:29,255,159（8 株都定出 HP、全為 hap1、8 株 PURPLE 都 1+1、和 GIAB 標籤同）；同條件的 main clone SNV 共 669 個，挑第一個。來源 `lab_report/2026-11-23_hg008_1p1_hap_inheritance/tables/snv_hap.tsv`、`snv_summary.tsv`。
-- 樹形：`lab_report/2026-11-07_hg008_tree_rebuild/tables/clades_vaf0.25_qual20.tsv` 六個 clade，葉序同 hg008-build。株名不上頁（T-3）。
+- SNV1＝chr11:29,255,159（8 株都定出 HP、全為 hap1、8 株 PURPLE 都 1+1、和 GIAB 標籤同）；同條件的 main clone SNV 共 669 個，挑第一個。來源 `lab_report/hg008_hap_inheritance/2026-11-23_hg008_1p1_hap_inheritance/tables/snv_hap.tsv`、`snv_summary.tsv`。
+- 樹形：`lab_report/hg008_tree/2026-11-07_hg008_tree_rebuild/tables/clades_vaf0.25_qual20.tsv` 六個 clade，葉序同 hg008-build。株名不上頁（T-3）。
 - 刪掉：119 顆單細胞格（看不到 HP，不回答本頁問題）與分支 SNV 99.3%；講稿一起改。
 - 用詞：使用者說「證明」，頁面寫「有實測支持」（CLAUDE.md N3：37% 定不出 HP、只看 1+1 區、HP1 是組裝編號）；講稿說明是支持不是證明。
 - 線上版備份 `live_backup/2026-11-24_before_isa_evidence_redraw/`（和本地相同）。
 - 冷讀（2026-11-24）：圖示、8／8、98.0% 的分母、結論都讀對。改：6.2% 看不懂 → 「各株隨機選 HP 時平均只有 6.2%」；樹的來源不明 → 格標題改「HG008 參考樹（用 8 株單細胞衍生 clone 的 long read 建）」。未改（講稿或第 15 頁已說明）：ISA 全名、不一致的 2%、「同一條」含 HP2 的情況。改完沒有重跑冷讀。check_slides 19 頁 0 錯誤。
 - 2026-11-24 使用者：「演化樹風格不太一樣，要像之前固定好的演化樹形狀」→ 改成第 17 頁 hg008-vs-sim 的直線樹（正常細胞 → clone 1–4，同色同 CCF）。每列畫該 clone 的 HP1／HP2 兩條，SNV1 綠星都在 HP1；右欄「SNV1 在 HP1：8／8、7／7、4／4、2／2 株」＝帶這個 clone 的株數（clone 1 全 8 株；clone 2＝7 株；clone 3＝4 株；clone 4＝2 株，見 clades 表），snv_hap.tsv 每株 hap＝1。標題改「後代 clone 2–4 也都在 HP1」。
 - 冷讀（第 2 次）：樹、HP 條、綠星、結論讀對。改：「株」沒定義 → 加欄標題「株＝單細胞衍生 clone（共 8 株，long read）」。未改：ISA 全名（第 15 頁）、6.2% 算法（講稿）、為何只看 1+1 區（講稿）。check_slides 19 頁 0 錯誤。
-- 2026-11-24 使用者：「不是1+1區的，我要整體的」→ 同一支程式全基因組重跑（`lab_report/2026-11-24_hg008_genome_hap_inheritance/`）。頁面數字換成 97.7%（3,158／3,232 個；隨機平均 6.6%），格標題改「HG008 參考樹（直線樹）：全基因組」。SNV1 例子不變（全基因組重跑仍是 8／8 hap1）。講稿的未檢查比例改 59%，並提可能含 LOH 區段。只換數字與標題，沒有重跑冷讀。check_slides 19 頁 0 錯誤。
+- 2026-11-24 使用者：「不是1+1區的，我要整體的」→ 同一支程式全基因組重跑（`lab_report/hg008_hap_inheritance/2026-11-24_hg008_genome_hap_inheritance/`）。頁面數字換成 97.7%（3,158／3,232 個；隨機平均 6.6%），格標題改「HG008 參考樹（直線樹）：全基因組」。SNV1 例子不變（全基因組重跑仍是 8／8 hap1）。講稿的未檢查比例改 59%，並提可能含 LOH 區段。只換數字與標題，沒有重跑冷讀。check_slides 19 頁 0 錯誤。
 - 2026-11-24 使用者：「main clone左邊不是有某個subclone嗎? h株的」→ 上一版照第 17 頁直線樹，漏了選殖株 H（3E4）。改照 11-11／11-18 固定的參考樹形（`2026_11_18_slides/gen_ref.py` clone_tree）：main clone（共同祖先）→ 左下 H（虛線）、右下 G、A、B → E、F → C、D；每個圓內畫 HP1／HP2 兩條，SNV1 綠星都在 HP1；右邊「SNV1 在 HP1：3／3、2／2、2／2 株」，H 下方「1／1 株」。標題「8 株後代也都在 HP1」。
 - 冷讀（第 3 次）：樹、HP、SNV1、各組株數、97.7% 讀對。改：圖例加「圓與箭頭的顏色＝不同分支」，虛線圓說明改「沒帶綠箭頭那批 SNV 的一株」。未改：ISA 全名（第 15 頁）、6.6% 算法（講稿；是各 SNV 0.5^(k−1) 的平均）。check_slides 19 頁 0 錯誤。
 
@@ -643,9 +643,9 @@ HG008 演化樹（8 株，long read）                 [實際結果]   圖例 H
 ### 新第 20 頁 sim-tree-types ＋ 第 21 頁 hg008-vs-sim 改版（2026-11-24）
 
 使用者原話：「第20頁的右邊固定參數模擬樹可以換成接近 hg008 的演化樹看看演化樹模擬的好不好」；之後「不然多加其他類型 hg008 參數模擬出來的樹，讓老師覺得明明相同參數，產生出多種模擬樹」。
-- 先跑了 20 seed（`lab_report/2026-11-24_diplosim_hg008_like/`，seed 15），之後發現 11-23 方案 C 已做 10,000 seed 挑樹且更像，改用 11-23 結果；20 seed 那份標為被取代，沒有上線。
+- 先跑了 20 seed（`lab_report/sim_vs_real/2026-11-24_diplosim_hg008_like/`，seed 15），之後發現 11-23 方案 C 已做 10,000 seed 挑樹且更像，改用 11-23 結果；20 seed 那份標為被取代，沒有上線。
 - 使用者選：新增一頁放在 hg008-vs-sim 前（草圖同意）；hg008-vs-sim 左邊改嚴格 1+1 組。
-- 新頁 sim-tree-types（`gen_sim_tree_types.py`）：設定列（骰子）＋三種樹形（200 次：直線 62、分兩支一支再往下 96、下一層才分兩支 42）＋10,000 次篩選漏斗（3,335 → 537 → 22）。資料 `lab_report/2026-11-23_hg008_params_diplosim/tree_shapes.tsv`、`select/all_trees.tsv`。
+- 新頁 sim-tree-types（`gen_sim_tree_types.py`）：設定列（骰子）＋三種樹形（200 次：直線 62、分兩支一支再往下 96、下一層才分兩支 42）＋10,000 次篩選漏斗（3,335 → 537 → 22）。資料 `lab_report/sim_vs_real/2026-11-23_hg008_params_diplosim/tree_shapes.tsv`、`select/all_trees.tsv`。
 - hg008-vs-sim：左 HG008 嚴格 1+1（3,302／72／5／2；HP 1,446／1,503／353、28／30／14、2／3、1／1；`hg008_strict.tsv`），右 seed 5825（3,920／71／5／4；HP 1,972／1,948、32／39、2／3、1／3；CCF 1.0／0.93／0.41／0.21；`select/seed5825/truth/snv_edges.tsv`）。標題「從 10,000 棵挑出的模擬樹：每群 SNV 數、CCF、HP 都接近 HG008」。章節名改「HG008 對照模擬」。原「HP2 偏多：48 個擠在 chr11」在嚴格組不再成立（28／30），已拿掉。
 - 全冊 21 頁，頁尾重排。沒有跑冷讀。
 - 2026-11-24 使用者在頁面上把 sim-tree-types 移到 hg008-vs-sim 之後（最後一頁），併入 slidekit ORDER；線上 s16 的 start 被清空，補回 hg008-vs-sim。留言「跑10000次這區塊刪掉」：刪漏斗區塊，標題改「同樣的 HG008 參數，每次長出不同的樹」，三張卡放大；講稿刪 10,000 次內容、改指向上一頁；hg008-vs-sim 講稿改為「下一頁會看到同樣設定其實會長出很多種樹」。
@@ -660,7 +660,7 @@ HG008 演化樹（8 株，long read）                 [實際結果]   圖例 H
 ### 新第 23 頁 hp-tag-compare（2026-11-24）
 
 使用者原話：「HP 標記的比例也幫我增加」。
-- `gen_hp_tag_compare.py`：資料與過濾同第 22 頁。左：每個 SNV 的 alt read 帶 HP 標記比例（10 格分組長條，HG008 綠、模擬紫）；右：三個整體數字——alt read 帶 HP 80.2%（73,452／91,634）對 100%；alt read 全部沒有 HP 的 SNV 10.9%（367／3,381）對 0；alt read 落在另一條 HP 0.55%（404／73,452，345 個 SNV）對 0。〔實測，本頁程式直接從 `lab_report/2026-11-23_hg008_params_diplosim/` 算〕
+- `gen_hp_tag_compare.py`：資料與過濾同第 22 頁。左：每個 SNV 的 alt read 帶 HP 標記比例（10 格分組長條，HG008 綠、模擬紫）；右：三個整體數字——alt read 帶 HP 80.2%（73,452／91,634）對 100%；alt read 全部沒有 HP 的 SNV 10.9%（367／3,381）對 0；alt read 落在另一條 HP 0.55%（404／73,452，345 個 SNV）對 0。〔實測，本頁程式直接從 `lab_report/sim_vs_real/2026-11-23_hg008_params_diplosim/` 算〕
 - SNV 所在 HP＝帶 HP 的 alt read 多數那條（3,014 個 SNV 都沒有平手）；所以「另一條 HP」的比例是相對於多數決的，不是獨立的真值。
 - 標題「真實 bulk 有兩成 alt read 沒有 HP 標記，模擬全部都有」。全冊 23 頁。沒有跑冷讀。
 - 2026-11-24 使用者：「把第 21 頁的比例改成用 10,000 次重算」：all_trees.tsv 只分直線／分支，所以同參數重跑 10,000 seed 分類（重現直線 3,335、200 次 200／200 相同）；改為 3,335（33.5%）／4,795（48.1%）／1,833（18.4%），分母 9,963 次成功；設定列與講稿同步。

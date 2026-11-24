@@ -7,7 +7,7 @@ import csv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SRC = ROOT / "lab_report" / "2026-11-03_diplosim_mask_ig_loci"
+SRC = ROOT / "lab_report" / "2026-10-31_hcc1395_purity_holdout/2026-11-03_diplosim_mask_ig_loci"
 OUT = Path(__file__).parent / "project" / "slides" / "r-targets.html"
 RUNS = ["t50_n00", "t40_n10", "t30_n20", "t20_n30", "t10_n40"]
 PUR = ["0.97", "0.70", "0.48", "0.29", "0.14"]

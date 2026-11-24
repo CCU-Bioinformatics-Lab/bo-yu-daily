@@ -4,13 +4,13 @@
 Why: the normal HCC1395BL is a B-lymphoblastoid line. V(D)J recombination deletes part of the
 immunoglobulin loci on one allele, so in a tumour/normal mix the normal reads cannot raise the
 minor HP there, and the "minor HP < 0.1" sites stay at every purity
-(lab_report/2026-11-03_diplosim_mask_ig_loci). diplosim's normal is diploid everywhere and uses
+(lab_report/2026-10-31_hcc1395_purity_holdout/2026-11-03_diplosim_mask_ig_loci). diplosim's normal is diploid everywhere and uses
 artificial coordinates, so only the real side is masked and the sim statistics are reused as is.
 
 Usage:
   python3 -I tools/diplosim_ppc_mask_real.py SRC_DIR OUT_DIR
     SRC_DIR: a run with tables/real_per_snv.tsv and tables/sim_stats.json (e.g. one purity of
-             lab_report/2026-11-01_diplosim_detection_curve)
+             lab_report/2026-10-31_hcc1395_purity_holdout/2026-11-01_diplosim_detection_curve)
     OUT_DIR: gets tables/ppc_stats.tsv, real_stats.json, masked_sites.tsv
 The caller filter comes from DIPLOSIM_PPC_MIN_ALT / DIPLOSIM_PPC_MIN_VAF, as in the source run.
 """

@@ -52,7 +52,7 @@
 
 ## 第 10 頁數字來源
 
-- 群數：`lab_report/2026-11-14_diplosim_haploclone_ofat/` §5「切出幾群」60× 2.7／3.1；`2026-11-15_close_ccf_oracle/` §6.1 BIC 選對群數 0–1／10（5 群以上、400× 除外）。
+- 群數：`lab_report/haploclone_reconstruction/2026-11-14_diplosim_haploclone_ofat/` §5「切出幾群」60× 2.7／3.1；`2026-11-15_close_ccf_oracle/` §6.1 BIC 選對群數 0–1／10（5 群以上、400× 除外）。
 - 樹形：ofat §5 c04 樹形完全對 3／20、1／20（找回 3.55／3.60 群）。
 - 換 seed：`2026-11-12_diplosim_haploclone_hp_vs_base/` §7（seed 差 0.023，最大 0.12）；`2026-11-13_hg008_bulk_rebuild/` ONT A1 兩 seed 樹形不同；60× 中心 40 run 群數軌跡（11-16 查 `/bip8_disk/boyu114/diplosim_ofat_2026-11-14/c01_center/work/*/iterations.tsv`：39／40 個 run 群數全程不變）。
 

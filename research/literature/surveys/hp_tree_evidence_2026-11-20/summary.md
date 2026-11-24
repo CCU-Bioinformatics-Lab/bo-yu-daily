@@ -6,7 +6,7 @@
 ## 結論
 
 1. **沒有一篇論文能整套證明這棵樹。** 樹裡有四個假設，各自的證據強度不同（見下表）。
-2. **「後代在同一條 HP 上帶著祖先的 SNV」在腫瘤、long read 上沒找到直接檢驗。** 現有方法（Conbase、LiRA）把它當過濾條件，沒有檢驗它。最接近的直接證據是正常 T 細胞的個例（Hård 2023）。本 repo 的 HG008 分析（`lab_report/2026-11-20_hg008_phase_inheritance/`）正好補這個缺口。
+2. **「後代在同一條 HP 上帶著祖先的 SNV」在腫瘤、long read 上沒找到直接檢驗。** 現有方法（Conbase、LiRA）把它當過濾條件，沒有檢驗它。最接近的直接證據是正常 T 細胞的個例（Hård 2023）。本 repo 的 HG008 分析（`lab_report/hg008_hap_inheritance/2026-11-20_hg008_phase_inheritance/`）正好補這個缺口。
 3. **「把 SNV 放在樹上某節點的某條 haplotype」有前例，不能說是第一個。** PSiTE 的真值檔就是（node, hap, SNV）。沒找到的是三件事的組合，見「新穎性邊界」。
 
 ## 四個假設各自的證據
@@ -187,7 +187,7 @@ Rausch T, Snajder R, Leger A, et al. Long-read sequencing of diagnosis and post-
 - **作者自述的限制：** 癌症中 ISA「may be violated due to segmental deletions」。〔核對〕
 - **能支持／不能支持〔推論〕：** 能當「正常二倍體譜系樹方法採用 HP 繼承前提」的前例引用。不能當腫瘤證據：不是實證、不是腫瘤、不是 long read（O3、需求表）。
 
-對研究的意義〔推論〕：Foltz 與 Scuphr 增加「領域把 HP 繼承當前提」的例子，但沒有提供檢驗。Refphase 說明一旦有 CNA，不同分支會打在不同 haplotype。這和 diplosim「SNV-only、沒有 CNA 時 HP 不變」的設定不衝突。直接的實測仍然只有 `lab_report/2026-11-20_hg008_phase_inheritance/`。
+對研究的意義〔推論〕：Foltz 與 Scuphr 增加「領域把 HP 繼承當前提」的例子，但沒有提供檢驗。Refphase 說明一旦有 CNA，不同分支會打在不同 haplotype。這和 diplosim「SNV-only、沒有 CNA 時 HP 不變」的設定不衝突。直接的實測仍然只有 `lab_report/hg008_hap_inheritance/2026-11-20_hg008_phase_inheritance/`。
 
 ## 沒做的
 

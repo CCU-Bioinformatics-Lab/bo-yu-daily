@@ -3,7 +3,7 @@
 (2026-11-24 user: moved after hg008-vs-sim on the page; 10,000-run funnel removed by comment.)
 New page before hg008-vs-sim (sim-tree-types, user 2026-11-24): the same HG008 parameters give different trees.
 
-Data (no new run): lab_report/2026-11-23_hg008_params_diplosim/
+Data (no new run): lab_report/sim_vs_real/2026-11-23_hg008_params_diplosim/
   - tree_shapes.tsv: 200 runs (seed 1-200, seed 181 -> 201), --n-clones 4 --n-snv 4000 --prop-truncal-snvs 0.98
     --coverage 56, purity 1: linear 62, fork_root 96 (main clone splits in two, one side goes on), fork_below 42
     (one level below main clone, then splits).

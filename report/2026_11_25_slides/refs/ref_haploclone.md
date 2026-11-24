@@ -4,7 +4,7 @@
 
 這張圖要讓人看懂：haploclone 先給每個 SNV 的每個 CCF 值打分數，再反覆改樹、找分數最高的樹。加 HP 只改「給 SNV 打分數」這一步。
 
-內容依據：`lab_report/2026-11-20_pure_tumor_baseline/README.md` §5（五步、base 與 A1 的差異，附程式行號）。
+內容依據：`lab_report/haploclone_reconstruction/2026-11-20_pure_tumor_baseline/README.md` §5（五步、base 與 A1 的差異，附程式行號）。
 
 ## 0. 先查過的既有規格
 

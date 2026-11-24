@@ -1,7 +1,7 @@
 """HG008 section: hg-plan (p8, the bulk-vs-reference plan) and hg-nist (p9, what the NIST list alone allows).
 
-Sources (BRIEF R5): lab_report/2026-11-13_hg008_bulk_rebuild/README.md, nist_branch_cn.txt, plan_flow_icons.png
-(make_flow_icons.py: icons redrawn here in a shorter form). Tree shape: lab_report/2026-11-07_hg008_tree_rebuild/
+Sources (BRIEF R5): lab_report/hg008_tree/2026-11-13_hg008_bulk_rebuild/README.md, nist_branch_cn.txt, plan_flow_icons.png
+(make_flow_icons.py: icons redrawn here in a shorter form). Tree shape: lab_report/hg008_tree/2026-11-07_hg008_tree_rebuild/
 README.md 「目前的樹」; clone letters A-H from report/2026_11_11_slides/BRIEF.md (copied, not imported).
 """
 import sys

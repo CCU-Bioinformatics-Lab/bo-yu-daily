@@ -3,12 +3,12 @@
 Shared pictograms (tube, mark, dice) are also used by gen_ref.py.
 
 Sources (BRIEF R1-R3):
-- ref-tree: lab_report/2026-11-07_hg008_tree_rebuild/HOW_TREE_WAS_BUILT.md and README.md (tree shape, branch SNV
-  counts 127 / 4 / 31 / 14 / 68 / 17, truncal 7,784); lab_report/2026-11-07_hg008_sc_check/README.md (119 cells,
+- ref-tree: lab_report/hg008_tree/2026-11-07_hg008_tree_rebuild/HOW_TREE_WAS_BUILT.md and README.md (tree shape, branch SNV
+  counts 127 / 4 / 31 / 14 / 68 / 17, truncal 7,784); lab_report/hg008_tree/2026-11-07_hg008_sc_check/README.md (119 cells,
   111 / 48 / 16 carriers, nesting violations 0). Clone names A-H follow report/2026_11_11_slides/BRIEF.md.
 - papers: research/literature/papers/P12_prcgap_8lines_2026/summary.md and P13_colo829_t2t_2026/summary.md
   (「深讀結果」); diplosim/DECISIONS.md 2026-11-12 first row (50% basis: COLO829 0.993 (0.974-1.012),
-  HG008 0.97 (0.93-1.01)); ratios from lab_report/2026-11-06_colo829_hap_snv_ratio/ and 2026-11-06_hg008_hap_snv_ratio/.
+  HG008 0.97 (0.93-1.01)); ratios from lab_report/hp_snv_ratio/2026-11-06_colo829_hap_snv_ratio/ and 2026-11-06_hg008_hap_snv_ratio/.
 
 The tree drawing is copied (and recoloured) from report/2026_11_11_slides/gen_res2.py `hg008_tree`.
 """

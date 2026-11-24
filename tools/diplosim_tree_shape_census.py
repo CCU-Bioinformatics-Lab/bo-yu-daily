@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Re-run diplosim for a seed range and classify each truth tree's shape (outputs deleted after reading).
 
-Shape rule = lab_report/2026-11-23_hg008_params_diplosim/plot_trees.py shape(): main clone with 3 children = star;
+Shape rule = lab_report/sim_vs_real/2026-11-23_hg008_params_diplosim/plot_trees.py shape(): main clone with 3 children = star;
 1 child whose child has 1 child = linear; 1 child with 2 children = fork_below; else fork_root.
 Usage: python3 tools/diplosim_tree_shape_census.py DIPLOSIM_BIN FIRST LAST OUT_TSV -- <diplosim params>
 """

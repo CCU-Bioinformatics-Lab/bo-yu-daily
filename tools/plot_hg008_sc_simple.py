@@ -4,7 +4,7 @@
 Each cell goes to the deepest branch it carries (carrier = rel >= 0.5, tools/hg008_sc_clade_test.py:4-7):
 no 127-SNV branch -> H; 127 but not 14 -> G+A+B; 14 but not 68 -> E+F; 68 -> C+D.
 Cells with 0.2 < rel < 0.5 on a branch stay one level up (4 cells; listed in the footnote).
-Data: lab_report/2026-11-07_hg008_sc_check/tables/cell_by_branch.tsv.
+Data: lab_report/hg008_tree/2026-11-07_hg008_sc_check/tables/cell_by_branch.tsv.
 Letters: A 2D6, B 2E6, C SC14, D SC28, E SC24, F SC9, G SC6, H 3E4 (report/2026_11_11_slides/BRIEF.md).
 
 Usage: python3 tools/plot_hg008_sc_simple.py CELL_BY_BRANCH.tsv OUT.png

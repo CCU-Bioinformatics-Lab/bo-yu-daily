@@ -23,14 +23,14 @@
 | R2 | `research/literature/surveys/parental_snv_2026-11-07/summary.md` | p4、p5、p6 |
 | R3 | `research/simulation_pipeline_research/notes/10_SNV_COORDINATES.md` | p6 |
 | R4 | `research/literature/surveys/independent_evidence_2026-11-06/summary.md`、`seqc2_hcc1395_evolution_2026-11-07/` | p7 |
-| R5 | `lab_report/2026-11-06_colo829_loss_events/` | 2026-11-08 p8 改版後不上頁面 |
-| R6 | `lab_report/2026-11-06_colo829_hap_snv_ratio/`（`haplotype_totals.tsv`） | 2026-11-08 p9 改版後不上頁面 |
-| R7 | `lab_report/2026-11-06_hg008_hap_snv_ratio/`（README §4 表） | p10 |
-| R8 | `lab_report/2026-11-06_prcgap_hap_snv_ratio/` | p8、p9 |
-| R9 | `lab_report/2026-11-07_snv_hp_independence/`（`control_detail.tsv`、`pairs_by_distance.tsv`） | p10、p13 |
-| R10 | `lab_report/2026-11-07_hg008_tree_rebuild/`（`tables/diplosim/comparison.tsv`） | p11、p12 |
-| R11 | `lab_report/2026-11-07_hg008_sc_check/` | p11、p13 |
-| R12 | `lab_report/2026-11-07_hg008_giab_hap_concordance/` | p3 |
+| R5 | `lab_report/hp_snv_ratio/2026-11-06_colo829_loss_events/` | 2026-11-08 p8 改版後不上頁面 |
+| R6 | `lab_report/hp_snv_ratio/2026-11-06_colo829_hap_snv_ratio/`（`haplotype_totals.tsv`） | 2026-11-08 p9 改版後不上頁面 |
+| R7 | `lab_report/hp_snv_ratio/2026-11-06_hg008_hap_snv_ratio/`（README §4 表） | p10 |
+| R8 | `lab_report/hp_snv_ratio/2026-11-06_prcgap_hap_snv_ratio/` | p8、p9 |
+| R9 | `lab_report/hp_snv_ratio/2026-11-07_snv_hp_independence/`（`control_detail.tsv`、`pairs_by_distance.tsv`） | p10、p13 |
+| R10 | `lab_report/hg008_tree/2026-11-07_hg008_tree_rebuild/`（`tables/diplosim/comparison.tsv`） | p11、p12 |
+| R11 | `lab_report/hg008_tree/2026-11-07_hg008_sc_check/` | p11、p13 |
+| R12 | `lab_report/hp_snv_ratio/2026-11-07_hg008_giab_hap_concordance/` | p3 |
 | R13 | `diplosim/DECISIONS.md`（2026-11-06、2026-11-07 列）；commit `3e3d70e` | p2、p6 |
 
 ## 論文主張／程式行為／推論（C-7）
@@ -84,7 +84,7 @@
 ## 待確認（不上頁面）
 
 - COLO829 近距離訊號是否主要來自雙鹼基突變（`tools/snv_hp_independence.py` 的 0–100 bp 沒分開相鄰 1 bp 突變）。
-- ~~「8 株單細胞衍生」的原文出處；3E4、SC6 的分離代數。~~ 已查到（2026-11-11）：GIAB `README_HG008.md`「HG008-T_clones」，NIST 單細胞種盤；3E4 在第 14 代、SC6 在第 19 代種盤。見 `lab_report/2026-11-07_hg008_tree_rebuild/HOW_TREE_WAS_BUILT.md`。
+- ~~「8 株單細胞衍生」的原文出處；3E4、SC6 的分離代數。~~ 已查到（2026-11-11）：GIAB `README_HG008.md`「HG008-T_clones」，NIST 單細胞種盤；3E4 在第 14 代、SC6 在第 19 代種盤。見 `lab_report/hg008_tree/2026-11-07_hg008_tree_rebuild/HOW_TREE_WAS_BUILT.md`。
 
 ## 不上頁面的但書（S-11：畫面上沒有，所以不進講稿；口頭被問到時用）
 
@@ -108,7 +108,7 @@
 
 2026-11-08 使用者留言「不要出現這驗證三層，我可沒同意」：全冊拿掉觀測特徵／克隆結構／演化路徑階梯（colo-loh、colo829-t2t、balance、hg008-tree、tree-shape、decide、p1 小圖）；decide 第二件改成「HG008 的候選樹能驗證什麼」；自我檢查「驗證標出支持哪一層」改為未通過（8／5）。和 CLAUDE.md N3「每個驗證寫出它支持哪一層」衝突，待使用者決定是否更新 CLAUDE.md。
 
-2026-11-08 使用者在線上編輯器刪除 t2-data（能驗證克隆結構的只有 HG008）與 local（兩個局部例外）；本地同步刪檔（舊頁在 commit `edf318d`）。同時依使用者要求在 colo-loh 後新增 colo829-t2t 頁（COLO829 T2T：原始 61:39，扣掉一條丟失的片段後每 Mb 9.34 對 9.31；來源 `lab_report/2026-11-06_colo829_hap_snv_ratio/` haplotype_totals.tsv gap 5 Mb，資料 Sohn 2026 somatic_snvs.vcf.gz）。橋接：colo-loh →「下一頁先看其中一株 COLO829」；colo829-t2t →「下一頁回到 8 株」；balance 補「任務一到這裡，下一頁看 HG008 的候選樹」；hypotheses 補「接下來看資料結果」。自我檢查頁頁碼改用 hypotheses／options 與 colo-loh–tree-shape。共 14 頁。
+2026-11-08 使用者在線上編輯器刪除 t2-data（能驗證克隆結構的只有 HG008）與 local（兩個局部例外）；本地同步刪檔（舊頁在 commit `edf318d`）。同時依使用者要求在 colo-loh 後新增 colo829-t2t 頁（COLO829 T2T：原始 61:39，扣掉一條丟失的片段後每 Mb 9.34 對 9.31；來源 `lab_report/hp_snv_ratio/2026-11-06_colo829_hap_snv_ratio/` haplotype_totals.tsv gap 5 Mb，資料 Sohn 2026 somatic_snvs.vcf.gz）。橋接：colo-loh →「下一頁先看其中一株 COLO829」；colo829-t2t →「下一頁回到 8 株」；balance 補「任務一到這裡，下一頁看 HG008 的候選樹」；hypotheses 補「接下來看資料結果」。自我檢查頁頁碼改用 hypotheses／options 與 colo-loh–tree-shape。共 14 頁。
 
 2026-11-08 使用者在線上編輯器把 options（模擬器三方案）移到第 14 頁、decide 之前：本地同步 deck.json 與 slidekit ORDER；自我檢查頁頁碼改為自動計算；decide 講稿改成「和前一頁相同」「HG008 的候選樹」；ai-env 講稿橋接改成「接下來回到模擬器的三個方案，最後請老師決定兩件事」；options 講稿加「下一頁請老師決定用哪個方案」。
 

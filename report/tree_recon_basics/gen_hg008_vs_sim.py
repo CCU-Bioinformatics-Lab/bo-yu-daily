@@ -8,7 +8,7 @@ Left (data, measured 2026-11-23):
     L48        5:  HP1 2,   HP2 3
     L16        2:  HP1 1,   HP2 1
   Not drawn: other_clade 182 (lost in one of 8 lines; 146 on chrX, mostly HP2), none 1,646 (not in the 8-line list).
-  CCF = share of the 119 p23 single cells carrying the layer (lab_report/2026-11-07_hg008_sc_check/): 119, 111, 48, 16.
+  CCF = share of the 119 p23 single cells carrying the layer (lab_report/hg008_tree/2026-11-07_hg008_sc_check/): 119, 111, 48, 16.
   main clone share = 3,845 / (3,845 + 136 + 5 + 2) = 96.4%.
 Right (simulated truth): pure_tumor_baseline seed 1 truth_tree.tsv / truth.tsv (linear tree; user 2026-11-23 asked to switch
   from the page-12 branching seed 6 to a linear tree; seed 1 chosen as clone 2 CCF closest to HG008 0.93)
@@ -91,7 +91,7 @@ for a, b in zip(ys, ys[1:]):
     s.line(NX, a, NX, b, "line2", 4)
 s.circle(NX, ys[0], 12, "normal", "cellline", 1.5)
 s.text(NX + 22, ys[0] + 6, "正常細胞", "s", "start", "ink2")
-left = [  # user 2026-11-24: strict 1+1 set (lab_report/2026-11-23_hg008_params_diplosim/hg008_strict.tsv)
+left = [  # user 2026-11-24: strict 1+1 set (lab_report/sim_vs_real/2026-11-23_hg008_params_diplosim/hg008_strict.tsv)
     ("c1", "clone 1  CCF 1.0", "119／119 顆單細胞帶", 3302, [(1446, "hp1"), (1503, "hp2"), (353, "unphased")], None),
     ("c2", "clone 2  CCF 0.93", "111／119 顆單細胞帶", 72, [(28, "hp1"), (30, "hp2"), (14, "unphased")], None),
     ("c6", "clone 3  CCF 0.40", "48／119 顆單細胞帶", 5, [(2, "hp1"), (3, "hp2")], None),
@@ -104,7 +104,7 @@ share_row(24, 488, 97.7, "3,302／3,381 個")
 s.text(24, 524, "只用 8 株都是 1+1、在參考樹主線上的 SNV", "s", "start", "mute")
 
 # ---- right: diplosim with HG008 parameters, the tree picked from 10,000 seeds (user 2026-11-24) -----------
-# lab_report/2026-11-23_hg008_params_diplosim/ plan C: --n-clones 4 --n-snv 4000 --prop-truncal-snvs 0.98
+# lab_report/sim_vs_real/2026-11-23_hg008_params_diplosim/ plan C: --n-clones 4 --n-snv 4000 --prop-truncal-snvs 0.98
 # --coverage 56, purity 1, seeds 1-10,000; rule (fixed before running): linear + SNVs decreasing + CCF within
 # +-0.10 of HG008 -> 22 trees; closest = seed 5825. HP per edge from select/seed5825/truth/snv_edges.tsv (A = HP1).
 RX = PW + 24

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Plan A small check: find groups of sites that sit in the same set of single cells (HG008, cells only).
 
-Rules are fixed in lab_report/2026-11-22_hg008_sc_independent_tree/README.md section 7:
+Rules are fixed in lab_report/hg008_tree/2026-11-22_hg008_sc_independent_tree/README.md section 7:
 sites called in 10..110 cells; site similarity = Jaccard of cell sets; >= 0.6 = same cell set; greedy
 grouping (seed = site with most neighbours, group = seed + its neighbours, remove, repeat); keep groups of
 >= 5 sites; carrier cells = cells calling >= 50% of the group's sites.

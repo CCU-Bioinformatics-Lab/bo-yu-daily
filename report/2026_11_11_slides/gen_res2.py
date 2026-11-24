@@ -1,6 +1,6 @@
 """Result pages, second half: p11 hg008-tree, p12 tree-shape (p13 not-yet deleted 2026-11-08).
 
-Numbers come from lab_report/2026-11-07_hg008_tree_rebuild/ and 2026-11-07_hg008_sc_check/ (BRIEF R10, R11).
+Numbers come from lab_report/hg008_tree/2026-11-07_hg008_tree_rebuild/ and 2026-11-07_hg008_sc_check/ (BRIEF R10, R11).
 p12 histograms read the real per-tree values (diplosim_trees.tsv, scenario sample_8_of_more).
 """
 import csv
@@ -10,8 +10,8 @@ from slidekit import S, page, write_page, n3_ladder, tag
 from lib import width
 
 ROOT = Path(__file__).resolve().parents[2]
-TREES = ROOT / "lab_report/2026-11-07_hg008_tree_rebuild/tables/diplosim/diplosim_trees.tsv"
-COMP = ROOT / "lab_report/2026-11-07_hg008_tree_rebuild/tables/diplosim/comparison.tsv"
+TREES = ROOT / "lab_report/hg008_tree/2026-11-07_hg008_tree_rebuild/tables/diplosim/diplosim_trees.tsv"
+COMP = ROOT / "lab_report/hg008_tree/2026-11-07_hg008_tree_rebuild/tables/diplosim/comparison.tsv"
 
 
 # ---- small pictograms ---------------------------------------------------------------
@@ -200,7 +200,7 @@ def p_tree():
     # clone (internal ones too), labelled with the SNVs it gains; thin arrows parent -> child; a single child sits
     # straight below; a clone defined only by lacking its parent's... mutations has a dashed border.
     # Our twist (user, earlier): each clone is a circle of cells, and each cell shows the stars it carries.
-    # Numbers: lab_report/2026-11-07_hg008_sc_check/ (127 -> 111 cells, 14 -> 48, 68 -> 16, 8 cells without 127)
+    # Numbers: lab_report/hg008_tree/2026-11-07_hg008_sc_check/ (127 -> 111 cells, 14 -> 48, 68 -> 16, 8 cells without 127)
     # and 2026-11-07_hg008_tree_rebuild/tables/tree_summary.tsv (truncal 7,784 at VAF 0.25, QUAL 20).
     import math
     s = S("hg008-clone-tree", 1200, 462)
@@ -248,7 +248,7 @@ def p_tree():
     # level 1: group 1 (lacks red, dashed) and group 2 (+127)
     g1, g2 = (380, 170), (740, 170)
     # 2026-11-10 (user): label H's own SNVs too. 792 = 3E4 private at VAF 0.25 / QUAL 20
-    # (lab_report/2026-11-07_hg008_sc_check/tables/branch_summary.tsv); pale because single cells only partly support it.
+    # (lab_report/hg008_tree/2026-11-07_hg008_sc_check/tables/branch_summary.tsv); pale because single cells only partly support it.
     x1, y1, x2, y2 = rx - 28, ry + 29, g1[0] + 20, g1[1] - 40
     s.arrow(x1, y1, x2, y2, c="line2", sw=4, head=11)
     mx, my = (x1 + x2) / 2, (y1 + y2) / 2

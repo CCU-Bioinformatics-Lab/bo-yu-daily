@@ -1,11 +1,11 @@
 """Simulation pages: p5 sim-method, p6 sim-result, p6b sim-shape, p7 sim-why (2026-11-18 deck, BRIEF rows 5-7).
 
-p6 (11-15): one-factor-at-a-time grid, lab_report/2026-11-14_diplosim_haploclone_ofat/summary_c01-c10.txt (R7).
+p6 (11-15): one-factor-at-a-time grid, lab_report/haploclone_reconstruction/2026-11-14_diplosim_haploclone_ofat/summary_c01-c10.txt (R7).
 
-Numbers come from lab_report/2026-11-12_diplosim_haploclone_hp_vs_base/ (BRIEF R4): results.tsv for the
+Numbers come from lab_report/haploclone_reconstruction/2026-11-12_diplosim_haploclone_hp_vs_base/ (BRIEF R4): results.tsv for the
 per-tree dots (mean of the two haploclone seeds, then 加 HP - 不加 HP), summary.txt for means and CIs,
 truth_trees.txt for tree 7. The tree-7 split (0.42 group into the 0.49 and 0.34 groups) is the first trial
-run, lab_report/2026-11-12_diplosim_haploclone_first_run/ section 3. HG008 numbers: R5 README (63x ONT,
+run, lab_report/haploclone_reconstruction/2026-11-12_diplosim_haploclone_first_run/ section 3. HG008 numbers: R5 README (63x ONT,
 116x PacBio, 43.4% 1+1) and GIAB note (cell line, purity near 1, not measured).
 """
 import csv
@@ -19,7 +19,7 @@ from lib import width
 from gen_bg import dice, fraction, mark  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-R4 = ROOT / "lab_report/2026-11-12_diplosim_haploclone_hp_vs_base"
+R4 = ROOT / "lab_report/haploclone_reconstruction/2026-11-12_diplosim_haploclone_hp_vs_base"
 
 
 def tree_diffs():
@@ -203,7 +203,7 @@ def p5():
 
 # ---- p6 sim-result ----------------------------------------------------------------------
 
-# Tree 7, haploclone seed 1 (= lab_report/2026-11-12_diplosim_haploclone_first_run/map/, same rows as the batch
+# Tree 7, haploclone seed 1 (= lab_report/haploclone_reconstruction/2026-11-12_diplosim_haploclone_first_run/map/, same rows as the batch
 # results.tsv sim_seed 7 hc_seed 1). Truth clone -> colour as in tree7(): 6 root, 7 (0.42) c1, 9 (0.49) c2,
 # 8 (0.34) c3, 5 (0.08) vessel. Each reconstructed clone lists (truth clone, SNV count) from map_*.tsv x truth.tsv.
 T7COL = {"6": "ink", "7": "c1", "9": "c2", "8": "c3", "5": "vessel"}
@@ -216,7 +216,7 @@ T7_REC = {
 }
 
 
-R7 = ROOT / "lab_report/2026-11-14_diplosim_haploclone_ofat"
+R7 = ROOT / "lab_report/haploclone_reconstruction/2026-11-14_diplosim_haploclone_ofat"
 
 
 def ofat_rows():
@@ -315,7 +315,7 @@ def p6():
 
 
 # ---- p6b sim-shape (11-15): what a well- vs badly-rebuilt truth tree looks like ----------------
-# Source: lab_report/2026-11-14_diplosim_haploclone_ofat/per_clone_c01-c10.tsv (per truth clone: CCF, gap to the
+# Source: lab_report/haploclone_reconstruction/2026-11-14_diplosim_haploclone_ofat/per_clone_c01-c10.tsv (per truth clone: CCF, gap to the
 # nearest other clone incl. the truncal one, found in how many of 2 seeds per mode). c01 (60x) and c04 (400x)
 # share the same 10 truth trees. Good example = tree 1, bad example = tree 7 (same tree as sim-why, E-1).
 
@@ -440,7 +440,7 @@ def p6b():
 
 # ---- p7 sim-why -------------------------------------------------------------------------
 # 11-16 redesign (user): even SNV-only, all-1+1 trees cannot be fully rebuilt; close CCF and low depth
-# are the two blockers; HP cannot make up for them. Numbers: lab_report/2026-11-15_close_ccf_oracle/
+# are the two blockers; HP cannot make up for them. Numbers: lab_report/haploclone_reconstruction/2026-11-15_close_ccf_oracle/
 # README §3 (haploclone and per-SNV ceiling, 80/80 rule, center purity 0.9, 5 clones, 1,000 SNV) and
 # a normal approximation of the binomial VAF spread for the 0.49 / 0.42 clones of tree 7 (BRIEF).
 

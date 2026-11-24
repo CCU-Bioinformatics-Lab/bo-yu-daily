@@ -9,7 +9,7 @@ Facts (2026-11-11):
     low-pass sequencing, CNV with Ginkgo at 1 Mb bins.
   NIST_Bioskryb_QC_measures.csv: mean coverage 12.1-47.6x, median 23.1x.
   VCF header: DeepVariant 1.4.0, VEP annotation, PASS-filtered.
-  sc check: lab_report/2026-11-07_hg008_sc_check/README.md (111 / 48 / 16 / 8 cells).
+  sc check: lab_report/hg008_tree/2026-11-07_hg008_sc_check/README.md (111 / 48 / 16 / 8 cells).
 Usage: python3 tools/plot_hg008_singlecell_explainer.py OUT.png
 """
 import math

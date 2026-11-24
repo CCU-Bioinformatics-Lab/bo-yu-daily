@@ -196,7 +196,7 @@ def fig_counts():
     return ''.join(o)
 
 
-HG_TAB = Path(__file__).resolve().parents[2] / 'lab_report/2026-11-20_hg008_phase_inheritance/tables'
+HG_TAB = Path(__file__).resolve().parents[2] / 'lab_report/hg008_hap_inheritance/2026-11-20_hg008_phase_inheritance/tables'
 HG_CLONES = ['2D6', '2E6', '3E4', 'SC14', 'SC24', 'SC28', 'SC6', 'SC9']
 
 
@@ -506,7 +506,7 @@ HTML = f"""<meta name="claude:viewport-fit-sides" content="cover">
 <li><b class="y">✓</b><span>同一顆細胞的不同 SNV 可以落在不同條：HG008 有 {int(_S['consistent_trans']):,} 對主幹 SNV 是這樣。</span></li>
 <li><b class="m">—</b><span>樹的形狀、4 顆細胞各佔 1/4、10 個 SNV、哪個 SNV 在哪條 HP：是這個例子自己設定的，HG008 沒有驗證這些。</span></li>
 </ul>
-<p class="note">SNV1 是 {_EX['chrom']}:{_EX['pos'][0]:,}，SNV2 是 {_EX['chrom']}:{_EX['pos'][1]:,}。HG008 的 HP1、HP2 是 GIAB 組裝的 hap1、hap2。每一株的方向是用同一個定相區塊裡另外 {_EX['anchors']} 個主幹 SNV 定的，沒有用到 SNV1、SNV2 自己的標籤；8 株都得到 SNV1 在 HP1、SNV2 在 HP2，和 GIAB benchmark 對這兩個 SNV 的標籤相同。哪條是父源或母源仍然不知道。HG008 是一個癌細胞株的 8 株 clone，不是病人腫瘤。不一致的 {int(_S['discordant'])} 對集中在距離遠和 LOH 的區段，型態像定相誤差，但不能排除少數是真的事件。詳見 <code>lab_report/2026-11-20_hg008_phase_inheritance/</code>。</p>
+<p class="note">SNV1 是 {_EX['chrom']}:{_EX['pos'][0]:,}，SNV2 是 {_EX['chrom']}:{_EX['pos'][1]:,}。HG008 的 HP1、HP2 是 GIAB 組裝的 hap1、hap2。每一株的方向是用同一個定相區塊裡另外 {_EX['anchors']} 個主幹 SNV 定的，沒有用到 SNV1、SNV2 自己的標籤；8 株都得到 SNV1 在 HP1、SNV2 在 HP2，和 GIAB benchmark 對這兩個 SNV 的標籤相同。哪條是父源或母源仍然不知道。HG008 是一個癌細胞株的 8 株 clone，不是病人腫瘤。不一致的 {int(_S['discordant'])} 對集中在距離遠和 LOH 的區段，型態像定相誤差，但不能排除少數是真的事件。詳見 <code>lab_report/hg008_hap_inheritance/2026-11-20_hg008_phase_inheritance/</code>。</p>
 </section>
 
 <details>

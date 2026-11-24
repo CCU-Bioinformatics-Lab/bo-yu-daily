@@ -17,25 +17,25 @@
 |---|---|---|---|---|
 | O1 | 可定相（指派到 HP1／HP2）的 somatic SNV 比例 | 全體 43%（每例平均 38%）；VAF ≥ 0.2 時全體 71%、平均 50%；4 例 < 15%（低 VAF／低 purity） | 20 例肺癌病人，ONT（read N50 約 16.8–20 kb），WhatsHap | 〔論文〕Sakamoto 2022 Nat Commun 13:3464，Results「Characterization of cancerous mutations」、Fig. 3a，https://doi.org/10.1038/s41467-022-31133-6 |
 | O1 | 同上 | 已定相／總數 95.6–99.3% | 8 株細胞株，HiFi＋ONT-UL＋Hi-C／Pore-C，個人化 diploid 組裝 | 〔論文〕Sakamoto … Shiraishi 2026 bioRxiv（PRCGAP），Supp. Table 9，https://doi.org/10.64898/2026.05.28.728591（本 repo 已讀，`research/literature/papers/P12_prcgap_8lines_2026/summary.md`） |
-| O1 | 同上（alt read 層級） | HG008 ONT：77.2% 的 alt read 判得出 HP；SNV 層級 HP1 2,432、HP2 2,428、判不出 956（16.4%，n=5,816） | HG008，ONT，NIST phased het（每條 read ≥ 2 個 het、≥ 70% 同邊） | 〔實測〕`lab_report/2026-11-13_hg008_bulk_rebuild/README.md`:94、117 |
+| O1 | 同上（alt read 層級） | HG008 ONT：77.2% 的 alt read 判得出 HP；SNV 層級 HP1 2,432、HP2 2,428、判不出 956（16.4%，n=5,816） | HG008，ONT，NIST phased het（每條 read ≥ 2 個 het、≥ 70% 同邊） | 〔實測〕`lab_report/hg008_tree/2026-11-13_hg008_bulk_rebuild/README.md`:94、117 |
 | O1 | 指派門檻（影響 O1） | 一條 HP ≥ 3 條 mutant read，另一條 ≤ 1 條 | 肺癌 | 〔論文〕Sakamoto 2022 Methods（本 repo B04 summary 第 36 行） |
 | O2 | 兩條 HP 都有 alt read 的 SNV 比例 | HG008 ONT 709／5,816（12.2%）；HG008 PacBio 153／4,995（3.1%） | HG008 1+1 區 ClairS PASS | 〔實測〕同上 :118、:153 |
-| O2 | 不同 HP 的 SNV 對，read 卻兩個都 alt | 6 條／699 條跨 read（trans 對） | HG008 ONT，truncal × L111 | 〔實測〕`lab_report/2026-11-15_hg008_snv_pairs/README.md` §5 |
-| O2 | 讀到位點時是缺失或別的鹼基 | 約 8% | HG008 ONT，IGV 片段 | 〔實測〕`lab_report/2026-11-17_cooccur_igv/README.md`:22 |
+| O2 | 不同 HP 的 SNV 對，read 卻兩個都 alt | 6 條／699 條跨 read（trans 對） | HG008 ONT，truncal × L111 | 〔實測〕`lab_report/cooccurrence/2026-11-15_hg008_snv_pairs/README.md` §5 |
+| O2 | 讀到位點時是缺失或別的鹼基 | 約 8% | HG008 ONT，IGV 片段 | 〔實測〕`lab_report/cooccurrence/2026-11-17_cooccur_igv/README.md`:22 |
 | O2 | somatic read 標籤（HP1-1／HP2-1）精確度 | precision ≥ 0.98；F1 ≥ 0.98（8 組中 6 組）；無 germline 錨點的 HP3 read recall 0.596（HCC1937） | 8 組 ONT 細胞株 tumor／normal（無 HG008） | 〔論文〕LongPhase-S 2025 bioRxiv §2.5、Fig. 5，https://www.biorxiv.org/content/10.1101/2025.11.20.689492v1 |
 | O2 | germline 定相錯誤 | tumor／normal 定相不一致 0.5–1.1%（平均 0.76%）；與外部 THC 比 98.7% 一致 | 肺癌 ONT | 〔論文〕Sakamoto 2022 Results「Phasing analysis of 20 cancer genomes」 |
-| O3 | HP 深度平衡 | COLO829：VCF DP 是單條 HP 深度，約 60×／份；HG008 hap1:hap2 SNV 原始 44:56，主要受 LOH 影響 | COLO829 T2T、HG008 | 〔實測〕`lab_report/2026-11-10_colo829_hp_depth_snv/`、`2026-11-06_hg008_hap_snv_ratio/` |
+| O3 | HP 深度平衡 | COLO829：VCF DP 是單條 HP 深度，約 60×／份；HG008 hap1:hap2 SNV 原始 44:56，主要受 LOH 影響 | COLO829 T2T、HG008 | 〔實測〕`lab_report/hp_snv_ratio/2026-11-10_colo829_hp_depth_snv/`、`2026-11-06_hg008_hap_snv_ratio/` |
 | O3 | 同上（文獻） | 在 PRCGAP、LongPhase-S、Sakamoto 2022 主文、關鍵字 depth balance／allelic depth 內**沒找到**「每條 HP 深度比例」的整體數字 | — | — |
 | O4 | phase block 長度 | N50：normal 634 kb、tumor 1.34 Mb（S21）；20 例中位 665 kb（normal）、1.00 Mb（tumor）；block 覆蓋基因組平均 78% | 肺癌 ONT | 〔論文〕Sakamoto 2022 Table 1、Results「Phasing analysis of 20 cancer genomes」 |
 | O4 | 同上 | LongPhase-TO 比 germline phaser 的 block N50 中位提高 2.9 倍（1.1–48 倍），最大 25.2 Mb（HCC1937）；已定相 SNV 比例 0.40 → 0.71（HCC1937） | 6 株細胞株 ONT | 〔論文〕LongPhase-TO 2026 bioRxiv Results「…haplotype contiguity…」，https://www.biorxiv.org/content/10.64898/2026.09.14.751225v1 |
 | O4 | 同上（germline） | LongPhase 最大 block 93 Mb（HG002）；ONT ultra-long 每條染色體臂 1–26 個 block | HG002 | 〔論文〕LongPhase 2022 Bioinformatics（preprint 摘要），https://www.biorxiv.org/content/10.1101/2021.09.09.459623 |
 | O4 | HG008 讀長（決定 O4、O6） | HG008-T read N50：ONT std 35.5 kb、ONT-UL 83.8–118.7 kb、HiFi 17.8–18.1 kb；深度 38–79× | HG008 | 〔論文〕McDaniel … Zook 2025 Sci Data 12:1195，Table 4，https://pmc.ncbi.nlm.nih.gov/articles/PMC12267650/ |
 | O5 | 每條染色體的 mutation:haplotype 比例 | 作者**沒有**比較兩條 HP 的 SNV 數 | PRCGAP 8 株 | 〔論文〕PRCGAP 主文＋補充（本 repo 深讀） |
-| O5 | 同上（再分析） | 拷貝數相同的 229 個 20 Mb 區段只有 7 個校正後顯著；HG008 體染色體 2.31 比 2.39 個／Mb（比值 0.97，CI 0.93–1.01）；chrX 0.66（inactive X）；chr5 1.32；COLO829 9.24 比 9.31 個／Mb | PRCGAP、HG008、COLO829 | 〔實測〕`lab_report/2026-11-06_prcgap_hap_snv_ratio/`、`2026-11-06_hg008_hap_snv_ratio/`、`2026-11-06_colo829_hap_snv_ratio/` |
+| O5 | 同上（再分析） | 拷貝數相同的 229 個 20 Mb 區段只有 7 個校正後顯著；HG008 體染色體 2.31 比 2.39 個／Mb（比值 0.97，CI 0.93–1.01）；chrX 0.66（inactive X）；chr5 1.32；COLO829 9.24 比 9.31 個／Mb | PRCGAP、HG008、COLO829 | 〔實測〕`lab_report/hp_snv_ratio/2026-11-06_prcgap_hap_snv_ratio/`、`2026-11-06_hg008_hap_snv_ratio/`、`2026-11-06_colo829_hap_snv_ratio/` |
 | O5 | 局部 HP 聚集 | 834 個富集區，其中 190 個 > 80% 突變在一條 HP；占全部突變約 0.35–0.41% | 肺癌（15 例） | 〔論文〕Sakamoto 2022 Fig. 5d（比例為 B04 summary 計算） |
-| O5 | 相鄰 SNV HP 獨立 | ≥ 1 kb 沒有否定獨立；< 1 kb 局部同 HP（配對約 2.5–4.5%） | COLO829、HG008 | 〔實測〕`lab_report/2026-11-07_snv_hp_independence/` |
+| O5 | 相鄰 SNV HP 獨立 | ≥ 1 kb 沒有否定獨立；< 1 kb 局部同 HP（配對約 2.5–4.5%） | COLO829、HG008 | 〔實測〕`lab_report/hp_snv_ratio/2026-11-07_snv_hp_independence/` |
 | O6 | 同 read 可排序的 SNV 對數 | 每例平均 69 對（0–649）；其中 44 對被 short-read 分群分到不同 clone；scDNA 能覆蓋的只有 S8 2 對、S20 13 對 | 肺癌 ONT | 〔論文〕Sakamoto 2022 Results（mutation pairs 段）、Supp. Fig. S9–S10、Note p26 |
-| O6 | 跨兩個 SNV 的 read | HG008 ONT：兩個都有參考樹標籤的 SNV 對 1,470 對有 ≥ 1 條 read（≥ 5 條：1,201 對），每對中位 30 條；20 kb 內 845 對，約均勻預期的 2.6 倍 | HG008 ONT，MAPQ ≥ 20 | 〔實測〕`lab_report/2026-11-15_hg008_snv_pairs/README.md` §5 |
+| O6 | 跨兩個 SNV 的 read | HG008 ONT：兩個都有參考樹標籤的 SNV 對 1,470 對有 ≥ 1 條 read（≥ 5 條：1,201 對），每對中位 30 條；20 kb 內 845 對，約均勻預期的 2.6 倍 | HG008 ONT，MAPQ ≥ 20 | 〔實測〕`lab_report/cooccurrence/2026-11-15_hg008_snv_pairs/README.md` §5 |
 | O6 | cis pattern | 同 HP 的 truncal × L111：只有 L111 alt 3 條、只有 truncal alt 38 條；取每 SNV 一對：10／160＝6.2%，對上單細胞 7%（1 − 111／119） | HG008 ONT | 〔實測〕同上 |
 | O6 | 連通 SNV 鏈的跨度 | 中位 102 kb（H1437）、55 kb（H2009）；somatic SNV 87,999、162,334 個 | CASTLE 細胞株，ONT＋UL | 〔論文〕Donmez & Kolmogorov AACR 2026 摘要（只看到搜尋摘要，全文 429 沒抓到）。注意：本 repo 已排除此文（M03），只當背景，不收錄 |
 

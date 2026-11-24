@@ -235,7 +235,7 @@ def page(sid, n, title, svg_label, body, aside):
 
 
 SRC = "HCC1395 long read，ASCAT 估計 purity 0.97"
-REAL_PER_SNV = "/bip8_disk/boyu114/main_work/lab_report/2026-10-31_diplosim_ppc_hcc1395_lost045/tables/real_per_snv.tsv"
+REAL_PER_SNV = "/bip8_disk/boyu114/main_work/lab_report/2026-10-31_hcc1395_ppc_tuning/2026-10-31_diplosim_ppc_hcc1395_lost045/tables/real_per_snv.tsv"
 
 pages = {}
 
@@ -463,7 +463,7 @@ def left_cn():
     s += t(170, 85, "份數", 24, 400, SUB)
     # real numbers: one real HCC1395 site drawn like IGV (one line per read, red tick = alt base), plus the three
     # site fractions. chr5:161912274, ASCAT (3,0); HP1 ref 5 alt 17, HP2 0 reads, unphased ref 0 alt 6
-    # (lab_report/2026-10-31_diplosim_ppc_hcc1395_lost045/tables/real_per_snv.tsv; CN from 2026-10-30_ascat_hcc1395_5khz).
+    # (lab_report/2026-10-31_hcc1395_ppc_tuning/2026-10-31_diplosim_ppc_hcc1395_lost045/tables/real_per_snv.tsv; CN from 2026-10-30_ascat_hcc1395_5khz).
     s += igv_site(24, 384, [("HP1", HP1, 5, 17), ("HP2", HP2, 0, 0), ("unphased", HP0, 0, 6)])
     s += f'<line x1="470" y1="384" x2="470" y2="556" stroke="{LINE}" stroke-width="2"/>'
     s += t(486, 396, "全部位點", 22, 400, SUB)

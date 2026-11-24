@@ -2,7 +2,7 @@
 """Draw the plan-A v2 single-cell tree (site groups arranged by README section 11) in the 11-18 deck's tree style
 (report/2026_11_18_slides/gen_ref.py clone_tree): circle = one group of cells, "+N 個位置" = the branch's sites.
 
-Source: lab_report/2026-11-22_hg008_sc_independent_tree/tables/planA_v2_branches.tsv (tree + conflicts).
+Source: lab_report/hg008_tree/2026-11-22_hg008_sc_independent_tree/tables/planA_v2_branches.tsv (tree + conflicts).
 Colors and "上週" lines = post-hoc comparison with the 11-07 cell groups (H, G A B, E F, C D), not tree input.
 
 Usage:
@@ -102,7 +102,7 @@ def main():
 <h2 style="font-family:'Noto Serif TC', Georgia, serif; font-size:50px; font-weight:700; line-height:1.18">位置群排成樹：E F 群自成一枝，但 C D 16 顆因衝突沒收進樹</h2>
 {svg}
 <div style="position:absolute; left:128px; right:128px; bottom:64px; display:flex; justify-content:space-between">
-<p style="font-size:24px; color:#5A6A62">2026-11-22 lab_report/2026-11-22_hg008_sc_independent_tree</p>
+<p style="font-size:24px; color:#5A6A62">2026-11-22 lab_report/hg008_tree/2026-11-22_hg008_sc_independent_tree</p>
 <p style="font-size:24px; color:#5A6A62">212 群 → 194 枝 → 收進樹 8 枝</p>
 </div></section></body></html>"""
     shot = Path.home() / "snap/firefox/common/shot"

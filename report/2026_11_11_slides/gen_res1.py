@@ -21,7 +21,7 @@ def stars_on_bar(s, x, w, y, n, r=7, fill="mut"):
 def load_totals():
     """Sum hap1 / hap2 SNVs over all 23 chromosomes (no region removed) for each PRCGAP line."""
     out = {}
-    for r in csv.DictReader(open(LAB / "2026-11-06_prcgap_hap_snv_ratio/per_chromosome.tsv"), delimiter="\t"):
+    for r in csv.DictReader(open(LAB / "hp_snv_ratio/2026-11-06_prcgap_hap_snv_ratio/per_chromosome.tsv"), delimiter="\t"):
         d = out.setdefault(r["sample"], [0, 0])
         d[0] += int(r["hap1_snv"])
         d[1] += int(r["hap2_snv"])
@@ -84,7 +84,7 @@ def p8():
 
 
 # ---------------------------------------------------------------- p7 colo829-t2t (added 2026-11-08, user)
-# Numbers: lab_report/2026-11-06_colo829_hap_snv_ratio (haplotype_totals.tsv, gap 5 Mb), from Sohn 2026 somatic_snvs.vcf.gz.
+# Numbers: lab_report/hp_snv_ratio/2026-11-06_colo829_hap_snv_ratio (haplotype_totals.tsv, gap 5 Mb), from Sohn 2026 somatic_snvs.vcf.gz.
 def p_t2t():
     pid = "colo829-t2t"
     s = S(pid, 1200, 460)
@@ -119,7 +119,7 @@ def p_t2t():
     # right: same 100 % bar as the left, after removing long empty stretches.
     # 2026-11-09 user comment: show the same kind of ratio as the left, not SNV per Mb.
     # Share = density1 / (density1 + density2): the hap1 share if both haplotypes kept the same length.
-    # lab_report/2026-11-06_colo829_hap_snv_ratio/haplotype_totals.tsv, gap 5 Mb.
+    # lab_report/hp_snv_ratio/2026-11-06_colo829_hap_snv_ratio/haplotype_totals.tsv, gap 5 Mb.
     d1, d2 = 27410 / 2934.0, 17400 / 1869.3
     g = d1 / (d1 + d2)
     ci = [r / (1 + r) for r in (0.985, 1.023)]
@@ -169,7 +169,7 @@ def expected_larger(n):
 
 
 def load_balanced():
-    rows = csv.DictReader(open(LAB / "2026-11-06_prcgap_hap_snv_ratio/per_window_20mb.tsv"), delimiter="\t")
+    rows = csv.DictReader(open(LAB / "hp_snv_ratio/2026-11-06_prcgap_hap_snv_ratio/per_window_20mb.tsv"), delimiter="\t")
     out = {}
     for r in rows:
         a, b = int(r["hap1_snv"]), int(r["hap2_snv"])
@@ -184,7 +184,7 @@ def load_balanced():
 def load_balanced_hp():
     """HP1 / HP2 SNV sums over the same balanced windows (2026-11-09: user wants both sides per line)."""
     out = {}
-    for r in csv.DictReader(open(LAB / "2026-11-06_prcgap_hap_snv_ratio/per_window_20mb.tsv"), delimiter="\t"):
+    for r in csv.DictReader(open(LAB / "hp_snv_ratio/2026-11-06_prcgap_hap_snv_ratio/per_window_20mb.tsv"), delimiter="\t"):
         d = out.setdefault(r["sample"], [0, 0])
         d[0] += int(r["hap1_snv"])
         d[1] += int(r["hap2_snv"])
@@ -269,10 +269,10 @@ def p9():
 # ---------------------------------------------------------------- p10 local
 def load_points():
     ctrl = {}
-    for r in csv.DictReader(open(LAB / "2026-11-07_snv_hp_independence/control_detail.tsv"), delimiter="\t"):
+    for r in csv.DictReader(open(LAB / "hp_snv_ratio/2026-11-07_snv_hp_independence/control_detail.tsv"), delimiter="\t"):
         ctrl[(r["dataset"], r["distance_bp"])] = float(r["share_same"])
     far = {}
-    for r in csv.DictReader(open(LAB / "2026-11-07_snv_hp_independence/pairs_by_distance.tsv"), delimiter="\t"):
+    for r in csv.DictReader(open(LAB / "hp_snv_ratio/2026-11-07_snv_hp_independence/pairs_by_distance.tsv"), delimiter="\t"):
         far[(r["dataset"], r["distance"])] = (float(r["share_same"]), int(r["n_pairs"]))
     return ctrl, far
 

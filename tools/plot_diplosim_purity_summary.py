@@ -26,12 +26,12 @@ SUBS = [("t50_n00", "t50（0.97）", "#0d366b"), ("t40_n10", "t40（0.70）", "#
         ("t30_n20", "t30（0.48）", "#3987e5"), ("t20_n30", "t20（0.29）", "#86b6ef"),
         ("t10_n40", "t10（0.14）", "#eb6834")]
 STEPS = [
-    ("2026-10-31_diplosim_purity_holdout_v2", "① 單一值\n（v2 起點）"),
-    ("2026-11-01_diplosim_split_alt_mistag", "② 逐位點\nmistag"),
-    ("2026-11-01_diplosim_knob_ranges", "③ 旋鈕\n範圍抽樣"),
-    ("2026-11-01_diplosim_matched_normal", "④ 配對 normal\n＋ClairS 規則"),
-    ("2026-11-01_diplosim_purity_normal_share", "⑤ purity 換算\n加入 c"),
-    ("2026-11-01_diplosim_detection_curve", "⑥ ClairS\n偵測曲線"),
+    ("2026-10-31_hcc1395_purity_holdout/2026-10-31_diplosim_purity_holdout_v2", "① 單一值\n（v2 起點）"),
+    ("2026-10-31_hcc1395_purity_holdout/2026-11-01_diplosim_split_alt_mistag", "② 逐位點\nmistag"),
+    ("2026-10-31_hcc1395_purity_holdout/2026-11-01_diplosim_knob_ranges", "③ 旋鈕\n範圍抽樣"),
+    ("2026-10-31_hcc1395_purity_holdout/2026-11-01_diplosim_matched_normal", "④ 配對 normal\n＋ClairS 規則"),
+    ("2026-10-31_hcc1395_purity_holdout/2026-11-01_diplosim_purity_normal_share", "⑤ purity 換算\n加入 c"),
+    ("2026-10-31_hcc1395_purity_holdout/2026-11-01_diplosim_detection_curve", "⑥ ClairS\n偵測曲線"),
 ]
 STATS = ["depth_VMR", "VAF_q10", "VAF_q50", "VAF_q90", "VAF_frac_gt_0.6", "HP0_frac_pooled", "tag_frac_SD_sites",
          "tag_frac_lt_0.5_sites", "split_alt_frac", "inHP_VAF_q50", "minorHP_depth_q50", "minorHP_depth_lt_0.1",

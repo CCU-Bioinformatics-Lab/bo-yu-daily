@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draw how the HG008 reference tree was built, as one pictorial flow figure (2026-11-11).
 
-Steps and numbers follow lab_report/2026-11-07_hg008_tree_rebuild/HOW_TREE_WAS_BUILT.md
+Steps and numbers follow lab_report/hg008_tree/2026-11-07_hg008_tree_rebuild/HOW_TREE_WAS_BUILT.md
 (tree_summary.tsv, clades_vaf0.25_qual20.tsv, sc_check branch_summary.tsv). Clone letters follow
 report/2026_11_11_slides/BRIEF.md: A 2D6, B 2E6, C SC14, D SC28, E SC24, F SC9, G SC6, H 3E4.
 

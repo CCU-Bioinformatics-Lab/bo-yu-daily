@@ -23,7 +23,7 @@
 | Raynaud 2018（TCGA，約 6,000 例） | 單一樣本 WES | 多數癌別平均 30–60% | 〔subagent 讀全文〕 |
 | Wang 2014（乳癌，2 例） | 單細胞 | 約 72%（TNBC）、44%（ER+），僅編碼區 | 〔subagent 讀全文〕 |
 
-5. **本 repo 實測**（細胞株）：HG008 8 株參考樹 0.62（7,784／12,580）`lab_report/2026-11-07_hg008_tree_rebuild/`；HCC1395 SEQC2 CCF ≥ 0.8 約 0.75；今天 HCC1395 haploclone 重建 0.66–0.81。〔實測〕long read 腫瘤量 truncal 比例的論文：搜尋範圍內沒找到。
+5. **本 repo 實測**（細胞株）：HG008 8 株參考樹 0.62（7,784／12,580）`lab_report/hg008_tree/2026-11-07_hg008_tree_rebuild/`；HCC1395 SEQC2 CCF ≥ 0.8 約 0.75；今天 HCC1395 haploclone 重建 0.66–0.81。〔實測〕long read 腫瘤量 truncal 比例的論文：搜尋範圍內沒找到。
 6. **其他模擬器沒有共識**〔subagent 讀程式〕：固定比例（CONIPHER、tHapMix）；trunk 只是均分的一群（Pairtree 中位數 10%、PhyloWGS、PhyClone）；SNV 數和枝長或分裂次數成正比（PSiTE、SISTEM、HeteroGenesis、CancerSim、CALDER）。
 7. **觀測值不等於真值參數。** 單一樣本高估 clonal（Dentro：多區域前列腺中 26% 的 subclonal 在單一樣本看起來像 clonal）；低 CCF subclone 有 14–21% SNV 測不到；neutral tail（Williams 2016）讓「真正的」subclonal 數隨偵測下限改變。〔subagent 讀全文〕
 

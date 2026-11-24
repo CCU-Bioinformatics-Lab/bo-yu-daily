@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """LOH proxy (minor HP depth < 0.1) before / after masking the Ig loci, against the diplosim 95% band.
-Usage: python3 tools/plot_mask_ig_loh.py  (writes lab_report/2026-11-03_diplosim_mask_ig_loci/loh_mask.png)"""
+Usage: python3 tools/plot_mask_ig_loh.py  (writes lab_report/2026-10-31_hcc1395_purity_holdout/2026-11-03_diplosim_mask_ig_loci/loh_mask.png)"""
 import csv
 from pathlib import Path
 import matplotlib
@@ -8,7 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1] / "lab_report"
-OLD, NEW = ROOT / "2026-11-01_diplosim_detection_curve", ROOT / "2026-11-03_diplosim_mask_ig_loci"
+OLD, NEW = ROOT / "2026-10-31_hcc1395_purity_holdout/2026-11-01_diplosim_detection_curve", ROOT / "2026-10-31_hcc1395_purity_holdout/2026-11-03_diplosim_mask_ig_loci"
 RUNS = ["t50_n00", "t40_n10", "t30_n20", "t20_n30", "t10_n40"]
 PUR = [0.97, 0.70, 0.48, 0.29, 0.14]
 KEY = "minorHP_depth_lt_0.1"
