@@ -2,6 +2,7 @@
 
 原始紀錄：[`2026_11_04_meeting_record.md`](2026_11_04_meeting_record.md)（語音轉寫整理，不是逐字稿）。
 本檔整理原始紀錄，並在 §4 對照 repo 在 2026-11-04 的狀態。整理日期：2026-11-04。
+2026-11-09 修訂：N3 列與 §2.2 拿掉 AI 自加的「觀測特徵／克隆結構／演化路徑」三層名稱；原始紀錄沒有這三層。
 用到的會議：2026-10-21、2026-10-28、2026-11-04（`meeting_record/` 目前只有這三次）。
 
 標記規則：
@@ -29,7 +30,7 @@
 |---|---|---|---|
 | N1 | 因為真實 BAM 有 unphased read，就把 unphased 做進模擬〔會議〕議題一 | 混淆了「模擬的答案」和「真實資料的觀測限制」。模擬知道每條 read 從哪來，答案不能因此遺失 | 模擬器的真值要保留每條 read／每個計數的來源（HP、clone、位置）；HP0／unphased 只出現在觀測層 |
 | N2 | 突變放在哪一套染色體，用每次獨立約 50% 的隨機參數〔會議〕議題二 | 沒有先查癌症演化的假說與證據，就在既有架構上加隨機參數 | 改模擬機制前，先查假說、證據與適用範圍，寫成短知識文件（標來源），再列方案 |
-| N3 | 以「BAM 特徵接近 HCC1395」當驗證〔會議〕議題三 | 不同演化路徑可以產生相似的最終資料；「一樣」沒有定義；只擬合一次取樣 | 寫出每個驗證能支持哪一層結論；BAM 相似只當指標之一；另找獨立證據（克隆分群、單細胞） |
+| N3 | 以「BAM 特徵接近 HCC1395」當驗證〔會議〕議題三 | 不同演化路徑可以產生相似的最終資料；「一樣」沒有定義；只擬合一次取樣 | 寫出每個驗證能證明什麼、不能證明什麼；BAM 相似只當指標之一；另找獨立證據（克隆分群、單細胞） |
 | N4 | 一次加入 CNA、LOH、多倍體等多個機制〔會議〕議題五 | 很難判斷每個設定是否合理 | 一次只加一個機制，先單點突變；每階段先補生物機制、既有方法與驗證資訊 |
 | N5 | 只要求 AI 給 2–3 個選項〔會議〕議題六 | 前提錯了，所有選項都會偏；專案層沒有寫研究目標 | `CLAUDE.md` 寫明研究目標；報告加 1–2 頁 AI 環境改善 |
 
@@ -39,8 +40,8 @@
 
 - [ ] 模擬相關的每個結論，都分清楚「模擬的真值」和「觀測到的資料」。（N1）
 - [ ] 每個模擬機制或參數，都寫出它根據的生物假說與來源；沒有來源的標〔推論〕。（N2）
-- [ ] 每個驗證都寫出它能支持哪一層結論（觀測特徵相似、克隆結構、演化路徑）。（N3）
-- [ ] 報告有 1–2 頁 AI 環境改善：試了什麼、有效或無效。（N5）
+- [ ] 每個驗證都寫出它能證明什麼、不能證明什麼；「一樣」有定義。（N3）
+- ~~報告有 1–2 頁 AI 環境改善：試了什麼、有效或無效。（N5）~~（使用者 2026-11-16 取消）
 
 ---
 
@@ -54,16 +55,18 @@
 
 ---
 
-## 4. 待辦對照（原紀錄 → repo 現況，到 2026-11-04）
+## 4. 待辦對照（原紀錄 → repo 現況，更新到 2026-11-07）
 
 | 原紀錄待辦 | 現況 | 證據 |
 |---|---|---|
-| 專案知識補上「模擬答案 vs 觀測限制」 | 已寫進 `CLAUDE.md`（N1）。diplosim 本身還有缺口：只輸出觀測後的 HP1／HP2／HP0 計數，mistag 與 HP0 之前的真實 HP 計數沒有輸出；SNV 層級的 allele 與邊有記錄 | 〔程式〕`diplosim/src/output.rs:97-101`（計數欄）、`output.rs:263-281`（`truth/genotypes.tsv`、`snv_edges.tsv`） |
-| 專案層寫明研究目標 | 已寫進 `CLAUDE.md`「研究目標」 | 〔repo〕`CLAUDE.md` |
-| 先聚焦單點突變 | 未開始。diplosim 目前已有 CNA、第二次 truncal CNA、WGD 參數，和「先單點突變」的順序不同；要不要回頭調整，待使用者決定 | 〔repo〕`diplosim/DECISIONS.md` 2026-10-29、2026-10-31 列 |
-| 盤點 HCC1395／SEQC2、HG008 的額外證據 | 未開始。HG008 bulk long read 已有共用副本 `/big8_disk/yungjen114/data/HG008/`（2026-10-28 下載完成）；單細胞與 clone 沒下載 | 〔repo〕`docs/tumor_sample.md`「HG008」 |
-| 突變速率的設定 | 未開始 | — |
-| 報告加 AI 環境改善頁 | 已寫進 `CLAUDE.md`「交付」第 6 項；還沒做成投影片 | 〔repo〕`CLAUDE.md` |
+| 專案知識補上「模擬答案 vs 觀測限制」 | **完成。** `CLAUDE.md` 已寫（N1）。11-06 從 diplosim 刪除 HP0、mistag、read 錯誤等雜訊參數；每條 read 都屬於 HP1 或 HP2，SNV 的 allele 與邊寫在真值檔 | 〔repo〕`diplosim/DECISIONS.md` 2026-11-06 列；commit `3e3d70e` |
+| 專案層寫明研究目標 | **完成。** 已寫進 `CLAUDE.md`「研究目標」 | 〔repo〕`CLAUDE.md` |
+| 先聚焦單點突變 | **進行中。** 11-07 決定第一階段只模擬 SNV（實驗時關掉 CNA；程式預設未改）。SNV 落在哪條的證據已整理成知識文件，列出方案 A／B／C，**待 11-11 會議討論，還沒實作** | 〔repo〕`diplosim/DECISIONS.md` 2026-11-07 列；`research/literature/surveys/parental_snv_2026-11-07/summary.md`；`research/simulation_pipeline_research/notes/10_SNV_COORDINATES.md` |
+| ↳ 突變在兩套染色體上的分布 | **有初步結果。** 扣掉 LOH 後兩條接近各半（COLO829 比值 1.004、HG008 0.97）；PRCGAP 8 株 229 個區段 7 個顯著；相鄰 SNV ≥1 kb 沒否定獨立，<1 kb 局部同一條（約 2.5–4.5% SNV）；HG008 chrX 比值 0.66。都沒有親源資料 | 〔實測〕`lab_report/2026-11-06_colo829_hap_snv_ratio/`、`2026-11-06_colo829_loss_events/`、`2026-11-06_hg008_hap_snv_ratio/`、`2026-11-06_prcgap_hap_snv_ratio/`、`2026-11-07_snv_hp_independence/`、`2026-11-07_hg008_giab_hap_concordance/` |
+| 盤點 HCC1395／SEQC2、HG008 的額外證據 | **盤點完成；HG008 已做第一輪。** 結論：HG008 是唯一值得往下走的來源，HCC1395／SEQC2 不能驗證樹（暫停中）。HG008 的 8 株 clone 與 119 顆單細胞 VCF 已下載到本機；重建出候選樹，單細胞支持 3 層巢狀分枝，末端分枝大多未驗證。「五個克隆群」＝Fang 2021 Extended Data Fig. 9a | 〔repo〕`research/literature/surveys/independent_evidence_2026-11-06/summary.md`、`research/literature/surveys/seqc2_hcc1395_evolution_2026-11-07/`；〔實測〕`lab_report/2026-11-07_hg008_tree_rebuild/`、`2026-11-07_hg008_sc_check/`；資料 `/big8_disk/boyu114/benchmark_data/GIAB/HG008/` |
+| 突變速率的設定 | 暫緩（使用者 2026-11-07：先專注爸媽 SNV 與腫瘤演化假說） | — |
+| 報告加 AI 環境改善頁 | **素材有，還沒做成投影片。** 11-05 把 research 重整成分層知識庫並畫架構圖；11-07 建立「畫圖前逐項對原文」的查證流程（學習網站 16 種癌症圖查出多處錯誤後重畫） | 〔repo〕commit `2758124`、`a86aefe`；`research/literature/surveys/cancer_type_evolution_2026-11-07/verification.md` |
+| （會議外，使用者 11-05 起要求）補齊腫瘤演化背景知識 | 97 篇文獻調查；學習網站重做成六幕故事（含 16 種癌症、建樹流程、模擬器怎麼建），癌種圖已回原文查證 | 〔repo〕`research/literature/surveys/tumor_evolution_history_2026-11-05/`、`cancer_type_evolution_2026-11-07/`、`research/methods_tree_reconstruction_pipeline_2026-11-07.md`、`research/simulation_pipeline_research/notes/09_HOW_SIMULATORS_ARE_BUILT.md` |
 
 ---
 
@@ -72,6 +75,6 @@
 照原始紀錄「未決事項」，但不列 subagent 對抗式審查（使用者 2026-11-07：那是閒聊，不是待辦）：
 
 - 突變是否偏向特定單倍型？適用於哪些癌症、階段或機制？
-- HCC1395／SEQC2 與 HG008 能提供哪些獨立驗證資訊？克隆群數量與推導方法未核定。〔會議〕提到 SEQC2 五個克隆群、另有六個克隆的舉例，兩者未對應到資料或方法。
+- HCC1395／SEQC2 與 HG008 能提供哪些獨立驗證資訊？克隆群數量與推導方法未核定。〔會議〕提到 SEQC2 五個克隆群、另有六個克隆的舉例，兩者未對應到資料或方法。（2026-11-07 更新：五個克隆群＝Fang 2021 Extended Data Fig. 9a，SuperFreq；使用者確認。「六個克隆」仍未對上。）
 - 怎麼把克隆分群用於模擬驗證，並區分「最終特徵相似」與「演化路徑合理」？
 - 既有模擬器支援哪些機制、突變速率怎麼設、之後怎麼擴充。

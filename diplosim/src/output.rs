@@ -94,8 +94,9 @@ pub fn write_all(sim: &Simulation, dir: &Path, name: &str) -> io::Result<()> {
         .collect();
     let ploidy = converted.iter().map(|c| c.total_copy).sum::<f64>() / converted.len() as f64;
 
+    // PATIENT and SAMPLE dropped here (user 2026-11-18): constant labels; _TX.tsv keeps them for CONIPHER.
     let og_header = [
-        "PATIENT", "SAMPLE", "VAR_POS", "CHR", "POS", "REF", "ALT", "REF_COUNT", "VAR_COUNT", "DEPTH",
+        "VAR_POS", "CHR", "POS", "REF", "ALT", "REF_COUNT", "VAR_COUNT", "DEPTH",
         "TRUE_VAF", "VAF_OBS", "TRUE_CCF", "TRUE_DCF", "CCF_OBS", "MUT_CN", "CN_A", "CN_B", "TOTAL_CN",
         "CN_PREVALENCE", "PURITY", "PLOIDY", "CLUSTER", "ALLELE", "HP1_REF", "HP1_ALT",
         "HP2_REF", "HP2_ALT",
@@ -103,8 +104,6 @@ pub fn write_all(sim: &Simulation, dir: &Path, name: &str) -> io::Result<()> {
     let og_rows = sim.rows.iter().zip(&converted).zip(&sim.hp).map(|((r, c), h)| {
         let l = &sim.loci[r.pos];
         vec![
-            name.to_string(),
-            sample_name.clone(),
             r.pos.to_string(),
             l.chr.to_string(),
             l.pos.to_string(),
