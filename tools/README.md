@@ -55,9 +55,9 @@
 | `plot_depth_vmr_explainer.py` | 解釋 depth VMR 與 φ（「預設」那一格的輸入已刪，畫不出來） |
 | `plot_diplosim_demo.py` | 同一 seed 三種參數的示範圖 |
 | `plot_diplosim_truth_tree.py` | 畫一次 diplosim 輸出的真值樹：每條邊新增幾個 SNV、各在 HP1／HP2 幾個，每個 clone 的比例與 CCF（`python3 tools/plot_diplosim_truth_tree.py <diplosim 輸出目錄> <out.png>`；範例 `diplosim/docs/figs/truth_tree_seed7.png`） |
-| `diplosim_to_haploclone.py` | 把一次 diplosim 輸出轉成 haploclone 輸入（`data.tsv`、A1 用的 `data_hp.tsv`），真值另存 `truth.tsv`、`truth_tree.tsv`（`lab_report/2026-11-12_diplosim_haploclone_first_run/`） |
+| `diplosim_to_haploclone.py` | 把一次 diplosim 輸出轉成 haploclone 輸入（`data.tsv`、A1 用的 `data_hp.tsv`），真值另存 `truth.tsv`、`truth_tree.tsv`（`lab_report/2026-11-12_diplosim_haploclone_first_run/`）（共現輸出 11-18 暫時移除） |
 | `eval_diplosim_haploclone.py` | haploclone MAP 結果對 diplosim 真值：clone 數、ARI、pair accuracy、CCF 誤差（同上） |
-| `run_diplosim_haploclone_batch.py` | 批次：多棵 diplosim 樹 × haploclone base／A1 × 多個 seed，平行執行，輸出 `results.tsv`（`lab_report/2026-11-12_diplosim_haploclone_hp_vs_base/`） |
+| `run_diplosim_haploclone_batch.py` | 批次：多棵 diplosim 樹 × haploclone base／A1 × 多個 seed，平行執行；預設固定 3 群、1000 個 SNV、深度 40、purity 1.0（使用者 11-18；深度 11-22 由 60 改 40，之前的實驗是 60），`--coverage`、`--purity` 可改；輸出 `results.tsv`（`lab_report/2026-11-12_diplosim_haploclone_hp_vs_base/`、`2026-11-14_diplosim_haploclone_ofat/`）；`--modes` 只剩 `base`、`a1`（共現模式 11-18 暫時移除，見 `diplosim/DECISIONS.md`） |
 | `summarize_diplosim_haploclone_batch.py` | 上一支的成對統計：每棵樹 A1 − base、t 95% CI、seed 間差異 |
 | `draw_error_knobs.py`、`draw_tag_knobs.py` | 11-04 投影片的錯誤旋鈕、tag 旋鈕示意圖（不是資料） |
 | `draw_diplosim_purity_holdout_plan.py` | holdout 計畫示意圖 |
@@ -82,6 +82,11 @@ HG008 的 bulk 資料用共用副本 `/big8_disk/yungjen114/data/HG008/`（`docs
 | `hg008_truth_tree_stats.py` | HG008 CN／SNV 統計（寫死的 `benchmark_data/GIAB/HG008` 已不存在） |
 | `hg008_clone_tree.py` → `hg008_clone_events.py` → `hg008_bulk_hp.py` | clone 樹分析步驟 1–3 |
 | `hg008_clone_hp_orient.py` | 每個 clone 樹 SNV 的 assembly haplotype |
+| `hg008_phase_inheritance.py` → `plot_hg008_phase_inheritance.py` | 主幹 SNV 配對的同條／不同條關係在 8 株 clone 間是否一致（`lab_report/2026-11-20_hg008_phase_inheritance/`）；畫圖那支要用一般模式跑（需要 matplotlib） |
+| `hg008_snv_hap_inheritance.py` → `plot_hg008_snv_hap_inheritance.py` | HG008 1+1 區：每個 main clone／分支 SNV 在 8 株 clone 各落在 hap1 還是 hap2（錨點定方向）是否一致，加 119 顆單細胞的繼承檢查（`lab_report/2026-11-23_hg008_1p1_hap_inheritance/`）；CNV 參數給 `all` 時改跑全基因組（`lab_report/2026-11-24_hg008_genome_hap_inheritance/`）；畫圖那支用一般模式跑 |
+| `diplosim_hg008_like_pick.py` | 從 diplosim 多個 seed 的真值樹中，挑直線且 subclone CCF 最接近 HG008（0.93／0.40／0.13）的一棵，輸出每段樹枝 SNV 數與 HP1／HP2（`lab_report/2026-11-24_diplosim_hg008_like/`） |
+| `diplosim_tree_shape_census.py` | 用同一組 diplosim 參數重跑一段 seed，只讀真值樹分類樹形（直線／main clone 下分兩支／下一層才分兩支），輸出讀完即刪（`lab_report/2026-11-23_hg008_params_diplosim/select/shapes_10000.tsv`） |
+| `hg008_example_pair_hap.py` | 一對主幹 SNV 在 8 株 clone 各落在 hap1 還是 hap2（用同區塊其他主幹 SNV 的 GIAB 標籤定方向）；`report/simple_truth_tree/gen.py` 讀它的輸出 |
 | `hg008_sc_tree_check.py` | 用 119 顆 PTA 單細胞檢查 clone 樹 |
 | `draw_hg008_clone_tree.py` | 畫 clone 樹與事件 |
 | `download_hg008_clones_sc.py` | 下載 8 株 clone 分析結果和 119 個單細胞 VCF，可續傳，連線太慢會換新連線 |
@@ -89,6 +94,14 @@ HG008 的 bulk 資料用共用副本 `/big8_disk/yungjen114/data/HG008/`（`docs
 | `hg008_vs_diplosim.py` | 比較 HG008 樹和 8 葉的 `diplosim` 樹的樹形與枝長 |
 | `hg008_sc_clade_test.py` | 用 119 顆單細胞檢查重建樹的分枝和巢狀關係 |
 | `plot_hg008_sc_clades.py` | 上一支的圖：細胞 × 分枝熱圖 |
+| `hg008_sc_extract_calls.py` → `hg008_sc_candidate_matrix.py` → `hg008_sc_normal_filter.py` | 只用單細胞找候選 somatic SNV：抽 call、留 3–116 顆細胞且無 gnomAD 的位置、用 normal PacBio BAM 去 germline（`lab_report/2026-11-22_hg008_sc_independent_tree/`） |
+| `hg008_sc_tree_build.py` | 上一步的位置建細胞樹：Jaccard + UPGMA + bootstrap，列出支持的分枝和專屬位置 |
+| `hg008_sc_tree_compare.py` | 單細胞樹和 8 株參考樹雙向比對（尚未跑） |
+| `plot_hg008_sc_independent_tree.py` | 單細胞獨立建樹第一輪的樹圖，畫法照 11-18 週報的參考樹頁（`lab_report/2026-11-22_hg008_sc_independent_tree/sc_tree.png`） |
+| `hg008_sc_site_groups.py` | 方案 A 小檢查：找出現在同一組細胞的位置群，附打亂對照（README §7–8） |
+| `hg008_sc_group_tree.py` → `plot_hg008_sc_group_tree.py` | 把方案 A 的位置群排成樹（合併、巢狀／互斥／衝突），再畫成 11-18 週報樣式的樹圖（README §11–12；加 site_matrix.npz 用第二版規則，§14–15） |
+| `plot_hg008_sc_vs_ref_tree.py` | 11-18 週報的 8 株參考樹（ref-check 原圖）和單細胞樹並排比較（`sc_vs_ref_tree.png`；加 `v2` 畫排樹規則第二版 `sc_vs_ref_tree_v2.png`） |
+| `hg008_sc_branch_inspect.py` | 查單細胞樹某一枝的位置：染色體、細胞內 VAF、normal 深度、bulk 腫瘤 alt、8 株有沒有 call（README §13） |
 | `plot_hg008_tree_method.py` | HG008 參考樹產生流程的圖示（9 步，`lab_report/2026-11-07_hg008_tree_rebuild/how_tree_was_built.png`） |
 | `plot_hg008_tree_ordering.py` | 上一張第 ⑤ 步的詳圖：用「一刀一刀切」說明怎麼排樹（`lab_report/2026-11-07_hg008_tree_rebuild/how_tree_is_ordered.png`） |
 | `plot_hg008_tree_stability.py` | 第 ⑥ 步的詳圖：bootstrap 重抽 1,000 次與 5 種門檻重跑（`lab_report/2026-11-07_hg008_tree_rebuild/how_tree_stability_was_checked.png`） |

@@ -7,6 +7,7 @@ Checks every slide in deck.json "order":
   P-4  footer "n / N" equals the slide's position in order / len(order).
        Every slide needs the footer. Only an old deck's "cover" at position 1 may omit it.
   banned words on the page and in the speaker notes (<aside>), see RULES.
+  Q-2  a fractional clone count ("2.7 群") on a page that never says "平均".
 --titles: also print the slide titles (<h1> or <h2>) in order, for the W-2 story check.
 
 Per-slide exception: put <!-- lint-allow T-3: reason --> in the slide file.
@@ -27,6 +28,9 @@ RULES = [
      "內部代號是黑話"),
     ("T-3", "both", r"\b(?:tumour_content|major_cn|minor_cn|g_r|g_v|simulate_tree)\b",
      "程式欄位名是黑話，用白話名稱"),
+    ("T-3", "both", r"\bSC\d{2,4}\b", "細胞編號是黑話，寫「一顆細胞」或「細胞 1」"),
+    ("T-3", "page", r"中心點|天花板|非主幹|過門檻|80/80",
+     "lab_report 內部用語，換成標準術語或一句白話"),
     ("S-3", "notes", r"[\w.-]+/[\w./-]+|\b\w+\.(?:md|py|tsv|json|h5)\b|\b[0-9a-f]{7,40}\b",
      "講稿不放路徑、檔名或 commit 編號"),
 ]
@@ -61,6 +65,11 @@ def check_slide(sid, src, pos, total):
             hits = sorted(set(re.findall(pattern, text)))
             if hits:
                 errors.append((rule, f"{label}出現 {'、'.join(hits)}：{msg}"))
+    # Q-2: a fractional clone count is an average; the page must say so.
+    if "Q-2" not in allowed and "平均" not in page:
+        hits = sorted(set(re.findall(r"\d+\.\d+ ?群", page)))
+        if hits:
+            errors.append(("Q-2", f"頁面出現 {'、'.join(hits)}：小數群數是平均，寫明「平均」和次數"))
     return errors
 
 

@@ -1,6 +1,6 @@
 # PhyClone 原版分析與 HP 擴充設計：摘要
 
-這個目錄只當背景。HP 擴充的實作在 haploclone：`/bip8_disk/boyu114/haploclone/rust/`。
+這個目錄只當背景。HP 擴充的實作在 haploclone：`/bip8_disk/boyu114/haploclone/`。
 
 ## 結論
 

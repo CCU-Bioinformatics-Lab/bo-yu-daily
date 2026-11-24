@@ -1,6 +1,6 @@
 # FSCRP prior 修改：計畫（2026-10-26，只記錄，尚未實作）
 
-狀態：**Rust 實作完成（haploclone `403eee0`、`f05b615`，2026-10-27），實驗尚未執行。** 原本：只記錄，尚未實作。 先等 PhyClone 的 Rust 重寫完成（原 `phyclone_rs/`，現在是 haploclone：`/bip8_disk/boyu114/haploclone/rust/`），再用它跑實驗。理由：每組 24 個 run 要 43–61 分鐘，prior 的比較需要很多組。
+狀態：**Rust 實作完成（haploclone `403eee0`、`f05b615`，2026-10-27），實驗尚未執行。** 原本：只記錄，尚未實作。 先等 PhyClone 的 Rust 重寫完成（原 `phyclone_rs/`，現在是 haploclone：`/bip8_disk/boyu114/haploclone/`），再用它跑實驗。理由：每組 24 個 run 要 43–61 分鐘，prior 的比較需要很多組。
 
 ## 1. 問題與證據
 

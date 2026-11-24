@@ -144,7 +144,7 @@ subsample 檔案命名規則：`<subsample path>/<purity label>/<line>_<purity l
 
 ## PhyClone Benchmarking 資料集
 
-> **2026-11-04：本機已不存在。** `/big8_disk/boyu114/phyclone_dataset/` 已刪除。下文只保留結構說明；這是 short read 資料，依 2026-10-21 會議不當輸入或真值。
+> **2026-11-17：只有 Pairtree 的單一 sample 子集。** `/big8_disk/boyu114/phyclone_dataset/data_archive/` 放 72 個 `sim_K{3,10}_S1_*` trial（42 MB，取自 Zenodo 15065504 的 `Pairtree.tar.gz`，只解出檔名含 `_S1_` 的目錄；用途：看單一 sample 時相近 CCF 的 clone）。其他資料集 2026-11-04 刪除後沒有重新下載。下文只保留結構說明；這是 short read 資料，依 2026-10-21 會議不當輸入或真值。
 
 - 根目錄：`/big8_disk/boyu114/phyclone_dataset/`
 - 內容：PhyClone 論文 benchmarking 用的模擬資料與 HGSOC 真實資料，包含 ground truth、各方法輸入檔與輸出結果。官方說明見該目錄的 `README.md`。

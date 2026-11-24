@@ -3,7 +3,7 @@
 # Usage: bash lab_report/2026-11-15_hg008_c4_rebuild/run_c4_param.sh /bip8_disk/boyu114/hg008_haploclone/c4 [EXTRA_FLAGS TAG]
 #   pooled (README §2b): ... c4 --pair-pool a1c4pool
 set -euo pipefail
-W=$1; HC=/bip8_disk/boyu114/haploclone/rust/target/release/haploclone
+W=$1; HC=/bip8_disk/boyu114/haploclone/target/release/haploclone
 C4="--pairs $W/pairs.tsv --hp-data $W/data_hp.tsv --segments $W/segments.tsv"
 job() {  # $2 = extra flags, $3 = run tag
   seed=$1; extra=${2:-}; tag=${3:-a1c4}; run=$W/run_${tag}_h${seed}

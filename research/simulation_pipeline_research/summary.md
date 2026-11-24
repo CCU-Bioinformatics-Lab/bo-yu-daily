@@ -2,7 +2,7 @@
 
 本目錄整理 PhyClone 的模擬資料生成流程。目的是設計帶 long read 特徵（HP1／HP2 phasing、read 共現）的模擬資料，用來驗證 HP-aware PhyClone。
 
-驗證計畫本身以 `/bip8_disk/boyu114/haploclone/rust/docs/plan.md`（§5.7 L0、§5.8 L2、§5.9 L1-B）為準。本目錄只負責「模擬資料怎麼產生」。
+驗證計畫本身以 `/bip8_disk/boyu114/haploclone/docs/plan.md`（§5.7 L0、§5.8 L2、§5.9 L1-B）為準。本目錄只負責「模擬資料怎麼產生」。
 
 ## 結論摘要
 
@@ -27,6 +27,7 @@
 | [notes/05_OTHER_SIMULATORS.md](notes/05_OTHER_SIMULATORS.md) | Pairtree（`pearsim`）與 CONIPHER（`TRACERx_simulation_tool`）生成器：來源、重現性、輸入輸出 |
 | [notes/07_SISTEM.md](notes/07_SISTEM.md) | SISTEM 程式層級拆解與試跑：allele 0／1＝haplotype、bulk 計數沒有抽樣也沒有 CN 加權 |
 | [notes/08_SIMULATOR_COMPARISON.md](notes/08_SIMULATOR_COMPARISON.md) | bulk 生成器三方比較（Pairtree、CONIPHER、SISTEM）與選用建議 |
+| [notes/12_SIM_TRUTH_AND_METRICS.md](notes/12_SIM_TRUTH_AND_METRICS.md) | 約 60 個建樹方法／benchmark 的模擬器輸出哪些真值、哪些被指標用到；逐組報告在 `notes/12_sim_truth_survey/` |
 | [truth_evidence_2026-10-25/](truth_evidence_2026-10-25/summary.md) | 真值樹合理性的證據：T2T／HG008／COLO829 等細胞株與真實腫瘤的事件證據 |
 | `references/` | 指向論文、補充文件、XLSX、benchmark 資料集 README 的 symlink |
 
@@ -35,7 +36,7 @@
 - PhyClone 模型與實驗整體分析：[`../phyclone_research/notes/zh-TW/`](../phyclone_research/notes/zh-TW/00_SOURCE_MAP.md)，特別是 `03_EXPERIMENTS_RESULTS.md`。
 - benchmark 資料集與 SMC-Het 資料集盤點：`docs/tumor_sample.md`。
 - 前人模擬方式分層（事件層／計數層／read 層）：`report/2026_10_21_slides/project/slides/s2-sim-layers.html`。
-- HP-aware 驗證計畫：`/bip8_disk/boyu114/haploclone/rust/docs/plan.md`。
+- HP-aware 驗證計畫：`/bip8_disk/boyu114/haploclone/docs/plan.md`。
 
 ## 維護規則
 

@@ -1,6 +1,6 @@
 # 資料輸入盤點：tagged BAM 與 SNV 定序資訊
 
-> 盤點日期：2026-10-15。範圍：`/bip8_disk/boyu114/` 內，可給 `plan.md`（2026-11-04 搬到 `/bip8_disk/boyu114/haploclone/rust/docs/plan.md`；PhyClone + longphase-s HP 特徵）使用的 tagged BAM，以及已萃取出來的 SNV 計數表。
+> 盤點日期：2026-10-15。範圍：`/bip8_disk/boyu114/` 內，可給 `plan.md`（2026-11-04 搬到 `/bip8_disk/boyu114/haploclone/docs/plan.md`；PhyClone + longphase-s HP 特徵）使用的 tagged BAM，以及已萃取出來的 SNV 計數表。
 > 以下路徑若沒有特別寫，都是相對於 `/bip8_disk/boyu114/`。
 > 證據來源：BAM 的 `@PG` header、`samtools view` 抽查、各目錄的 `RECORD.md` / `run_metadata.json` / 腳本原始碼。
 

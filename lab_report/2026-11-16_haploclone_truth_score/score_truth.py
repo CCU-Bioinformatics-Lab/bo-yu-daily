@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(sys.argv[1])
 HERE = Path(__file__).resolve().parent
-SCORE = "/bip8_disk/boyu114/haploclone/rust/target/release/examples/score_tree"
+SCORE = "/bip8_disk/boyu114/haploclone/target/release/examples/score_tree"
 SETS = [("5.3", "center"), ("20", "d20"), ("50", "d50"), ("100", "d100")]
 MODE, REC, PREC = "a1c4pool", 0.8, 0.8
 

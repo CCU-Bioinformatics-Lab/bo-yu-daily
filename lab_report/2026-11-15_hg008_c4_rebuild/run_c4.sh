@@ -2,7 +2,7 @@
 # HG008 (2026-11-15): A1 + C4 pair term, seeds 1, 2; everything else as 2026-11-13 (README §2).
 # Usage: bash lab_report/2026-11-15_hg008_c4_rebuild/run_c4.sh /bip8_disk/boyu114/hg008_haploclone/c4
 set -euo pipefail
-W=$1; HC=/bip8_disk/boyu114/haploclone/rust/target/release/haploclone
+W=$1; HC=/bip8_disk/boyu114/haploclone/target/release/haploclone
 C4="--pairs $W/pairs.tsv --hp-data $W/data_hp.tsv --segments $W/segments.tsv"
 job() {
   seed=$1; run=$W/run_a1c4_h${seed}

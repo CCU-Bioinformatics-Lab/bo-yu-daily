@@ -47,7 +47,7 @@
 ```bash
 diplosim/target/release/diplosim --n-clones 5 --n-snv 1000 --seed 7 --out $SIM
 python3 -I tools/diplosim_to_haploclone.py $SIM $IN
-H=/bip8_disk/boyu114/haploclone/rust/target/release/haploclone
+H=/bip8_disk/boyu114/haploclone/target/release/haploclone
 $H run -i $IN/data.tsv -o $RUN_BASE -d binomial -b 1000 -n 3000 --num-chains 4 --seed 1
 $H --hp-mode a1 run -i $IN/data_hp.tsv -o $RUN_A1 -d binomial -b 1000 -n 3000 --num-chains 4 --seed 1
 $H map -i $RUN_BASE -o map_base_bin.tsv -t map_base_bin.nwk

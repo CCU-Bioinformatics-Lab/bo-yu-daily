@@ -1,6 +1,6 @@
 # docs 索引：資料路徑與盤點
 
-本目錄放**資料在哪裡、長什麼樣**的盤點。設計文件不在這裡：HP 特徵設計在 `/bip8_disk/boyu114/haploclone/rust/docs/plan.md`，研究入口在 `research/index.md`。
+本目錄放**資料在哪裡、長什麼樣**的盤點。設計文件不在這裡：HP 特徵設計在 `/bip8_disk/boyu114/haploclone/docs/plan.md`，研究入口在 `research/index.md`。
 
 盤點有日期。路徑與檔案可能已經改變，用之前先 `ls` 確認。
 
