@@ -6,18 +6,17 @@
 
 - **目的：** 模擬帶 HP1／HP2 的 long read bulk 腫瘤定序資料，附已知的真值演化樹，用來測試把 HP 資訊加進樹重建（haploclone）能不能改善結果。模擬器是 `diplosim/`。〔repo〕`report/2026_11_04_slides/OUTLINE.md`「研究目的」
 - **真值和觀測分開：** 模擬器知道每個 SNV、每條 read（或每個計數）來自哪條 HP、哪個 clone、哪個位置，這些都要留在真值裡。HP0／unphased、mistag、read 錯誤是真實資料的觀測限制，模擬器不產生（使用者 2026-11-06）。一切以符合真實生物基因演化為目標。（N1）
-- **需求表：** 只用 long read（輸入與驗證參考都是）；例外：單細胞資料可當驗證參考或建樹材料，即使不是 long read（使用者 2026-11-06；建樹用途 11-18 週會 P2）。要有真值樹。只優化一個 bulk sample，多 sample 只當上限參考。（同 read 共現：2026-11-04 使用者決定先不列為需求；2026-11-15 使用者決定開始模擬共現，diplosim `--read-length`，見 `diplosim/DECISIONS.md` 2026-11-15）〔會議〕10-21；〔repo〕`diplosim/DECISIONS.md` 2026-10-29、10-30
+- **需求表：** 只用 long read（輸入與驗證參考都是）；例外：單細胞資料可當驗證參考或建樹材料，即使不是 long read（使用者 2026-11-06；建樹用途 11-18 週會 P2）。要有真值樹。只優化一個 bulk sample，多 sample 只當上限參考。（同 read 共現：2026-11-04 使用者決定先不列為需求；2026-11-15 使用者決定開始模擬共現；2026-11-18 使用者決定暫時移除 diplosim 的共現程式，見 `diplosim/DECISIONS.md` 2026-11-18）〔會議〕10-21；〔repo〕`diplosim/DECISIONS.md` 2026-10-29、10-30
 - **本週主軸（11-18 週會 → 下次週會）：** 一切工作圍繞這三項，來源 `meeting_record/2026_11_18_meeting_summary.md`「待辦事項」。〔會議〕11-18
   1. **模擬器怎麼驗證（先開放探索）：** 先由 AI 提出「怎麼科學地比較新舊模擬器和真實資料的接近程度」的候選方案，再由使用者判斷、選路線。會中「從真實 BAM 換算 ref／alt 計數」只是例子，不要拿它限制方案。資料集、指標、流程都還沒定。新舊模擬器都只輸出每個位置的 ref／alt 計數，沒有 BAM。（P3、P4）
   2. **補模擬器與 haploclone 的基本驗證和說明：** 先在單純條件（純腫瘤、固定深度）下，交代不同樹形怎麼產生、haploclone 怎麼把計數變成克隆群和樹、重建和真值比的結果。說清楚之後，才進入深度、純度分析。棵數與深度沒有限定。先釐清：五群是否含正常細胞、實際樹形與棵數、100 與 1,000 個突變分別是哪個實驗、指標的精確定義。（P5、P6）
   3. **HG008 用 119 顆單細胞獨立建樹：** 不只是把單細胞放回八株參考樹，而是用單細胞自己建一棵，和八株建的樹比；也可反過來用八株檢查。（P2）
-  - 延續：HG008 參考樹的既有流程、資料夾、程式先保留；之後重建樹和參考樹不同時，回查兩段流程，判斷錯在參考樹還是重建（P1）。HP 分配維持固定 50%、每個 SNV 獨立（使用者 2026-11-12；11-18 會中重申「沒否定 ≠ 已證明」）。模擬驗證與 HG008 bulk 驗證仍分開跑、分開報告（O6）。報告不放 AI 環境改善頁（使用者 2026-11-16）。術語字典暫緩。COLO829 T2T 論文先不分享。
+  - 延續：HG008 參考樹的既有流程、資料夾、程式先保留；之後重建樹和參考樹不同時，回查兩段流程，判斷錯在參考樹還是重建（P1）。HP 分配維持固定 50%、每個 SNV 獨立（使用者 2026-11-12；11-18 會中重申「沒否定 ≠ 已證明」）。模擬驗證與 HG008 bulk 驗證仍分開跑、分開報告（O6）。報告不放 AI 環境改善頁（使用者 2026-11-16）。術語字典暫緩。COLO829 T2T 論文先不分享。HCC1395 的觀察與驗證（11-04 暫停）已由使用者 2026-11-21 解除，可再用 HCC1395 真實資料做比對；資料層統計相近仍不能證明樹或演化過程（N3）。〔repo〕`diplosim/DECISIONS.md` 2026-11-21
   - 上一週（11-11）五項的結果：HG008 樹流程已整理成六步，但篩選細節（BAF 門檻等）還說不清；兩篇論文已讀；模擬→重建已跑，但跳過了模擬器驗證；HG008 樹 11-11 已寄出。
 - **研究範圍：** somatic SNV 落在爸爸或媽媽那條（HP1／HP2）的位置，以及背後的演化假說：比例、相鄰 SNV 是否獨立、cis 聚集、parent-of-origin、chrX（N2、N4）。只模擬 SNV，不加 CNA、LOH（11-11 週會確認）。「每個 SNV 獨立、50% 選 HP」已定案（使用者 2026-11-12，第一階段 SNV-only）：兩株細胞（COLO829、HG008）比例接近各半、相距 ≥1 kb 時沒有否定獨立，但不算證實；1 kb 內的局部聚集暫不模擬。〔實測〕`lab_report/2026-11-07_snv_hp_independence/`
 - **目前暫停：**
   - 突變速率、分子時鐘、timing：11-04 會議列為探索方向，使用者 11-07 暫停；11-11 週會沒有重啟，維持暫停。
   - COLO829 的後續實驗（11-06 結束）。11-11 要求的是讀 COLO829 T2T 論文，不是重開 COLO829 實驗。
-  - HCC1395 的觀察與驗證（PPC、purity holdout、為了對上 HCC1395 統計量的調參）；既有結果只當歷史參考。〔repo〕`diplosim/DECISIONS.md` 2026-11-04
   - 深度、純度敏感度分析：等第 2 項的單純條件驗證說清楚後才做（11-18 週會）。
   - 不要提議暫停項目的新實驗。提議任何實驗前，先問：它的結果能不能改變一個決定？
 - **最新會議優先：** 本檔的規則來自各次會議（L1–L7：10-21，M1–M3：10-28，N1–N5：11-04，O1–O6：11-11，P1–P7：11-18）。一律以 `meeting_record/index.md` 裡日期最新的一次為準；本檔和最新會議衝突時，照最新會議做，並告訴使用者要更新本檔。
@@ -34,12 +33,12 @@
 | 會議需求、決議、待辦 | `meeting_record/index.md` → 最新一次 `_summary.md` |
 | 論文 | `research/index.md`「論文」：路徑、一句話、關鍵字 |
 | 模擬器（現行） | `diplosim/DECISIONS.md`；CONIPHER 步驟對照 `diplosim/docs/conipher_steps.md`、`porting_map.md`；測試 `cd diplosim && cargo test` |
-| 樹重建（HP 擴充） | haploclone：`/bip8_disk/boyu114/haploclone/rust/`（branch `rust-port`）。現況 `rust/docs/PORTING.md`、`decisions.tsv`；HP 設計 `rust/docs/plan.md`（10-21 後未更新，先看檔頭「現況」）。改 haploclone 時，預設路徑的輸出要和原版 bit-identical |
+| 樹重建（HP 擴充） | haploclone：`/bip8_disk/boyu114/haploclone/`（獨立 repo，branch `main`，GitHub private `paulboul1013/haploclone`；2026-11-24 從 PhyClone clone 的 `rust/` 拆出，不含舊歷史）。現況 `docs/PORTING.md`、`docs/decisions.tsv`；HP 設計 `docs/plan.md`（10-21 後未更新，先看檔頭「現況」）。改 haploclone 時，預設路徑的輸出要和原版 bit-identical |
 
 其他目錄：
 - `research/phyclone_research/`：PhyClone 原版的論文與程式分析，只當背景。HP 擴充的改動在 haploclone 做。原版程式的本機 submodule 已在 2026-11-05 刪除；要對照原版，看上游 GitHub `Roth-Lab/PhyClone` commit `2738324`。
 - `research/simulation_pipeline_research/`：模擬流程研究；`upstream/` 是 Pairtree、CONIPHER 的 submodule。`research/hcc1395_golden_tree_research/`：HCC1395 參考樹文獻。
-- `report/`：投影片。`daily/`：工作日誌，只作導覽，不能當事實來源。
+- `report/`：投影片。
 
 ## 工作慣例
 
@@ -48,7 +47,8 @@
 - 使用者問「是不是／是什麼」或說「簡單說」：先用 2–4 句白話回答，不用標題與表格。
 - **大型資料先找共用副本，不要重複下載。** 先查 `docs/index.md`，或問使用者實驗室成員是否已下載；有就引用路徑，只讀不寫。（使用者 2026-11-04：多人重複下載會把 server 硬碟用完）
 - **repo 是公開的**（GitHub `CCU-Bioinformatics-Lab/bo-yu-daily`）。不要 commit 論文 PDF、論文全文、論文補充表格、金鑰或個人資料；`.gitignore` 已擋 `research/**/*.pdf`、`*.xlsx`、`research/literature/papers/*/fulltext.md` 與 `lab_report` 的大型輸出。只在使用者要求時 commit 或 push。
-- 投影片：原始檔放 `report/<簡報名稱>/`。動手前先把新指令併入 `report/report_rule.md`「個人風格」，再讀並遵守該檔。報告講什麼、照什麼順序，以本檔「交付」為準；`report_rule.md` 只管投影片怎麼做。
+- 投影片：原始檔放 `report/<簡報名稱>/`。動手前讀並遵守 `report/report_rule.md`；新的修正依該檔第 2 節，先記在該簡報 `BRIEF.md`。報告講什麼、照什麼順序，以本檔「交付」為準；`report_rule.md` 只管投影片怎麼做。
+- **【強制】本地改好就發佈，失敗就再發佈。**（使用者 2026-11-24）投影片或 artifact 本地改完、過了 `check_slides.py`，立刻發佈，不問「要發佈嗎」。發佈失敗（版本衝突、錯誤）時，照錯誤訊息修正後再發佈，直到成功。被權限檢查擋下時，馬上告訴使用者「本地已改、線上未更新」，請使用者核准後再發佈；不要繞過權限。留言串等發佈成功後才標「已解決」。
 
 ## 決策點：先列方案，帶到週會決定（M1，最優先）
 
@@ -105,7 +105,7 @@
 2. 本週 1–3 個任務：不必等全部完成才報告。（M2）
 3. 方案與選擇理由：每個任務寫候選方案、選了哪個、為什麼。（M2）
 4. 結果（含失敗）：實際輸出檔、前幾行、一張圖，放 `lab_report/`。寫出預期與實際結果，失敗也要放；沒有結果，就寫卡在哪一步。
-5. 自我檢查：完成前逐條檢查最新一次會議 summary 的自我檢查清單（11-04 在 §2.2，11-11 在附錄 B；11-18 沒有新清單，改逐條對 P1–P7；都沿用前幾次的清單）。做投影片時，再跑 `tools/check_slides.py` 與 `report_rule.md` 的交付前檢查表。把未通過的項目告訴使用者。
+5. 自我檢查：完成前逐條檢查最新一次會議 summary 的自我檢查清單（11-04 在 §2.2，11-11 在附錄 B；11-18 沒有新清單，改逐條對 P1–P7；都沿用前幾次的清單）。做投影片時，再跑 `tools/check_slides.py`；新簡報另照 `report_rule.md` 流程 B 填【必要】項。把未通過的項目告訴使用者。
 
 ## 新會議紀錄進來時
 

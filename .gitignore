@@ -1,7 +1,6 @@
 __pycache__/
 *.pyc
 .data/_private/
-daily/.data/_private/
 .worklog_scan/
 
 # Large simulation / run outputs: regenerable, too big for the repo.
@@ -19,3 +18,9 @@ research/literature/surveys/*/fulltext_cache/
 
 # HG008 SNV-pair table (4.5 MB); rebuild with count_pairs.py
 lab_report/2026-11-15_hg008_snv_pairs/pairs.tsv
+lab_report/2026-11-23_hg008_params_diplosim/sims/
+lab_report/2026-11-23_hg008_params_diplosim/purity*/sims/
+lab_report/2026-11-23_hg008_params_diplosim/select/seed*/
+lab_report/2026-11-23_hg008_params_diplosim/hc5825/run_*/
+lab_report/2026-11-23_hg008_params_diplosim/hc5825/*.log
+research/literature/papers/*/paper.xml

@@ -83,7 +83,7 @@
 
 - 分支 `diplosim-v1`。`a4e7828`、`7b5ddb0`、`5b74edc`、`503ead9`（早晚分開比較）已 commit，**沒有 push**。
 - 圖 7.8 和結案標記**還沒 commit**，等使用者要求。
-- `daily/`、`report/2026_11_04_slides/`、`diplosim/docs/figs/diplosim_features_igv.png` 的變更不屬於這項工作，不要一起 commit。
+- `report/2026_11_04_slides/`、`diplosim/docs/figs/diplosim_features_igv.png` 的變更不屬於這項工作，不要一起 commit。
 
 ## 網頁
 
