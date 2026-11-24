@@ -1,0 +1,10 @@
+metric	hg008	sim_p5	sim_p50	sim_p95	hg008_percentile	verdict
+vaf_median	0.4815	0.4762	0.4792	0.4815	95.0	close
+peak_sd	0.0761	0.0652	0.0665	0.0678	100.0	outside
+low_vaf	0.0018	0.0003	0.0058	0.0146	21.0	close
+depth_vmr	1.5897	0.9649	1.0023	1.035	100.0	outside
+ks	0.0545	0.0119	0.0192	0.0301	100.0	outside
+n_clones	nan	4.0	4.0	4.0	nan	check_only
+depth_mean	56.2931	55.7916	55.984	56.1692	nan	check_only
+hp2_share	0.51	0.4862	0.5002	0.5128	nan	check_only
+n_detected	3381	3940.95	3985.0	4000.0	nan	check_only

@@ -1,0 +1,9 @@
+group	distance	comparable_pairs	consistent	consistent_cis	consistent_trans	discordant	consistent_frac
+truncal	<1 kb	361	361	356	5	0	1.0000
+truncal	1-10 kb	261	261	189	72	0	1.0000
+truncal	10-100 kb	1426	1384	772	612	42	0.9705
+truncal	>=100 kb	1845	1709	962	747	136	0.9263
+shared	<1 kb	314	314	314	0	0	1.0000
+shared	1-10 kb	83	83	83	0	0	1.0000
+shared	10-100 kb	96	93	91	2	3	0.9688
+shared	>=100 kb	213	202	196	6	11	0.9484

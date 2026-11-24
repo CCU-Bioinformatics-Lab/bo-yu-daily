@@ -1,0 +1,4 @@
+check: max |rescored MAP - trace MAP| = 4.9e-05
+truth scores above MAP: 0/20 runs
+BIC picks 3 clusters: 6/10 trees
+a 3-cluster tree scores above MAP by > 5: trees [2, 6, 7]

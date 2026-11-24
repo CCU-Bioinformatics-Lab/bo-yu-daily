@@ -1,0 +1,7 @@
+set	statistic	real	sim_min	sim_median	sim_max	real_percentile
+ONT 54×（ClairS PASS，5,816 個）	中位數 VAF	0.465	0.327	0.429	0.500	80
+ONT 54×（ClairS PASS，5,816 個）	VAF < 0.2 的比例	0.039	0.000	0.135	0.434	28
+ONT 54×（ClairS PASS，5,816 個）	VAF 0.35–0.65 的比例	0.824	0.487	0.643	0.970	81
+PacBio 107×（4,995 個）	中位數 VAF	0.496	0.330	0.439	0.500	97
+PacBio 107×（4,995 個）	VAF < 0.2 的比例	0.008	0.000	0.122	0.474	23
+PacBio 107×（4,995 個）	VAF 0.35–0.65 的比例	0.930	0.498	0.652	0.998	85

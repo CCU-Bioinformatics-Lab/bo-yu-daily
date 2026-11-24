@@ -1,0 +1,21 @@
+300 trees, 60x, purity 0.9, 5.3 SNV/Mb, read 33 kb. Trunk component fixed at CCF 1.
+trunk SNVs wrongly marked as anchors (all trees): 0
+trunk-adjacent clones: 48; share of their SNVs that are anchors: median 0.035
+
+Trunk-adjacent clone and trunk both found (separated); real = also >= 50% of its SNVs in the matched component and >= 50% of that component is its SNVs:
+all adjacent               n=  48  anch-bic: sep  66.7% (real   0.0%)  anch-knownK: sep  64.6% (real   0.0%)  noan-bic: sep  35.4% (real   4.2%)  noan-knownK: sep  77.1% (real   4.2%)
+gap < 0.05                 n=  27  anch-bic: sep  85.2% (real   0.0%)  anch-knownK: sep  96.3% (real   0.0%)  noan-bic: sep  22.2% (real   0.0%)  noan-knownK: sep  77.8% (real   0.0%)
+gap 0.05-0.1               n=  21  anch-bic: sep  42.9% (real   0.0%)  anch-knownK: sep  23.8% (real   0.0%)  noan-bic: sep  52.4% (real   9.5%)  noan-knownK: sep  76.2% (real   9.5%)
+share < 5%                 n=  13  anch-bic: sep  53.8% (real   0.0%)  anch-knownK: sep  76.9% (real   0.0%)  noan-bic: sep   7.7% (real   0.0%)  noan-knownK: sep  61.5% (real   0.0%)
+share >= 5%                n=  35  anch-bic: sep  71.4% (real   0.0%)  anch-knownK: sep  60.0% (real   0.0%)  noan-bic: sep  45.7% (real   5.7%)  noan-knownK: sep  82.9% (real   5.7%)
+
+Other non-trunk clones found (does the anchor rule hurt them?):
+other clones               n=1152  anch-bic: found  58.9%  anch-knownK: found  51.6%  noan-bic: found  61.3%  noan-knownK: found  58.4%
+
+Control (added after the first run): trees with a fitted component at CCF 0.9-1.0 (non-empty)
+  anchor   bic   : with adjacent clone 40/48  without 13/252  median share of trunk SNVs inside those components 0.79
+  anchor   knownK: with adjacent clone 39/48  without 64/252  median share of trunk SNVs inside those components 0.93
+  noanchor bic   : with adjacent clone 18/48  without 2/252  median share of trunk SNVs inside those components 0.46
+  noanchor knownK: with adjacent clone 32/48  without 34/252  median share of trunk SNVs inside those components 0.82
+
+Mean K chosen by BIC: anchor 3.72, no anchor 3.56 (true 5)

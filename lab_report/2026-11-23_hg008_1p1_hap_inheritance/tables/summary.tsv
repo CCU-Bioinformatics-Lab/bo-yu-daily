@@ -1,0 +1,5 @@
+group	filter	snvs	k_ge2	consistent	discordant	consistent_frac	chance_frac	all_carriers_oriented	all_carriers_oriented_consistent	giab_compared	giab_agree	majority_hap1	majority_hap2
+branch	all	288	151	150	1	0.9934	0.2046	117	117	93	93	67	99
+branch	purple_1p1	271	143	142	1	0.9930	0.2115	112	112	85	85	61	97
+truncal	all	3963	2482	2433	49	0.9803	0.0618	1497	1486	2701	2696	1384	1352
+truncal	purple_1p1	3391	2195	2150	45	0.9795	0.0612	1340	1330	2394	2390	1190	1233

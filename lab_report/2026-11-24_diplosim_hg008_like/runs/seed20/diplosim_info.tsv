@@ -1,0 +1,27 @@
+parameter	value
+patient_name	diplosim
+n_clones	4
+n_snv	3988
+prop_truncal_snvs	0.964
+prop_pos_gained	0.0
+prop_pos_lost	0.0
+prop_gained_truncal	1.0
+prop_lost_truncal	1.0
+prop_pos_second_cna	0.0
+gain_events	gain_A,gain_B,gain_both
+loss_events	loss_B,cnloh_B
+prop_mutloss_positions	0.0
+mutloss_truncal	False
+constant_multiplicity	True
+clonal_wgd	False
+subclonal_wgd	False
+n_subclonal_wgd	1
+minimum_branch_length	1
+coverage	40.0
+min_tumour_purity	1.0
+max_tumour_purity	1.0
+prop_snv_on_b	0.5
+random_seed	20
+purity	1.0
+prop_mut_lost	0.0
+simulation_warnings	

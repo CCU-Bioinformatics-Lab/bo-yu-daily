@@ -1,0 +1,14 @@
+== HCC1395 ONT t50_n00, ASCAT 1+1
+SNV n=1094  depth median=40 mean=41.3 VMR=5.70
+VAF quartiles 0.289 0.417 0.541; frac VAF>=0.4 0.538
+alt reads tagged 0.865; all reads tagged 0.851
+>=3 tagged alt: 898; one-HP(>=90%) 0.972; HP1:HP2 384:489 (0.440)
+HP-specific VAF (on SNV's HP) quartiles 0.909 0.971 1.000; frac>=0.9 0.773
+HP1 depth share median 0.500 IQR 0.394-0.606
+== diplosim (20 trees)
+SNV n=20000  depth median=40 mean=40.1 VMR=1.00
+VAF quartiles 0.171 0.409 0.510; frac VAF>=0.4 0.520
+alt reads tagged 1.000; all reads tagged 1.000
+>=3 tagged alt: 18066; one-HP(>=90%) 1.000; HP1:HP2 9034:9032 (0.500)
+HP-specific VAF (on SNV's HP) quartiles 0.476 1.000 1.000; frac>=0.9 0.596
+HP1 depth share median 0.500 IQR 0.447-0.556

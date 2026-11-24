@@ -1,0 +1,6 @@
+set	n	median	sd_0.3-0.7	frac_VAF<0.2	frac_VAF>=0.7	KS_to_real
+real_matched	4170	0.481	0.0761	0.0022	0.0036	0
+sim_poisson_mean100	4169	0.500	0.0663	0.0008	0.0015	0.118
+sim_realdepth_mean100	4169	0.500	0.0665	0.0008	0.0017	0.117
+real_depth_VMR	1.59	mean_depth	56.5
+unlabeled_none	1646	median_VAF	0.389	frac_lt_0.2	0.132

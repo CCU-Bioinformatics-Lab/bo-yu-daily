@@ -1,0 +1,7 @@
+mode	true_shape	runs	trees	count_ok	shape_ok	full_ok	mean_inf_clones
+a1	全部	40	20	26	18	18	2.65
+a1	直線	24	12	16	16	16	2.67
+a1	分支	16	8	10	2	2	2.62
+base	全部	40	20	12	7	7	2.25
+base	直線	24	12	6	4	4	2.17
+base	分支	16	8	6	3	3	2.38

@@ -1,0 +1,10 @@
+Trunk-adjacent clones (parent = trunk, 1 - CCF < 0.1), 300 trees, 60x, purity 0.9, 5.3 SNV/Mb, read 33 kb
+all                          n= 48  counts  35 ( 72.9%)  counts+pairs  39 ( 81.2%)  median T-A SNV pairs 10
+gap <0.05                    n= 27  counts  15 ( 55.6%)  counts+pairs  18 ( 66.7%)  median T-A SNV pairs 11
+gap 0.05-0.1                 n= 20  counts  19 ( 95.0%)  counts+pairs  20 (100.0%)  median T-A SNV pairs 10
+SNV share <5%                n= 13  counts   8 ( 61.5%)  counts+pairs   9 ( 69.2%)  median T-A SNV pairs 2
+SNV share 5-15%              n= 17  counts  13 ( 76.5%)  counts+pairs  15 ( 88.2%)  median T-A SNV pairs 9
+SNV share >=15%              n= 18  counts  14 ( 77.8%)  counts+pairs  15 ( 83.3%)  median T-A SNV pairs 16
+T-A SNV pairs 0              n=  1  counts   0 (  0.0%)  counts+pairs   0 (  0.0%)  median T-A SNV pairs 0
+T-A SNV pairs 1-4            n= 13  counts   9 ( 69.2%)  counts+pairs  10 ( 76.9%)  median T-A SNV pairs 3
+T-A SNV pairs >=5            n= 34  counts  26 ( 76.5%)  counts+pairs  29 ( 85.3%)  median T-A SNV pairs 13

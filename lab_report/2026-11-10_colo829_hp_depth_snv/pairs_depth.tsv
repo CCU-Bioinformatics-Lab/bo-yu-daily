@@ -1,0 +1,15 @@
+pair	hap1_snv	hap2_snv	hap1_median_dp	hap2_median_dp	depth_share_hap1	snv_share_hap1	density_share_hap1	one_side_empty
+chr1	2954	0	184			1		True
+chr3	1747	1602	124	123	0.502	0.522	0.491	False
+chr4	1807	1786	118	119	0.498	0.503	0.504	False
+chr14	947	183	175	81	0.684	0.838	0.333	False
+chr16	362	1240	93	109	0.46	0.226	0.427	False
+len146Mb	1549	1427	124	63	0.663	0.52	0.515	False
+len135Mb	1227	0	114			1		True
+len61Mb	538	600	97	49	0.664	0.473	0.474	False
+len40Mb	364	434	108	110	0.495	0.456	0.463	False
+len160Mb	1348	1376	123	119	0.508	0.495	0.506	False
+len81Mb	589	0	53			1		True
+len133Mb	1081	1138	61	116	0.345	0.487	0.487	False
+len25Mb	216	214	118	121.5	0.493	0.502	0.502	False
+len172Mb	1473	1458	77	71	0.52	0.503	0.5	False

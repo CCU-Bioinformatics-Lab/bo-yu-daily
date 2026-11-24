@@ -1,0 +1,5 @@
+300 trees; 48 with a trunk-adjacent clone. N = anchor-BIC components with CCF 0.85-1.0 (merged).
+false positives (no adjacent clone): N present 23/252, kept by co-occurrence test 16/252
+all           n=48  N present 41  kept 24 | CCF within 0.05: count-EM 31 (  65%)  co-occurrence  8 (  17%) | bias median EM +0.029  co -0.084 | reads m median 927 | fixed-1 SNVs median 0
+gap < 0.05    n=27  N present 22  kept  8 | CCF within 0.05: count-EM 20 (  74%)  co-occurrence  4 (  15%) | bias median EM +0.021  co -0.049 | reads m median 1037.5 | fixed-1 SNVs median 0.0
+gap 0.05-0.1  n=21  N present 19  kept 16 | CCF within 0.05: count-EM 11 (  52%)  co-occurrence  4 (  19%) | bias median EM +0.046  co -0.091 | reads m median 906 | fixed-1 SNVs median 0

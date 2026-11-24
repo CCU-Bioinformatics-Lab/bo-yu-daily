@@ -1,0 +1,11 @@
+group level (CCF within 0.05); counts are runs (trees x 2 seeds)
+setting       subset                     runs  count right  tree right    found (mean)
+a1            all                          40       19/40       14/40         2.20
+a1            close (min gap < 0.1)        12        0/12        0/12         1.83
+a1            other (min gap >= 0.1)       28       19/28       14/28         2.36
+c4            all                          40       30/40       19/40         2.48
+c4            close (min gap < 0.1)        12        2/12        1/12         2.08
+c4            other (min gap >= 0.1)       28       28/28       18/28         2.64
+c4d50         all                          40       30/40       30/40         2.80
+c4d50         close (min gap < 0.1)        12        4/12        4/12         2.33
+c4d50         other (min gap >= 0.1)       28       26/28       26/28         3.00

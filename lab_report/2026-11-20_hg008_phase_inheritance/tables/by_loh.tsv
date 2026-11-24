@@ -1,0 +1,5 @@
+group	loh_in_informative_clone	comparable_pairs	consistent	discordant	consistent_frac
+truncal	no	3503	3395	108	0.9692
+truncal	yes	390	320	70	0.8205
+shared	no	481	471	10	0.9792
+shared	yes	225	221	4	0.9822

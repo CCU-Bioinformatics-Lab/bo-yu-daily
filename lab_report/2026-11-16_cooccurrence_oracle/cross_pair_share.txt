@@ -1,0 +1,4 @@
+5.3/Mb: 9 close clone pairs; SNVs with a cross pair: median 2.0%, max 4.1%; reads per cross pair median 23, alt-carrying median 5
+20/Mb: 9 close clone pairs; SNVs with a cross pair: median 5.8%, max 16.0%; reads per cross pair median 17, alt-carrying median 5
+50/Mb: 9 close clone pairs; SNVs with a cross pair: median 15.4%, max 27.7%; reads per cross pair median 14, alt-carrying median 4
+100/Mb: 9 close clone pairs; SNVs with a cross pair: median 25.0%, max 45.3%; reads per cross pair median 15, alt-carrying median 4

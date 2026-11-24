@@ -1,0 +1,10 @@
+statistic	HCC1395_1+1	sim_min	sim_median	sim_max	verdict
+depth median	40.000	40.000	40.000	40.500	same range
+depth VMR	5.697	0.927	1.003	1.077	higher
+VAF Q1	0.289	0.026	0.173	0.395	same range
+VAF median	0.417	0.237	0.374	0.463	same range
+VAF Q3	0.541	0.500	0.500	0.526	higher
+alt on one HP	0.972	1.000	1.000	1.000	lower
+HP1 share of SNVs	0.440	0.464	0.497	0.524	lower
+HP-VAF >= 0.9	0.773	0.501	0.564	0.978	same range
+HP1 depth share IQR	0.212	0.100	0.108	0.117	higher

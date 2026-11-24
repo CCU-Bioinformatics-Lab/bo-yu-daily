@@ -1,0 +1,5 @@
+clone	parent	true_ccf
+5	root	1.0
+6	5	0.9303
+7	6	0.4065
+3	7	0.2128

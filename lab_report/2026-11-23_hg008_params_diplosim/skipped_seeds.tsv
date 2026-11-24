@@ -1,0 +1,2 @@
+seed	error
+181	error: duplicate CHR/POS drawn (CONIPHER asserts here, conversion.py:42); try another seed
