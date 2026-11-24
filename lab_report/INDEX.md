@@ -6,6 +6,8 @@
 >
 > **2026-11-04：HCC1395 的觀察與驗證已暫停**（`../diplosim/DECISIONS.md` 2026-11-04）。下面 diplosim 驗證、調參兩節的「現行」只表示那是暫停前最後的結論，不代表還要接著做。
 
+**依研究問題找：** [`../research/findings.md`](../research/findings.md) 把實驗依研究問題分組，並連到相關的文獻調查。新增實驗時，也在那裡對應的問題加一個連結。
+
 **先看這幾份：**
 
 1. `2026-11-01_diplosim_purity_summary/`：diplosim 在 HCC1395 5 個 purity 上的驗證總結（10-31 到 11-01 的六步）。

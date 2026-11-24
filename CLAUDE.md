@@ -28,6 +28,7 @@
 | 要找 | 先看 |
 |---|---|
 | 資料路徑（BAM、CRAM、VCF、HG008） | `docs/index.md` |
+| 某個研究問題目前知道什麼（論文＋實驗） | `research/findings.md` |
 | 實驗結論與狀態 | `lab_report/INDEX.md` |
 | 腳本與主流程指令 | `tools/README.md` |
 | 會議需求、決議、待辦 | `meeting_record/index.md` → 最新一次 `_summary.md` |
@@ -97,7 +98,7 @@
 
 **呈現**
 - 解釋逐步發生的過程（演化事件、模擬步驟、候選改法）時，先畫流程圖或示意圖，再補文字。圖要能直接放進報告。不是每個回答都要畫圖。（M3）
-- 新增實驗時，在 `lab_report/INDEX.md` 加一列；取代舊實驗時改它的狀態。新寫腳本時，在 `tools/README.md` 加一列。
+- 新增實驗時，在 `lab_report/INDEX.md` 加一列，並在 `research/findings.md` 對應的問題加連結；取代舊實驗時改它的狀態。新寫腳本時，在 `tools/README.md` 加一列。
 
 ## 交付（照報告順序）
 
