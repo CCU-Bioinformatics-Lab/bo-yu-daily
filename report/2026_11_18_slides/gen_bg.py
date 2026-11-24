@@ -77,30 +77,42 @@ def fraction(s, x, y, num, den, col="ink"):
 def papers():
     s = S("papers", 1200, 570)
 
-    # left: two paper cards
-    cards = [("8 株癌細胞株", "預印本 2026", "每個 SNV 標上 haplotype"),
-             ("COLO829 近 T2T", "Cell 2026；組裝配對正常細胞", "haplotype 解析的突變地圖")]
-    for i, (name, sub, did) in enumerate(cards):
-        y = 6 + i * 196
-        s.rect(0, y, 450, 176, "panel", "line2", r=12, sw=2)
-        doc(s, 16, y + 16)
-        s.text(78, y + 36, name, "h")
-        s.text(78, y + 62, sub, "s", "start", "ink2")
-        mark(s, 30, y + 108, True)
-        s.text(50, y + 115, did, "s")
-        mark(s, 30, y + 150, False)
-        s.text(50, y + 157, "比較兩條 haplotype 的 SNV 數", "s", "start", "mut")
-    s.text(0, 418, "在這兩篇論文裡沒找到", "s", "start", "ink2")
-    s.text(0, 446, "兩條 haplotype 的比較", "s", "start", "ink2")
-    s.text(0, 474, "（主文、補充、程式）", "s", "start", "mute")
+    # left: what the two papers set out to do (author conclusions)
+    s.text(0, 30, "論文的目的（作者結論）", "h")
+    s.text(0, 58, "找出標準參考漏掉的 SNV", "s", "start", "ink2")
+    s.text(0, 96, "標準參考", "s", "start", "ink2")
+    s.bar(0, 114, 150, "line2", h=16)
+    s.rect(156, 106, 108, 16, None, "line2", r=8, dash=True)
+    s.text(210, 96, "缺／對不準", "s", "middle", "mute")
+    s.bar(270, 114, 150, "line2", h=16)
+    s.text(0, 154, "病人自己的組裝", "s", "start", "ink2")
+    s.bar(0, 172, 420, "line2", h=16)
+    s.rect(156, 164, 108, 16, "panel3", None, r=8)
+    for x in (178, 210, 242):
+        s.star(x, 172, 10)
+    s.text(210, 212, "著絲點、重複區", "s", "middle", "ink2")
+    cards = [("8 株癌細胞株", "預印本 2026", "23.4%", "SNV 只有它找到"),
+             ("COLO829 近 T2T", "Cell 2026", "15.6%", "SNV 在標準參考缺的序列")]
+    for i, (name, sub, num, what) in enumerate(cards):
+        y = 236 + i * 104
+        s.rect(0, y, 440, 92, "panel", "line2", r=12, sw=2)
+        doc(s, 14, y + 16, w=40, h=52)
+        s.text(68, y + 34, name, "b")
+        s.text(68 + width(name, 20) + 12, y + 34, sub, "s", "start", "mute")
+        s.text(68, y + 70, num, "big", "start", "mut")
+        s.text(68 + width(num, 30) + 10, y + 68, what, "s")
+    mark(s, 12, 470, False)
+    s.text(30, 476, "兩篇都沒比較兩條 HP 的 SNV 數", "s", "start", "mut")
+    s.text(30, 504, "（主文、補充、程式）", "s", "start", "mute")
+    tag(s, 0, 556, "論文", "demo")
 
-    # middle: our re-analysis, HP1 / HP2 SNV density ratio with 95% CI (actual result)
+    # middle: they happen to tag each SNV with HP1 / HP2, so we re-analyse the ratio (actual result)
     mx0, mx1 = 520, 800
 
     def xv(v):
         return mx0 + (v - 0.9) / 0.2 * (mx1 - mx0)
-    s.text(500, 30, "再分析（我們算的）", "h")
-    s.text(500, 58, "HP1 ÷ HP2 的 SNV 密度", "s", "start", "ink2")
+    s.text(500, 30, "剛好每個 SNV 標了 HP", "h")
+    s.text(500, 58, "我們借來再分析：HP1 ÷ HP2", "s", "start", "ink2")
     s.line(xv(1.0), 84, xv(1.0), 330, "ink2", 2, dash=True)
     s.text(xv(1.0), 354, "1:1", "b", "middle", "ink2")
     for v in (0.9, 1.1):
@@ -121,16 +133,16 @@ def papers():
     s.text(530, 480, "是累積數，不是每次的機率", "s", "start", "mut")
     mark(s, 512, 514, False)
     s.text(530, 520, "HP 跨染色體會對調：不是父母源", "s", "start", "mut")
-    tag(s, 500, 556, "實際結果", "real")
+    tag(s, 500, 556, "再分析・實際結果", "real")
 
-    # arrows into the decision card
-    s.arrow(455, 200, 488, 200, c="ink2", sw=3, head=10)
+    # arrows into the next panel
+    s.arrow(450, 200, 488, 200, c="ink2", sw=3, head=10)
     s.arrow(820, 220, 850, 220, c="ink2", sw=3, head=10)
 
-    # right: the decision card (user decided 11-12)
+    # right: the decision card (user decided 11-12, kept 11-14)
     cx = 860
     s.rect(cx, 6, 340, 478, "on", "ink2", r=14, sw=2.5)
-    pill(s, cx + 16, 40, "使用者 11-12 決定", "ink", "hl")
+    pill(s, cx + 16, 40, "決定：仍用 50% 隨機", "ink", "hl")
     s.text(cx + 16, 82, "每個 SNV 各自隨機亂數產生", "s", "start", "ink2")
     s.bar(cx + 20, 116, 210, "hp1", h=16)
     s.bar(cx + 20, 150, 210, "hp2", h=16)
@@ -154,18 +166,20 @@ def papers():
 
 
 def notes_papers():
-    return ("這頁要看的是：兩篇論文都沒比較兩條 haplotype，所以 HP 先用各半。"
-            "左邊是八株癌細胞株的預印本，和 COLO829 近 T2T 的 Cell 論文。"
-            "兩篇都標了 haplotype，但主文、補充和程式裡沒找到兩條的比較。"
-            "中間是我們的再分析：兩株的比值，信賴區間都含 1。它是累積數，不是每次突變的機率；HP 跨染色體會對調，不能說成父母源。"
-            "右邊是我 11 月 12 日的決定：每個 SNV 各一半機率落在 HP1 或 HP2。"
-            "範圍是體染色體，扣掉丟失一條的區域；沒有否定，但不算證實；1 kb 內的聚集沒有模擬。"
+    return ("這頁要看的是：這兩篇論文本來在找標準參考漏掉的 SNV，我們只借它們標好的 HP，HP 仍用各半。"
+            "左邊是作者的做法：標準參考在著絲點、重複區缺了，用病人自己的組裝才看得到這些紅色突變；"
+            "八株那篇有兩成多的 SNV 只有它找到，COLO829 那篇一成多落在標準參考缺的序列；兩篇都沒比較兩條 HP。"
+            "中間是我們借來的再分析：兩株的比值信賴區間都含 1；它是累積數，也不是父母源。"
+            "右邊：所以仍用每個 SNV 各一半機率落在 HP1 或 HP2，沒有否定，但不算證實。"
             "接下來看模擬驗證。")
 
 
 def main():
-    write_page("papers", page("papers", "兩篇論文都沒比較兩條 haplotype，所以 HP 先用 50%、每個 SNV 獨立",
-                              papers(), notes=notes_papers()))
+    title = "兩篇論文在找標準參考漏掉的 SNV，只是剛好標了 HP；所以 HP 仍用 50% 隨機"
+    html = page("papers", title, papers(), notes=notes_papers())
+    # keep the decision phrase on one line (h2 only; the svg aria-label keeps the plain title)
+    html = html.replace("所以 HP 仍用 50% 隨機</h2>", '所以 <span style="white-space:nowrap">HP 仍用 50% 隨機</span></h2>', 1)
+    write_page("papers", html)
     for f in (notes_papers,):
         print(f.__name__, len(f()), "chars")
 

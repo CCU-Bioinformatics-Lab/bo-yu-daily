@@ -1,0 +1,125 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-21T12:00:00+08:00"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "腫瘤演化樹重建：基本知識複習",
+  "cover": "inputs",
+  "order": [
+    "inputs",
+    "vaf-ccf",
+    "cluster",
+    "tree",
+    "ccf-error",
+    "search",
+    "summary",
+    "hp-idea",
+    "why-sim",
+    "need-sim",
+    "conipher-sim",
+    "fixed-sim",
+    "truncal-tx",
+    "tree-types",
+    "isa",
+    "hg008-build",
+    "hg008-vs-sim",
+    "hg008-sc"
+  ],
+  "sections": {
+    "s1": {
+      "description": "輸入材料",
+      "start": "inputs"
+    },
+    "s2": {
+      "description": "從 VAF 到 CCF",
+      "start": "vaf-ccf"
+    },
+    "s3": {
+      "description": "SNV 分群",
+      "start": "cluster"
+    },
+    "s4": {
+      "description": "形成樹拓樸",
+      "start": "tree"
+    },
+    "s5": {
+      "description": "CCF 估計與建樹問題",
+      "start": "ccf-error"
+    },
+    "s6": {
+      "description": "探索與刪除樹",
+      "start": "search"
+    },
+    "s7": {
+      "description": "總結",
+      "start": "summary"
+    },
+    "s8": {
+      "description": "要測的假說",
+      "start": "hp-idea"
+    },
+    "s9": {
+      "description": "為什麼要模擬",
+      "start": "why-sim"
+    },
+    "s10": {
+      "description": "需要的模擬資料",
+      "start": "need-sim"
+    },
+    "s11": {
+      "description": "模擬器怎麼做真值",
+      "start": "conipher-sim"
+    },
+    "s12": {
+      "description": "目前的模擬設定",
+      "start": "fixed-sim"
+    },
+    "s13": {
+      "description": "main clone 比例的證據",
+      "start": "truncal-tx"
+    },
+    "s14": {
+      "description": "固定參數的樹形",
+      "start": "tree-types"
+    },
+    "s15": {
+      "description": "ISA 假設",
+      "start": "isa"
+    },
+    "s16": {
+      "description": "HG008 建樹步驟（只用圖）",
+      "start": "hg008-build"
+    },
+    "s17": {
+      "description": "HG008 對照固定參數模擬",
+      "start": "hg008-vs-sim"
+    },
+    "s18": {
+      "description": "HG008 單細胞檢查樹（只用圖）",
+      "start": "hg008-sc"
+    }
+  },
+  "faces": {
+    "noto-sans-tc": {
+      "family": "Noto Sans TC",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap"
+    },
+    "noto-serif-tc": {
+      "family": "Noto Serif TC",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"
+    }
+  },
+  "designSystems": []
+}

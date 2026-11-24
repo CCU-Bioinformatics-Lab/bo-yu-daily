@@ -3,7 +3,8 @@
 Sources: decide -> lab_report/2026-11-13_hg008_bulk_rebuild/README.md (four questions, 1+1 share 43.4 %),
 lab_report/2026-11-12_diplosim_haploclone_hp_vs_base/README.md §6-§7 (HP needs copy-number differences or
 same-read co-occurrence), CLAUDE.md 「研究範圍」(11-11 SNV only) 「研究目標」(11-04 co-occurrence not a requirement),
-haploclone rust/docs/plan.md header (A2 and the read-pair term already ported).
+haploclone rust/docs/plan.md header (A2 and the read-pair term already ported),
+lab_report/2026-11-14_diplosim_haploclone_ofat/README.md §5 (② premise, 11-15: HP helps clustering only at low depth).
 ai-env -> BRIEF.md 「AI 環境」 (three items, all effective; no open problems, user 11-13).
 """
 import sys
@@ -75,7 +76,7 @@ def decide():
             mark_line(s, x + 130, 112 + j * 34, kind, text)
 
     # bottom: two ways HP could help the tree, each reopens one earlier decision
-    s.text(16, 194, "② 只有 SNV 時 HP 幫不上樹形：要改哪個舊決定？", "h")
+    s.text(16, 194, "② 只有 SNV 時，HP 只在低深度幫分群，樹形完全對仍很少：要改哪個舊決定？", "h")
     y0, ch, cw2 = 208, 312, 590
     opts = [
         dict(name="加拷貝數變化", rule="要改 11-11「只模擬 SNV」", idea="一條 HP 多一份或少一份",
@@ -129,7 +130,7 @@ def decide():
 
     notes = ("最後請老師決定兩件事。上排是 HG008 能對答案的深層 SNV 太少：左邊放寬判斷門檻，多收深層位點，但多出約三萬個，多半是假的；"
              "右邊用 119 顆單細胞核對沒標籤的 SNV，不改重建，缺點是單細胞定序淺。"
-             "下排：只有 SNV 時 HP 幫不上樹形，要改一個舊決定。左邊加拷貝數變化，改 11-11『只模擬 SNV』，HP1 多一份時上面的 SNV 一起變；但 HG008 份數不同的區域只約 2%。"
+             "下排：只有 SNV 時，HP 只在低深度幫分群，例如 30× 多找回 0.90 群；但樹形完全對仍很少。HG008 的 ONT 在 1+1 區約 54×，介於過門檻的 30× 和沒過門檻的 60× 之間。要讓 HP 幫到樹形，要改一個舊決定。左邊加拷貝數變化，改 11-11『只模擬 SNV』，HP1 多一份時上面的 SNV 一起變；但 HG008 份數不同的區域只約 2%。"
              "右邊同一條 read 上的共現，改 11-04『先不列需求』：兩個都是 alt 表示在同一條線上；缺點是模擬器要產生 read。兩件事我們都沒有傾向。")
     write_page("decide", page("decide", "請老師決定：深層 SNV 怎麼補，以及 HP 要靠拷貝數還是 read 共現", s, notes=notes))
     return notes

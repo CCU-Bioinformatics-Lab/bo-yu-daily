@@ -1,0 +1,61 @@
+{
+  "v": 4,
+  "attachments": {},
+  "cover": "outline",
+  "createdOnFiles": {
+    "at": "2026-11-13T17:00:00+08:00",
+    "v": 1
+  },
+  "designSystems": [],
+  "faces": {
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"
+    },
+    "noto-sans-tc": {
+      "family": "Noto Sans TC",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap"
+    },
+    "noto-serif-tc": {
+      "family": "Noto Serif TC",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap"
+    }
+  },
+  "lists": "css",
+  "order": [
+    "outline",
+    "tasks",
+    "ref-steps",
+    "ref-tree",
+    "ref-sc-steps",
+    "ref-check",
+    "papers",
+    "sim-method",
+    "sim-result",
+    "sim-cases",
+    "sim-why"
+  ],
+  "sections": {
+    "s0": {
+      "description": "接回 11-11 會議",
+      "start": "outline"
+    },
+    "s1": {
+      "description": "本週三件事",
+      "start": "tasks"
+    },
+    "s2": {
+      "description": "HG008 參考樹怎麼來",
+      "start": "ref-steps"
+    },
+    "s3": {
+      "description": "加 HP 對模擬重建的影響",
+      "start": "papers"
+    },
+    "s4": {
+      "description": "為什麼難重建",
+      "start": "sim-why"
+    }
+  },
+  "title": "2026-11-18 HP 加進樹重建：模擬與 HG008"
+}

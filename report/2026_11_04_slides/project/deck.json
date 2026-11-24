@@ -25,11 +25,14 @@
   "order": [
     "m-axis",
     "outline",
+    "c-params",
     "t1-knobs",
+    "k-premise",
     "k-allele",
     "k-tag",
     "k-error",
     "k-cn",
+    "k-depth",
     "t1-machines",
     "t2-purity",
     "t2-stats",
@@ -42,8 +45,8 @@
       "start": "m-axis"
     },
     "s1": {
-      "description": "兩台機器：diplosim 的旋鈕、每組旋鈕模仿的真實現象，以及輸出差異",
-      "start": "t1-knobs"
+      "description": "兩台機器：CONIPHER 的參數與輸出，diplosim 的旋鈕、每組旋鈕模仿的真實現象，以及輸出差異",
+      "start": "c-params"
     },
     "s2": {
       "before": null,

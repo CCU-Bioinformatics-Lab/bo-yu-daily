@@ -1,0 +1,95 @@
+{
+  "v": 5,
+  "attachments": {},
+  "cover": "inputs",
+  "createdOnFiles": {
+    "at": "2026-11-21T12:00:00+08:00",
+    "v": 1
+  },
+  "designSystems": [],
+  "faces": {
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"
+    },
+    "noto-sans-tc": {
+      "family": "Noto Sans TC",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap"
+    },
+    "noto-serif-tc": {
+      "family": "Noto Serif TC",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap"
+    }
+  },
+  "format": {
+    "shared": [
+      "project/deck.css"
+    ],
+    "v": 1
+  },
+  "lists": "css",
+  "order": [
+    "inputs",
+    "vaf-ccf",
+    "cluster",
+    "tree",
+    "ccf-error",
+    "search",
+    "summary",
+    "conipher-sim",
+    "fixed-sim",
+    "tree-types",
+    "isa"
+  ],
+  "sections": {
+    "s1": {
+      "description": "輸入材料",
+      "start": "inputs"
+    },
+    "s10": {
+      "before": null,
+      "description": "ISA 假設",
+      "seq": 0,
+      "start": null
+    },
+    "s11": {
+      "before": null,
+      "description": "固定參數的樹形",
+      "seq": 0,
+      "start": null
+    },
+    "s2": {
+      "description": "從 VAF 到 CCF",
+      "start": "vaf-ccf"
+    },
+    "s3": {
+      "description": "SNV 分群",
+      "start": "cluster"
+    },
+    "s4": {
+      "description": "形成樹拓樸",
+      "start": "tree"
+    },
+    "s5": {
+      "description": "CCF 估計與建樹問題",
+      "start": "ccf-error"
+    },
+    "s6": {
+      "description": "探索與刪除樹",
+      "start": "search"
+    },
+    "s7": {
+      "description": "總結",
+      "start": "summary"
+    },
+    "s8": {
+      "description": "模擬器怎麼做真值",
+      "start": "conipher-sim"
+    },
+    "s9": {
+      "description": "目前的模擬設定",
+      "start": "fixed-sim"
+    }
+  },
+  "title": "腫瘤演化樹重建：基本知識複習"
+}

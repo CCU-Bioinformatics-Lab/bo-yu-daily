@@ -102,9 +102,9 @@ def p_outline():
     items = [
         ("ok", "參考樹怎麼產生", "流程圖完成"),
         ("ok", "讀兩篇論文", "作者結論整理完"),
-        ("ok", "模擬驗證", "10 棵樹比完"),
-        ("now", "HG008 bulk 驗證", "第一輪重建完成"),
-        ("ok", "AI 環境改善", f"第 {ORDER.index('ai-env') + 1} 頁"),
+        ("ok", "模擬驗證", "11 組設定比完"),
+        ("now", "HG008 bulk 驗證", "第一輪已跑，下週報"),
+        ("ok", "分享 HG008 樹", "11-11 已寄出"),
     ]
     for i, (st, head, sub) in enumerate(items):
         x = x0 + i * (cw + gap)
@@ -137,35 +137,35 @@ def p_outline():
             bulk(s, x + 62, iy + 60)
             s.arrow(x + 110, iy + 60, x + 145, iy + 60, c="hp1", sw=3)
             tree(s, x + 178, iy + 26, .7, cols=("c2", "panel2", "panel2"))
-            s.text(x + 178, iy + 150, "找回兩層", "s", "middle", "hp1")
+            s.text(cx, iy + 150, "深層 SNV 太少", "s", "middle", "hp1")
         else:
-            doc(s, x + 50, iy + 30, head="hp1")
-            s.arrow(x + 118, iy + 74, x + 148, iy + 74, c="ink2", sw=3)
-            gear(s, x + 180, iy + 74)
+            tree(s, x + 62, iy + 40, .8)
+            s.arrow(x + 112, iy + 74, x + 142, iy + 74, c="ink2", sw=3)
+            doc(s, x + 150, iy + 40, head="hp1")
         s.text(cx, y0 + 262, head, "b", "middle")
         s.text(cx, y0 + 296, sub, "s", "middle", "hp1" if st == "now" else None)
 
-    # The two routes that answer the main question (items 3 and 4).
-    xa = x0 + 2 * (cw + gap)
-    xb = x0 + 4 * (cw + gap) - gap
+    # This week's report covers items 1-3 (user 11-16); item 4 is reported next week.
+    xa = x0
+    xb = x0 + 3 * (cw + gap) - gap
     yb = y0 + ch + 18
     s.path(f"M{xa + 10} {yb} L{xa + 10} {yb + 16} L{xb - 10} {yb + 16} L{xb - 10} {yb}", "hp1", 3)
     s.line((xa + xb) / 2, yb + 16, (xa + xb) / 2, yb + 34, "hp1", 3)
-    s.text((xa + xb) / 2, yb + 62, "主問題的兩條路線：模擬、HG008", "b", "middle", "hp1")
+    s.text((xa + xb) / 2, yb + 62, "這次報告：參考樹、加 HP 的影響、為什麼難重建", "b", "middle", "hp1")
     # Legend.
-    badge(s, 30, yb + 44, "ok", r=15)
-    s.text(54, yb + 51, "完成", "s")
-    badge(s, 130, yb + 44, "now", r=15)
-    s.text(154, yb + 51, "進行中", "s")
+    badge(s, 990, yb + 44, "ok", r=15)
+    s.text(1014, yb + 51, "完成", "s")
+    badge(s, 1080, yb + 44, "now", r=15)
+    s.text(1104, yb + 51, "進行中", "s")
 
-    notes = ("這週的主問題就是標題這句：把 HP 加進樹重建，在模擬和 HG008 上各看到什麼。HP 是 haplotype，指 SNV 落在 HP1 或 HP2 哪一條同源染色體上。"
+    notes = ("這週的主問題就是標題這句：加 HP 能讓演化樹重建得更好嗎？HP 是 haplotype，指 SNV 落在 HP1 或 HP2 哪一條同源染色體上。"
              "這一排是上次會議定的五項。第一項，參考樹怎麼產生，流程圖已經完成。"
              "第二項，兩篇論文讀完，作者結論整理好了。"
-             "第三項，模擬驗證，10 棵樹已經比完。"
-             "第四項，HG008 的 bulk 驗證，藍色箭頭表示還在進行：第一輪重建跑完，找回兩層，還有兩層找不回來。"
-             "第五項，AI 環境改善，放在這次報告最後一頁。"
-             "下面藍色括號標出第三、第四項，就是回答主問題的兩條路線：模擬一條、HG008 一條，兩條分開報告。")
-    title = "把 HP 加進樹重建，在模擬和 HG008 上各看到什麼？"
+             "第三項，模擬驗證，11 組設定都比完了。"
+             "第四項，HG008 的 bulk 驗證，藍色表示還在進行：第一輪已經跑了，但深層分支的 SNV 太少，能對答案的只有幾個，所以下週再報告。"
+             "第五項，HG008 的樹 11-11 已經寄出。"
+             "下面藍色括號是這次報告的三段：參考樹怎麼來、加 HP 的影響、為什麼難重建。")
+    title = "加 HP 能讓演化樹重建得更好嗎？"
     write_page(pid, page(pid, title, s, "", notes))
 
 
@@ -175,12 +175,11 @@ def p_outline():
 def p_tasks():
     pid = "tasks"
     s = S(pid, 1200, 530)
-    cw, gap, y0, ch = 285, 20, 44, 480
+    cw, gap, y0, ch = 385, 22, 44, 480
     cards = [
-        ("參考樹怎麼來", "選殖株＋單細胞", "ref-tree"),
-        ("論文怎麼說", "HP 比例的依據", "papers"),
-        ("模擬有沒有差", "加 HP vs 不加 HP", "sim-method"),
-        ("HG008 能不能比", "bulk vs 參考樹", "hg-plan"),
+        ("參考樹怎麼來", "選殖株＋單細胞", "ref-steps"),
+        ("加 HP 有沒有幫助", "模擬：SNV 各半放 HP1／HP2", "papers"),
+        ("為什麼難重建", "CCF 相近、深度低", "sim-why"),
     ]
     for i, (q, sub, target) in enumerate(cards):
         x = 10 + i * (cw + gap)
@@ -191,36 +190,29 @@ def p_tasks():
         iy = y0 + 70  # icon band: iy .. iy+250
         if i == 0:
             for k in range(3):
-                tube(s, x + 50 + k * 34, iy + 10, 26, 72, ("c1", "c2", "c3")[k])
+                tube(s, x + 80 + k * 34, iy + 10, 26, 72, ("c1", "c2", "c3")[k])
             for r in range(3):
                 for c in range(4):
-                    s.circle(x + 44 + c * 22, iy + 130 + r * 22, 8, "on", "cellline", 1.8)
-            s.arrow(x + 160, iy + 110, x + 196, iy + 110, c="ink2", sw=3.5)
-            tree(s, x + 236, iy + 70, .85)
+                    s.circle(x + 74 + c * 22, iy + 130 + r * 22, 8, "on", "cellline", 1.8)
+            s.arrow(x + 200, iy + 110, x + 240, iy + 110, c="ink2", sw=3.5)
+            tree(s, x + 290, iy + 70, .85)
         elif i == 1:
-            doc(s, x + 60, iy + 4, 66, 86, 5, "hp1")
-            doc(s, x + 150, iy + 18, 66, 86, 5, "hp2")
-            magnifier(s, x + 214, iy + 100, 18)
-            hp_bars(s, x + 70, iy + 160, 150)
-            s.text(x + 50, iy + 166, "1", "s", "middle")
-            s.text(x + 50, iy + 192, "2", "s", "middle")
-        elif i == 2:
             s.text(cx, iy + 4, "真值樹", "s", "middle")
             tree(s, cx, iy + 20, .65)
-            s.line(x + 50, iy + 92, x + 235, iy + 92, "line2", 2, dash=True)
-            tree(s, x + 80, iy + 110, .65)
-            tree(s, x + 205, iy + 110, .65)
-            hp_bars(s, x + 40, iy + 186, 80)
-            s.text(x + 80, iy + 240, "加 HP", "s", "middle")
-            s.text(x + 205, iy + 240, "不加 HP", "s", "middle")
+            s.line(x + 70, iy + 92, x + 315, iy + 92, "line2", 2, dash=True)
+            tree(s, x + 120, iy + 110, .65)
+            tree(s, x + 265, iy + 110, .65)
+            hp_bars(s, x + 80, iy + 186, 80)
+            s.text(x + 120, iy + 240, "加 HP", "s", "middle")
+            s.text(x + 265, iy + 240, "不加 HP", "s", "middle")
         else:
-            bulk(s, cx, iy + 40, 52, 34)
-            s.arrow(x + 80, iy + 80, x + 80, iy + 112, c="ink2", sw=3.5)
-            tree(s, x + 80, iy + 122, .65, dash=True, cols=("panel2", "panel2", "panel2"))
-            s.text(x + 80, iy + 196, "重建", "s", "middle")
-            s.text(cx, iy + 164, "vs", "b", "middle")
-            tree(s, x + 205, iy + 122, .65)
-            s.text(x + 205, iy + 196, "參考樹", "s", "middle")
+            # two overlapping clouds (close CCF) and a search that stops
+            for k, col in enumerate(("c2", "c1")):
+                cxk = x + 150 + k * 40
+                pts = " L".join(f"{cxk + (j - 30) * 3:.1f} {iy + 120 - 80 * math.exp(-0.5 * ((j - 30) / 9) ** 2):.1f}" for j in range(61))
+                s.path("M" + pts, col, 3)
+            s.line(x + 50, iy + 120, x + 335, iy + 120, "line2", 1.5)
+            s.text(cx, iy + 160, "CCF 相近：分不開", "s", "middle")
         s.circle(x + cw - 30, y0 + 32, 18, "on", "stgap", 2.5)
         s.text(x + cw - 30, y0 + 41, "?", "big", "middle", "stgap")
         s.text(cx, y0 + 370, q, "h", "middle")
@@ -228,13 +220,12 @@ def p_tasks():
         s.text(cx, y0 + 450, f"→ 第 {pno(target)} 頁", "s", "middle", "hp1")
     tag(s, 1110, 26, "示意", "demo")
 
-    notes = ("這週要回答四件事，一格一件。"
-             "第一格，參考樹怎麼來：左邊是選殖株的試管和單細胞，怎麼變成右邊這棵樹。"
-             "第二格，論文怎麼說：兩篇論文對 SNV 落在 HP1 還是 HP2 有什麼說法，這決定模擬器的 HP 比例。"
-             "第三格，模擬有沒有差：上面是已知的真值樹，下面兩棵是重建結果，左邊加 HP、右邊不加，看哪一棵比較接近真值。"
-             "第四格，HG008 能不能比：從 bulk 重建一棵樹，就是左下虛線這棵，再和右邊的參考樹比較。"
-             "每格下方寫了結果在哪一頁。右上角標了示意，這些圖都只是示意。接下來先從第一格，參考樹怎麼來開始。")
-    title = "這週回答四件事：參考樹、論文、模擬、HG008"
+    notes = ("這週要回答三件事，一格一件。"
+             "第一格，參考樹怎麼來：左邊是選殖株的試管和單細胞，怎麼變成右邊這棵樹，這棵樹之後要當 HG008 重建的驗證標準。"
+             "第二格，加 HP 有沒有幫助：在模擬裡，SNV 各一半放 HP1 和 HP2，上面是已知的真值樹，下面兩棵是重建結果，左邊加 HP、右邊不加，看哪一棵比較接近真值。"
+             "第三格，為什麼難重建：兩群 CCF 相近、深度又低時，資料本身就分不開。"
+             "每格下方寫了從第幾頁開始。右上角標了示意，這些圖都只是示意。接下來先從第一格，參考樹怎麼來開始。")
+    title = "這週回答三件事：參考樹、加 HP 的影響、為什麼難重建"
     write_page(pid, page(pid, title, s, "", notes))
 
 

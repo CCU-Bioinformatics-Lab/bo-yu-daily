@@ -1,4 +1,6 @@
-"""Simulation pages: p5 sim-method, p6 sim-result, p7 sim-why (2026-11-18 deck, BRIEF rows 5-7).
+"""Simulation pages: p5 sim-method, p6 sim-result, p6b sim-shape, p7 sim-why (2026-11-18 deck, BRIEF rows 5-7).
+
+p6 (11-15): one-factor-at-a-time grid, lab_report/2026-11-14_diplosim_haploclone_ofat/summary_c01-c10.txt (R7).
 
 Numbers come from lab_report/2026-11-12_diplosim_haploclone_hp_vs_base/ (BRIEF R4): results.tsv for the
 per-tree dots (mean of the two haploclone seeds, then 加 HP - 不加 HP), summary.txt for means and CIs,
@@ -136,7 +138,7 @@ def p5():
 
     # 6 two inputs to the same program; 7 compare with the truth
     x6, x7 = 798, 1000
-    for x, w, n, t1, t2 in [(x6, 192, 6, "兩種輸入", "同一個程式"), (x7, 192, 7, "和真值比", "樹拓樸、屬哪一群")]:
+    for x, w, n, t1, t2 in [(x6, 192, 6, "兩種輸入", "同一個程式"), (x7, 192, 7, "和真值比", "找回幾群、樹形")]:
         s.rect(x, cy, w, 182, "on", None, r=8)
         s.circle(x + 16, cy + 16, 11, "ink2")
         s.text(x + 16, cy + 22, str(n), "s", "middle", "on")
@@ -158,52 +160,45 @@ def p5():
     tree_small(s, x7 + 140, cy + 34, ["c1", "c2", "c3"], dx=20, dy=28, r=8)
     s.text(x7 + 140, cy + 124, "重建", "s", "middle")
 
-    # lower row: the two scores
+    # lower row: the two scores (11-16 review: clone level, not SNV-pair scores; user 11-14)
     y0 = 316
     s.rect(0, y0, 760, 243, "panel", None, r=10)
-    s.text(16, y0 + 32, "樹拓樸形狀是否一樣：看任兩個 SNV 的關係", "h")
+    s.text(16, y0 + 32, "找回一群：兩個方向都要 ≥ 80%", "h")
     tag(s, 680, y0 + 32, "示意", "demo")
-    cases = [("同群", "A", "A"), ("祖先", "A", "B"), ("後代", "B", "A"), ("不同支", "B", "C")]
-    for i, (lab, n1, n2) in enumerate(cases):
-        cx = 96 + i * 186
-        P = {"R": (cx - 6, y0 + 66), "A": (cx - 34, y0 + 108), "C": (cx + 22, y0 + 108), "B": (cx - 34, y0 + 150)}
-        for p, q in [("R", "A"), ("R", "C"), ("A", "B")]:
-            edge(s, P[p], P[q], 2.5)
-        node(s, *P["R"], "ink", 9)
-        for k, c in [("A", "c1"), ("C", "c2"), ("B", "c3")]:
-            node(s, *P[k], c, 10)
-        for num, nd, dy in [("1", n1, -9 if n1 == n2 else 0), ("2", n2, 11 if n1 == n2 else 0)]:
-            nx, ny = P[nd]
-            s.star(nx + 20, ny + dy, 7)
-            s.text(nx + 30, ny + dy + 6, num, "s")
-        s.text(cx, y0 + 190, lab, "b", "middle")
-    s.text(16, y0 + 228, "得分＝關係和真值相同的 SNV 對比例", "s")
-    s.star(568, y0 + 222, 7)
-    s.text(578, y0 + 228, "1", "s")
-    s.text(594, y0 + 228, "SNV1", "s")
-    s.star(664, y0 + 222, 7)
-    s.text(674, y0 + 228, "2", "s")
-    s.text(690, y0 + 228, "SNV2", "s")
+    # truth clone = 10 green SNVs; two rebuilt groups
+    ex = [(True, 9, 1, "收了 9／10 個綠色 SNV", "群裡 9／10 是綠色"),
+          (False, 5, 5, "只收了 5／10 個綠色 SNV", "另一半被併進紫色群")]
+    for k, (ok, g, p_, a1, a2) in enumerate(ex):
+        x = 16 + k * 372
+        y = y0 + 92
+        mark(s, x + 12, y - 6, ok, r=8)
+        s.text(x + 30, y, "重建的一群", "b")
+        s.raw(f'<ellipse cx="{x + 170}" cy="{y + 46}" rx="150" ry="26" style="fill:none;stroke:var(--ink2);stroke-width:2"/>')
+        dots = ["c1"] * g + ["c2"] * p_
+        for j, c in enumerate(dots):
+            s.circle(x + 170 + (j - (len(dots) - 1) / 2) * 26, y + 46, 9, c, "cellline", 1.2)
+        s.text(x + 30, y + 104, a1, "s", "start", "ink2")
+        s.text(x + 30, y + 132, a2, "s", "start", "ink2")
+    s.circle(560, y0 + 32 - 6, 8, "c1", "cellline", 1.2)
+    s.text(574, y0 + 32, "真值群", "s")
 
     ax = 776
     s.rect(ax, y0, 1200 - ax, 243, "panel", None, r=10)
-    s.text(ax + 16, y0 + 32, "SNV 屬於哪一個 clone 群", "h")
-    rows = [("真值", [(ax + 150, ["c1"]), (ax + 222, ["c2"]), (ax + 294, ["c3"])]),
-            ("重建", [(ax + 150, ["c1"]), (ax + 258, ["c2", "c3"])])]
-    for k, (lab, groups) in enumerate(rows):
-        y = y0 + 78 + k * 64
-        s.text(ax + 16, y + 7, lab, "b")
-        for gx, cols in groups:
-            rx = 26 * len(cols) + (4 if len(cols) > 1 else 0)
-            s.raw(f'<ellipse cx="{gx}" cy="{y}" rx="{rx}" ry="22" style="fill:none;stroke:var(--ink2);stroke-width:2"/>')
-            dots = [c for c in cols for _ in range(2)]
-            for j, c in enumerate(dots):
-                s.circle(gx + (j - (len(dots) - 1) / 2) * 22, y, 8, c, "cellline", 1.2)
-    s.text(ax + 212, y0 + 200, "不看樹形", "b", "middle")
+    s.text(ax + 16, y0 + 32, "樹形完全對", "h")
+    s.text(ax + 16, y0 + 64, "每群都找回，接的上層也一樣", "s", "start", "ink2")
+    tree_small(s, ax + 90, y0 + 92, ["c1", "c2", "c3"], dx=26, dy=34, r=9)
+    s.text(ax + 90, y0 + 196, "真值", "s", "middle")
+    s.text(ax + 160, y0 + 140, "＝", "h", "middle")
+    tree_small(s, ax + 230, y0 + 92, ["c1", "c2", "c3"], dx=26, dy=34, r=9)
+    s.text(ax + 230, y0 + 196, "重建", "s", "middle")
+    mark(s, ax + 330, y0 + 140, True, r=9)
     tag(s, ax + 16, y0 + 228, "示意", "demo")
 
-    notes = ('這頁要看的是模擬怎麼產生答案、要問什麼。最上面是問題：全部 1+1、只有 SNV 時，加上 HP1、HP2，haploclone 能不能重建出一模一樣的樹。左邊是 diplosim 五步：隨機產生 5 個 clone 的樹；每個分支放新的 SNV，共 1,000 個；每個 SNV 隨機一半放 HP1、一半放 HP2；每個位置 HP1、HP2 各一份；最後產生每個 SNV 的 ref、alt 計數，alt 只在 SNV 那條 HP 上。右邊同一個程式跑不加 HP 和加 HP，再和真值比：下面左邊是樹拓樸是否一樣，右邊是每個 SNV 屬於哪一群。')
-    write_page("sim-method", page("sim-method", "模擬已知樹：全部 1+1、SNV 各半放 HP，看加 HP 能否重建得一樣", s, notes=notes))
+    notes = ('這頁要看的是模擬怎麼產生答案、要問什麼。最上面是問題：全部 1+1、只有 SNV 時，加上 HP1、HP2，haploclone 能不能重建出一模一樣的樹。'
+             '左邊是 diplosim 五步：隨機產生 5 個 clone 的樹；每個分支放新的 SNV，共 1,000 個；每個 SNV 隨機一半放 HP1、一半放 HP2；每個位置 HP1、HP2 各一份；最後產生每個 SNV 的 ref、alt 計數，alt 只在 SNV 那條 HP 上。'
+             '右邊同一個程式跑不加 HP 和加 HP，再和真值比兩件事。左下是找回一群：重建的一群要收到真值群八成以上的 SNV，而且群裡八成以上來自它；左邊收了 9 個，算找回，右邊另一半被併走，不算。'
+             '右下是樹形完全對：每群都找回，而且每群接的上層群也和真值一樣。')
+    write_page("sim-method", page("sim-method", "模擬已知樹：SNV 各半放 HP，看加 HP 能找回幾群、樹形對不對", s, notes=notes))
 
 
 # ---- p6 sim-result ----------------------------------------------------------------------
@@ -221,185 +216,329 @@ T7_REC = {
 }
 
 
+R7 = ROOT / "lab_report/2026-11-14_diplosim_haploclone_ofat"
+
+
+def ofat_rows():
+    """cell -> (true clones, found base, found A1, diff, ci lo, ci hi, exact base, exact A1) from summary_c01-c11.txt."""
+    out = {}
+    for line in open(R7 / "summary_c01-c11.txt"):
+        f = line.split()
+        if len(f) < 12 or not f[0].startswith("c") or not f[1].isdigit():
+            continue
+        lo, hi = (float(x.strip("[],")) for x in (f[6], f[7]))
+        out[f[0]] = (float(f[2]), float(f[3]), float(f[4]), float(f[5]), lo, hi,
+                     int(f[8].split("/")[0]), int(f[9].split("/")[0]))
+    return out
+
+
 def p6():
     s = S("p6", 1200, 520)
-    # ---- left: one case, tree 7 -------------------------------------------------------------
-    s.rect(0, 0, 784, 520, "panel", None, r=10)
-    s.text(16, 32, "例：第 7 棵樹", "h")
-    tag(s, 680, 32, "實際結果", "real")
-    R, Y = 22, (100, 216, 332)
+    d = ofat_rows()
+    panels = [("改 depth（×）", "purity 0.9、5 群", [("30", "c02_depth30"), ("60", "c01_center"),
+                                                ("120", "c03_depth120"), ("400", "c04_depth400")], 1),
+              ("改 purity", "60×、5 群", [("0.3", "c05_pur0.3"), ("0.5", "c06_pur0.5"),
+                                          ("0.7", "c07_pur0.7"), ("0.9", "c01_center")], 3),
+              ("改 clone 數", "60×、purity 0.9", [("3", "c08_clone3"), ("5", "c01_center"),
+                                                   ("8", "c09_clone8"), ("12", "c10_clone12")], 1),
+              ("改 SNV 數", "60×、0.9、5 群", [("1,000", "c01_center"), ("5,000", "c11_snv5000")], 0)]
+    W, G, top, h = 285, 20, 124, 190
+    for k, (title, fixed, levels, center) in enumerate(panels):
+        x0 = k * (W + G)
+        s.rect(x0, 0, W, 368, "panel", None, r=10)
+        s.text(x0 + 16, 32, title, "h")
+        s.text(x0 + 16, 60, fixed, "s", "start", "ink2")
+        ax0, ax1 = x0 + 66, x0 + W - 24
 
-    def draw(cx, nodes, pos, comp=None, wrong=()):
-        for k, (par, ccf, _) in nodes.items():
-            if par is not None:
-                (x1, y1), (x2, y2) = pos[par], pos[k]
-                bad = (par, k) in wrong
-                y0 = y1 + R + (44 if comp else 32)          # start below the parent's labels
-                s.line(x1, y0, x2, y2 - R, "mut" if bad else "ink2", 3, dash=bad)
-                if bad:
-                    mx, my = (x1 + x2) / 2, (y0 + y2 - R) / 2
-                    s.xmark(mx - 14, my, 8, "mut", 3)
-                    s.text(mx - 28, my + 7, "接錯", "s", "end", "mut")
-        for k, (par, ccf, n) in nodes.items():
-            x, y = pos[k]
-            if comp:
-                parts = n
-                col = T7COL[max(parts, key=lambda p: p[1])[0]]
-                tot = sum(c for _, c in parts)
-            else:
-                col, tot = T7COL[k], n
-            s.circle(x, y, R, col, "cellline", 1.5)
-            s.text(x, y + 6, "1" if ccf == 1 else f"{ccf:.2f}".lstrip("0"), "s", "middle", "on")
-            if comp:
-                bx, bw = x - 36, 72
-                cur = bx
-                for tc, c in parts:
-                    w = bw * c / tot
-                    s.rect(cur, y + R + 6, w, 11, T7COL[tc], None, r=0)
-                    cur += w
-                s.rect(bx, y + R + 6, bw, 11, None, "cellline", r=2, sw=1)
-                s.text(x, y + R + 38, f"{tot} 個", "s", "middle", "ink2")
-            else:
-                s.text(x, y + R + 24, f"{tot} 個", "s", "middle", "ink2")
+        def yv(v):
+            return top + h - v * h
+        for g in (0, .5, 1):
+            s.line(ax0, yv(g), ax1, yv(g), "line", 1.5)
+            s.text(ax0 - 8, yv(g) + 6, f"{int(g * 100)}%", "n", "end", "mute")
+        nl = len(levels)
+        xs = [ax0 + 26 + i * (ax1 - ax0 - 52) / 3 for i in range(nl)] if nl == 4 else [ax0 + 60, ax1 - 60]
+        if title == "改 SNV 數":
+            s.text(x0 + 16, 88, "（樹和中心點不同）", "s", "start", "stdis")
+        pts = {"base": [], "a1": []}
+        for i, (lab, cell) in enumerate(levels):
+            tc, fb, fa, diff, lo, hi, eb, ea = d[cell]
+            pts["base"].append((xs[i], yv(fb / tc)))
+            pts["a1"].append((xs[i], yv(fa / tc)))
+            if i == center:
+                s.rect(xs[i] - 26, top - 8, 52, h + 16, "hl", None, r=6)
+            s.text(xs[i], top + h + 30, lab, "b", "middle")
+            if lo > 0 and diff >= 0.3:
+                mark(s, xs[i] - 34, top - 22, True, r=8)
+                s.text(xs[i] - 20, top - 16, f"+{diff:.2f} 群", "s", "start", "c4")
+        for mode, col in (("base", "ink2"), ("a1", "hp1")):
+            ps = pts[mode]
+            for (p, q) in zip(ps, ps[1:]) if title != "改 SNV 數" else []:   # c11 trees differ from c01: no line
+                s.line(p[0], p[1], q[0], q[1], col, 3)
+            for x, y in ps:
+                s.circle(x, y, 7, col, "on", 2)
+    # legend
+    # legend, laid out by text width so the centre setting fits on one row (user 11-15)
+    x = 0
+    s.text(x, 400, "找回的群比例", "b")
+    x += width("找回的群比例", 20) + 22
+    for lab, col in (("不加 HP", "ink2"), ("加 HP", "hp1")):
+        s.circle(x + 7, 394, 7, col, "on", 2)
+        s.text(x + 20, 400, lab, "s", "start", col)
+        x += 20 + width(lab, 18) + 18
+    s.rect(x, 382, 24, 24, "hl", None, r=4)
+    cen = "中心點（60×、purity 0.9、5 群、1,000 SNV）"
+    s.text(x + 30, 400, cen, "s", "start", "ink2")
+    x += 30 + width(cen, 18) + 18
+    mark(s, x + 8, 394, True, r=8)
+    thr = "過門檻（≥ 0.3 群、CI 不含 0）"
+    s.text(x + 24, 400, thr, "s", "start", "c4")
+    tag(s, 1200 - width("實際結果", 18) - 24, 400, "實際結果", "real")
+    # conclusions
+    items = [("深度越低，加 HP 幫越多", "30× 多 0.90 群；400× 幾乎沒差", "c4"),
+             ("purity 0.3：完全沒差", "10 棵樹兩種一模一樣", "mut"),
+             ("60×：兩種都只找回約 2／5 群", "樹形完全對 0／20（兩種都是）", "mut")]
+    BW, BG = 388, 18   # three boxes under four panels
+    for k, (a1, b1, col) in enumerate(items):
+        x = k * (BW + BG)
+        s.rect(x, 428, BW, 88, "hl" if k == 2 else "on", "line2", r=10, sw=1.5)
+        mark(s, x + 24, 460, col == "c4", r=8)
+        s.text(x + 44, 466, a1, "b")
+        s.text(x + 44, 500, b1, "s", "start", "ink2")
 
-    cols = [(130, "真值"), (392, "不加 HP"), (654, "加 HP")]
-    for cx, lab in cols:
-        s.text(cx, 72, lab, "b", "middle", "hp1" if lab == "加 HP" else None)
-    cx = cols[0][0]
-    draw(cx, T7_TRUTH, {"6": (cx, Y[0]), "7": (cx - 62, Y[1]), "9": (cx + 62, Y[1]), "8": (cx - 62, Y[2]), "5": (cx + 62, Y[2])})
-    cx = cols[1][0]
-    draw(cx, T7_REC["base"], {"0": (cx, Y[0]), "3": (cx - 62, Y[1]), "1": (cx + 62, Y[1]), "2": (cx + 62, Y[2])}, comp=True)
-    cx = cols[2][0]
-    draw(cx, T7_REC["a1"], {"0": (cx, Y[0]), "1": (cx, Y[1]), "3": (cx - 62, Y[2]), "2": (cx + 62, Y[2])}, comp=True,
-         wrong={("1", "3")})
-    # what went wrong in both (clone-level view; user 11-14: SNV-pair scores looked "good" but the trees are not)
-    s.line(262, 52, 262, 484, "line2", 1.5, dash=True)
-    s.text(16, 446, ".42 和 .49 只差 0.07", "s", "start", "c1")
-    s.text(16, 472, "兩種重建都分不開", "s", "start", "ink2")
-    for k, (cx, _) in enumerate(cols[1:]):
-        s.text(cx - 96, 446, "找回", "s", "start", "ink2")
-        s.text(cx + 96, 446, "3／5 群", "b", "end")
-        s.text(cx - 96, 474, "樹形完全對", "s", "start", "ink2")
-        mark(s, cx + 84, 467, False, r=8)
-    s.text(16, 508, "圓的顏色＝主要來自哪個真值 clone；色條＝這群的 SNV 從哪些真值 clone 來", "s", "start", "ink2")
+    notes = ('這頁要看的是：深度越低，加 HP 多找回越多群；但在 60× 時，兩種都只找回約五分之二的群。'
+             '上面四張圖每次只改一個設定，黃底是中心點：60×、purity 0.9、5 群。灰色是不加 HP，藍色是加 HP，縱軸是找回的群比例。'
+             '左邊改深度：30× 時加 HP 多找回 0.9 群，過了事先定的門檻；到 400× 就幾乎沒差。'
+             '第二張改 purity：0.3 完全沒差，0.7 過門檻。第三張改 clone 數：每組都多一點，但沒過門檻。'
+             '最右邊改 SNV 數：5,000 個時加 HP 多找回 0.85 群，也過門檻；但 SNV 數一改，隨機產生的樹也跟著變，所以 1,000 和 5,000 兩點不能直接比。'
+             '下面右邊黃色這張最重要：60× 時兩種樹形都 0 次完全對。')
+    write_page("sim-result", page("sim-result", "深度越低，加 HP 多找回越多群；但 60× 時兩種都只找回約 2／5 群", s, notes=notes))
 
-    # ---- right: clone-level results over 10 trees x 2 seeds ----------------------------------------
-    # clone_recovery_by_ccf_gap.txt (found = one cluster holds >= 80 % of the clone's SNVs and >= 80 % of the
-    # cluster is that clone): base 67 / 100, A1 69 / 100 clones; exact topology: tree 5 base seed 1, A1 seed 2.
-    rx = 800
-    s.rect(rx, 0, 400, 520, "on", "line2", r=10, sw=2)
-    s.text(rx + 16, 32, "10 棵樹 × 2 seed（各 20 次）", "h")
-    bx, bw = rx + 120, 200
-    s.text(rx + 16, 76, "5 群平均找回幾群", "b")
-    for k, (lab, v, c) in enumerate([("不加 HP", 3.35, "ink2"), ("加 HP", 3.45, "hp1")]):
-        yy = 108 + k * 34
-        s.text(rx + 16, yy + 6, lab, "s", "start", c)
-        s.rect(bx, yy - 9, bw, 18, "panel", None, r=3)
-        s.rect(bx, yy - 9, bw * v / 5, 18, c, None, r=3)
-        for g in range(1, 5):
-            s.line(bx + bw * g / 5, yy - 9, bx + bw * g / 5, yy + 9, "on", 2)
-        s.text(bx + bw + 8, yy + 6, f"{v:.2f}", "s", "start")
-    s.text(rx + 16, 182, "找回＝那群的 SNV 八成以上收在一起", "s", "start", "ink2")
-    s.text(rx + 16, 206, "　　　且不混別群（八成以上是它）", "s", "start", "ink2")
-    s.text(rx + 16, 254, "樹形和真值完全一樣", "b")
-    for k, (lab, c) in enumerate([("不加 HP", "ink2"), ("加 HP", "hp1")]):
-        yy = 288 + k * 36
-        s.text(rx + 16, yy + 6, lab, "s", "start", c)
-        for i in range(20):
-            s.rect(bx + i * 10, yy - 8, 8, 16, "c4" if i == 0 else "panel2", None, r=2)
-        s.text(bx + bw + 8, yy + 6, "1／20", "s", "start")
-    s.text(rx + 16, 380, "CCF 誤差：0.008 → 0.006（只準 0.002）", "s", "start", "ink2")
-    s.rect(rx + 14, 412, 372, 94, "hl", None, r=10)
-    s.text(rx + 200, 448, "兩種都只找回約 2／3 的群", "b", "middle")
-    s.text(rx + 200, 482, "樹形幾乎都錯，加 HP 沒更好", "b", "middle")
 
-    notes = ('這頁要看的是：加不加 HP，樹都重建得不好。左邊用第 7 棵樹當例子：最左是真值，中間不加 HP，右邊加 HP。'
-             '圓的顏色是主要來自哪個真值 clone，下面色條是這群的 SNV 從哪裡來。'
-             '.42 和 .49 只差 0.07，兩種都分不開，5 群只找回 3 群；加 HP 還把黃色那群接錯。'
-             '右邊是 10 棵樹、各 2 個 seed：5 群平均只找回約 3.4 群，樹形和真值完全一樣的，兩種都只有 20 次裡 1 次。加 HP 沒有更好；CCF 只準 0.002。')
-    write_page("sim-result", page("sim-result", "全部 1+1 時，加不加 HP 都只找回約 2／3 的群，樹形 20 次只對 1 次", s, notes=notes))
+# ---- p6b sim-shape (11-15): what a well- vs badly-rebuilt truth tree looks like ----------------
+# Source: lab_report/2026-11-14_diplosim_haploclone_ofat/per_clone_c01-c10.tsv (per truth clone: CCF, gap to the
+# nearest other clone incl. the truncal one, found in how many of 2 seeds per mode). c01 (60x) and c04 (400x)
+# share the same 10 truth trees. Good example = tree 1, bad example = tree 7 (same tree as sim-why, E-1).
+
+def per_clone():
+    return list(csv.DictReader(open(R7 / "per_clone_c01-c10.tsv"), delimiter="\t"))
+
+
+def found_of(rows, cell, tree):
+    """Mean clones found per run (both modes, both seeds) for one tree in one cell."""
+    rs = [r for r in rows if r["cell"] == cell and r["tree"] == str(tree)]
+    return sum(int(r["found_base"]) + int(r["found_a1"]) for r in rs) / 4, len(rs)
+
+
+BINS = [("< 0.05", 0, .05), ("0.05–0.1", .05, .10), ("0.1–0.2", .10, .20), ("≥ 0.2", .20, 9)]
+
+
+def bin_rate(rows, cell, lo, hi):
+    rs = [r for r in rows if r["cell"] == cell and r["parent"] != "root" and lo <= float(r["gap"]) < hi]
+    return sum(int(r["found_base"]) + int(r["found_a1"]) for r in rs) / (4 * len(rs)), len(rs)
+
+
+def draw_tree(s, rows, tree, pos, col, dx=21):
+    """Truth tree from per_clone rows; pos: clone -> (x, y); labels = CCF."""
+    rs = {r["clone"]: r for r in rows if r["cell"] == "c04_depth400" and r["tree"] == str(tree)}
+    for c, r in rs.items():
+        if r["parent"] != "root":
+            edge(s, pos[r["parent"]], pos[c])
+    for c, r in rs.items():
+        x, y = pos[c]
+        node(s, x, y, col.get(c, "ink"), 13)
+        s.text(x + dx, y + 7, f"{float(r['ccf']):.2f}", "b", "start", col.get(c, "ink"))
+    return rs
+
+
+def p6b():
+    s = S("p6b", 1200, 520)
+    rows = per_clone()
+    TOP = 352
+    # left: good tree (tree 1), middle: bad tree (tree 7)
+    ex = [(0, "分得好：第 1 棵樹", 1, "c4",
+           {"6": (100, 74), "7": (100, 128), "8": (100, 182), "1": (50, 240), "9": (150, 240)},
+           {"6": "ink", "7": "c1", "8": "c2", "1": "c3", "9": "vessel"}, "相鄰 CCF 差 0.19–0.26"),
+          (395, "分不好：第 7 棵樹", 7, "mut",
+           {"6": (100, 74), "9": (50, 150), "7": (150, 150), "5": (50, 230), "8": (150, 230)},
+           {"6": "ink", "7": "c1", "9": "c2", "8": "c3", "5": "vessel"}, "0.49、0.42、0.34 差 < 0.1")]
+    for x0, title, tree, tc, pos, col, note in ex:
+        s.rect(x0, 0, 380, TOP - 16, "panel", None, r=10)
+        mark(s, x0 + 24, 28, tc == "c4", r=9)
+        s.text(x0 + 44, 34, title, "h")
+        pos = {c: (x0 + x, y) for c, (x, y) in pos.items()}
+        draw_tree(s, rows, tree, pos, col, 30 if tree == 7 else 21)
+        if tree == 7:   # dashed ring on the three clones whose CCFs sit within 0.1 of each other
+            for c in ("9", "7", "8"):
+                s.raw(f'<circle cx="{pos[c][0]}" cy="{pos[c][1]}" r="21" style="fill:none;stroke:var(--stdis);stroke-width:2.5" stroke-dasharray="5 4"/>')
+        s.text(x0 + 16, 310, note, "s", "start", "stdis" if tree == 7 else "ink2")
+        # results: 400x and 60x, clones found / 5
+        for j, (lab, cell) in enumerate([("400×", "c04_depth400"), ("60×", "c01_center")]):
+            f, n = found_of(rows, cell, tree)
+            y = 96 + j * 96
+            s.text(x0 + 300, y, f"{lab} 找回", "b", "middle", "ink2")
+            s.text(x0 + 300, y + 40, f"{f:g}／{n} 群", "big", "middle", "c4" if f == n else "ink")
+        s.line(x0 + 240, 60, x0 + 240, 280, "line2", 1.5, dash=True)
+    # right: found share vs CCF gap, 5-clone trees, 400x vs 60x (mean of both modes)
+    x0 = 790
+    s.rect(x0, 0, 410, TOP - 16, "panel", None, r=10)
+    s.text(x0 + 16, 34, "群被找回的比例", "h")
+    tag(s, x0 + 200, 34, "實際結果", "real")
+    ax0, ax1, top, h = x0 + 66, x0 + 394, 80, 186
+
+    def yv(v):
+        return top + h - v * h
+    for g in (0, .5, 1):
+        s.line(ax0, yv(g), ax1, yv(g), "line", 1.5)
+        s.text(ax0 - 8, yv(g) + 6, f"{int(g * 100)}%", "n", "end", "mute")
+    xs = [ax0 + 30 + i * (ax1 - ax0 - 60) / 3 for i in range(4)]
+    for i, (lab, lo, hi) in enumerate(BINS):
+        s.text(xs[i], top + h + 26, lab, "s", "middle")
+    s.text((ax0 + ax1) / 2, top + h + 54, "和 CCF 最近的另一群差多少", "s", "middle", "ink2")
+    for lab, cell, colr in (("400×", "c04_depth400", "ink"), ("60×", "c01_center", "stdis")):
+        ps = [(xs[i], yv(bin_rate(rows, cell, lo, hi)[0])) for i, (_, lo, hi) in enumerate(BINS)]
+        for p, q in zip(ps, ps[1:]):
+            s.line(p[0], p[1], q[0], q[1], colr, 3)
+        for x, y in ps:
+            s.circle(x, y, 7, colr, "on", 2)
+        if cell == "c01_center":
+            s.text(ps[-1][0] + 26, ps[-1][1] + 42, lab, "b", "end", colr)
+        else:
+            s.text(ps[-1][0], ps[-1][1] - 16, lab, "b", "middle", colr)
+    # bottom: three features
+    exact = {"c04_depth400": [1, 3, 5], "c08_clone3": [2, 5, 6]}  # trees with >= 1 exact run (summary_c01-c10.txt)
+    shapes = []
+    for cell, trees in exact.items():
+        for t in trees:
+            par = [r["parent"] for r in rows if r["cell"] == cell and r["tree"] == str(t)]
+            shapes.append("線" if max(par.count(p) for p in set(par)) == 1 else "分支")
+    n_lin, n_br = shapes.count("線"), shapes.count("分支")
+    close = {}
+    for cell in ("c09_clone8", "c10_clone12"):
+        g = [float(r["gap"]) for r in rows if r["cell"] == cell]
+        close[cell] = sum(x < .1 for x in g) / len(g)
+    near = [bin_rate(rows, "c04_depth400", lo, hi) for _, lo, hi in BINS[:2]]
+    near400 = sum(r * n for r, n in near) / sum(n for _, n in near)
+    items = [(True, "差得開才分得好", f"完全對的 {n_lin + n_br} 棵：{n_lin} 條線、{n_br} 棵分支"),
+             (False, "差 < 0.1 的群多半被併掉", f"400× 也只找回約 {near400:.0%}"),
+             (False, "群越多，越擠", f"8 群、12 群：差 < 0.1 的佔 {close['c09_clone8']:.0%}、{close['c10_clone12']:.0%}")]
+    W, G = 388, 18
+    for k, (ok, a, b) in enumerate(items):
+        x = k * (W + G)
+        s.rect(x, TOP + 4, W, 100, "on", "line2", r=10, sw=1.5)
+        mark(s, x + 24, TOP + 44, ok, r=8)
+        s.text(x + 44, TOP + 50, a, "b")
+        s.text(x + 44, TOP + 86, b, "s", "start", "ink2")
+    s.text(0, 512, "比例＝加和不加 HP 平均；每點 10 棵樹的非主幹群", "s", "start", "mute")
+
+    notes = ('這頁看哪種真值樹分得好、哪種分不好。左邊是第 1 棵樹，相鄰兩群的 CCF 都差將近 0.2 以上，400× 時五群全部找回。'
+             '中間是下一頁會細講的第 7 棵樹，0.49、0.42、0.34 三群擠在一起，400× 也只找回 3 群。'
+             '不過到 60×，兩棵都只找回 2 群。右邊把所有群放在一起看：橫軸是這一群和 CCF 最近的另一群差多少。'
+             '400× 時差到 0.1 以上就幾乎都找得回來，60× 要差到 0.2 以上才有六成。'
+             '下面三點：差得開才分得好，樹是一條線還是有分支不影響；差不到 0.1 的群多半被併掉；群越多，CCF 越擠，8 群、12 群時大部分群都差不到 0.1。')
+    write_page("sim-shape", page("sim-shape", "每群 CCF 都和別群差得開，樹才分得好；差不到 0.1 的群多半被併掉", s, notes=notes))
 
 
 # ---- p7 sim-why -------------------------------------------------------------------------
+# 11-16 redesign (user): even SNV-only, all-1+1 trees cannot be fully rebuilt; close CCF and low depth
+# are the two blockers; HP cannot make up for them. Numbers: lab_report/2026-11-15_close_ccf_oracle/
+# README §3 (haploclone and per-SNV ceiling, 80/80 rule, center purity 0.9, 5 clones, 1,000 SNV) and
+# a normal approximation of the binomial VAF spread for the 0.49 / 0.42 clones of tree 7 (BRIEF).
+
+OR_DEPTH = [("30", 0.60, 1.50, 1.70), ("60", 1.60, 1.95, 2.40), ("120", 2.10, 2.35, 3.00), ("400", 3.55, 3.60, 3.70)]
+
+
+def sep(depth, hp, pu=0.9, a=0.49, b=0.42):
+    """VAF of two clones and their gap divided by the per-SNV spread (normal approx of binomial)."""
+    import math
+    n, f = (depth / 2, 1.0) if hp else (depth, 0.5)
+    va, vb = pu * a * f, pu * b * f
+    p = (va + vb) / 2
+    return va, vb, math.sqrt(p * (1 - p) / n), (va - vb) / math.sqrt(p * (1 - p) / n)
+
 
 def p7():
+    import math
     s = S("p7", 1200, 456)
-    # a: truth tree 7
-    s.rect(0, 0, 370, 300, "panel", None, r=10)
-    s.text(14, 32, "第 7 棵真值樹", "h")
-    tag(s, 180, 32, "實際結果", "real")
-    R, A, B, A2, B2 = (185, 76), (100, 148), (270, 148), (100, 222), (270, 222)
-    for p, q in [(R, A), (R, B), (A, A2), (B, B2)]:
-        edge(s, p, q)
-    s.raw('<ellipse cx="185" cy="148" rx="168" ry="32" style="fill:none;stroke:var(--stdis);stroke-width:2.5" stroke-dasharray="7 5"/>')
-    for p, c, v in [(R, "ink", "1.00"), (A, "c1", "0.42"), (B, "c2", "0.49"), (A2, "c3", "0.34"), (B2, "vessel", "0.08")]:
-        node(s, *p, c, 14)
-        s.text(p[0] + 22, p[1] + 7, v, "b", "start", c)
-    s.text(185, 207, "CCF 接近", "s", "middle", "stdis")
-    s.text(185, 284, "數字＝CCF", "s", "middle")
 
-    # b: rebuild result
-    s.rect(385, 0, 395, 300, "panel", None, r=10)
-    s.text(399, 32, "重建：5 群只找回 3 群", "h")
-    tag(s, 640, 32, "實際結果", "real")
-    node(s, 470, 150, "c1", 32)
-    for k in range(3):
-        s.star(452 + k * 18, 150, 8)
-    s.text(470, 205, "0.42 那群", "b", "middle", "c1")
-    for y, c, lab in [(92, "c2", "0.49 群"), (208, "c3", "0.34 群")]:
-        s.arrow(500, 150 + (y - 150) * .25, 622, y, c="ink2", sw=2.5)
-        node(s, 645, y, c, 18)
-        s.text(672, y + 7, lab, "b", "start", c)
-    s.text(562, 155, "拆開併入", "s", "middle")
-    s.text(582, 256, "拆開方式：第一次試跑所見", "s", "middle", "ink2")
-    s.text(582, 284, "0.49 群混進 0.42 的 SNV，也不算找回", "s", "middle")
+    # a: close CCF -> VAF clouds overlap (computed). 11-16 user comment: HP panel removed, two panels (F-9)
+    s.rect(0, 0, 592, 300, "panel", None, r=10)
+    s.text(16, 32, "① CCF 相近：VAF 重疊", "h")
+    w = width("計算值", 18) + 24
+    tag(s, 592 - 14 - w, 32, "計算值", "demo")
+    x0, x1, v0, v1 = 90, 570, 0.08, 0.34
+    X = lambda v: x0 + (v - v0) / (v1 - v0) * (x1 - x0)
+    s.circle(100, 66, 7, "c2", "cellline")
+    s.text(112, 72, "0.49 群", "s", "start", "c2")
+    s.circle(210, 66, 7, "c1", "cellline")
+    s.text(222, 72, "0.42 群", "s", "start", "c1")
+    for row, (d, base) in enumerate([(60, 140), (400, 212)]):
+        va, vb, sd, _ = sep(d, False)
+        s.line(x0, base, x1, base, "line2", 1.5)
+        s.text(16, base - 8, f"{d}×", "b")
+        for v, col in [(va, "c2"), (vb, "c1")]:
+            pts = []
+            for i in range(81):
+                x = v0 + (v1 - v0) * i / 80
+                pts.append((X(x), base - 62 * math.exp(-0.5 * ((x - v) / sd) ** 2) * (0.0202 / sd) ** 0.6))
+            s.path("M" + " L".join(f"{p:.1f} {q:.1f}" for p, q in pts), col, 3)
+    s.text(x1, 234, "VAF", "s", "end")
+    s.text(16, 262, "就算已知真值 CCF，差 < 0.1 的群", "s")
+    s.text(16, 288, "60× 只找回 0–10%，400× 20–57%", "s")
 
-    # c: two arrangements
-    s.rect(795, 0, 405, 300, "panel", None, r=10)
-    s.text(809, 32, "兩種排法都說得通", "h")
-    w = tag(s, 1000, 32, "示意", "demo")
-    tag(s, 1000 + w + 8, 32, "推論", "infer")
-    r0, c1, c2 = (890, 72), (850, 136), (930, 136)
-    edge(s, r0, c1)
-    edge(s, r0, c2)
-    node(s, *r0, "ink", 11)
-    node(s, *c1, "c2", 12)
-    node(s, *c2, "c1", 12)
-    s.text(850, 170, "0.49", "s", "middle", "c2")
-    s.text(930, 170, "0.42", "s", "middle", "c1")
-    s.text(890, 204, "兄弟", "b", "middle")
-    s.text(890, 230, "0.49+0.42 ≤ 1 ✓", "s", "middle")
-    l0, l1, l2 = (1095, 62), (1095, 108), (1095, 154)
-    edge(s, l0, l1)
-    edge(s, l1, l2)
-    node(s, *l0, "ink", 11)
-    node(s, *l1, "c2", 12)
-    node(s, *l2, "c1", 12)
-    s.text(1117, 114, "0.49", "s", "start", "c2")
-    s.text(1117, 160, "0.42", "s", "start", "c1")
-    s.text(1095, 204, "一條線", "b", "middle")
-    s.text(1095, 230, "0.42 ≤ 0.49 ✓", "s", "middle")
-    s.bar(815, 262, 34, "hp1", h=10)
-    s.bar(815, 278, 34, "hp2", h=10)
-    s.text(860, 277, "全部 1+1：HP 分不出這兩種", "s")
+    # b: low depth -> fewer clones found, even with true CCF known (actual)
+    s.rect(608, 0, 592, 300, "panel", None, r=10)
+    s.text(624, 32, "② 深度低：找回更少", "h")
+    w = width("實際結果", 18) + 24
+    tag(s, 1200 - 14 - w, 32, "實際結果", "real")
+    px0, px1, py0, py1 = 680, 1170, 236, 108   # y for 0 and 5 clones
+    Y = lambda c: py0 + (py1 - py0) * c / 5
+    for c in (0, 5):
+        s.line(px0 - 10, Y(c), px1 + 6, Y(c), "line" if c == 0 else "ink2", 1.5, dash=(c == 5))
+        s.text(px0 - 18, Y(c) + 6, str(c), "n", "end")
+    s.text(px1 + 6, Y(5) - 8, "真值 5 群", "s", "end")
+    xs = [px0 + 30 + i * (px1 - px0 - 60) / 3 for i in range(4)]
+    for x, (lab, *_r) in zip(xs, OR_DEPTH):
+        s.text(x, 262, f"{lab}×", "b", "middle")
+    for k, col, dash in [(3, "stdis", True), (1, "ink2", False), (2, "hp1", False)]:
+        ys = [Y(r[k]) for r in OR_DEPTH]
+        for i in range(3):
+            s.line(xs[i], ys[i], xs[i + 1], ys[i + 1], col, 3, dash=dash)
+        for x, y in zip(xs, ys):
+            s.circle(x, y, 6, col, "on", 2)
+    s.text(xs[1] + 10, Y(1.60) + 26, "60× 約 2 群", "s", "start")
+    lx = 624
+    for col, dash, lab in [("ink2", False, "不加 HP"), ("hp1", False, "加 HP"), ("stdis", True, "已知真值 CCF")]:
+        s.line(lx, 66, lx + 24, 66, col, 3, dash=dash)
+        s.text(lx + 30, 72, lab, "s", "start", col)
+        lx += 30 + width(lab, 18) + 18
+    s.text(624, 290, "縱軸：找回幾群（共 5 群）", "s")
 
-    # bottom: can / cannot prove, full width (user 11-14 removed the simulation-vs-HG008 block; F-9)
+    # bottom: can / cannot prove
     s.rect(0, 318, 1200, 138, "panel", None, r=10)
     check(s, 16, 356)
     s.text(42, 356, "能證明", "b")
-    s.text(42, 392, "這組設定下（全部 1+1、1,000 SNV），", "s")
-    s.text(42, 420, "加 HP 沒改善樹拓樸，CCF 略準", "s")
+    s.text(42, 392, "只有 SNV、全部 1+1、1,000 SNV、purity 0.9：", "s")
+    s.text(42, 420, "只看 read 計數，CCF 相近的群原理上就分不開", "s")
     s.line(600, 336, 600, 438, "line2", 1.5, dash=True)
     check(s, 616, 356, False)
     s.text(642, 356, "不能證明", "b")
-    s.text(642, 392, "其他設定也一樣（深度、clone 數、拷貝數變化）", "s")
-    s.text(642, 420, "HP 對樹重建一定沒用", "s")
+    s.text(642, 392, "加入同一條 read 上的共現後也分不開", "s")
+    s.text(642, 420, "（模擬還沒測）", "s")
+    notes = ('這頁要看的是：模擬器現在只放 SNV，而且全部是 1+1，這已經是最簡單的情況，樹還是重建不完整。原因有兩個。'
+             '左邊是第一個原因，CCF 相近。用第 7 棵樹的 0.49 和 0.42 兩群算：60× 時兩群的 VAF 幾乎疊在一起，400× 才稍微分開。'
+             '所以就算已知真值 CCF，差不到 0.1 的群，60× 只找回一成以下，400× 也只有兩成到五成多。'
+             '右邊是第二個原因，深度低。灰色不加 HP，藍色加 HP，棕色虛線是已知真值 CCF 時能找回幾群；60× 時三條都只有兩群左右，離 5 群很遠。'
+             '下面：這能說明只靠 read 計數，CCF 相近的群原理上分不開；但加入同一條 read 上的共現後會不會好，模擬還沒測。')
+    html = page("sim-why", P7_TITLE, s, notes=notes)
+    # break the two-part title at the colon (user 11-16 page 9)
+    html = html.replace("不完整：", "不完整：<br>", 1)
+    write_page("sim-why", html)
 
-    notes = '這頁講為什麼 HP 幫不上。左上是第 7 棵真值樹，0.42 和 0.49 兩群 CCF 很接近。中間是實際結果：0.42 那群被拆開，併入 0.49 和 0.34 兩群；0.49 那群因此混雜，也不算找回，所以加不加 HP 都只找回 3 群。右上是我們的推論：兩群排成兄弟或一條線，CCF 都說得通；全部 1+1 時，HP 分不出這兩種。下面：這組設定下能說沒改善，但不能推到其他設定，也不能說 HP 一定沒用。接下來看真實資料 HG008。'
-    write_page("sim-why", page("sim-why", "兩個原因讓 HP 幫不上：CCF 接近的群被併掉；兄弟或一條線分不出來", s, notes=notes))
+
+P7_TITLE = "只有 SNV、全部 1+1，樹就重建不完整：CCF 相近與深度低都分不開"
 
 
 if __name__ == "__main__":
-    p5()
-    p6()
-    p7()
+    # 11-15: sim-method / sim-why live versions were normalized by the Slides editor; regenerate only what is asked
+    for f in (sys.argv[1:] or ["p5", "p6", "p7"]):
+        globals()[f]()

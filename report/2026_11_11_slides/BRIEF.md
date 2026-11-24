@@ -1,6 +1,6 @@
 # BRIEF：2026-11-11 單點突變模擬的證據與驗證
 
-線上版：https://claude.ai/artifact/7DDuxKrKST1AAzuiCmL4eu（2026-11-08 建立，Slides artifact type）
+線上版：https://claude.ai/artifact/XwkyiyyrVfALSomvNdjxAn（2026-11-11 從本地 project/ 重新發佈，Slides artifact type）。舊版 https://claude.ai/artifact/7DDuxKrKST1AAzuiCmL4eu（2026-11-08 建立）在 2026-11-11 已無法讀寫，不再更新。
 大綱：`OUTLINE.md`（v3，P-1 三輪審查後；P-2 使用者 2026-11-08 確認）。審查：`REVIEW_v1.md`、`REVIEW_v2.md`。
 
 ## B-1 主軸
@@ -84,7 +84,7 @@
 ## 待確認（不上頁面）
 
 - COLO829 近距離訊號是否主要來自雙鹼基突變（`tools/snv_hp_independence.py` 的 0–100 bp 沒分開相鄰 1 bp 突變）。
-- 「8 株單細胞衍生」的原文出處；3E4、SC6 的分離代數。
+- ~~「8 株單細胞衍生」的原文出處；3E4、SC6 的分離代數。~~ 已查到（2026-11-11）：GIAB `README_HG008.md`「HG008-T_clones」，NIST 單細胞種盤；3E4 在第 14 代、SC6 在第 19 代種盤。見 `lab_report/2026-11-07_hg008_tree_rebuild/HOW_TREE_WAS_BUILT.md`。
 
 ## 不上頁面的但書（S-11：畫面上沒有，所以不進講稿；口頭被問到時用）
 
@@ -123,6 +123,12 @@
 2026-11-10 p9 options 重新設計（使用者：「a 方案照樣各 50%，b 方案改成隨機範圍 30%~60%」；線上版備份 `live_backup/2026-11-10_before_options_redesign/`）：B 定義為「每個模擬樣本先在 30–60% 之間隨機亂數產生 HP1 比例 p，樣本內每個 SNV 以機率 p 落在 HP1」；A 是 p 固定 50%。上半兩張卡片畫 5 個模擬樣本的 p 在數線上的位置（示意），優缺點：A ✓和 8 株實測一致 ✗樣本之間沒有差異；B ✓可測比例偏離時建樹穩不穩 ✗30% 比所有實測都低。下半原本三格（隨機選 copy、用座標的工具、diplosim 不需座標）換成「實測的 HP1 比例」尺：8 株份數相同 47.7–55.5%、8 株全部加總 45.8–65.6%（虛線，參考）、正常人血液 Sasani 52%、Porubsky 58%，灰底是 B 的範圍。傾向仍標 A。標題「模擬器兩個方案：固定 50%，或每個樣本在 30–60% 隨機」。舊的 B（加座標、近距離成簇）拿掉；座標工具的調查結果在 `research/simulation_pipeline_research/notes/11_SIMULATOR_EVOLUTION_ASSUMPTIONS.md`。gen_plan.py `p6()` 已改；page() 產生的頁尾頁碼仍是舊總數，產生後要手動改成 9 / 9。
 
 2026-11-10 頁碼（使用者：「先改頁數」）：使用者在線上編輯器刪掉 tasks、ratio-flow，剩 9 頁，順序 outline、n-fixes、hypotheses、colo-loh、balance、colo829-t2t、hg008-tree、ai-env、options。9 頁頁尾統一改成 n / 9（原本混著 /11、/12、/14）；hypotheses 圖上「第 6–8 頁」改「第 4–6 頁」。以線上版 1794292289-8c6f 為底，備份在 `live_backup/2026-11-10_before_page_numbers/`；本地 project/ 已同步線上版。gen_*.py 產生程式還沒同步線上的刪頁與手動編輯，重新產生前要先合併。講稿裡的頁面銜接句還沒改：n-fixes「下一頁說明兩個任務」、colo-loh「下一頁看 COLO829 細節」、ai-env「下一頁回到三個方案」、options「下一頁請老師決定」。
+
+2026-11-10 p8 hg008-clone-tree 共同祖先畫成 clone 圓（使用者：「把共同祖先 clone 也畫成圓圈，說共有 5 群 clone」）：原本的圓角框改成空的 clone 圓，左標「共同祖先／樣本裡 0 顆細胞」，右標「8 株都有的 7,784 個 SNV」；119 顆單細胞全部落在下面 4 群（R11），所以圓裡沒有細胞。標題改「HG008 候選樹：共 5 群 clone，選殖株和單細胞都支持」；講稿同步。preview.py 截圖確認無重疊。
+
+2026-11-10 p8 hg008-clone-tree 補 H 專屬 SNV 數（使用者：「左邊的 H 沒有寫 + 多少專屬他的 SNV」）：左邊箭頭改成淡灰粗箭頭，加淡色星與「+792 個 SNV」。792 是 3E4 private，VAF 0.25／QUAL 20，和 truncal 7,784 同一組過濾（R11 `tables/branch_summary.tsv`）。用淡色是因為單細胞只有部分支持（8 顆帶 22–62%）。講稿同步。
+
+2026-11-10 新增第 8 頁 hg008-clone-tree（使用者：「在第七頁後面新增使用 hg008 資訊推理出來的演化樹」；線上版備份 `live_backup/2026-11-10_before_add_tree/`，和本地相同；備份 commit `481a6fb`）：畫法沿用 2026-11-09 第四版樹（commit `58448e3` 的 `p11()`，PhyClone Fig. 6 慣例），改成 `gen_res2.py` `p_tree()`，標題「HG008 候選樹：選殖株和單細胞都支持 4 群」。數字來源 R10、R11（7,784 truncal；127→111 顆、14→48 顆、68→16 顆；63＝111−48、32＝48−16；H 8 顆）。連帶修改：全冊頁尾改 n / 10；hg008-tree 講稿結尾加「下一頁看用 8 株選殖株推出來的樹」；新頁講稿結尾橋接到 AI 環境；deck.json order 與 s3 說明（「HG008 的資源與候選樹」）；slidekit ORDER 改成線上現行 10 頁（拿掉已刪的 tasks、ratio-flow）。新頁圖外文字 0 字（無圖說）；check_slides 10 頁 0 錯誤。大綱頁第二個任務仍寫「盤點資源：各自能提供什麼」，沒提候選樹，未改（P-5 只動被指到的頁）。
 
 2026-11-10 p9 hg008-tree 刪掉綠色文字（使用者留言「刪掉綠色文字特徵」；線上版備份 `live_backup/2026-11-10_before_p9_green/`）：使用者先在線上編輯器刪掉 7 張「在本機」卡片的綠色「→ 提供什麼」行，只留灰色的「→ WGD 細胞比例」「→ 拷貝數分群」；這次再刪 7 個綠色「✓ 本機」標記。右上角只剩「只有論文」「沒下載」兩個灰色標記。講稿最後一句改成「右上角有標記的兩項不在本機……其他都在本機」。gen_res2.py 已同步。圖示裡的綠色圖形（purity 小管、文件勾勾）不是文字，保留。
 
@@ -185,3 +191,4 @@
 | S-7 | ✓ | 6 處段落橋接句已補 |
 
 會議 §2.2 清單（CLAUDE.md 交付 5）：p14 照實列出 9 通過、4 未通過（10-21 清單的 benchmark 四件事、「沒找到」附範圍、AI 結論標核對處、脫稿講生成步驟）。逐條見 `sketches/close.md`。
+2026-11-11 p8 hg008-clone-tree 標題改「HG008 候選樹：共 5 群 clone，單細胞支持其中 4 群」（使用者：「應該說是單細胞支持四群，但總clone數有五群」）；講稿首句同步改成「共有 5 群 clone；共同祖先在樣本裡沒有細胞，單細胞支持其中 4 群」。只改文字，圖不變。舊網址無法寫入，使用者同意後重新發佈到新網址（見檔頭）。

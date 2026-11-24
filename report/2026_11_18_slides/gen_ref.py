@@ -131,22 +131,18 @@ def clone_tree(s, by, mode):
 
 # ---- p3 ref-tree: how the 8 clones build the tree -----------------------------------------
 
-def ref_tree():
-    s = S("ref-tree", 1200, H)
-    ws, gap = [160, 160, 160, 160, 240, 240], 16   # steps 5 and 6 are the hard ones: give them room
-    xs = [sum(ws[:i]) + i * gap for i in range(6)]
-    step_arrows(s, xs, ws)
-    cw = 160
-
+def _icon1(s, xs, ws):
+    cw = ws[0]
     # 1 eight clone lines, each grown from one cell
     x = xs[0]
-    card(s, x, cw, 1, "8 株各自定序", "各從一顆細胞長成")
     for i, k in enumerate(LEAVES):
         tube(s, x + 26 + (i % 4) * 36, 50 + (i // 4) * 76, w=16, h=34, label=k)
 
+
+def _icon2(s, xs, ws):
+    cw = ws[0]
     # 2 which clone has which SNV (grid: column = clone, row = SNV)
     x = xs[1]
-    card(s, x, cw, 2, "列出每株的突變", "每列＝一個突變")
     rows = ["11111111", "11111111", "01111111", "00000011", "00011111", "00100000"]
     for r, pat in enumerate(rows):
         for c, v in enumerate(pat):
@@ -154,14 +150,18 @@ def ref_tree():
     for c, k in enumerate(LEAVES):
         s.text(x + 23 + c * 16, 188, k, "n", "middle", "mute")
 
+
+def _icon3(s, xs, ws):
+    cw = ws[0]
     # 3 drop unreliable calls
     x = xs[2]
-    card(s, x, cw, 3, "去掉不可靠的", "read 少、品質低")
     funnel(s, x + 66, 48)
 
+
+def _icon4(s, xs, ws):
+    cw = ws[0]
     # 4 sort by how many clones carry the SNV
     x = xs[3]
-    card(s, x, cw, 4, "依幾株有分類", "8 株都有＝祖先")
     groups = [(8, "ink", "7,784"), (4, "mut", "1,203"), (1, "panel3", "3,593")]
     for r, (n, col, num) in enumerate(groups):
         y = 60 + r * 44
@@ -170,9 +170,11 @@ def ref_tree():
         s.text(x + cw - 10, y + 7, num, "n", "end", "ink" if r < 2 else "mute")
     s.text(x + 12, 184, "1 株才有：不用", "s", "start", "mute")
 
+
+def _icon5(s, xs, ws):
+    cw = ws[0]
     # 5 a clone "lacks" the SNV only because that stretch of chromosome was lost -> do not count it
     x, cw = xs[4], ws[4]
-    card(s, x, cw, 5, "排除假的「沒有」", "掉了一段 → 這個突變不用")
     s.text(x + 50, 30, "同一個突變，三株：", "s", "start", "ink2")
     rows5 = [("A", "has", "有"), ("B", "lost", "不用"), ("C", "none", "真的沒有")]
     for r, (k, kind, lab) in enumerate(rows5):
@@ -189,9 +191,11 @@ def ref_tree():
         mark(s, x + 128, y, kind != "lost", r=8)
         s.text(x + 142, y + 7, lab, "s", "start", "mut" if kind == "lost" else "ink2")
 
+
+def _icon6(s, xs, ws):
+    cw = ws[0]
     # 6 arrange into one tree: groups of clones must nest or stay apart; crossing groups are set aside
     x, cw = xs[5], ws[5]
-    card(s, x, cw, 6, "排成一棵樹", "分支要包住或分開")
 
     def half(x0, letters, groups, ok, label):
         lx = [x0 + 14 + i * 26 for i in range(len(letters))]
@@ -206,13 +210,86 @@ def ref_tree():
     s.line(x + cw / 2, 54, x + cw / 2, 190, "line2", 1.5, dash=True)
     half(x + cw / 2 + 4, "ABEF", [(1, 2, 112, "mut", True), (2, 3, 146, "ink2", False)], False, "交叉")
 
+
+_icons = [_icon1, _icon2, _icon3, _icon4, _icon5, _icon6]
+
+
+
+
+STEPS = [
+    ("8 株各自定序",
+     ["第 14、19 代各挑一顆細胞，", "養成 8 株，各自定序"],
+     ["一株來自一顆細胞，株內一致，", "才分得清有或沒有"]),
+    ("列出每株的突變",
+     ["找出每株的體細胞 SNV，", "排成「有／沒有」表"],
+     ["共有同一批突變的株是近親；", "這張表是排樹的原料"]),
+    ("去掉不可靠的",
+     ["VAF 太低判不出有沒有、", "或品質分數低：先放旁邊"],
+     ["弱訊號造成假的有／沒有；", "矛盾的共有突變 48% → 13%"]),
+    ("依幾株有分類",
+     ["8 株都有 7,784 個＝共同祖先；", "2–7 株有 1,203 個"],
+     ["只有「共有」的突變，", "才能說明誰和誰是近親"]),
+    ("排除假的「沒有」",
+     ["某株「沒有」，但那段染色體", "少了一份：這個突變不用"],
+     ["「沒有」可能是後來丟掉的；", "只留乾淨的 301 個"]),
+    ("排成一棵樹",
+     ["挑一組不交叉的分支，", "放進最多突變：261 個"],
+     ["演化樹的分支只能包住或分開，", "交叉的兩組不會同時成立"]),
+]
+
+
+STEP_WHY = ["一株一顆細胞：有或沒有分得清", "共有同一批突變的株＝近親", "弱訊號會造成假的有／沒有",
+            "只有共有的突變能看出近親", "丟了一段染色體 ≠ 較晚分出", "分支只能包住或分開，不能交叉"]
+
+
+def ref_steps():
+    """p3 (user 11-16: 80 % picture, 20 % words): each step = big icon + title + one purpose line."""
+    s = S("ref-steps", 1200, 528)
+    W, G, CH = 389, 16, 256
+    for k, (title, _did, _why) in enumerate(STEPS):
+        cx, cy = (k % 3) * (W + G), (k // 3) * (CH + G)
+        s.rect(cx, cy, W, CH, "panel", None, r=12)
+        s.circle(cx + 22, cy + 24, 15, "ink2")
+        s.text(cx + 22, cy + 31, str(k + 1), "b", "middle", "on")
+        s.text(cx + 46, cy + 32, title, "h")
+        sub = S("tmp", 1200, 200)
+        w0 = 240 if k >= 4 else 160
+        icon_only(sub, k, w0)
+        items = [i for i in sub.items if "同一個突變" not in i]   # step 5's caption would hit the card title
+        sc = 1.0 if k >= 4 else 1.05
+        s.raw(f'<g transform="translate({cx + W / 2 - w0 * sc / 2:.1f} {cy + 46 - 30 * sc:.1f}) scale({sc})">' + "".join(items) + "</g>")
+        s.text(cx + W / 2, cy + CH - 18, "目的：" + STEP_WHY[k], "s", "middle", "c4")
+    for k in (0, 1, 3, 4):   # arrows between cards in a row
+        cx, cy = (k % 3) * (W + G), (k // 3) * (CH + G)
+        s.poly([(cx + W + 2, cy + 120), (cx + W + 13, cy + 128), (cx + W + 2, cy + 136)], "ink2")
+
+    notes = ("這頁一步一步說明 HG008 參考樹怎麼建、每步為什麼要做。"
+             "一，各挑一顆細胞養成 8 株再定序，株內突變一致，才分得清有或沒有。"
+             "二，把每株的突變排成有或沒有的表，這是排樹的原料。"
+             "三，判不出有沒有、或品質低的先放旁邊；不然將近一半的共有突變會和樹矛盾。"
+             "四，8 株都有的是共同祖先，只有部分株共有的，才說明誰和誰是近親。"
+             "五，某株沒有，是因為那段染色體後來丟了，就不能當成它較晚分出來，所以不用。"
+             "六，挑不交叉的分支排成樹，因為分支只能包住或分開。下一頁看排出來的樹。")
+    write_page("ref-steps", page("ref-steps", "HG008 參考樹分六步建：先確認每株可靠的突變，再排成不交叉的分支", s, notes=notes))
+    return notes
+
+
+def icon_only(s, k, cw):
+    """Draw step k's icon at x = 0 (copied from step_icons, one step at a time)."""
+    xs = [0] * 6
+    ws = [cw] * 6
+    _icons[k](s, xs, ws)
+
+
+def ref_tree():
+    s = S("ref-tree", 1200, H - 272)
     # bottom: the tree as drawn in the 11-11 deck (clone lines inside each circle)
-    by = 272
+    by = 0
     clone_tree(s, by, "clones")
 
     # bottom right: is it stable?
     rx = 820
-    s.rect(rx, by, 1200 - rx, H - by, "on", "line2", r=12, sw=2)
+    s.rect(rx, by, 1200 - rx, H - 272 - by, "on", "line2", r=12, sw=2)
     s.text(rx + 18, by + 34, "穩不穩？", "h")
     tag(s, 1200 - 112, by + 34, "實際結果", "real")
     dice(s, rx + 18, by + 58, 32)
@@ -226,13 +303,10 @@ def ref_tree():
     s.arrow(rx + 48, by + 290, rx + 88, by + 290, c="ink2", sw=3, head=10)
     s.text(rx + 98, by + 296, "下一頁：用單細胞檢查", "s", "start", "ink2")
 
-    notes = ("這頁要看的是：8 株選殖株怎麼排出演化樹。上排六步。"
-             "第一步，8 株各從一顆細胞長成，各自定序。第二步，列出每株的突變。"
-             "第三步，read 少或品質低的先放旁邊。"
-             "第四步，8 株都有的 7,784 個是共同祖先，2 到 7 株有的 1,203 個是分支。"
-             "第五步，B 株看起來沒有，但它在那個位置掉了一段染色體，這個突變就先不用；C 株完整卻沒有，才算。"
-             "第六步，左邊 E F C D 包住 C D，可以；右邊交叉的放旁邊。排成下面這棵樹，每個圓是一群株。"
-             "右下：突變隨機重選 1,000 次再排，5 個分支每次都在；但這不能證明樹是對的，下一頁用單細胞檢查。")
+    notes = ("這頁要看的是：照上一頁六步排出來的樹，而且很穩。"
+             "最上面是共同祖先，8 株都有的 7,784 個 SNV。往右下多了 127 個 SNV 是選殖株 G、A、B，再多 14 個是 E、F，再多 68 個是 C、D；左下的 H 只靠沒有那 127 個來定義，用虛線畫。每個圓是一群株。"
+             "右邊檢查穩不穩：把突變隨機重選 1,000 次再排，5 個分支每次都在；換 5 種過濾門檻，樹也一樣。"
+             "但這只說明樹不是少數突變撐起來的，不能證明樹是對的，下一頁用單細胞檢查。")
     write_page("ref-tree", page("ref-tree", "8 株選殖株依共有突變排出演化樹，隨機重選 1,000 次都一樣",
                                 s, notes=notes))
     return notes
@@ -240,52 +314,70 @@ def ref_tree():
 
 # ---- p4 ref-check: single cells check the branches ----------------------------------------
 
-def ref_check():
-    s = S("ref-check", 1200, H)
-    cw, gap = 282, 24
-    xs = [i * (cw + gap) for i in range(4)]
-    step_arrows(s, xs, cw)
-
+def _sc1(s, xs, cw):
     # 1 119 single cells, same batch as the bulk
     x = xs[0]
-    card(s, x, cw, 1, "119 顆單細胞", "和 bulk 同一批（第 23 代）")
     for i in range(119):
         s.circle(x + 30 + (i % 17) * 13.5, 56 + (i // 17) * 17, 5.5, "on", "cellline", 1.2)
     s.text(x + cw / 2, 184, "各自定序", "s", "middle", "ink2")
 
-    # 2 look up each branch's SNVs in the cell
-    x = xs[1]
-    card(s, x, cw, 2, "查樹上每個分支的突變", "這顆細胞測到幾成")
-    s.circle(x + 58, 118, 40, "on", "cellline", 2)
-    for dx, dy, c in ((-16, -12, RED), (14, -6, PUR), (-2, 18, GOLD)):
-        s.star(x + 58 + dx, 118 + dy, 11, c)
-    s.arrow(x + 104, 118, x + 132, 118, c="ink2", sw=3, head=9)
-    for r, (c, n) in enumerate([(RED, "127 個"), (PUR, "14 個"), (GOLD, "68 個")]):
-        y = 74 + r * 44
-        s.star(x + 152, y, 10, c)
-        s.text(x + 170, y + 7, n, "s")
-        s.text(x + cw - 16, y + 7, "?", "b", "end", "ink2")
 
-    # 3 carrier or not: compare with the common-ancestor rate (real example cells)
+
+def _sc2(s, xs, cw):
+    # 2 (user 11-16: draw it as a tree) the branch mutations arise once, in one ancestral cell, and are passed
+    # on: its descendants carry all of them, the other lineage none (sc_check README: carriers 0.93-0.99,
+    # non-carriers 0.00). Schematic.
+    x = xs[1]
+    root, L, R = (x + 141, 46), (x + 66, 104), (x + 216, 104)
+    kids = [(L, (x + 38, 160), False), (L, (x + 94, 160), False), (R, (x + 188, 160), True), (R, (x + 244, 160), True)]
+    s.line(root[0], root[1], L[0], L[1], "ink2", 3)
+    s.line(root[0], root[1], R[0], R[1], "ink2", 3)
+    for p, q, _ in kids:
+        s.line(p[0], p[1], q[0], q[1], "ink2", 2.5)
+    s.star(x + 190, 70, 9, RED)
+    s.text(x + 204, 66, "＋127 個", "s", "start", RED)
+    s.cell(*root, r=16, fill="on")
+    s.text(root[0] - 24, root[1] + 6, "祖先", "s", "end", "ink2")
+    s.cell(*L, r=16, fill="on")
+    s.cell(*R, r=16, fill="on", stars=[RED, RED, RED])
+    for _, q, has in kids:
+        s.cell(*q, r=15, fill="on", stars=[RED, RED, RED] if has else [])
+    s.text(x + 66, 196, "全無", "s", "middle", "ink2")
+    s.text(x + 216, 196, "全有", "s", "middle", RED)
+
+
+def _sc3(s, xs, cw):
+    # 3 (user 11-16: draw it as a tree too) carrier or not: one real cell, SC170, checked branch by branch down
+    # the tree. Its rate on the common-ancestor SNVs (6,936 / 7,784 = 89 %) is the baseline; green 127-branch
+    # 115 / 127 = 91 % -> carries; purple 14-branch 0 / 14 -> does not; so it sits in the G A B group.
+    # Source: lab_report/2026-11-07_hg008_sc_check/tables/cell_sensitivity.tsv, cell_by_branch.tsv (rel x sensitivity).
     x = xs[2]
-    card(s, x, cw, 3, "判斷帶不帶", "和共同祖先測到的比例比")
-    bw = 106
-    rows = [("共同祖先", "ink", .89, "89%", None), ("綠色分支", RED, .91, "91%", True), ("紫色分支", PUR, 0, "0%", False)]
-    for r, (lab, c, v, t, ok) in enumerate(rows):
-        y = 54 + r * 42
-        s.text(x + 16, y + 15, lab, "s")
-        s.rect(x + 100, y, bw, 18, "on", "line2", r=3, sw=1.5)
-        if v:
-            s.rect(x + 100, y, bw * v, 18, c, None, r=3)
-        s.text(x + 100 + bw + 6, y + 15, t, "n", "start", "ink2")
-        if ok is not None:
-            mark(s, x + cw - 18, y + 9, ok, r=8)
-    s.text(x + 16, 184, "差不多＝帶，幾乎沒有＝不帶", "s", "start", "ink2")
+    sx = x + 34                       # the tree's spine
+    root, mid, low = (sx, 50), (sx, 136), (sx, 190)
+    s.line(sx, root[1] + 12, sx, mid[1] - 16, RED, 4)
+    s.line(sx, mid[1] + 16, sx, low[1], PUR, 4, dash=True)
+    s.circle(*root, 12, "on", "cellline", 2)
+    s.cell(*mid, r=16, fill="on", stars=[RED, RED, RED])
+    # user 11-16: still unclear -> say outright that the ancestor rate is this cell's own yardstick; fewer marks.
+    # user 11-16: name the common-ancestor clone and the cell (SC170).
+    tx, px, wx = x + 64, x + 186, x + 240     # label, percentage, verdict columns
+    s.text(tx, root[1] + 6, "共同祖先", "b", "start", "ink")
+    s.text(px, root[1] + 6, "89%", "b", "start", "ink")
+    s.text(tx, root[1] + 28, "＝SC170 的抓取率", "s", "start", "ink2")
+    s.text(tx, 108, "＋127 個", "b", "start", RED)
+    s.text(px, 108, "91%", "b", "start", "ink2")
+    s.text(wx, 108, "有", "b", "start", "c4")
+    s.text(tx, mid[1] + 6, "SC170 在這（G、A、B）", "s", "start", "ink")
+    s.text(tx, 174, "＋14 個", "b", "start", PUR)
+    s.text(px, 174, "0%", "b", "start", "ink2")
+    s.text(wx, 174, "沒有", "b", "start", "mut")
     tag(s, x + cw - 108, 30, "實際例子", "real")
 
+
+
+def _sc4(s, xs, cw):
     # 4 nested: every inner carrier also carries the outer branch
     x = xs[3]
-    card(s, x, cw, 4, "一層套一層", "違反 0 顆")
     for (c, n, cx, cy, rx_, ry) in [(RED, "111 顆", 140, 112, 122, 70), (PUR, "48 顆", 166, 124, 86, 50),
                                     (GOLD, "16 顆", 186, 134, 44, 28)]:
         s.raw(f'<ellipse cx="{x + cx}" cy="{cy}" rx="{rx_}" ry="{ry}" style="fill:none;stroke:{_hex(c)};stroke-width:3"/>')
@@ -293,32 +385,76 @@ def ref_check():
     s.text(x + 116, 131, "48", "b", "middle", PUR)
     s.text(x + 186, 141, "16", "b", "middle", GOLD)
 
-    # bottom: the 11-11 deck's tree, cells inside each circle
-    by = 272
-    clone_tree(s, by, "cells")
 
-    # bottom right: what this proves
+_sc_icons = [_sc1, _sc2, _sc3, _sc4]
+
+SC_STEPS = [   # user 11-16: 80 % picture, 20 % words -> title + two short purpose lines
+    ("119 顆細胞各自定序", ["和建樹的 8 株", "不同路線：獨立檢查"]),
+    ("看分支突變是否一起出現", ["突變在一個祖先產生，", "後代全有、旁支全無", "實際：兩極分開"]),
+    ("判斷帶不帶", ["先量這顆細胞", "的抓取率；", "分支和它差不多＝有"]),
+    ("檢查一層套一層", ["內層必在外層裡", "違反 0 顆"]),
+]
+
+
+def ref_sc_steps():
+    """p5 (user 11-16): the single-cell check in four steps; big pictures, few words; no tree."""
+    s = S("ref-sc-steps", 1200, 560)
+    W, G, CH = 592, 16, 272
+    for k, (title, why) in enumerate(SC_STEPS):
+        cx, cy = (k % 2) * (W + G), (k // 2) * (CH + G)
+        s.rect(cx, cy, W, CH, "panel", None, r=12)
+        s.circle(cx + 22, cy + 26, 15, "ink2")
+        s.text(cx + 22, cy + 33, str(k + 1), "b", "middle", "on")
+        s.text(cx + 46, cy + 34, title, "h")
+        sub = S("tmp", 1200, 200)
+        _sc_icons[k](sub, [0] * 4, 282)
+        sc = 1.3
+        s.raw(f'<g transform="translate({cx + 8:.1f} {cy + 50 - 30 * sc:.1f}) scale({sc})">' + "".join(sub.items) + "</g>")
+        if k == 1:   # the picture is a schematic of the real all-or-none pattern
+            tag(s, cx + W - 80, cy + 34, "示意", "demo")
+        tx = cx + 396
+        s.line(tx - 14, cy + 70, tx - 14, cy + CH - 24, "line2", 1.5, dash=True)
+        s.text(tx, cy + 120, "目的", "s", "start", "c4")
+        for j, t in enumerate(why):
+            s.text(tx, cy + 152 + j * 30, t, "s", "start", "ink")
+    for row in (0, 1):
+        y = row * (CH + G) + CH / 2
+        s.poly([(W + 2, y - 8), (W + 13, y), (W + 2, y + 8)], "ink2")
+
+    notes = ("這頁看單細胞怎麼檢查參考樹，一共四步。"
+             "一，119 顆細胞和 bulk 同一批，跟建樹的 8 株不同路線，所以能獨立檢查。"
+             "二，看同一分支的突變是不是一起出現：這 127 個突變在一個祖先細胞產生，它的後代全都帶著，另一支的細胞全都沒有。所以每顆細胞應該全有或全無。實際結果就是兩極分開。"
+             "三，單細胞會漏抓，有也只抓得到九成左右，所以先量這顆細胞自己的抓取率：每顆細胞都一定有共同祖先的突變，SC170 抓到 89%。再看分支：127 個的綠色分支抓到 91%，和 89% 差不多，算有；14 個的紫色分支 0%，算沒有。所以 SC170 落在 G、A、B 這一群。"
+             "四，帶內層的細胞一定也帶外層，111、48、16 顆一層套一層，沒有違反。下一頁把結果畫回樹上。")
+    write_page("ref-sc-steps", page("ref-sc-steps", "單細胞分四步檢查參考樹：帶不帶分支突變、是否一層套一層", s, notes=notes))
+    return notes
+
+
+CELLS = [("共同祖先", 0, "panel3"), ("H", 8, "line2"), ("G、A、B", 63, RED), ("E、F", 32, PUR), ("C、D", 16, GOLD)]
+
+
+def ref_check():
+    """p6 (user 11-16: draw the tree): the 11-11 deck's tree with the cells inside each circle; what it proves."""
+    s = S("ref-check", 1200, 388)
+    clone_tree(s, 0, "cells")
     rx = 820
-    s.rect(rx, by, 1200 - rx, H - by, "on", "line2", r=12, sw=2)
-    items = [(True, "三層分支在細胞裡真的有"), (True, "細胞和 bulk 同一批"),
+    s.rect(rx, 0, 1200 - rx, 388, "on", "line2", r=12, sw=2)
+    tag(s, 1200 - 112, 34, "實際結果", "real")
+    items = [(True, "三層分支在細胞裡真的有"), (True, "一層套一層：違反 0 顆"),
              (False, "末端小分支沒驗證"), (False, "參考樹，不是真值")]
     for i, (ok, txt) in enumerate(items):
-        y = by + 50 + i * 56
+        y = 88 + i * 56
         mark(s, rx + 30, y - 6, ok)
         s.text(rx + 48, y, txt, "b", "start", "c4" if ok else "mut")
-    s.rect(rx + 14, by + 270, 1200 - rx - 28, 70, "hl", None, r=10)
-    s.text((rx + 1200) / 2, by + 300, "可當 bulk 重建的", "b", "middle")
-    s.text((rx + 1200) / 2, by + 328, "驗證標準", "b", "middle")
+    s.rect(rx + 14, 300, 1200 - rx - 28, 74, "hl", None, r=10)
+    s.text((rx + 1200) / 2, 330, "三層主結構可當", "b", "middle")
+    s.text((rx + 1200) / 2, 360, "bulk 重建的驗證標準", "b", "middle")
 
-    notes = ("這頁要看的是：單細胞證明樹上的三層分支真的存在。上排四步。"
-             "第一步，119 顆單細胞，和 bulk 同一批，各自定序。"
-             "第二步，每顆細胞查樹上每個分支的突變測到幾成。"
-             "第三步，單細胞會漏測，所以和共同祖先測到的比例比：這個例子共同祖先 89%、綠色 91%，判帶；另一顆紫色 0%，判不帶。"
-             "第四步，帶黃色的都帶紫色，帶紫色的都帶綠色，違反 0 顆。"
-             "下面是結果：5 群，細胞落在其中 4 群。右下：末端小分支沒驗證，它是參考樹不是真值，但三層主結構可當驗證標準。"
-             "接著看 HP 比例怎麼設。")
-    write_page("ref-check", page("ref-check", "119 顆單細胞帶著樹上三層分支的突變，所以這棵樹可當驗證標準",
-                                 s, notes=notes))
+    notes = ("這頁把單細胞的結果畫回演化樹上。每個圓裡是落在這一群的細胞，星星是它帶的分支突變。"
+             "共同祖先這一群沒有細胞；H 8 顆，只靠沒有那 127 個突變來定義；G、A、B 63 顆；E、F 32 顆；C、D 16 顆，合起來 119 顆。"
+             "右邊：三層分支在細胞裡真的有，一層套一層，沒有細胞違反。但末端小分支沒驗證，而且這是細胞株的參考樹，不是真值。"
+             "所以三層主結構可以當 bulk 重建的驗證標準。接著看 HP 比例怎麼設。")
+    write_page("ref-check", page("ref-check", "119 顆單細胞帶著樹上三層分支的突變，所以這棵樹可當驗證標準", s, notes=notes))
     return notes
 
 
@@ -328,6 +464,6 @@ def _hex(c):
 
 
 if __name__ == "__main__":
-    for f in (ref_tree, ref_check):
+    for f in [globals()[n] for n in (sys.argv[1:] or ['ref_steps', 'ref_sc_steps', 'ref_check'])]:
         n = f()
         print(f.__name__, "notes", len(n), "chars")

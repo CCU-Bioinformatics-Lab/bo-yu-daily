@@ -193,6 +193,110 @@ STATS = [
 ]
 
 
+def p_tree():
+    # 2026-11-10 (user): add the inferred tree back as its own page after the resources page. Same drawing as
+    # the 2026-11-09 v4 of hg008-tree (commit 58448e3), new id hg008-clone-tree.
+    # 2026-11-09 v4 (user: "still odd, look at how PhyClone draws trees"). PhyClone Fig. 6 style: every node is a
+    # clone (internal ones too), labelled with the SNVs it gains; thin arrows parent -> child; a single child sits
+    # straight below; a clone defined only by lacking its parent's... mutations has a dashed border.
+    # Our twist (user, earlier): each clone is a circle of cells, and each cell shows the stars it carries.
+    # Numbers: lab_report/2026-11-07_hg008_sc_check/ (127 -> 111 cells, 14 -> 48, 68 -> 16, 8 cells without 127)
+    # and 2026-11-07_hg008_tree_rebuild/tables/tree_summary.tsv (truncal 7,784 at VAF 0.25, QUAL 20).
+    import math
+    s = S("hg008-clone-tree", 1200, 462)
+    RED, PUR, GOLD = "mut", "c2", "c3"
+    s.text(0, 26, "8 株選殖株（long read）推樹", "b", "start", "ink2")
+    s.text(0, 52, "119 顆單細胞（short read）檢查", "b", "start", "ink2")
+
+    def cell(x, y, stars):
+        s.circle(x, y, 10, "on", "cellline", 1.4)
+        if stars == "H":                              # H-private SNVs: partial support only -> pale star
+            s.star(x, y + 1, 4.2, "line2")
+            return
+        cols = [RED, PUR, GOLD][:stars]
+        for j, c in enumerate(cols):
+            s.star(x + (j - (len(cols) - 1) / 2) * 6.5, y + 1, 3.3, c)
+
+    HEX = [(0, 0), (-20, 0), (20, 0), (-10, -17), (10, -17), (-10, 17), (10, 17)]
+
+    def clone(x, y, n, stars, tint, dashed=False, r=40):
+        if tint:
+            s.circle(x, y, r, tint, None, op=0.16)
+        s.circle(x, y, r, None if tint else "paper", "cellline", 2.2, dash=dashed)
+        k = min(7, max(3, round(n / 9)))              # one drawn cell ~ 9 real cells (示意)
+        for px, py in HEX[:k]:
+            cell(x + px, y + py, stars)
+
+    def arrow(x1, y1, x2, y2, mut=None):
+        col = mut[0] if mut else "ink2"
+        s.arrow(x1, y1, x2, y2, c=col, sw=4 if mut else 2, head=11 if mut else 9)
+        if mut:
+            mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+            s.star(mx + 22, my, 9, col)
+            s.text(mx + 38, my + 7, f"+{mut[1]} 個 SNV", "b", "start", col)
+
+    # root: the common ancestor (SNVs all 8 clones share)
+    # 2026-11-10 (user): the common ancestor is a clone too -> draw it as a clone circle, "5 群 clone" in the title.
+    # No sampled cell carries only the truncal SNVs (all 119 fall in the 4 groups below), so the circle is empty.
+    rx, ry = 560, 50
+    s.circle(rx, ry, 40, "paper", "cellline", 2.2)
+    s.text(rx - 56, ry - 4, "共同祖先", "h", "end")
+    s.text(rx - 56, ry + 22, "樣本裡 0 顆細胞", "s", "end", "ink2")
+    s.text(rx + 56, ry - 4, "8 株都有的", "s", "start", "ink2")
+    s.text(rx + 56, ry + 20, "7,784 個 SNV", "b", "start", "ink2")
+
+    # level 1: group 1 (lacks red, dashed) and group 2 (+127)
+    g1, g2 = (380, 170), (740, 170)
+    # 2026-11-10 (user): label H's own SNVs too. 792 = 3E4 private at VAF 0.25 / QUAL 20
+    # (lab_report/2026-11-07_hg008_sc_check/tables/branch_summary.tsv); pale because single cells only partly support it.
+    x1, y1, x2, y2 = rx - 28, ry + 29, g1[0] + 20, g1[1] - 40
+    s.arrow(x1, y1, x2, y2, c="line2", sw=4, head=11)
+    mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+    s.star(mx - 30, my, 9, "line2")
+    s.text(mx - 46, my + 7, "+792 個 SNV", "b", "end", "mute")
+    arrow(rx + 28, ry + 29, g2[0] - 20, g2[1] - 40, (RED, 127))
+    clone(*g1, 8, "H", None, dashed=True)
+    clone(*g2, 63, 1, RED)
+    # chain straight down: group 3 (+14), group 4 (+68)
+    g3, g4 = (740, 296), (740, 418)
+    clone(*g3, 32, 2, PUR)
+    clone(*g4, 16, 3, GOLD)
+    arrow(g2[0], g2[1] + 40, g3[0], g3[1] - 40, (PUR, 14))
+    # g4 is close; short arrow
+    arrow(g3[0], g3[1] + 40, g4[0], g4[1] - 40, (GOLD, 68))
+
+    # which clones each group holds
+    s.star(g1[0] - 30, g1[1] + 62, 8, "line2")
+    s.text(g1[0] - 18, g1[1] + 68, "H 專屬，部分支持", "s", "start", "mute")
+    for (x, y), n, lab in ((g1, 8, "選殖株 H"), (g2, 63, "選殖株 G、A、B"), (g3, 32, "選殖株 E、F"), (g4, 16, "選殖株 C、D")):
+        s.text(x - 56, y - 4, f"{n} 顆細胞", "h", "end")
+        s.text(x - 56, y + 22, lab, "s", "end", "ink2")
+
+    # legend
+    lx = 900
+    s.text(lx, 150, "每個圓＝一群細胞（一個 clone）", "s", "start", "ink2")
+    s.text(lx, 176, "★ 新的突變：選殖株和", "s", "start", "ink2")
+    s.text(lx, 198, "　單細胞都看到", "s", "start", "ink2")
+    s.circle(lx + 14, 236, 14, None, "cellline", 2, dash=True)
+    s.text(lx + 38, 242, "只靠「沒有紅星」定義", "s", "start", "ink2")
+    tag(s, lx, 290, "細胞數量示意", "demo")
+    s.text(lx, 330, "顆數是實際結果", "s", "start", "mute")
+    s.text(lx, 400, "另外 4、31、17 個 SNV 的分枝", "s", "start", "mute")
+    s.text(lx, 424, "單細胞還沒證實，併在同一群", "s", "start", "mute")
+    return s
+
+
+# ---- p12 ---------------------------------------------------------------------------
+
+STATS = [
+    # key, name, HG008 value shown, verdict, weak, bins (lo, hi, step), clip
+    ("colless", "分岔不平衡（Colless）", "13", "ok", False, (0, 22, 1)),
+    ("terminal_share", "末端枝 SNV 比例", "0.85", "edge", True, (0.2, 1.0, 0.05)),
+    ("internal_per_terminal", "內部／末端枝長比", "0.24", "edge", False, (0.0, 2.0, 0.1)),
+    ("terminal_cv", "末端枝長變異係數", "0.38", "edge", True, (0.2, 1.8, 0.1)),
+]
+
+
 def p12():
     rows = [r for r in csv.DictReader(TREES.open(), delimiter="\t") if r["scenario"] == "sample_8_of_more"]
     comp = {(r["scenario"], r["statistic"]): r for r in csv.DictReader(COMP.open(), delimiter="\t")}
@@ -350,6 +454,12 @@ def p13():
 
 
 NOTES = {
+    "hg008-clone-tree": (
+        "這頁要看的是：用 HG008 推出來的樹，共有 5 群 clone；共同祖先在樣本裡沒有細胞，單細胞支持其中 4 群。畫法照 PhyClone：每個圓是一個 clone，箭頭從祖先指向後代。"
+        "最上面的圓是共同祖先，帶 8 株都有的 7,784 個 SNV；它也是一個 clone，但樣本裡沒有細胞只帶這些突變，所以圓裡是空的。往左是 8 顆沒有紅星的細胞，對應選殖株 H，虛線表示只靠沒有紅星來定義；左邊箭頭的淡色星是 H 專屬的 792 個 SNV，單細胞只有部分支持。"
+        "往右多了紅星 127 個 SNV，63 顆，對應 G、A、B；再往下多紫星 14 個，32 顆，對應 E、F；最下面多金星 68 個，16 顆，對應 C、D。"
+        "彩色星是選殖株和單細胞都看到的突變。右下灰字的 4、31、17 個 SNV 的分枝，單細胞還沒證實。結果段到這裡，下一頁是 AI 環境改善。"
+    ),
     "hg008-tree": (
         "這頁列出 HG008 現在有的資源，分三欄。左欄和模擬資料同一類：腫瘤的 long read bulk、兩種正常組織、腫瘤和正常混合的 purity 系列。"
         "中欄是參考答案，但不是演化真值：NIST 的體細胞基準、PRCGAP 的組裝結果，還有染色體影像量到的 WGD 比例。"
@@ -374,11 +484,13 @@ NOTES = {
 }
 
 TITLES = {
+    "hg008-clone-tree": "HG008 候選樹：共 5 群 clone，單細胞支持其中 4 群",
     "hg008-tree": "HG008 有三類資源：和模擬同類的 bulk、參考答案、克隆結構",
     "tree-shape": "HG008 和 diplosim 的樹形：分岔形狀在範圍內，枝長在邊緣",
     "not-yet": "還做不到的三件事：COLO829 對照、親源資料、HG008 末端",
 }
 CAPTIONS = {
+    "hg008-clone-tree": "",
     "hg008-tree": "",
     "tree-shape": "HG008 只有一棵樹，所以只能說不矛盾。",
     "not-yet": "",
@@ -387,7 +499,8 @@ CAPTIONS = {
 if __name__ == "__main__":
     # p13 not-yet was deleted by the user in the deck editor on 2026-11-08; p13() is kept for reference only.
     # tree-shape was deleted by the user in the deck editor on 2026-11-08; p12() kept for reference only.
-    for pid, fn in [("hg008-tree", p11)]:
+    # 2026-11-10: only the new tree page is written; hg008-tree.html was hand-edited online (green text removed).
+    for pid, fn in [("hg008-clone-tree", p_tree)]:
         s = fn()
         write_page(pid, page(pid, TITLES[pid], s, CAPTIONS[pid], NOTES[pid]))
         print(pid, "notes chars:", len(NOTES[pid]))

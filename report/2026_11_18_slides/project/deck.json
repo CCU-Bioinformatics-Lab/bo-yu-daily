@@ -25,18 +25,16 @@
   "order": [
     "outline",
     "tasks",
+    "ref-steps",
     "ref-tree",
+    "ref-sc-steps",
     "ref-check",
     "papers",
     "sim-method",
     "sim-result",
+    "sim-cases",
     "sim-why",
-    "hg-plan",
-    "hg-nist",
-    "hg-clairs",
-    "hg-rebuild",
-    "decide",
-    "ai-env"
+    "next-steps"
   ],
   "sections": {
     "s0": {
@@ -44,28 +42,24 @@
       "start": "outline"
     },
     "s1": {
-      "description": "本週四件事",
+      "description": "本週三件事",
       "start": "tasks"
     },
     "s2": {
-      "description": "HG008 參考樹與論文",
-      "start": "ref-tree"
+      "description": "HG008 參考樹怎麼來",
+      "start": "ref-steps"
     },
     "s3": {
-      "description": "模擬驗證",
-      "start": "sim-method"
+      "description": "加 HP 對模擬重建的影響",
+      "start": "papers"
     },
     "s4": {
-      "description": "HG008 真實資料驗證",
-      "start": "hg-plan"
+      "description": "為什麼難重建",
+      "start": "sim-why"
     },
     "s5": {
-      "description": "請老師決定",
-      "start": "decide"
-    },
-    "s6": {
-      "description": "AI 環境改善",
-      "start": "ai-env"
+      "description": "下一步：改進方向",
+      "start": "next-steps"
     }
   },
   "title": "2026-11-18 HP 加進樹重建：模擬與 HG008"

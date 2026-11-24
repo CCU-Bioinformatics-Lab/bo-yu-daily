@@ -42,22 +42,20 @@ FONT = "Noto Sans TC, Arial, sans-serif"
 MONO = "JetBrains Mono, Courier New, monospace"
 
 DECK_TITLE = "2026-11-18 HP 加進樹重建：模擬與 HG008"
-ORDER = ["outline", "tasks", "ref-tree", "ref-check", "papers", "sim-method", "sim-result", "sim-why", "hg-plan", "hg-nist", "hg-clairs", "hg-rebuild", "decide", "ai-env"]
+ORDER = ["outline", "tasks", "ref-steps", "ref-tree", "ref-sc-steps", "ref-check", "papers", "sim-method", "sim-result", "sim-why", "decide"]
 SECTIONS = {
  "outline": "接回上次會議",
  "tasks": "本週任務",
+ "ref-steps": "結果：HG008 參考樹",
  "ref-tree": "結果：HG008 參考樹",
+ "ref-sc-steps": "結果：HG008 參考樹",
  "ref-check": "結果：HG008 參考樹",
  "papers": "結果：論文與 HP 比例",
  "sim-method": "模擬驗證：方案",
  "sim-result": "模擬驗證：結果",
- "sim-why": "模擬驗證：結果",
- "hg-plan": "HG008 驗證：方案",
- "hg-nist": "HG008 驗證：結果",
- "hg-clairs": "HG008 驗證：結果",
- "hg-rebuild": "HG008 驗證：結果",
- "decide": "請老師決定",
- "ai-env": "AI 環境改善"
+ "sim-why": "為什麼難重建：資料分不開",
+ "sim-stuck": "為什麼難重建：搜尋卡住",
+ "decide": "請老師決定"
 }
 
 
