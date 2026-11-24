@@ -56,7 +56,7 @@
 ### 會議裡的克隆數
 
 - **Fig. 4a 畫了 8 個節點（S1、S2、S4、S5、S7、S8、S9、S10）。** S3、S6 低於 10%，沒畫，所以編號到 S10。〔論文〕PDF p. 7。
-- **「五個克隆群」沒有對上。** 在 Fang 2021 的 PDF 文字搜尋 five，只看到定序分組和資料分組，沒有五個克隆。我沒有逐張看 Extended Data 的圖。
+- **「五個克隆群」＝ Extended Data Fig. 9a（2026-11-07 更新）。** SuperFreq（WES）的 river plot，圖註列 5 個 clone，使用者已確認。見 `../seqc2_hcc1395_evolution_2026-11-07/summary.md`。原先只搜尋文字 five，沒有逐張看 Extended Data 的圖，所以漏掉。
 - **「六個克隆」也沒有對上。** 在 six 的搜尋結果中，只看到定序中心和 caller 等數量。
 
 ## 三層能驗證到哪裡〔推論〕

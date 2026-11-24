@@ -7,6 +7,7 @@ One visual language across the site:
 S.check() reports labels that leave the viewBox or overlap.
 """
 import math
+import re
 import unicodedata
 from html import escape
 
@@ -199,18 +200,29 @@ STATE = {"確定": "ok", "還在爭論": "dis", "還不知道": "gap"}
 
 
 class Book:
+    """Collects figures by key "<chapter id>:<k>" (k counts from 1 within the chapter that drew it).
+    build_site.py later lays the keys out in story order and numbers them; html() fills in the number."""
     def __init__(self):
         self.chapters = []
+        self.figs = {}
         self.used = set()
 
     def chapter(self, cid, title, lead):
         self.chapters.append({"id": cid, "title": title, "lead": lead, "figs": [], "n": len(self.chapters)})
 
-    def fig(self, s, title, plain, trap=None, real=None, state=None, src=()):
-        """plain: one plain sentence. trap: a common misreading. real: a measured fact. state: how settled it is."""
+    @staticmethod
+    def html(fig, no, numbers):
+        """Fill in the story number of a figure, and of any 「圖 {key}」 reference in its text."""
+        out = fig.replace("§ID§", "f" + no.replace(".", "-")).replace("§NO§", no)
+        return re.sub(r"\{([a-z0-9]+:\d+)\}", lambda m: numbers[m.group(1)], out)
+
+    def fig(self, s, title, plain, trap=None, real=None, state=None, src=(), views=None):
+        """plain: one plain sentence. trap: a common misreading. real: a measured fact. state: how settled it is.
+        views: optional (drawing, bulk text, tree text). The drawing shows the bulk view on the left and
+        the tree view on the right; the two texts go in a folded note under it."""
         ch = self.chapters[-1]
         self.used.update(src)
-        no = f"{ch['n']}.{len(ch['figs']) + 1}"
+        key = f"{ch['id']}:{len(ch['figs']) + 1}"
         cite = "".join(f'<a class="src" href="#refs" data-ref="{escape(x)}">{escape(x)}</a>' for x in src)
         st = f'<span class="state st-{STATE[state]}">{state}</span>' if state else ""
         parts = ""
@@ -222,8 +234,15 @@ class Book:
             parts += f'<p class="note srcs">來源：{cite}</p>'
         label = "常見誤解和真實資料" if trap and real else ("常見誤解" if trap else ("真實資料" if real else "來源"))
         more = f'<details class="more"><summary>{label}{st}</summary>{parts}</details>' if parts else ""
-        ch["figs"].append(f"""<figure id="f{no.replace('.', '-')}">
-<h2><span class="no">{no}</span>{escape(title)}</h2>
+        if views:
+            vs, bulk, tree = views
+            more = (f'<div class="draw views-draw">{vs.svg(title + "：bulk 和樹兩個視角")}</div>'
+                    f'<details class="more"><summary>兩個視角的文字說明</summary>'
+                    f'<p class="note"><b>Bulk 定序視角：</b>{escape(bulk)}</p>'
+                    f'<p class="note"><b>腫瘤演化樹視角：</b>{escape(tree)}</p></details>') + more
+        ch["figs"].append(key)
+        self.figs[key] = f"""<figure id="§ID§">
+<h2><span class="no">§NO§</span>{escape(title)}</h2>
 <div class="draw">{s.svg(title)}</div>
 <figcaption>{escape(plain)}</figcaption>{more}
-</figure>""")
+</figure>"""

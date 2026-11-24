@@ -10,6 +10,12 @@ from pathlib import Path
 
 import ch_a
 import ch_b
+import ch_c
+import ch_d
+import ch_e
+import ch_f
+import ch_g
+import ch_h
 from lib import PROBLEMS, Book
 
 HERE = Path(__file__).resolve().parent
@@ -23,7 +29,13 @@ GLOSSARY = [("Clone", "同一個祖先細胞傳下來、帶相同突變的一群
             ("Germline／Somatic", "遺傳來、全身都有／出生後才發生、只有部分細胞有。"), ("LOH", "兩份不同的版本變成只剩一種。"), ("cnLOH", "總條數不變，但兩條已相同。"),
             ("Copy number（CN）", "一段 DNA 有幾份。"), ("Multiplicity", "這幾份裡，帶突變的有幾份。"), ("WGD", "整套染色體一次加倍。"),
             ("Cis／Trans", "在同一條／在不同條。"), ("Imprinting", "基因只用爸爸或媽媽那一份。"), ("Signature", "某個突變來源留下的突變類型比例。"),
-            ("GIAB benchmark", "NIST 的 GIAB 團隊整理的標準突變清單，用來檢查其他方法。HG008 的版本還是 draft。"), ("Kataegis", "一小段染色體上突然出現的一串突變。"), ("PDX／Xenograft", "把人類腫瘤或細胞種到小鼠身上。"), ("Lineage tracing", "在細胞裡寫入條碼，直接追蹤家族關係。")]
+            ("GIAB benchmark", "NIST 的 GIAB 團隊整理的標準突變清單，用來檢查其他方法。HG008 的版本還是 draft。"), ("Kataegis", "一小段染色體上突然出現的一串突變。"),
+            ("Dollo 規則", "每個突變只出現一次，但之後可以跟著那段 DNA 消失。"), ("Perfect phylogeny", "每個突變只出現一次而且永不消失；突變之間只有「包住」或「不重疊」兩種關係。"),
+            ("Sum rule", "兄弟 clone 的比例加起來，不能超過父母。也叫鴿籠原理。"), ("Crossing rule", "祖先在每一塊樣本裡都要比後代多；需要多塊樣本才用得上。"),
+            ("APOBEC", "細胞裡會改寫 DNA 字母的酵素，會一陣一陣地造成突變。"), ("PDX／Xenograft", "把人類腫瘤或細胞種到小鼠身上。"), ("Lineage tracing", "在細胞裡寫入條碼，直接追蹤家族關係。"),
+            ("1／f 冪次律", "比例 ≥ f 的突變數，和 1／f 成直線。沒有天擇的腫瘤預期會這樣。"), ("R²", "點落在直線上的程度；1 表示完全在直線上。"),
+            ("β（有效分裂比例）", "分裂後兩個後代都活下來的比例。人類腫瘤量不到。"), ("dN／dS", "改變蛋白質的突變和不改變的突變的比值；大於 1 表示有正向天擇。"),
+            ("Molecular time", "一件事發生前，已累積的 clonal 突變占全部的比例；0 到 1，不是年份。"), ("CpG>TpG 時鐘", "甲基化的 C 自發變成 T，速度較穩定，常拿來把突變數換成年份。")]
 
 REFS_VISUAL = [("魚形圖", "Miller 2016, fishplot", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5100182/"),
                ("四種模式", "Davis 2017, Tumor evolution: Linear, branching, neutral or punctuated?", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5558210/"),
@@ -52,7 +64,10 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:
 .wrap{max-width:920px;margin:0 auto;padding-block:22px 70px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:10px}
 .brand{font-size:21px;font-weight:700}
-nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:34px}
+nav{display:flex;flex-direction:column;gap:7px;margin-bottom:34px}
+.actrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.actname{font-size:13px;color:var(--mute);min-width:8.5em;font-weight:700}
+.act{font-size:14px;color:var(--mute);font-weight:700;margin:0 0 2px;letter-spacing:.05em}
 nav a{padding:3px 11px;border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;font-size:14.5px}
 nav a:hover{background:var(--panel2)}
 nav a[aria-current="page"]{background:var(--ink);color:var(--paper);font-weight:700}
@@ -64,6 +79,7 @@ h2{font-size:20px;margin:0 0 12px;text-wrap:balance}
 .draw{overflow-x:auto}
 .draw svg{display:block;width:100%;min-width:660px;height:auto}
 figcaption{font-size:17.5px;margin-top:12px;max-width:44em}
+.views-draw{margin-top:18px}
 .more{margin-top:10px;font-size:15px}
 summary{cursor:pointer;color:var(--ink2);font-size:14.5px;width:fit-content}
 .note{font-size:15px;margin:8px 0 0;max-width:46em;color:var(--ink2)}
@@ -109,28 +125,119 @@ def paper_rows():
         if m:
             ids, cite, lvl, url = m.groups()
             out.append(f'<tr><td>{escape(ids)}</td><td>{escape(cite)}</td><td>{lvl}</td><td><a href="{escape(url)}" rel="noreferrer">{escape(url.replace("https://doi.org/", ""))}</a></td></tr>')
+    # Cancer-type catalog (2026-11-07): | ID | cite | DOI | level | URL |
+    level = {"abstract": "摘要", "full text": "全文", "relevant section": "部分段落"}
+    for line in (HERE.parent.parent / "cancer_type_evolution_2026-11-07" / "source.md").read_text(encoding="utf-8").splitlines():
+        m = re.match(r"\| (C-\d+) \| (.+?) \| (.*?) \| (abstract|full text|relevant section)\S* ?.*?\| (\S+) \|", line)
+        if m:
+            ids, cite, doi, lvl, url = m.groups()
+            link = f"https://doi.org/{doi}" if doi.startswith("10.") else url
+            shown = doi if doi.startswith("10.") else url
+            out.append(f'<tr><td>{escape(ids)}</td><td>{escape(cite)}</td><td>{level[lvl]}</td><td><a href="{escape(link)}" rel="noreferrer">{escape(shown)}</a></td></tr>')
     return out
+
+
+# The story, in reading order: acts → chapters → figure keys ("<chapter that drew it>:<k>").
+# A lead of None keeps the lead the drawing chapter set. Each lead links back to the chapter before it.
+STORY = [
+    ("序章", [
+        ("story", "腫瘤的一生", None, ["story:1", "story:2"]),
+    ]),
+    ("第一幕　正常細胞", [
+        ("dna", "細胞裡的 DNA", "故事從一個正常細胞開始。先看細胞裡有什麼：每條染色體有兩份，突變分成兩種。",
+         ["dna:1", "dna:2"]),
+        ("normal", "正常細胞也在出錯", "癌症出現以前，正常細胞已經一直在出錯。這一章看錯誤從哪裡來、累積得多快。",
+         ["dna:3", "dna:4", "speed:1", "speed:3"]),
+    ]),
+    ("第二幕　變成腫瘤", [
+        ("start", "腫瘤怎麼開始", "錯誤剛好落在關鍵基因上，細胞就開始失控。有的錯誤像踩下油門，有的像弄壞煞車。",
+         ["start:1", "start:2", "start:3"]),
+        ("events", "染色體層級的大事件", "除了單一字母的錯誤，整段甚至整套染色體也會改變。這些大事件常在腫瘤早期發生。",
+         ["events:1", "events:2", "events:3", "events:4"]),
+        ("compete", "細胞之間的競爭", "失控的細胞越分越多，後代又各自出錯，形成好幾群互相競爭的 clone。這一章也教你看懂魚形圖。",
+         ["compete:1", "compete:2", "compete:3", "compete:4", "speed:2"]),
+        ("after", "治療和轉移", None, ["after:1", "after:2"]),
+    ]),
+    ("第三幕　各種癌症怎麼演化", [
+        ("patterns", "癌症的共同規律", "前面講的是一般的故事。真實的癌症各走各的路，但也有共同規律：第一步常在很多年前，driver 多在樹幹，同一段染色體可能在不同 clone 各壞一次。",
+         [f"patterns:{k}" for k in range(1, 6)]),
+        ("cancers", "16 種癌症，一種一張圖", "每種癌症一棵樹：最上面是正常細胞，往下是主幹和分枝。每條邊上的小方塊說明這一步是怎麼知道的；虛線表示原文沒有細節。每張圖都回原文核對過。",
+         [f"cancers:{k}" for k in range(1, 17)]),
+    ]),
+    ("第四幕　我們怎麼看腫瘤", [
+        ("seeing", "我們怎麼看腫瘤", "前面講的是真實發生的事。從這一章開始換成科學家的角度：我們實際拿到什麼資料，為什麼很難推回歷史。",
+         [f"seeing:{k}" for k in range(1, 10)]),
+        ("parents", "爸爸、媽媽、HP", None, [f"parents:{k}" for k in range(1, 11)]),
+        ("vafrate", "從 VAF 量突變速度", None, [f"vafrate:{k}" for k in range(1, 10)]),
+        ("mtime", "從 multiplicity 定時間", None, [f"mtime:{k}" for k in range(1, 9)]),
+    ]),
+    ("第五幕　把歷史推回來", [
+        ("rules", "建樹的規則", "有了資料，就能開始推回歷史。建樹軟體靠幾條生物規則，把只有比例的資料排成樹。這一章一條一條看：規則說什麼、什麼時候會破。",
+         ["compete:5", "compete:6"] + [f"rules:{k}" for k in range(1, 7)] + ["speed:6"]),
+        ("pipeline", "建樹軟體的流程", "規則有了，軟體怎麼一步一步用？從定序資料到一棵樹，中間有七步。每一步都靠一個假設；前一步錯了，錯誤會一路傳到最後。",
+         [f"pipeline:{k}" for k in range(1, 9)]),
+        ("hg008", "真實例子：HG008", "把前面學的用在一個真實細胞株上：兩種證據怎麼拼成一棵樹。細胞株離開病人後，也還在演化。",
+         ["seeing:10", "seeing:11", "speed:4", "speed:5"]),
+    ]),
+    ("第六幕　反過來做一次：模擬", [
+        ("sim", "模擬器怎麼建", "建樹軟體推得對不對？真實腫瘤沒有標準答案，所以研究者自己造一顆有答案的腫瘤：先定好樹，再照著樹產生資料，最後看軟體能不能猜回來。",
+         [f"sim:{k}" for k in range(1, 9)]),
+    ]),
+    ("尾聲", [
+        ("map", "目前知道多少", None, ["map:1", "map:2"]),
+    ]),
+]
+
+
+def layout(bk):
+    """Number the figures in story order. Returns (acts, chapters, key → number)."""
+    leads = {c["id"]: c["lead"] for c in bk.chapters}
+    chapters, numbers, acts = [], {}, []
+    for act, chs in STORY:
+        acts.append((act, [c[0] for c in chs]))
+        for cid, title, lead, keys in chs:
+            n = len(chapters)
+            for k, key in enumerate(keys, 1):
+                if key in numbers:
+                    raise SystemExit(f"figure used twice: {key}")
+                numbers[key] = f"{n}.{k}"
+            chapters.append({"id": cid, "title": title, "lead": lead or leads[cid], "keys": keys})
+    missing = set(bk.figs) - set(numbers)
+    if missing:
+        raise SystemExit(f"figures not placed in STORY: {sorted(missing)}")
+    return acts, chapters, numbers
 
 
 def main():
     bk = Book()
     ch_a.build(bk)
     ch_b.build(bk)
+    ch_c.build(bk)
+    ch_d.build(bk)
+    ch_e.build(bk)
+    ch_f.build(bk)
+    ch_g.build(bk)
+    ch_h.build(bk)
+    ch_b.closing(bk)
+    acts, chs, numbers = layout(bk)
+    title = {c["id"]: c["title"] for c in chs}
     nav, sections = [], []
-    chs = bk.chapters
     extra = [("words", "詞典"), ("refs", "來源")]
     for i, ch in enumerate(chs):
-        nav.append(f'<a href="#{ch["id"]}">{escape(ch["title"])}</a>')
+        figs = "".join(Book.html(bk.figs[k], numbers[k], numbers) for k in ch["keys"])
         prev_ = f'<a href="#{chs[i - 1]["id"]}">← {escape(chs[i - 1]["title"])}</a>' if i else "<span></span>"
         next_ = f'<a href="#{chs[i + 1]["id"]}">下一章：{escape(chs[i + 1]["title"])} →</a>' if i + 1 < len(chs) else '<a href="#words">詞典 →</a>'
-        sections.append(f'<section class="view" id="{ch["id"]}"><h1>{escape(ch["title"])}</h1><p class="lead">{escape(ch["lead"])}</p>{"".join(ch["figs"])}<div class="pager">{prev_}{next_}</div></section>')
-    for cid, name in extra:
-        nav.append(f'<a href="#{cid}">{name}</a>')
+        act = next(a for a, ids in acts if ch["id"] in ids)
+        sections.append(f'<section class="view" id="{ch["id"]}"><p class="act">{escape(act)}</p><h1>{escape(ch["title"])}</h1><p class="lead">{Book.html(escape(ch["lead"]), "", numbers)}</p>{figs}<div class="pager">{prev_}{next_}</div></section>')
+    for act, ids in acts:
+        links = "".join(f'<a href="#{c}">{escape(title[c])}</a>' for c in ids)
+        nav.append(f'<div class="actrow"><span class="actname">{escape(act)}</span>{links}</div>')
+    nav.append('<div class="actrow"><span class="actname">查詢</span>' + "".join(f'<a href="#{cid}">{name}</a>' for cid, name in extra) + "</div>")
     words = "".join(f"<dt>{escape(a)}</dt><dd>{escape(b)}</dd>" for a, b in GLOSSARY)
     sections.append(f'<section class="view" id="words"><h1>白話詞典</h1><p class="lead">看到不懂的詞，回來這裡查。</p><dl>{words}</dl><div class="pager"><a href="#{chs[-1]["id"]}">← {escape(chs[-1]["title"])}</a><a href="#refs">來源 →</a></div></section>')
     rows = paper_rows()
     vis = "".join(f'<li>{escape(a)}：<a href="{escape(u)}" rel="noreferrer">{escape(b)}</a></li>' for a, b, u in REFS_VISUAL)
-    sections.append(f"""<section class="view" id="refs"><h1>來源和限制</h1>
+    sections.append(Book.html(f"""<section class="view" id="refs"><h1>來源和限制</h1>
 <p class="lead">這個網站由 AI 整理，不是第一手證據。下決定前，回原文核對你要用的那一條。</p>
 <ul>
 <li>圖都是原創示意，除非寫明「真實資料」，形狀和比例都不是資料。圖中算術例子（例如 10 條 read）是教學用的數字。</li>
@@ -138,18 +245,18 @@ def main():
 <li>除了標 long read 的，數字幾乎都來自 short read，或單細胞、實驗系統。它們是生物知識的證據，不是模擬器的設定值。</li>
 <li>部分論文文字曾由子代理用偽裝 User-Agent 抓取。核心 preprint 的數字已重新確認，其他沒有逐一重抓。</li>
 <li>確定、還在爭論、還不知道：這是整理時的判斷，不是領域的正式評等。</li>
-<li>基礎定義（雙倍體、VAF、CCF、WGD 等）來自教科書層級的知識，圖 1.3 的 signature 高低也只是大概樣子。</li>
+<li>基礎定義（雙倍體、VAF、CCF、WGD 等）來自教科書層級的知識，圖 {{dna:3}} 的 signature 高低也只是大概樣子。</li>
 </ul>
 <h3>論文</h3>
 <input type="search" id="paperq" placeholder="搜尋編號、作者、期刊" aria-label="搜尋論文">
 <div class="tw"><table id="papers"><thead><tr><th>編號</th><th>論文</th><th>層級</th><th>DOI</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 <h3>畫法參考</h3>
-<p>這些圖只參考構圖，沒有複製。子代理共看過 76 張外部圖片。</p><ul>{vis}</ul></section>""")
+<p>這些圖只參考構圖，沒有複製。子代理共看過 76 張外部圖片。</p><ul>{vis}</ul></section>""", "", numbers))
     table = "".join(rows)
     for x in sorted(bk.used):
         if not re.search(r"(?<![\w-])(E\d-)?" + re.escape(x) + r"(?![\w-])", table):
             PROBLEMS.append(f"citation not in paper table: {x}")
-    n_fig = sum(len(c["figs"]) for c in chs)
+    n_fig = sum(len(c["keys"]) for c in chs)
     head = """<title>腫瘤演化入門</title><meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;700&display=swap">"""
     html = f"""{head}<style>{CSS}</style>

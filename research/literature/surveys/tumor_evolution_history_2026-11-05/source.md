@@ -98,6 +98,7 @@
 | E6-HG008 | McDaniel 2025, Sci Data（HG008）— 10.1038/s41597-025-05438-2 | 全文 | https://doi.org/10.1038/s41597-025-05438-2 |
 | E9-01 | Demeulemeester 2022, Nat Genet | 全文 | https://doi.org/10.1038/s41588-021-01005-8 |
 | E9-02 | Tarabichi 2021, Nat Methods | 全文 | https://doi.org/10.1038/s41592-020-01013-2 |
+| E10-01 | Petljak 2019, Cell（2026-11-07 補；讀 Table S2、S3） | 全文 | https://doi.org/10.1016/j.cell.2019.02.012 |
 | E6-15 | A complete human pancreatic cancer genome, bioRxiv 2026 preprint（HG008）— 10.64898/2026.05.01.722316 | 全文 | https://doi.org/10.64898/2026.05.01.722316 |
 | E6-16 | Sakamoto 2026, bioRxiv preprint（PRCGAP）— 10.64898/2026.05.28.728591 | 全文 | https://doi.org/10.64898/2026.05.28.728591 |
 | E7-02 | Bielski 2018, Nat Genet | 全文 | https://doi.org/10.1038/s41588-018-0165-1 |
@@ -121,3 +122,31 @@
 | E8-16 | Chase 2015, Leukemia | 全文 | https://doi.org/10.1038/leu.2015.130 |
 | E8-17 | Jones 2009, Nat Genet | 全文 | https://doi.org/10.1038/ng.334 |
 | E8-G1 | Kong 2012, Nature（germline 對照） | 全文 | https://doi.org/10.1038/nature11396 |
+
+### 建樹軟體（2026-11-07 補，學習網站第五幕用；細節見 `research/methods_tree_reconstruction_pipeline_2026-11-07.md`）
+
+| ID | 論文 | 讀取層級 | 連結 |
+|---|---|---|---|
+| T-01 | PhyClone 2025, Bioinformatics | 全文 | https://doi.org/10.1093/bioinformatics/btaf344 |
+| T-02 | Roth 2014（PyClone）, Nat Methods | 摘要 | https://doi.org/10.1038/nmeth.2883 |
+| T-03 | Wintersinger 2022（Pairtree）, Blood Cancer Discov | 摘要 | https://doi.org/10.1158/2643-3230.BCD-21-0092 |
+| T-04 | Grigoriadis 2024（CONIPHER）, Nat Protoc | 摘要 | https://doi.org/10.1038/s41596-023-00913-9 |
+| T-05 | Deshwar 2015（PhyloWGS）, Genome Biol | 全文 | https://doi.org/10.1186/s13059-015-0602-8 |
+| T-06 | Malikic 2015（CITUP）, Bioinformatics | 摘要 | https://doi.org/10.1093/bioinformatics/btv003 |
+| T-07 | Popic 2015（LICHeE）, Genome Biol | 摘要 | https://doi.org/10.1186/s13059-015-0647-8 |
+| T-08 | Dang 2017（ClonEvol）, Ann Oncol | 摘要 | https://doi.org/10.1093/annonc/mdx517 |
+| T-09 | Niknafs 2015（SCHISM）, PLoS Comput Biol | 摘要 | https://doi.org/10.1371/journal.pcbi.1004416 |
+| T-10 | Myers 2019（CALDER）, Cell Syst | 摘要 | https://doi.org/10.1016/j.cels.2019.05.010 |
+| T-11 | Kaufmann 2022（MEDICC2）, Genome Biol | 全文 | https://doi.org/10.1186/s13059-022-02794-9 |
+| T-12 | Salcedo 2024（SMC-Het）, Nat Biotechnol | 全文 | https://doi.org/10.1038/s41587-024-02250-y |
+
+### 模擬器（2026-11-07 補，學習網站第六幕用；細節見 `research/simulation_pipeline_research/notes/09_HOW_SIMULATORS_ARE_BUILT.md`。行為主要讀程式）
+
+| ID | 論文 | 讀取層級 | 連結 |
+|---|---|---|---|
+| S-01 | Weiner & Bansal 2025（SISTEM）, Bioinformatics | 摘要 | https://doi.org/10.1093/bioinformatics/btaf634 |
+| S-02 | El-Kebir 2018（MACHINA）, Nat Genet | 摘要 | https://doi.org/10.1038/s41588-018-0106-z |
+| S-03 | Tanner 2019（HeteroGenesis）, Bioinformatics | 摘要 | https://doi.org/10.1093/bioinformatics/bty1063 |
+| S-04 | Salcedo 2020（SMC-Het 模擬框架）, Nat Biotechnol | 網頁片段 | https://doi.org/10.1038/s41587-019-0364-z |
+| S-05 | Ewing 2015（BAMSurgeon）, Nat Methods | 摘要 | https://doi.org/10.1038/nmeth.3407 |
+| S-06 | Aldous 2001（隨機樹的平衡）, Stat Sci | 全文 | https://doi.org/10.1214/ss/998929474 |
