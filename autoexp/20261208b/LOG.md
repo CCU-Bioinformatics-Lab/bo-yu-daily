@@ -236,3 +236,14 @@
 ### 19:28 嘗試 15（相鄰問題）：要多深的定序才分得出？（α＝1 與 α＝0.3，depth 40／60／120，各 20 棵，Rust bootstrap）
 - 預期：α 0.3 時 k_oracle 低、加深度提升有限；α 1 時 depth 120 明顯提升（上一輪 BIC：60→120 3→5）。
 - 放棄條件：無（量測，供使用者判斷定序深度）。
+
+### 19:29 嘗試 16（第二線，新機制試探）：每個 subclone 分到的 SNV 比例分布，diplosim vs TRACERx
+- 預期：diplosim 隨機切段會產生很多只有幾個 SNV 的 subclone；真實 cluster 因為分群下限，小 cluster 較少。
+- 其他解釋：真實小 cluster 被方法丟掉或合併（觀測），不是生物上沒有。
+- 量：每個腫瘤，subclone（非主幹）SNV 數占全部 subclonal SNV 的比例；只看剛好 4 個 subclone（＝5 clone）的腫瘤／樹；看比例 < 0.05 的 subclone 占幾成。
+- 嘗試 16 結果（19:28）：
+  | | subclone 數 | SNV 比例 < 0.05 | < 0.02 | 中位數 | 10%／90% |
+  |---|---|---|---|---|---|
+  | TRACERx 5 clone 腫瘤（30） | 120 | 0.06 | 0.01 | 0.232 | 0.072／0.444 |
+  | diplosim 5 clone（60） | 240 | 0.15 | 0.05 | 0.182 | 0.032／0.566 |
+  → diplosim 的 SNV 分配比真實不均：小 subclone（< 5%）多約 2.5 倍，大的也更大。小 subclone 是 5 clone 偵測不到的主因之一（k_oracle 用 SNV 數判斷）。但真實的小 cluster 可能被 CONIPHER 合併或丟掉（觀測限制），所以只當方向參考；不立刻加新參數（避免針對單一資料集調整），列入 REVIEW。
