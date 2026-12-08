@@ -193,3 +193,9 @@
 | `hg008_data/2026-12-03_ont_vs_ul_read_length/` | ONT ultra-long 的 read 約長 3 倍（全基因體 N50 35.5 vs 118.7 kb）；同一段 400 kb 的真實 reads 給簡報畫 IGV 堆疊 | 現行 |
 | `hg008_tree/2026-12-03_clone_tree_in_p23_bulk/` | 8 株樹在 Liss p23 bulk：main、A、D、E 有訊號且逐層下降；C、F、private 測不到（不存在或太少）；B 證據太少 | 現行 |
 | `hg008_tree/2026-12-03_phyclone_input/` | PhyClone 單一 bulk 輸入檔（PacBio DeepSomatic-TO 11,532、ONT ClairS-TO 8,795 個 SNV），還沒跑；SNV 來源、CN 空白區待週會決定 | 現行 |
+
+## autoexp 自主實驗
+
+| 目錄 | 一句結論 | 狀態 |
+|---|---|---|
+| `../autoexp/20261208/`（branch `autoexp/20261208`） | HP 預先分群＋haploclone `-c`：3 clone 時完整重建和 A1 打平（9 vs 9／20）、clone 數 16 vs 13、約快 100 倍；樹形錯誤全在單一 sample 不可辨認的情況；5 clone 時 clone 數只對 3/20 | 試跑完成，待使用者決定（REVIEW.md） |

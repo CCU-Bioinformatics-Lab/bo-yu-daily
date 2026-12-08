@@ -132,3 +132,6 @@ chain: 0 || iter: 2100, alpha: 0.442, log_p: 3825.890, num_nodes: 3, num_outlier
 chain: 2 || iter: 2200, alpha: 0.174, log_p: 3820.595, num_nodes: 3, num_outliers: 0, num_roots: 1
 chain: 1 || iter: 2100, alpha: 0.225, log_p: 3815.278, num_nodes: 3, num_outliers: 0, num_roots: 1
 chain: 3 || iter: 2100, alpha: 0.113, log_p: 3812.372, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 0 || iter: 2200, alpha: 0.018, log_p: 3815.459, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 2 || iter: 2300, alpha: 0.228, log_p: 3824.593, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 1 || iter: 2200, alpha: 0.242, log_p: 3819.789, num_nodes: 3, num_outliers: 0, num_roots: 1
