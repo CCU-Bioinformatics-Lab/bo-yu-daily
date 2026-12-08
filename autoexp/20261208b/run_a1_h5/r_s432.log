@@ -1,0 +1,9 @@
+haploclone: 1000 data points, 1 samples, 4 chains, seed 1 (user)
+chain: 0 || iter: 0, alpha: 1.000, log_p: -7487.003, num_nodes: 1, num_outliers: 0, num_roots: 1
+chain: 1 || iter: 0, alpha: 1.000, log_p: -7487.003, num_nodes: 1, num_outliers: 0, num_roots: 1
+chain: 2 || iter: 0, alpha: 1.000, log_p: -7487.003, num_nodes: 1, num_outliers: 0, num_roots: 1
+chain: 3 || iter: 0, alpha: 1.000, log_p: -7487.003, num_nodes: 1, num_outliers: 0, num_roots: 1
+chain: 0 || iter: 100, alpha: 1.000, log_p: 3687.637, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 1 || iter: 100, alpha: 1.000, log_p: 3641.515, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 2 || iter: 100, alpha: 1.000, log_p: 3680.586, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 3 || iter: 100, alpha: 1.000, log_p: 3660.067, num_nodes: 3, num_outliers: 0, num_roots: 1
