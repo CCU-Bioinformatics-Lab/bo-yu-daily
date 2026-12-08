@@ -460,3 +460,7 @@
   | 5 | 0／20 | 8／9（少切 3） |
   → 一半 CNA 是 subclonal、而輸入的拷貝數只給整數（等於拷貝數有錯）時，看拷貝數的分群也大量多切：3 clone 只有 3/20（全 clonal CNA 時 15/20）。**工具對拷貝數輸入的正確性非常敏感**；真實資料的 subclonal CNA 或拷貝數估錯會直接造成假群（和 HG008 0.53 群混了 46 個主幹 SNV、沿拷貝數區段不均的現象一致）。
   - 可能的方向（未做）：用 CN_PREVALENCE（拷貝數的細胞比例）建模；或只用拷貝數確定為 clonal 的區段擬合（例如 1+1 與高信心 LOH），其他區段只指派。
+
+### 22:03 嘗試 34（連意外 9）：只用 1+1 區的 SNV 擬合（`--precluster-fit-diploid`），其他只指派
+- 預期：subclonal CNA 的區段（整數拷貝數非 1+1）不再進入擬合，假群消失；subclonal CNA 組 3 clone 從 3/20 明顯上升；全 clonal CNA 組不明顯變差（1+1 區 SNV 變少，可能少切）。
+- 放棄條件：subclonal CNA 組 3 clone 沒提升，或 clonal CNA 組 3 clone 降 ≥ 3 棵。
