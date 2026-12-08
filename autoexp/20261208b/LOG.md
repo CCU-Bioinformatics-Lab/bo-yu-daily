@@ -287,3 +287,12 @@
 - **purity（嘗試 5、6）的解讀撤回**：LOH 區失去的那條 HP 上 ref read 很少（HG008 61 條，另有 512 條 alt，表示 HP 誤標約 0.8%），大部分 ref read 和 alt 在同一條 HP → 主要是定序／比對錯誤或亞克隆，不是正常細胞混入。由失去的 HP 推的正常細胞比例：HG008 至多約 0.15%（purity ≈ 0.998）、HCC1395 約 1.7%（≈ 0.98）。所以 0.987／0.962 實際上是吸收 read 雜訊的參數，和「diplosim 不模擬 read 錯誤」（使用者 11-06）衝突；而且 purity 和直方圖改善用的是同一批 VAF ≥ 0.85 的 SNV（循環）；HCC1395 用 0.987 也 KS 0.080，區辨力弱。→ 總 VAF「像」只能寫成：差異主要在 VAF 0.85–1 的兩格，來自 read 層級的 ref 計數（觀測雜訊），不是 diplosim 的演化機制缺漏。
 - 待查（驗證建議）：用 germline 同型合子 alt 位點量 ONT 的 alt→ref 錯誤率，確認 2.5% 的來源。
 - 嘗試 19 停止（19:48）：它的兩個前提（α＝0.3、purity 0.97）都被 verify_2 推翻，結果無法回答原問題 → `job kill real`。接近真實的設定改用 α＝1、purity 1、depth 40（＝嘗試 15 的 a1_d40：clone 數＝5 只有 1/20，k_oracle＝5 有 7/20）。
+
+### 19:52 嘗試 20（診斷，verify_2 的待查）：ONT 在 germline 同型合子 alt 位點的 ref read 比例
+- 預期：若 HG008 LOH 區 2.5% 的 ref read 是定序／比對錯誤，germline 同型 alt 位點（腫瘤 BAM，ClairS-TO 標 NonSomatic、AF ≥ 0.9、非 LowQual、DP ≥ 20）的 ref 比例也約 2–2.5%。
+- 其他解釋：LOH 區的 germline 雜合位點也會變成「同型」，其 ref read 來自正常細胞；所以只看 1+1 區（用 HG008 SNV 表的 CN，取每 1 Mb 的多數 CN 狀態）。
+- 放棄條件：無（診斷）。
+- 嘗試 20 結果（19:53；HG008 ONT 腫瘤 BAM 的 ClairS-TO NonSomatic、AF ≥ 0.9、DP ≥ 20 位點 175.9 萬個）：germline 同型 alt 位點的 ref read 比例 1+1 區 0.0020（49.6 萬個位點）、LOH 區 0.0020（82.0 萬）、其他 0.0019。
+  → ONT 的 alt→ref 錯誤只有約 0.2%，LOH 區也一樣低（正常細胞混入極少，和 verify_2 由失去的 HP 推的 ≤ 0.15% 一致）。所以體細胞 SNV 在 LOH 區約 2.5% 的 ref read **不是定序錯誤，也不是正常細胞**；最可能是生物性的：約 2.5% 的細胞有這段 LOH 卻沒有這些 SNV，也就是 SNV 發生在 LOH 之後、只在約 97.5% 的細胞（一個接近主幹的主要 clone）〔推論〕。verify_2「read 雜訊」的解釋也要修正。
+  - 對模擬器的意義：真實 HG008 的「主幹」SNV 有一大群 CCF 約 0.97–0.98，不是 1；diplosim 的主幹 SNV 一律 CCF＝1，且 CCF 接近 1 的 subclone 很少。這是一個具體、可檢驗的機制缺口（上一輪外圈候選 B 的方向，當時被「purity」解釋蓋過）。
+  - 注意：AF ≥ 0.9 的篩選會截斷，兩邊（germline、體細胞 VAF ≥ 0.85）都有類似截斷，比較大致公平；VAF 0.85 以下的 LOH SNV 沒有看。
