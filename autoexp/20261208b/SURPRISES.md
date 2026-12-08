@@ -9,4 +9,4 @@
 | 3 | 12-08 19:23 | diplosim 的 CONIPHER 拓樸整體比真實樹深 | 只有 TRACERx 5 clone 的 30 棵偏淺；6、7 clone 的深度與葉子數和 CONIPHER 接近（7 clone 深度 TVD 0.048），遞迴樹反而差 | `autoexp/20261208b/LOG.md` 嘗試 11、12 | 未處理 |
 | 4 | 12-08 19:26 | 每個 subclone 的 SNV 數，diplosim 和真實差不多 | diplosim 中 15% 的 subclone 只有不到 5% 的 subclonal SNV，TRACERx 只有 6%；diplosim 的分配更不均 | `autoexp/20261208b/LOG.md` 嘗試 16 | 未處理 |
 | 5 | 12-08 19:44 | 真實 SNV 平均間距大，同一條 read 上很少有兩個 SNV | HG008 去掉熱點後仍有 26% 的 SNV 在 20 kb 內有另一個 SNV（2,044 對，均勻預期約 447 對）；另有約三分之一 SNV 擠在著絲點旁／片段重複熱點，疑似假陽性 | `autoexp/20261208b/LOG.md` 嘗試 17 | 未處理 |
-| 6 | 12-08 19:53 | HG008 LOH 區體細胞 SNV 約 2.5% 的 ref read 是定序錯誤或正常細胞 | germline 同型 alt 位點的 ref 只有 0.2%，失去的 HP 上幾乎沒有 ref → 不是錯誤也不是正常細胞；推論約 2.5% 的細胞有 LOH 但沒有這些 SNV（SNV 晚於 LOH，在約 97.5% 細胞的主要 clone） | `/tmp/claude-1024/s/307346713777/scratchpad/hg008_homalt.tsv`；LOG 嘗試 20 | 未處理 |
+| 6 | 12-08 19:49 | HG008 LOH 區體細胞 SNV 約 2.5% 的 ref read 是定序錯誤或正常細胞 | germline 同型 alt 位點的 ref 只有 0.2%，失去的 HP 上幾乎沒有 ref → 不是錯誤也不是正常細胞；推論約 2.5% 的細胞有 LOH 但沒有這些 SNV（SNV 晚於 LOH，在約 97.5% 細胞的主要 clone） | `/tmp/claude-1024/s/307346713777/scratchpad/hg008_homalt.tsv`；LOG 嘗試 20 | 未處理 |
