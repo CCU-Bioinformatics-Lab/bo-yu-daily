@@ -8,3 +8,4 @@
 | 2 | 12-08 18:06 | 換更好的選群法後，5 clone 還有很大改進空間（相對已知歸屬上限少切 10/20） | 用真值參數、未知歸屬的混合似然當上限時，bootstrap 已有 17/20 達到；剩下的差距是「不知道歸屬」的固有代價 | `autoexp/20261208b/LOG.md` 嘗試 3 | 已撤回（verify_1）：mixture oracle 不是上限，結果隨門檻改變；部分差距來自 EM 的 M 步沒考慮零截斷 |
 | 3 | 12-08 19:23 | diplosim 的 CONIPHER 拓樸整體比真實樹深 | 只有 TRACERx 5 clone 的 30 棵偏淺；6、7 clone 的深度與葉子數和 CONIPHER 接近（7 clone 深度 TVD 0.048），遞迴樹反而差 | `autoexp/20261208b/LOG.md` 嘗試 11、12 | 未處理 |
 | 4 | 12-08 19:26 | 每個 subclone 的 SNV 數，diplosim 和真實差不多 | diplosim 中 15% 的 subclone 只有不到 5% 的 subclonal SNV，TRACERx 只有 6%；diplosim 的分配更不均 | `autoexp/20261208b/LOG.md` 嘗試 16 | 未處理 |
+| 5 | 12-08 19:44 | 真實 SNV 平均間距大，同一條 read 上很少有兩個 SNV | HG008 去掉熱點後仍有 26% 的 SNV 在 20 kb 內有另一個 SNV（2,044 對，均勻預期約 447 對）；另有約三分之一 SNV 擠在著絲點旁／片段重複熱點，疑似假陽性 | `autoexp/20261208b/LOG.md` 嘗試 17 | 未處理 |
