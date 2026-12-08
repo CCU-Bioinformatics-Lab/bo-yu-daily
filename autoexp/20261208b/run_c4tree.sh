@@ -1,5 +1,5 @@
 #!/bin/bash
-HC=/bip8_disk/boyu114/autoexp_20261208b_data/bin/haploclone_od2
+HC=/bip8_disk/boyu114/autoexp_20261208b_data/bin/haploclone_pairs
 B=autoexp/20261208b
 for x in "c3 1 20" "c5 201 220" "h5 401 440"; do set -- $x; H=/bip8_disk/boyu114/autoexp_20261208b_data/pairs/$1
   for m in c4 noc4; do D=$B/run_c4tree_${m}_$1; mkdir -p $D

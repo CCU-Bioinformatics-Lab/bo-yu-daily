@@ -498,3 +498,4 @@
 ### 22:22 嘗試 37：haploclone 的 C4 共現項＋預先分群（cluster file）一起建樹
 - haploclone 接受 `-c` 加 `--pairs/--segments/--hp-data`（樹6 試跑可行）。比較 MAP 樹形：有／沒有 C4，`-b 1000 -n 3000 --num-chains 4`，seed 1；只看 clone 數對的樹。
 - 預期：有 C4 時 MAP 樹形判對的比例 ≥ 嘗試 36 的規則（3 clone 13/19、5 clone 7/11），沒有 C4 時接近「偏直線」。
+- 22:26：C4 接 cluster file 時有效配對 0 個（配對用 SNV 名稱對應資料點，資料點卻是群）→ 停掉 job。haploclone branch `precluster-pairs`：加 `PairTable::bind_clusters`，用 cluster file 把 SNV 對應到群，每對 SNV 改成評分兩個群的關係（同群配對的關係永遠是「同」，對所有樹是常數）。樹 6：251 個有效配對。binary 複製為 `bin/haploclone_pairs`。重跑 job `c4tree`。
