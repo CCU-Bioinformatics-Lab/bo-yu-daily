@@ -132,3 +132,7 @@ chain: 1 || iter: 2000, alpha: 0.066, log_p: 3674.568, num_nodes: 3, num_outlier
 chain: 3 || iter: 2200, alpha: 0.349, log_p: 3679.553, num_nodes: 3, num_outliers: 0, num_roots: 1
 chain: 0 || iter: 2100, alpha: 0.046, log_p: 3676.422, num_nodes: 3, num_outliers: 0, num_roots: 1
 chain: 2 || iter: 2200, alpha: 0.219, log_p: 3670.126, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 1 || iter: 2100, alpha: 0.639, log_p: 3678.870, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 3 || iter: 2300, alpha: 0.028, log_p: 3657.433, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 0 || iter: 2200, alpha: 0.427, log_p: 3680.238, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 2 || iter: 2300, alpha: 0.062, log_p: 3674.619, num_nodes: 3, num_outliers: 0, num_roots: 1

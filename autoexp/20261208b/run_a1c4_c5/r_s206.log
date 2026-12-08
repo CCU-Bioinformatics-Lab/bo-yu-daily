@@ -16,3 +16,5 @@ chain: 1 || iter: 300, alpha: 1.000, log_p: 1895.951, num_nodes: 3, num_outliers
 chain: 2 || iter: 300, alpha: 1.000, log_p: 1785.917, num_nodes: 4, num_outliers: 0, num_roots: 1
 chain: 0 || iter: 300, alpha: 1.000, log_p: 1898.864, num_nodes: 3, num_outliers: 0, num_roots: 1
 chain: 3 || iter: 300, alpha: 1.000, log_p: 1834.863, num_nodes: 4, num_outliers: 0, num_roots: 1
+chain: 1 || iter: 400, alpha: 1.000, log_p: 1791.960, num_nodes: 4, num_outliers: 0, num_roots: 1
+chain: 2 || iter: 400, alpha: 1.000, log_p: 1807.573, num_nodes: 5, num_outliers: 0, num_roots: 1

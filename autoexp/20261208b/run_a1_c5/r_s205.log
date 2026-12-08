@@ -148,3 +148,7 @@ chain: 1 || iter: 2500, alpha: 0.051, log_p: 4145.310, num_nodes: 3, num_outlier
 chain: 3 || iter: 2400, alpha: 0.251, log_p: 4138.407, num_nodes: 3, num_outliers: 0, num_roots: 1
 chain: 2 || iter: 2600, alpha: 0.117, log_p: 4145.524, num_nodes: 3, num_outliers: 0, num_roots: 1
 chain: 0 || iter: 2600, alpha: 0.389, log_p: 4145.576, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 1 || iter: 2600, alpha: 0.156, log_p: 4149.585, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 3 || iter: 2500, alpha: 0.220, log_p: 4145.624, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 0 || iter: 2700, alpha: 0.253, log_p: 4146.767, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 2 || iter: 2700, alpha: 0.685, log_p: 4143.173, num_nodes: 3, num_outliers: 0, num_roots: 1
