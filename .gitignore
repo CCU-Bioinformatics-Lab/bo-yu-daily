@@ -24,3 +24,6 @@ lab_report/sim_vs_real/2026-11-23_hg008_params_diplosim/select/seed*/
 lab_report/sim_vs_real/2026-11-23_hg008_params_diplosim/hc5825/run_*/
 lab_report/sim_vs_real/2026-11-23_hg008_params_diplosim/hc5825/*.log
 research/literature/papers/*/paper.xml
+
+# diplosim has its own private repo (GitHub paulboul1013/diplosim) since 2026-12-06
+diplosim/
