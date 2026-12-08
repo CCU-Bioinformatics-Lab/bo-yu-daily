@@ -355,3 +355,11 @@
 - 預期：k＞1 的 SNV 少（gain 只有約 2%），差異主要來自 LOH 區 SNV：在丟失那條 HP 上的 SNV 會消失，保留的 k＝1 → 現行做法其實大致正確；預期兩者接近，CN-aware 在 gain 多的情況才有差〔推論〕。所以另加一組 HCC1395 參數（gain 0.41、second CNA 0.75）。
 - 放棄條件：兩組資料上 CN-aware 都沒有比現行好。
 - 19:58：Rust 加 CN 處理（branch `precluster-cn`，預設開，`--precluster-ignore-cn` 關）；同時修正「整群都是 alt＝0 的 SNV」會變成多出來的節點（之前 100 棵中 1 棵：c5 樹 211，159 個 alt＝0 的 SNV 自成一群）→ 這種群的 SNV 併到有 alt 的最低 rate 群。第一次 job `cn` 跑到一半 binary 被重編，混到兩版 → 停掉，用最終版重跑（job `cn2`，重跑：`bash autoexp/20261208b/run_cn.sh`）。評分 `score_clusters.py` 改成只用自己 HP 拷貝數＝1 的 SNV 估群的 CCF 與 k_oracle（1+1 資料結果不變，已核對 c5、c3t）。
+- 嘗試 26 結果（20:17；每組 20 棵、purity 1、depth 60）：
+  | CNA 參數 | clone 數 | 不看拷貝數：相容對／＝k_oracle／多切 | 看拷貝數：相容對／＝k_oracle／多切 |
+  |---|---|---|---|
+  | HG008（LOH 多、gain 少） | 3 | 1／1／19 | **17／17／1** |
+  | HG008 | 5 | 5／7／8 | 4／10／0 |
+  | HCC1395（gain 多、二次 CNA） | 3 | 0／0／20 | **15／18／1** |
+  | HCC1395 | 5 | 0／0／20 | 2／13／0 |
+  → 有 CNA 時，不看拷貝數的分群幾乎每棵都多切（例如 CN-LOH 後同一個 clone 的 SNV 一半 m＝1、一半 m＝2，被分成兩群）；看拷貝數後 3 clone 回到 15–17/20。和我的預期（差異很小）相反。**採用**：haploclone 預設看拷貝數（`--precluster-ignore-cn` 可關）。5 clone 仍以少切為主（同 1+1 的情況）。
