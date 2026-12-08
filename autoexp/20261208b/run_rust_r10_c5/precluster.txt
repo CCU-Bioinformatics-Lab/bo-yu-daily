@@ -1,0 +1,2 @@
+201 pre-clustering: 3 clusters, haplotype VAF [1.000, 0.549, 0.163] secs 2.535604360
+202 pre-clustering: 4 clusters, haplotype VAF [0.999, 0.855, 0.655, 0.039] secs 4.878056011
