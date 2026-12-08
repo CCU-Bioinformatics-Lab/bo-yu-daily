@@ -1,0 +1,28 @@
+dataset	subset	n	share_0_subclones	median_subclones	median_truncal	rho	perm_p
+PCAWG consensus	all	1901	0.049	1.0	0.689	-0.557	0.0005
+PCAWG consensus	subclones>=1	1808	0.049	1.0	0.677	-0.472	0.0005
+PCAWG consensus	subclones>=2	623	0.049	2.0	0.522	-0.229	0.0005
+PCAWG CliPP (same samples)	all	1901	0.027	1.0	0.824	-0.521	0.0005
+PCAWG CliPP (same samples)	subclones>=1	1850	0.027	1.0	0.817	-0.472	0.0005
+PCAWG CliPP (same samples)	subclones>=2	538	0.027	2.0	0.665	-0.41	0.0005
+TCGA Raynaud (PhyloWGS)	all	5056	0.03	2.0	0.37	-0.556	0.0005
+TCGA Raynaud (PhyloWGS)	subclones>=1	4906	0.03	2.0	0.349	-0.515	0.0005
+TCGA Raynaud (PhyloWGS)	subclones>=2	3884	0.03	3.0	0.253	-0.43	0.0005
+TRACERx421 (CONIPHER, multi-region)	all	401	0.01	8.0	0.693	-0.571	0.0005
+TRACERx421 (CONIPHER, multi-region)	subclones>=1	397	0.01	8.0	0.689	-0.558	0.0005
+TRACERx421 (CONIPHER, multi-region)	subclones>=2	387	0.01	8.0	0.684	-0.526	0.0005
+TRACERx421 2-region subsample (>=3-region tumours)	all	256	0.0	6.33333333333333	0.766	-0.603	0.0005
+TRACERx421 2-region subsample (>=3-region tumours)	subclones>=1	255	0.0	6.33333333333333	0.765	-0.599	0.0005
+TRACERx421 2-region subsample (>=3-region tumours)	subclones>=2	249	0.0	6.4	0.761	-0.579	0.0005
+TRACERx421 original, same >=3-region tumours	all	256	0.0	11.0	0.636	-0.575	0.0005
+TRACERx421 original, same >=3-region tumours	subclones>=1	256	0.0	11.0	0.636	-0.575	0.0005
+TRACERx421 original, same >=3-region tumours	subclones>=2	255	0.0	11.0	0.635	-0.57	0.0005
+Miles 2020 (sc panel, K)	all	111	0.018	7.0	0.0	-0.454	0.0005
+Miles 2020 (sc panel, K)	subclones>=1	109	0.018	7.0	0.0	-0.419	0.0005
+Miles 2020 (sc panel, K)	subclones>=2	102	0.018	7.0	0.0	-0.402	0.0005
+Morita 2020 sc tree (leaves)	all	123	0.602	0.0	1.0	-0.931	0.0005
+Morita 2020 sc tree (leaves)	subclones>=1	49	0.602	1.0	0.2	0.063	0.6682
+Morita 2020 sc tree (leaves)	subclones>=2	14	0.602	2.0	0.225	-0.45	0.1059
+Morita 2020 bulk truncal vs sc leaves	all	81	0.531	0.0	0.6	-0.562	0.0005
+Morita 2020 bulk truncal vs sc leaves	subclones>=1	38	0.531	1.0	0.5	-0.163	0.3213
+Morita 2020 bulk truncal vs sc leaves	subclones>=2	12	0.531	2.0	0.393	-0.052	0.8981

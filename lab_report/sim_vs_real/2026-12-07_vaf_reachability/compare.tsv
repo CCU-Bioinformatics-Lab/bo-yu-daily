@@ -1,0 +1,5 @@
+dataset	params	n_real	n_sim	median_real	median_sim	median_diff	ks_d	verdict
+HG008	own	9840	68603	0.5	0.508	0.008	0.105	不像
+HG008	shared	9840	87955	0.5	0.432	-0.068	0.238	不像
+HCC1395	own	28563	56524	0.424	0.426	0.001	0.155	不像
+HCC1395	shared	28563	87955	0.424	0.432	0.008	0.133	不像

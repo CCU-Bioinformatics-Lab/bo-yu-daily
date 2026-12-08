@@ -84,6 +84,7 @@ HG008 的 bulk 資料用共用副本 `/big8_disk/yungjen114/data/HG008/`（`docs
 | `hg008_clone_hp_orient.py` | 每個 clone 樹 SNV 的 assembly haplotype |
 | `hg008_phase_inheritance.py` → `plot_hg008_phase_inheritance.py` | 主幹 SNV 配對的同條／不同條關係在 8 株 clone 間是否一致（`lab_report/hg008_hap_inheritance/2026-11-20_hg008_phase_inheritance/`）；畫圖那支要用一般模式跑（需要 matplotlib） |
 | `hg008_snv_hap_inheritance.py` → `plot_hg008_snv_hap_inheritance.py` | HG008 1+1 區：每個 main clone／分支 SNV 在 8 株 clone 各落在 hap1 還是 hap2（錨點定方向）是否一致，加 119 顆單細胞的繼承檢查（`lab_report/hg008_hap_inheritance/2026-11-23_hg008_1p1_hap_inheritance/`）；CNV 參數給 `all` 時改跑全基因組（`lab_report/hg008_hap_inheritance/2026-11-24_hg008_genome_hap_inheritance/`）；畫圖那支用一般模式跑 |
+| `plot_hg008_hp_label_origin.py` | 11-25 Q1 圖：HP 原始編號 vs 轉成 GIAB 組裝座標後的一致率（55.3％／97.7％／隨機 6.6％），附轉座標示意（`lab_report/hg008_hap_inheritance/2026-11-25_hp_label_origin/`） |
 | `diplosim_hg008_like_pick.py` | 從 diplosim 多個 seed 的真值樹中，挑直線且 subclone CCF 最接近 HG008（0.93／0.40／0.13）的一棵，輸出每段樹枝 SNV 數與 HP1／HP2（`lab_report/sim_vs_real/2026-11-24_diplosim_hg008_like/`） |
 | `diplosim_tree_shape_census.py` | 用同一組 diplosim 參數重跑一段 seed，只讀真值樹分類樹形（直線／main clone 下分兩支／下一層才分兩支），輸出讀完即刪（`lab_report/sim_vs_real/2026-11-23_hg008_params_diplosim/select/shapes_10000.tsv`） |
 | `hg008_example_pair_hap.py` | 一對主幹 SNV 在 8 株 clone 各落在 hap1 還是 hap2（用同區塊其他主幹 SNV 的 GIAB 標籤定方向）；`report/simple_truth_tree/gen.py` 讀它的輸出 |
@@ -97,6 +98,10 @@ HG008 的 bulk 資料用共用副本 `/big8_disk/yungjen114/data/HG008/`（`docs
 | `hg008_sc_extract_calls.py` → `hg008_sc_candidate_matrix.py` → `hg008_sc_normal_filter.py` | 只用單細胞找候選 somatic SNV：抽 call、留 3–116 顆細胞且無 gnomAD 的位置、用 normal PacBio BAM 去 germline（`lab_report/hg008_tree/2026-11-22_hg008_sc_independent_tree/`） |
 | `hg008_sc_tree_build.py` | 上一步的位置建細胞樹：Jaccard + UPGMA + bootstrap，列出支持的分枝和專屬位置 |
 | `hg008_sc_tree_compare.py` | 單細胞樹和 8 株參考樹雙向比對（尚未跑） |
+| `hg008_full_tree_composition.py` | 8 株參考樹的 SNV 組成（不限 1+1）：exact 與 dollo 兩種放法，算 truncal 占全部與主線的比例 |
+| `hg008_phyclone_input.py` | HG008 p23 bulk caller VCF → PhyClone 輸入 TSV（去 germline、NIST CNV 填 major/minor、purity 1.0），丟掉的 SNV 記原因 |
+| `hg008_signature_batch.py` | HG008 8 株：96 context 計數（truncal／分支／private）、各株 private 與批次、bulk 對 8 株表的比對；參數＝輸出資料夾 |
+| `hg008_signature_fit.R` | 用 MutationalPatterns（COSMIC v3.2）擬合上面的 spectra.tsv；在輸出資料夾內執行 |
 | `plot_hg008_sc_independent_tree.py` | 單細胞獨立建樹第一輪的樹圖，畫法照 11-18 週報的參考樹頁（`lab_report/hg008_tree/2026-11-22_hg008_sc_independent_tree/sc_tree.png`） |
 | `hg008_sc_site_groups.py` | 方案 A 小檢查：找出現在同一組細胞的位置群，附打亂對照（README §7–8） |
 | `hg008_sc_group_tree.py` → `plot_hg008_sc_group_tree.py` | 把方案 A 的位置群排成樹（合併、巢狀／互斥／衝突），再畫成 11-18 週報樣式的樹圖（README §11–12；加 site_matrix.npz 用第二版規則，§14–15） |
@@ -161,3 +166,15 @@ HG008 的 bulk 資料用共用副本 `/big8_disk/yungjen114/data/HG008/`（`docs
 | `plot_snv_hp_independence.py` | 上一支的圖 | 同上 |
 | `hg008_giab_hap_concordance.py` | HG008：比較 PRCGAP 和 GIAB 的單倍型判定，每條染色體可整條對調 | `lab_report/hp_snv_ratio/2026-11-07_hg008_giab_hap_concordance/` |
 | `hg008_hap_snv_density.py` | HG008 官方 benchmark：兩條單倍型的 truncal SNV 密度，用官方 CN 軌道定義留著的片段，附圖 | `lab_report/hp_snv_ratio/2026-11-06_hg008_hap_snv_ratio/` |
+| `pcawg_truncal_by_histology.py` | PCAWG open 表：各癌別 clonal SNV 比例（min、P10、IQR、中位數、P90、max），全部與 nrpcc ≥ 10 兩組 | `lab_report/sim_vs_real/2026-11-27_pcawg_truncal_by_histology/` |
+| `pcawg_truncal_vs_subclones.py` | PCAWG open 表：clonal SNV 比例 vs subclone 數，依 nrpcc、突變量分層，癌別內 Spearman＋permutation，輸出 TSV 與 SVG（純 Python） | `lab_report/sim_vs_real/2026-11-28_pcawg_truncal_vs_subclones/` |
+| `tracerx_truncal_vs_subclones.py` | TRACERx421：truncal 比例 vs subclone 數，依區域數、purity、TMB 分層與偏相關，樹形、clonal driver；也提供共用統計函式（permutation、偏 Spearman） | `lab_report/sim_vs_real/2026-11-28_tracerx_truncal_vs_subclones/` |
+| `tcga_raynaud_truncal_vs_subclones.py` | TCGA Raynaud 2018 S1：同樣統計（載入上一支的函式） | `lab_report/sim_vs_real/2026-11-28_tcga_raynaud_truncal_vs_subclones/` |
+| `truncal_vs_treeshape.py` | TRACERx421（樹邊算 Tree score）＋TCGA Raynaud S1：樹形類別 vs truncal 比例，癌別 × clone 數分層檢定 | `lab_report/sim_vs_real/2026-11-30_truncal_vs_treeshape/` |
+| `morita_truncal_vs_treeshape.py` | Morita 2020 單細胞突變樹＋bulk VAF：樹形類別 vs truncal，沿用 `truncal_vs_treeshape.py` 的分類與檢定 | `lab_report/sim_vs_real/2026-11-30_morita2020_truncal_vs_treeshape/` |
+| `liu2020_truncal_vs_subclones.py` | Liu 2020：同一腫瘤內、跨 pipeline 的 clone 數 vs clonal 比例 | `lab_report/sim_vs_real/2026-11-28_liu2020_truncal_vs_subclones/` |
+| `liu2020_pipeline_effect.py` | Liu 2020：同一腫瘤跨 16 條 pipeline 的 subclone 數、truncal 比例範圍，單一因子配對差，變異比例 | `lab_report/sim_vs_real/2026-12-06_liu2020_pipeline_effect/` |
+| `five_datasets_truncal_method_check.py` | 五組資料：排除 0 個 subclone 後的 ρ、PCAWG consensus vs CliPP、TRACERx 全部區域 vs 抽 2 區 | `lab_report/sim_vs_real/2026-12-06_five_datasets_method_check/` |
+| `sc_panel_export.R` | 把單細胞 panel 資料的 RDS／RData 轉成 TSV（Miles、Morita） | `lab_report/sim_vs_real/2026-11-28_*_sc_truncal_vs_clones/` |
+| `sc_truncal_vs_clones.py` | 單細胞資料：每腫瘤 truncal 比例 vs clone 數、bulk 對照、作圖（統計函式沿用 tracerx 腳本） | 同上 |
+| `diplosim_truncal_sweep.py` | 只讓 `prop_truncal_snvs` 從 U(LO, HI) 抽，其他參數固定，跑一段 seed，記拓樸、subclone SNV 數與 CCF（輸出讀完即刪） | `lab_report/sim_vs_real/2026-11-27_truncal_sweep_topology/` |

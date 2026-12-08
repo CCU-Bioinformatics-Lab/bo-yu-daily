@@ -1,0 +1,4 @@
+dataset	type	N_stratum	n	n_linear	med_linear	n_mixed	med_mixed	n_star	med_star
+Morita2020	AML	3	19	18	1.000	0	NA	1	0.333
+Morita2020	AML	4	18	10	0.500	7	0.250	1	0.250
+Morita2020	AML	5+	19	4	0.800	11	0.571	4	0.200

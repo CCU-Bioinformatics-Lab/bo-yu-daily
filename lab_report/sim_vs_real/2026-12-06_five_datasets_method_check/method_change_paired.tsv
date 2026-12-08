@@ -1,0 +1,3 @@
+comparison	n	share_same_subclones	median_d_subclones	mean_abs_d_subclones	share_abs_d_subclones_ge_2	median_d_truncal	mean_abs_d_truncal	share_abs_d_truncal_ge_0.2	rho_subclones_between_methods	rho_truncal_between_methods
+PCAWG CliPP - consensus (same sample)	1901	0.678	0.0	0.37	0.033	0.071	0.103	0.139	0.501	0.852
+TRACERx 2-region subsample - all regions (same tumour)	256	0.004	-4.08	5.38	0.832	0.103	0.114	0.129	0.858	0.967

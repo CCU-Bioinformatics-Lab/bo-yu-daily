@@ -1,0 +1,5 @@
+clones	n_sample_pipeline	median_clonal_frac	p10	p90	median_clonal_n	median_total_snvs
+1	1584	1.000	1.000	1.000	788	788
+2	1836	0.601	0.121	0.966	950	1656
+3	914	0.396	0.063	0.831	736	2754
+4+	439	0.372	0.048	0.618	852	2921

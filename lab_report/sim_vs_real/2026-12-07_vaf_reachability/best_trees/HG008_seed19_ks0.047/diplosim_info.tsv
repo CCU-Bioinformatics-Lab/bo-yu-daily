@@ -1,0 +1,27 @@
+parameter	value
+patient_name	diplosim
+n_clones	2
+n_snv	1000
+prop_truncal_snvs	0.7
+prop_pos_gained	0.019
+prop_pos_lost	0.547
+prop_gained_truncal	1.0
+prop_lost_truncal	1.0
+prop_pos_second_cna	0.0
+gain_events	gain_A,gain_B,gain_both
+loss_events	loss_A,loss_A,loss_A,loss_A,loss_A,loss_A,loss_A,loss_A,loss_A,loss_A,loss_A,loss_A,loss_A,loss_A,loss_A,loss_A,loss_B,loss_B,loss_B,loss_B,loss_B,loss_B,loss_B,loss_B,loss_B,loss_B,loss_B,loss_B,loss_B,loss_B,loss_B,loss_B,cnloh_A,cnloh_B
+prop_mutloss_positions	0.0
+mutloss_truncal	False
+constant_multiplicity	True
+clonal_wgd	False
+subclonal_wgd	False
+n_subclonal_wgd	1
+minimum_branch_length	1
+coverage	43.0
+min_tumour_purity	0.99
+max_tumour_purity	0.99
+prop_snv_on_b	0.5
+random_seed	19
+purity	0.99
+prop_mut_lost	0.27
+simulation_warnings	WARNING: Due to sampling of clones and mutation removal, 0.266 of mutations are not present at all in samples

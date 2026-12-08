@@ -1,0 +1,2 @@
+subset	x	y	controls	n	rho	perm_p
+between_sample_means	clones	frac	-	278	-0.554	0.0005

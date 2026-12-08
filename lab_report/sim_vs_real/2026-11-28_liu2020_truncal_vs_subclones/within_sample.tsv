@@ -1,0 +1,7 @@
+pipelines	y	min_pipelines	n_samples	n_rows	pooled_within_rho	perm_p	samples_with_negative_rho
+all_pipelines	frac	10	278	4664	-0.799	0.0005	277/277
+all_pipelines	clonal_n	10	278	4664	-0.008	0.5892	144/277
+MuTect_only	frac	5	278	1952	-0.498	0.0005	241/267
+MuTect_only	clonal_n	5	278	1952	-0.209	0.0005	182/267
+SomaticSniper_only	frac	5	265	1720	-0.771	0.0005	210/214
+SomaticSniper_only	clonal_n	5	265	1720	-0.261	0.0005	158/214

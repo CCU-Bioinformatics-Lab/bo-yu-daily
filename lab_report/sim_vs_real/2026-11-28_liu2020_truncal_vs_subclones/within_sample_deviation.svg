@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="440" viewBox="0 0 800 440" font-family="sans-serif">
+<rect width="800" height="440" fill="#ffffff"/>
+<text x="80" y="24" font-size="15" font-weight="bold">Liu 2020 (same tumour, 20 pipelines): clonal fraction vs clones</text>
+<line x1="80" x2="590" y1="380.0" y2="380.0" stroke="#dddddd"/>
+<text x="72" y="384.0" font-size="12" text-anchor="end">-0.6</text>
+<line x1="80" x2="590" y1="295.0" y2="295.0" stroke="#dddddd"/>
+<text x="72" y="299.0" font-size="12" text-anchor="end">-0.3</text>
+<line x1="80" x2="590" y1="210.0" y2="210.0" stroke="#999999"/>
+<text x="72" y="214.0" font-size="12" text-anchor="end">+0.0</text>
+<line x1="80" x2="590" y1="125.0" y2="125.0" stroke="#dddddd"/>
+<text x="72" y="129.0" font-size="12" text-anchor="end">+0.3</text>
+<line x1="80" x2="590" y1="40.0" y2="40.0" stroke="#dddddd"/>
+<text x="72" y="44.0" font-size="12" text-anchor="end">+0.6</text>
+<text x="143.75" y="400" font-size="12" text-anchor="middle">1 (n=1531)</text>
+<rect x="113.75" y="108.3" width="60" height="44.1" fill="#2f6db5" fill-opacity="0.25" stroke="#2f6db5"/>
+<line x1="113.75" x2="173.75" y1="129.3" y2="129.3" stroke="#2f6db5" stroke-width="3"/>
+<text x="271.25" y="400" font-size="12" text-anchor="middle">2 (n=1799)</text>
+<rect x="241.25" y="157.0" width="60" height="134.1" fill="#2f6db5" fill-opacity="0.25" stroke="#2f6db5"/>
+<line x1="241.25" x2="301.25" y1="230.9" y2="230.9" stroke="#2f6db5" stroke-width="3"/>
+<text x="398.75" y="400" font-size="12" text-anchor="middle">3 (n=901)</text>
+<rect x="368.75" y="240.1" width="60" height="79.4" fill="#2f6db5" fill-opacity="0.25" stroke="#2f6db5"/>
+<line x1="368.75" x2="428.75" y1="276.3" y2="276.3" stroke="#2f6db5" stroke-width="3"/>
+<text x="526.25" y="400" font-size="12" text-anchor="middle">4+ (n=433)</text>
+<rect x="496.25" y="258.7" width="60" height="51.0" fill="#2f6db5" fill-opacity="0.25" stroke="#2f6db5"/>
+<line x1="496.25" x2="556.25" y1="280.1" y2="280.1" stroke="#2f6db5" stroke-width="3"/>
+<text x="335.0" y="428" font-size="13" text-anchor="middle">number of clones incl. clonal cluster (this pipeline, this tumour)</text>
+<text x="20" y="210.0" font-size="13" text-anchor="middle" transform="rotate(-90 20 210.0)">clonal fraction minus tumour mean</text>
+<text x="605" y="70" font-size="12">box = IQR, bar = median</text>
+<text x="605" y="90" font-size="12">tumours with &gt;=10 valid pipelinesgt;=10 pipelines per tumour</text>
+</svg>

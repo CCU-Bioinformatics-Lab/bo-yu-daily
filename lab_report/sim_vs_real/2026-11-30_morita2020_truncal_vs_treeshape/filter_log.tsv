@@ -1,0 +1,5 @@
+step	n_trees
+N<3	23
+kept	56
+missing bulk VAF	31
+polyclonal (root has >1 child)	13

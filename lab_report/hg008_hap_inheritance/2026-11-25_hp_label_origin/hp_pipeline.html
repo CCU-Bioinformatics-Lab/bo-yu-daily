@@ -1,0 +1,240 @@
+<title>HG008 HP 標記流程</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column, numbered steps in true pipeline order, each step = short text + one figure */
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --fg:#1d2430; --muted:#5b6575; --line:#d5dae2;
+  --hap1:#2b6cb0; --hap2:#c05621; --ok:#2f855a; --accent:#3b4a6b; --soft:#eef1f6;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12161d; --card:#1a2029; --fg:#e4e8ef; --muted:#9aa4b4; --line:#2e3644;
+  --hap1:#6aa6e8; --hap2:#e8955a; --ok:#5fbf8a; --accent:#a9b8d8; --soft:#222a35; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161d; --card:#1a2029; --fg:#e4e8ef; --muted:#9aa4b4; --line:#2e3644;
+  --hap1:#6aa6e8; --hap2:#e8955a; --ok:#5fbf8a; --accent:#a9b8d8; --soft:#222a35; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.7}
+.wrap{max-width:860px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:28px}
+h1{font-size:1.75rem;line-height:1.3;margin:0;text-wrap:balance}
+h2{font-size:1.2rem;margin:0;display:flex;gap:12px;align-items:baseline;text-wrap:balance}
+.num{font-family:var(--mono);font-weight:600;color:var(--accent);font-size:1rem;min-width:2ch}
+p{margin:0}
+.lead{color:var(--muted)}
+.step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.src{font-size:.82rem;color:var(--muted)}
+code,.mono{font-family:var(--mono);font-size:.88em}
+.fig{overflow-x:auto}
+.fig svg{display:block;max-width:100%;height:auto}
+.note{background:var(--soft);border-radius:8px;padding:10px 14px;font-size:.93rem}
+ul{margin:0;padding-left:1.2em}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:center;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.tested{background:var(--soft);font-weight:700}
+.h1c{color:var(--hap1);font-weight:700}.h2c{color:var(--hap2);font-weight:700}
+.raw{font-family:var(--mono)}
+button{font:inherit;font-size:.92rem;padding:6px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--card);color:var(--fg);cursor:pointer}
+button[aria-pressed="true"]{background:var(--accent);color:var(--card)}
+button:focus-visible{outline:2px solid var(--hap1);outline-offset:2px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar{display:grid;grid-template-columns:9.5em 1fr 4em;gap:10px;align-items:center;font-size:.93rem}
+.track{background:var(--soft);border-radius:4px;height:22px;overflow:hidden}
+.fill{height:100%;border-radius:4px}
+.val{font-family:var(--mono);font-weight:600;text-align:right}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two>div{min-width:0}
+@media (max-width:560px){.two{grid-template-columns:1fr}.bar{grid-template-columns:7em 1fr 3.6em}}
+.svgtext{fill:var(--fg)}.svgmuted{fill:var(--muted)}
+</style>
+
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:8px">
+  <h1>HG008 八株：每個樹上的 SNV 怎麼拿到 HP</h1>
+  <p class="lead">從 NIST 的分相結果，到「這個 SNV 在每一株都落在 hap1」。共六步，數字都是實測（11-24 全基因組那次）。</p>
+  <div class="note"><b>先講清楚：</b>分相（phase）不是我們做的，是 NIST 用 HiPhase 做好放在公開 VCF 裡。我們做的是第 2、4、5 步：建樹 SNV 表、把各株編號轉成同一套座標、比較。</div>
+</header>
+
+<section class="step">
+  <h2><span class="num">1</span>NIST 對每一株單獨分相（HiPhase）</h2>
+  <p>每株 PacBio reads 夠長，一條 read 能同時蓋住 somatic SNV 和附近的 germline 雜合位點。HiPhase 依 reads 把等位基因分成兩組，輸出 <code>GT 0|1</code> 或 <code>1|0</code>，以及區塊編號 <code>PS</code>。</p>
+  <div class="fig">
+  <svg viewBox="0 0 760 230" role="img" aria-label="HiPhase 用長 reads 把位點分成兩組">
+    <line x1="40" y1="40" x2="720" y2="40" stroke="var(--line)" stroke-width="2"/>
+    <g font-size="12" class="svgmuted">
+      <text x="40" y="26">germline 雜合位點（灰）與 somatic SNV（綠星）</text>
+    </g>
+    <g fill="var(--muted)">
+      <rect x="110" y="34" width="3" height="12"/><rect x="230" y="34" width="3" height="12"/><rect x="430" y="34" width="3" height="12"/><rect x="560" y="34" width="3" height="12"/><rect x="660" y="34" width="3" height="12"/>
+    </g>
+    <text x="330" y="47" font-size="20" fill="var(--ok)" text-anchor="middle">★</text>
+    <g>
+      <rect x="80" y="70" width="300" height="10" rx="5" fill="var(--hap1)" opacity=".85"/>
+      <rect x="200" y="88" width="290" height="10" rx="5" fill="var(--hap1)" opacity=".85"/>
+      <rect x="400" y="106" width="290" height="10" rx="5" fill="var(--hap1)" opacity=".85"/>
+      <rect x="90" y="140" width="310" height="10" rx="5" fill="var(--hap2)" opacity=".85"/>
+      <rect x="250" y="158" width="330" height="10" rx="5" fill="var(--hap2)" opacity=".85"/>
+      <rect x="470" y="176" width="240" height="10" rx="5" fill="var(--hap2)" opacity=".85"/>
+    </g>
+    <g fill="var(--ok)"><circle cx="331" cy="75" r="5"/><circle cx="331" cy="93" r="5"/></g>
+    <g font-size="13" class="svgtext">
+      <text x="40" y="96">組 1</text><text x="40" y="164">組 0</text>
+      <text x="40" y="214">輸出（這一株）：SNV 的 <tspan font-family="var(--mono)">GT = 1|0</tspan>，<tspan font-family="var(--mono)">PS = 47,871,472</tspan>　→ 「1」只代表這株、這個區塊裡的那一組</text>
+    </g>
+  </svg>
+  </div>
+  <ul>
+    <li>每株一個 HiPhase 指令，輸入：該株 BAM、正常細胞 germline VCF、該株 DeepSomatic VCF。</li>
+    <li>每株約 76%–80% 的 main clone SNV 有分相；含 main clone SNV 的區塊每株 2,235–3,169 個。</li>
+  </ul>
+  <p class="src">來源：各株 <code>HG008T-*.deepsomatic.vcf.gz</code> 標頭 <code>##HiPhase_command</code>（HiPhase 1.5.0）</p>
+</section>
+
+<section class="step">
+  <h2><span class="num">2</span>我們把 8 株的 SNV 排成樹的分支</h2>
+  <p>每株只留 PASS、單鹼基、VAF ≥ 0.25 的 SNV；任一株出現 0 &lt; VAF &lt; 0.25 的弱 call 就先擱置。剩下的 SNV 依「哪幾株有」分組：8 株都有 = main clone，其餘 6 種組合 = 參考樹的分支。</p>
+  <div class="fig">
+  <svg viewBox="0 0 800 300" role="img" aria-label="HG008 參考樹與各分支 SNV 數">
+    <g stroke="var(--fg)" stroke-width="2" fill="none">
+      <path d="M60 150 H160"/>
+      <path d="M160 150 V60 H700"/>
+      <path d="M160 150 V215 H280"/>
+      <path d="M280 215 V265 H700"/>
+      <path d="M280 215 V175 H390"/>
+      <path d="M390 175 V115 H500"/>
+      <path d="M390 175 V225 H500"/>
+      <path d="M500 115 V95 H700"/><path d="M500 115 V135 H700"/>
+      <path d="M500 225 V185 H600"/>
+      <path d="M600 185 V165 H700"/><path d="M600 185 V205 H700"/>
+      <path d="M500 225 V240 H700" opacity="0"/>
+    </g>
+    <g font-size="13" class="svgtext" font-family="var(--mono)">
+      <text x="708" y="64">3E4</text><text x="708" y="269">SC6</text>
+      <text x="708" y="99">2D6</text><text x="708" y="139">2E6</text>
+      <text x="708" y="169">SC14</text><text x="708" y="209">SC28</text>
+    </g>
+    <g font-size="12" class="svgmuted">
+      <text x="62" y="142">main clone 7,969</text>
+      <text x="168" y="208">7 株 411</text>
+      <text x="288" y="168">6 株 20</text>
+      <text x="398" y="108">2D6+2E6 59</text>
+      <text x="398" y="218">4 株 22</text>
+      <text x="508" y="178">SC14+SC28 145</text>
+    </g>
+    <g stroke="var(--fg)" stroke-width="2" fill="none"><path d="M500 225 V245 H700"/></g>
+    <text x="708" y="249" font-size="13" class="svgtext" font-family="var(--mono)">SC24, SC9</text>
+    <text x="508" y="240" font-size="12" class="svgmuted">SC24+SC9 44</text>
+  </svg>
+  </div>
+  <p class="note">簡化：SC24、SC9 畫成一枝（實際兩株各自分開）。建樹時另加 QUAL ≥ 20，main clone 變 7,784；拷貝數與 LOH 用 NIST 提供的 PURPLE（和 CNVkit）判斷。HP 分析用沒加 QUAL 的 7,969 個。</p>
+  <p class="src">程式：<code>tools/hg008_clone_tree.py</code>；報告 <code>lab_report/hg008_tree/2026-11-07_hg008_tree_rebuild/</code></p>
+</section>
+
+<section class="step">
+  <h2><span class="num">3</span>借一套共同座標：GIAB 的 hap1／hap2</h2>
+  <p>GIAB 把 bulk 腫瘤組裝和正常細胞組裝的兩條單倍型各比一次，替每個 somatic SNV 標上「在正常組裝的 hap1 或 hap2」。這份標籤和八株的分相無關，所以可以當共同座標。</p>
+  <div class="two">
+    <div class="note"><b>main clone：</b>7,969 個中 7,711 個（97%）有 GIAB 標籤。</div>
+    <div class="note"><b>分支：</b>大多沒有。例如 SC14+SC28 的 145 個是 0 個，因為 bulk 裡頻率太低，組裝看不到〔推論〕。</div>
+  </div>
+  <p class="src">來源：NIST <code>HG008-T_somatic_smvar_benchmark_v0.4</code> VCF 的 <code>INFO/HG008Nv63SOMATICVARIANT</code></p>
+</section>
+
+<section class="step">
+  <h2><span class="num">4</span>每株每個區塊，用錨點轉成 hap1／hap2</h2>
+  <p>真實例子：chr10 同一個分相區塊裡 7 個 main clone SNV。被測的是第一個（chr10:48,025,289）。它在 2D6 是 <code>1|0</code>、在 SC24 是 <code>0|1</code>，原始編號相反。</p>
+  <div class="btns">
+    <button id="b-raw" aria-pressed="true">看原始 GT</button>
+    <button id="b-ori" aria-pressed="false">轉成 GIAB 座標</button>
+  </div>
+  <div class="fig">
+  <table id="ex">
+    <thead><tr><th>位置（chr10）</th><th class="tested">48,025,289<br>被測</th><th>48,142,656</th><th>48,495,793</th><th>48,539,489</th><th>48,707,136</th><th>48,807,970</th><th>48,988,845</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  </div>
+  <p id="ex-msg" class="note"></p>
+  <ul>
+    <li>錨點 = 同一株、同一區塊、有 GIAB 標籤的其他 main clone SNV；被測 SNV 不當自己的錨點。</li>
+    <li>錨點 ≥ 3 個、而且 ≥ 80% 同方向，才決定這個區塊的方向；否則這株這個 SNV 記為「沒有 HP」。</li>
+  </ul>
+  <p class="src">程式：<code>tools/hg008_snv_hap_inheritance.py:121-160</code></p>
+</section>
+
+<section class="step">
+  <h2><span class="num">5</span>比較：同一個 SNV 在各株是不是同一條</h2>
+  <p>同一批 3,232 個 main clone SNV（≥ 2 株轉得出座標），「所有帶它的株都同一個值」的比例：</p>
+  <div class="bars">
+    <div class="bar"><span>直接比原始 GT</span><div class="track"><div class="fill" style="width:55.3%;background:var(--muted)"></div></div><span class="val">55.3%</span></div>
+    <div class="bar"><span>轉座標後比</span><div class="track"><div class="fill" style="width:97.7%;background:var(--ok)"></div></div><span class="val">97.7%</span></div>
+    <div class="bar"><span>隨機基準</span><div class="track"><div class="fill" style="width:6.6%;background:var(--line)"></div></div><span class="val">6.6%</span></div>
+  </div>
+  <p>八株多數決和 GIAB 自己的標籤比，3,568 個中 3,556 個相同（99.7%）。</p>
+</section>
+
+<section class="step">
+  <h2><span class="num">6</span>結果：樹上每一枝有多少 SNV 拿到 HP</h2>
+  <p>不是全部都有。「有 HP」= 至少一株轉得出座標，或有 GIAB 標籤。</p>
+  <div class="fig">
+  <table>
+    <thead><tr><th>分支</th><th>SNV</th><th>有 HP</th><th>≥ 2 株轉得出</th><th>其中各株全同</th></tr></thead>
+    <tbody>
+      <tr><td>main clone（8 株）</td><td>7,969</td><td>7,771（98%）</td><td>3,232</td><td>3,158（97.7%）</td></tr>
+      <tr><td>7 株（除 3E4）</td><td>411</td><td>398（97%）</td><td>135</td><td>132</td></tr>
+      <tr><td>6 株（除 3E4、SC6）</td><td>20</td><td>19</td><td>6</td><td>6</td></tr>
+      <tr><td>SC14、SC24、SC28、SC9</td><td>22</td><td>11</td><td>10</td><td>10</td></tr>
+      <tr><td>SC14、SC28</td><td>145</td><td>51（35%）</td><td>40</td><td>40</td></tr>
+      <tr><td>2D6、2E6</td><td>59</td><td>19（32%）</td><td>12</td><td>12</td></tr>
+      <tr><td>SC24、SC9</td><td>44</td><td>14（32%）</td><td>10</td><td>10</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>分支合計 701 個中 512 個（73%）有 HP；能比的分支 SNV 213 個中 210 個各株全同。只出現在一株的 SNV 不在這張表。</p>
+  <p class="src">資料：<code>lab_report/hg008_hap_inheritance/2026-11-24_hg008_genome_hap_inheritance/tables/</code></p>
+</section>
+
+<section class="step">
+  <h2>能說什麼、不能說什麼</h2>
+  <div class="two">
+    <div><b style="color:var(--ok)">能</b><ul><li>同一個 SNV 在各株落在同一條物理染色體上。</li><li>各株的分相和 bulk 組裝的分相彼此吻合。</li></ul></div>
+    <div><b style="color:var(--hap2)">不能</b><ul><li>不能說爸爸或媽媽：hap1／hap2 是組裝編號，PRCGAP 和 GIAB 在 14／23 條染色體編號相反。</li><li>main clone 只有 3,232／7,969 個能做跨株比較；LOH、拷貝數改變的區段多半比不了。</li><li>八株也是建樹用的資料，不是獨立驗證。</li></ul></div>
+  </div>
+</section>
+</div>
+
+<script>
+const POS = ["48025289","48142656","48495793","48539489","48707136","48807970","48988845"];
+const GIAB = [1,2,1,2,1,2,1];
+const RAW = {"2D6":["1|0","0|1","1|0","0|1","1|0","0|1","1|0"],
+             "SC24":["0|1","1|0","0|1","1|0","0|1","1|0","0|1"]};
+const body = document.querySelector("#ex tbody");
+const msg = document.getElementById("ex-msg");
+function hapCell(h){return `<span class="${h===1?'h1c':'h2c'}">hap${h}</span>`;}
+function render(mode){
+  let html = "";
+  for (const c of ["2D6","SC24"]){
+    // orientation from anchors only (leave the tested SNV out)
+    let same = 0, n = 0;
+    for (let i=1;i<POS.length;i++){ n++; if ((RAW[c][i]==="1|0") === (GIAB[i]===1)) same++; }
+    const oneZeroIsHap1 = same*2 > n;
+    html += `<tr><td>株 ${c}</td>` + RAW[c].map((g,i)=>{
+      const cls = i===0 ? ' class="tested"' : '';
+      if (mode==="raw") return `<td${cls}><span class="raw">${g}</span></td>`;
+      const h = ((g==="1|0")===oneZeroIsHap1) ? 1 : 2;
+      return `<td${cls}>${hapCell(h)}</td>`;
+    }).join("") + "</tr>";
+  }
+  html += `<tr><td>GIAB 標籤</td>` + GIAB.map((h,i)=>`<td${i===0?' class="tested"':''}>${hapCell(h)}</td>`).join("") + "</tr>";
+  body.innerHTML = html;
+  msg.innerHTML = mode==="raw"
+    ? "原始編號：被測 SNV 在 2D6 是 1|0，在 SC24 是 0|1，看起來不同。但每株自己的區塊內，被測 SNV 都和 GIAB 標 hap1 的錨點同一組。"
+    : "2D6：6 個錨點全部是「1|0 = hap1」；SC24：6 個錨點全部是「0|1 = hap1」。轉完以後，被測 SNV 在兩株都是 hap1，和 GIAB 自己的標籤也相同。";
+  document.getElementById("b-raw").setAttribute("aria-pressed", mode==="raw");
+  document.getElementById("b-ori").setAttribute("aria-pressed", mode!=="raw");
+}
+document.getElementById("b-raw").onclick = ()=>render("raw");
+document.getElementById("b-ori").onclick = ()=>render("ori");
+render("raw");
+</script>

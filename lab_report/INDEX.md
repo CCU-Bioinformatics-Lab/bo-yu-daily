@@ -9,6 +9,7 @@
 | `sim_vs_real/` | diplosim 和真實資料比（Q4） |
 | `haploclone_reconstruction/` | 模擬 → haploclone 重建（Q5） |
 | `hg008_tree/` | HG008 參考樹與單細胞建樹（Q6） |
+| `hg008_data/` | HG008 原始定序資料本身的性質（深度、read 長度） |
 | `cooccurrence/` | 同一條 read 的共現（Q7） |
 | `2026-10-31_hcc1395_ppc_tuning/`、`2026-10-31_hcc1395_purity_holdout/`、`2026-10-26_c4_pair_score/` | 已結束的系列 |
 
@@ -42,6 +43,8 @@
 |---|---|---|
 | `haploclone_reconstruction/2026-11-12_diplosim_haploclone_first_run/` | 第一次試跑（5 clone、1,000 SNV、1 個 seed）：binomial 下找回 5 群中的 4 群（ARI 0.95）；CCF 夾在中間的 clone 被拆掉。A1（HP）沒有比 base 好；全部 1+1 時 HP 只讓 CCF 稍準，不提供樹形資訊，預期之內。只有一棵樹 | 被下一列取代 |
 | `haploclone_reconstruction/2026-11-12_diplosim_haploclone_hp_vs_base/` | 10 棵樹 × 2 seed：樹關係正確率 A1 − base −0.011（CI −0.036 到 +0.013），符合事先定的「沒差」；CCF 誤差 A1 略小（−0.002，CI 不含 0）；ARI +0.023（CI 含 0）。haploclone 從 5 群找回 3–5 群。SNV-only、1+1、單一 sample 下沒看到 HP 改善樹形（CI 下限 −0.036，未證明等價；11-13 複查通過，投影片說法見 §7）。11-14 補：和最近 clone 的 CCF 差 ≥ 0.20 全部分好、< 0.10 大多分不好，加不加 HP 一樣（§8） | 現行 |
+| `haploclone_reconstruction/2026-12-07_float_variants/` | haploclone 三種加速改法（不看順序的 memo key、SIMD libm、改 FFT 設定）各實測一次：單點 `log_p` 差多少、簡單一組實驗的樹分布有沒有變 | 進行中 |
+| `haploclone_reconstruction/2026-12-06_jobs_timing/` | haploclone 加速：同一批 80 次 run（11-20 基準輸入），`--jobs` 20／24／27 總時間 3,465／3,382／3,526 秒，差不到 5%；總時間被最慢的 run（36–49 分鐘）拖住。profile：不改結果只能省約 10%，大幅加速都會改變結果 | 完成。12-07 追查：慢由輸入決定；3 節點且直線／分支各半的 run 最慢（820–2,510 秒，直線為主約 700 秒）；快取失效的解釋未驗證 |
 | `cooccurrence/2026-11-15_diplosim_c4_center/` | 模擬中心點加入 read 共現（A1 vs A1＋共現 vs 共用比例） | 完成：只多找回 0.20 群（1.95 → 2.15），沒過門檻；兄弟 SNV 對有被共現分開，但每對相近 clone 只有 0–7 對 SNV，其他 SNV 仍受 read 計數天花板限制 |
 | `cooccurrence/2026-11-15_diplosim_c4_density/` | 掃 SNV 密度（每 Mb 20／50／100／200），看共現要多少 SNV 對才有改善 | 20／50／100 完成：每 Mb 100 個（每棵樹約 1,600 對）才過門檻（1.95 → 3.00 群，3／20 樹全對）；CCF 差 < 0.1 仍只 0–20%。200 因重複位置失敗 |
 | `cooccurrence/2026-11-15_cooccurrence_sim_design/` | 模擬 read 共現的設計建議（4 個 subagent 調查整合） | 第 1、2 步已實作（haploclone `--pair-pool`；diplosim `--read-length`、`--snvs-per-mb`），第 3 步掃描未開始。設計重點：haploclone 現行逐對評分讓 HG008 truncal×L111 偏向同一群（−12.6），共用比例則偏向分開（+7.0），所以先修評分；diplosim 建議只模擬 SNV 對＋ read 長度分布＋ SNV 密度旋鈕 |
@@ -71,6 +74,8 @@
 | `hg008_tree/2026-11-13_hg008_bulk_rebuild/` | 規劃（流程圖；D1–D4 由使用者 11-13 直接決定）。NIST 名單在參考樹分支上只有 139 個 SNV，幾乎全在最上層（111／119 細胞）那一支，48、16 顆兩層是 0；全基因組 43% 是 1+1。ClairS 從 read call：NIST recall 90.6%，深層兩層只抓到 6/14、3/68；原始 read 數 alt 顯示兩層 SNV 都在 bulk 裡（合併 VAF 0.14、0.057，背景 0.001），漏抓是偵測極限。haploclone 重建（ClairS PASS、1+1、ONT，使用者 11-13 定 D1–D4）：4 次都找回 truncal 群（CCF 0.96）和約 0.45 的次群（48 層 SNV 落在這裡）；111 層沒和 truncal 分開；A1 多分一群但兩個 seed 樹形不同。PacBio 重跑（11-14）：樹變成穩定的鏈 1.00→0.56→0.30（A1 多一個 0.90 群，收了 111 層約 35%），但 48 層 CCF 0.24–0.30 沒對上 0.40 | 第一輪完成 |
 | `cooccurrence/2026-11-15_hg008_c4_rebuild/` | HG008 ONT 的 A1 加上同一條 read 的共現（C4），看 L111 能不能和 truncal 分開 | 暫停：使用者 11-15 同意停掉，先做 diplosim 的共現模擬；沒有結果。重跑前要先寫下過濾密集區的規則（§4） |
 | `hg008_tree/2026-11-22_hg008_sc_independent_tree/` | 只用 119 顆單細胞建樹（不用 clone 資料）：細胞自己 call 的位置 → 去 gnomAD → normal PacBio BAM 過濾，留 124,762 個；Jaccard + UPGMA + bootstrap | 第一輪失敗：支持度 ≥ 0.9 的只有 117 顆一大群和 3–8 顆的小群，111／48／16 三層沒有出現；雜訊位置（3–9 顆細胞）遠多於分枝 SNV。事後只用 10–110 顆位置，3E4 側 7 顆、EF 約 28／32 顆分得出，CD 和 GAB 混在一起。方案 A 小檢查（11-22，規則事先寫）：陽性對照通過（48 層 Jaccard 1.00、16 層 0.94），陰性對照沒過（打亂後仍有約 6,700 個高頻位置聚成一群），這一版不通過。第二版（加「重疊比隨機多」條件）：陰性 0／3 群、陽性 48 層 0.88、16 層 1.00，兩項通過；排成樹（§11–12）：194 枝只收 8 枝；E F 群自成一枝、H 8 顆同枝，但 C D 16 顆和 48 層因和來源不明的大枝衝突沒收進樹，排樹規則有問題，不能當成兩棵樹不同的證據。§13：74 顆那枝是 chr2 後段＋chr10 丟失的標記（407 個 truncal SNV，約 45 顆細胞沒有），不是分枝；47 顆那枝是丟失的那群細胞，有 94 個 bulk 看得到、8 株沒有的突變。§14–15 排樹規則第二版（事後訂）：找回 111 層和 C D 16 顆，但 E F 被 82 顆的拷貝數相關枝擠掉、H 被「兩條染色體 ≥ 80%」規則誤排除 |
+| `hg008_tree/2026-11-26_hg008_full_tree_composition/` | 完整 8 株樹、全基因組、不限 1+1 的 SNV 組成（12,580 個，QUAL ≥ 20） | truncal 占全部 SNV 61.9%（exact）–66.0%（dollo），只算主線 4 層 93.5%；11-23 的 97.7% 另限 1+1 與 bulk。private 3,593、側枝 108–120 | 現行 |
+| `hg008_tree/2026-11-26_hg008_signature_batch/` | 8 株 SNV 的 mutational signature、挑株批次與樹、bulk 不限 1+1 的 truncal 比例 | truncal 有 platinum signature（SBS31 0.20、SBS35 0.15），private 沒有 → 共同祖先在化療後，化療後有單細胞瓶頸；樹不照第 14／19 代批次；private 數和挑株後代數無關（ρ −0.34）；NIST bulk truncal 87–90%（benchmark 只收 clonal） | 現行 |
 
 ## diplosim 驗證：HCC1395 purity holdout（10-31 至 11-03）
 
@@ -130,8 +135,24 @@
 | `hp_snv_ratio/2026-11-07_hg008_giab_hap_concordance/` | HG008：PRCGAP 和 GIAB 的單倍型對調後 97.41% 一致（6,139／6,302），14／23 條染色體編號相反；兩份組裝互相吻合，不是絕對真值，也沒有親源 | 現行 |
 | `sim_vs_real/2026-11-21_hcc1395_vs_diplosim_1p1/` | HCC1395 ONT 純腫瘤 1+1 區 1,094 SNV 對 diplosim 固定參數 20 棵（深度從 60× 改成 40× 對齊真實，另附 60× 20 棵對照）：VAF 位置、HP 上 VAF、alt 在單一 HP 都在或接近模擬範圍；深度 VMR 5.7 對 1.0、HP 深度比例散布 2 倍、VAF Q3 > 0.5，真實較散。不能證明樹（N3）。追加 haploclone：去掉 104 個 alt=0 SNV 後，base 5 個 seed 都是「主幹 → CCF 0.6 → CCF 0.1」鏈狀 3 群，但 CCF 0.1 群一半只有 1 條 alt read；A1 分群較穩（ARI 0.95 對 0.66）、樹形較不穩；155 個 SNV 在所在 HP 上 VAF 1.0 但該 HP 只佔三分之一深度，base 判 subclone、A1 判主幹 | 現行 |
 | `hg008_hap_inheritance/2026-11-23_hg008_1p1_hap_inheritance/` | HG008 copy number 1+1 區、逐個 SNV 定 HP：main clone SNV 在 8 株 clone 同一條 HP 98.0%（2,433／2,482；隨機 6.2%），8 株都定出的 1,486／1,497 全同；分支 SNV 99.3%（150／151）。119 顆單細胞每顆都查到 71%–94% 的 main clone SNV（繼承），但單細胞 VCF 未定相，看不到 HP。37% 的 main clone SNV 定不出 HP | 現行 |
+| `hg008_hap_inheritance/2026-11-25_hp_label_origin/` | 11-25 週會 Q1：97.7% HP 一致率從哪來。NIST 用 HiPhase 各株單獨分相（不是 LongPhase）；程式先用區塊內其他 main clone SNV 的 GIAB 標籤把每株每區塊轉成組裝的 hap1／hap2 再比。直接比原始 GT 只有 55.3%，轉座標後 97.7%（隨機 6.6%）；hap1／hap2 是組裝編號，不是親源 | 現行 |
 | `hg008_hap_inheritance/2026-11-24_hg008_genome_hap_inheritance/` | 同 11-23 的方法改成全基因組（不限 1+1 區）：main clone SNV 在 8 株同一條 HP 97.7%（3,158／3,232；隨機 6.6%），8 株都定出的 1,834／1,849 全同；分支 98.6%（210／213）。59% 的 main clone SNV 定不出 HP（多於 1+1 區的 37%）。投影片 tree_recon_basics 第 16 頁用這組數字 | 現行 |
 | `sim_vs_real/2026-11-24_diplosim_hg008_like/` | diplosim 照 HG008 設定（4 群、3,988 SNV、main clone 96.4%、40×、purity 1）跑 20 seed：7 棵直線，最像的 seed 15 CCF 1.0／0.96／0.50／0.17（HG008 1.0／0.93／0.40／0.13）；subclone SNV 數 8／39／96（HG008 136／5／2）。只跑 20 seed，結論說過頭 | 被 `sim_vs_real/2026-11-23_hg008_params_diplosim/` 方案 C 取代 |
+| `sim_vs_real/2026-11-27_pcawg_truncal_by_histology/` | PCAWG 38 癌別的 truncal（clonal）SNV 比例範圍（open 表，nrpcc ≥ 10，1,901 樣本；short read，只當參數來源） | 現行：全部中位數 0.689、P10–P90 0.37–0.90（和 TRACERx 幾乎同）；癌別中位數 0.43（PiloAstro）到 0.94（Melanoma）；比例 = 1 在不限 nrpcc 時 23%、nrpcc ≥ 10 時 5%，偵測力低看起來較 clonal |
+| `sim_vs_real/2026-11-28_pcawg_truncal_vs_subclones/` | PCAWG：clonal SNV 比例 vs 偵測到的 subclone 數，控制 nrpcc、突變量、癌別（〔再分析〕，short read） | 現行：0→1→2→3+ 個 subclone 中位數 1.00→0.75→0.53→0.36；nrpcc 分層、突變量分層內都在；21 癌別 ρ 全負（19 個 p<0.05）；clonal 絕對數也變少（3,609→2,004）；成因分不出生物、重建解析度或遮蔽 |
+| `sim_vs_real/2026-11-28_tracerx_truncal_vs_subclones/` | TRACERx421（多區域 WES，401 腫瘤）：truncal 比例 vs subclone 數、樹形、clonal driver（〔再分析〕） | 現行：ρ −0.57；控制區域數、purity、TMB 後偏 ρ −0.68；clonal 絕對數不變（+0.13），主要是算術效應；控制 clone 數後 branching_index 無關（0.06）；clonal driver 和比例偏 +0.44 |
+| `sim_vs_real/2026-11-28_tcga_raynaud_truncal_vs_subclones/` | TCGA（Raynaud 2018 S1，5,056 樣本，單樣本 WES）：同樣統計 | 現行：ρ −0.57；控制深度、突變量、purity 後 −0.58；29 癌別全負；clonal 絕對數也變少；低 purity 效應較強；樹形無關 |
+| `sim_vs_real/2026-11-28_liu2020_truncal_vs_subclones/` | Liu 2020（293 前列腺癌 × 20 pipeline）：同一腫瘤只換方法 | 現行：同腫瘤內 ρ −0.80（277/277 為負），去掉 1-clone 仍 −0.52（事後檢查）；重建方法本身足以產生整個模式 |
+| `sim_vs_real/2026-12-06_liu2020_pipeline_effect/` | Liu 2020：同一腫瘤換 pipeline，subclone 數與 truncal 比例變多少、哪一步影響最大 | 現行：subclone 範圍中位數 3、truncal 範圍 0.89；SNV caller 影響最大（MuTect vs SomaticSniper：subclone +1、truncal −0.44）；pipeline 解釋的變異大於腫瘤本身 |
+| `sim_vs_real/2026-12-06_five_datasets_method_check/` | 其他五組（PCAWG、TCGA、TRACERx、Miles、Morita）：subclone 數估法、去掉定義效應、換方法／取樣 | 現行：PCAWG、TCGA、TRACERx 去掉 0 個 subclone 後仍負相關（ρ −0.47 到 −0.56）；Morita 消失（定義造成）；PCAWG CliPP 與 consensus 68% 同 subclone 數；TRACERx 抽 2 區少 4 個 subclone 但相關不變 |
+| `sim_vs_real/2026-12-07_a1_cn_hp_layer/` | A1：diplosim vs CONIPHER，三株細胞共用一套 CN 參數，比總 VAF 與 HP 層（hVAF、HP 深度占比） | 現行：總 VAF 新舊重疊；HP 層只有 diplosim 有，和 HCC1395 接近、和 HG008／COLO829 差在 hVAF＝1 的比例（主因推論為主幹比例，不是 CN） |
+| `sim_vs_real/2026-12-07_vaf_reachability/` | 可達性：diplosim 用各細胞株自己的參數，總 VAF 直方圖能不能像真實（中位數差 ≤ 0.05、KS ≤ 0.10） | 現行：兩株都未達標；HG008 KS 0.238 → 0.105（差 0.005），HCC1395 0.133 → 0.155 反而變差；共同差距在低 VAF subclone 與 0.9 附近（purity）；第二步放開樹、主幹比例、purity 擬合後兩株合併 KS 0.055、0.025 都達標（只證明做得出，不證明逼真） |
+| `sim_vs_real/2026-11-28_miles2020_sc_truncal_vs_clones/` | Miles 2020 Tapestri（111 樣本，骨髓腫瘤，driver panel）：單細胞 clone 數 vs truncal 比例（〔再分析〕） | 現行：ρ −0.45；控制突變數、細胞數後偏 −0.29；truncal 絕對數也變少（可能是多起源 clone 或 dropout 假 clone） |
+| `sim_vs_real/2026-11-28_morita2020_sc_truncal_vs_clones/` | Morita 2020 Tapestri AML（123 位）：單細胞樹＋bulk VAF 對照 | 現行：bulk truncal 比例 vs 單細胞葉節點數 ρ −0.56（81 位），控制突變數後 −0.51；相關不只是 bulk 分群造成 |
+| `sim_vs_real/2026-11-30_truncal_vs_treeshape/` | TRACERx421＋TCGA Raynaud：同癌別、同 truncal 區間內，樹形類別（linear／mixed／star，依 Tree score）分布；固定 clone 數後比較類別間 truncal | 現行：同區間內多種樹形都出現，直線少（N≥3 約 3–6%）；固定 N 後只有弱相關，TCGA 分支樹 truncal 略高（+0.105，p 0.0005），TRACERx 無一致方向；N=3 直線 TCGA 11%、TRACERx 28% vs diplosim 66% |
+| `sim_vs_real/2026-11-30_morita2020_truncal_vs_treeshape/` | Morita 2020 AML 單細胞 SCITE 樹：樹形類別 vs 獨立 bulk truncal（第 9 頁同一套統計） | 現行：N = 3 直線 18／19；truncal 高 → 直線多（−0.335，p = 0.001），但 sibling VAF 上限造成部分循環 |
+| `sim_vs_real/2026-11-30_sc_trunk_vs_shape_mpn_cml/` | 單細胞 colony 樹（Williams 2022 MPN 12 位、Kamizela 2025 CML 8 位）：trunk 比例 vs 樹形（subagent 線 B 算） | 現行：MPN trunk 約 0.1 的病人可星狀爆發或慢擴張長分支（ρ 0.28，n=11）；CML 樹形相同、比例 0.71–0.88；n 小，不推論 |
+| `sim_vs_real/2026-11-27_truncal_sweep_topology/` | 只調 truncal 比例 U(0.37, 0.90)，其他固定（3 clone、1,000 SNV、40×、purity 1），10,000 次，看真值樹拓樸 | 現行：拓樸和比例無關（直線 66.2%、各區間 64–67%），CCF 也不變；只有每個 subclone 的 SNV 數從 285 降到 72（程式先產生樹再切 SNV） |
 | `hg008_hap_inheritance/2026-11-20_hg008_phase_inheritance/` | HG008 8 株 clone：3,893 對主幹 SNV 中 95.4% 在每一株都是同一種關係（同條或不同條；隨機約 5.7%），兩兩比較 98.8%–99.4%；不一致的集中在遠距離與 LOH 區，像定相誤差。支持「後代繼承 SNV 與它所在的那條染色體」；只有相對關係，不是病人腫瘤 | 現行 |
 | `hg008_tree/2026-11-07_hg008_tree_rebuild/` | 8 株重建出二元樹，和 `diplosim` 的樹形不矛盾；主架構有單細胞支持，末端未驗證；拷貝數有不符合樹的區段 | 現行 |
 | `hg008_tree/2026-11-07_hg008_sc_check/` | 119 顆單細胞支持 3 層巢狀分枝（111、48、16 顆），事先定的巢狀檢查無違反；{2D6, 2E6} 部分支持，{SC24, SC9} 和多數 private 枝未驗證；少數細胞訊號混合 | 現行 |
@@ -164,3 +185,11 @@
 ## 已刪除的實驗
 
 2026-11-04 刪除了已排除路線（PCDH、FS-CRP 重跑、TRACERx／PCAWG 統計等）和舊模擬器的實驗。有進 git 的可用 `git show db9fa20:lab_report/<目錄>/README.md` 取回（2026-10-25 的 c4、random_tree 系列），其餘沒進 git，無法取回。
+
+## HG008 定序資料性質
+
+| 實驗 | 一句結論 | 狀態 |
+|---|---|---|
+| `hg008_data/2026-12-03_ont_vs_ul_read_length/` | ONT ultra-long 的 read 約長 3 倍（全基因體 N50 35.5 vs 118.7 kb）；同一段 400 kb 的真實 reads 給簡報畫 IGV 堆疊 | 現行 |
+| `hg008_tree/2026-12-03_clone_tree_in_p23_bulk/` | 8 株樹在 Liss p23 bulk：main、A、D、E 有訊號且逐層下降；C、F、private 測不到（不存在或太少）；B 證據太少 | 現行 |
+| `hg008_tree/2026-12-03_phyclone_input/` | PhyClone 單一 bulk 輸入檔（PacBio DeepSomatic-TO 11,532、ONT ClairS-TO 8,795 個 SNV），還沒跑；SNV 來源、CN 空白區待週會決定 | 現行 |

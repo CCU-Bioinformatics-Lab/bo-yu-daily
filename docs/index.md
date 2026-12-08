@@ -38,6 +38,9 @@
 ## 不在本目錄的資料說明
 
 - 小檔 benchmark（SEQC2 HCC1395 真值與 CNV、GIAB HG002、T2T Q100、COLO829、CASTLE Wakhan）：`/big8_disk/boyu114/benchmark_data/README.md`。同目錄另有 `PCAWG/`、`TRACERx/`，README 表內沒有列。
+- 2026-11-28 新增（只讀共用）：`/big8_disk/boyu114/benchmark_data/TCGA_Raynaud2018/`（Raynaud 2018 S1 Table，TCGA clone 數與 clonal／subclonal 數）、`Liu2020_pipeline_variability/`（Liu 2020 Supplementary Data，前列腺 × 20 pipeline）、`TRACERx_Renal_Turajlic2018/`（補充表，沒有每腫瘤 clone 數，不能用）；各目錄有 README（來源、md5、授權）。
+- 2026-11-30 新增（只讀共用）：`/big8_disk/boyu114/benchmark_data/Williams2022_MPN_phylogenies/`（MPN 12 位時間樹 `PDD_TELO.RDS`，AGPL-3.0）、`Kamizela2025_CML_colonies/`（CML 每病人摘要與 colony 負擔表）；各目錄有 README。
+- 2026-11-28 新增（只讀共用）：`/big8_disk/boyu114/benchmark_data/Miles2020_scDNA_myeloid/`（GitHub bowmanr/scDNA_myeloid，MIT）、`Morita2020_AML_scDNA/`（SCITE 樹＋Supplementary bulk VAF）；各目錄有 README。
 - GIAB HG008 的文獻與資料集調查（含公開的 119 個 PTA 單細胞）：`research/literature/surveys/sc_longread_datasets_2026-10-26/summary.md`。本機副本見上表「HG008」。
 - COLO829 公開體細胞 SNV（Sohn 2026，near-T2T 二倍體座標）：`/big8_disk/boyu114/benchmark_data/colo829_t2t_sohn2026/somatic_snvs.vcf.gz`；來源與用途見 `lab_report/hp_snv_ratio/2026-11-06_colo829_hap_snv_ratio/`、`lab_report/hp_snv_ratio/2026-11-06_colo829_loss_events/`。衍生資料在同目錄的 `derived/`。
 - PRCGAP 公開結果（Sakamoto 2026；COLO829、HG008、H1437、H2009、H209、H2126、HCC1937、HCC1954 的逐突變單倍型）：`/big8_disk/boyu114/benchmark_data/prcgap_sakamoto2026/`，壓縮檔加 `extracted/`（Zenodo 21271691，只解出部分目錄）；用法見 `lab_report/hp_snv_ratio/2026-11-06_prcgap_hap_snv_ratio/`。

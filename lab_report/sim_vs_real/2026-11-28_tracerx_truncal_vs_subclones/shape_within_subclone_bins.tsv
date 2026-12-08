@@ -1,0 +1,12 @@
+stratum	x	y	controls	n	rho	perm_p
+subclones=0-2	bi	truncal	-	31	-0.498	0.0065
+subclones=0-2	nbr	truncal	-	31	-0.498	0.0065
+subclones=3-5	bi	truncal	-	83	0.036	0.7576
+subclones=3-5	nbr	truncal	-	83	-0.197	0.0795
+subclones=6-9	bi	truncal	-	123	0.145	0.1154
+subclones=6-9	nbr	truncal	-	123	-0.190	0.0390
+subclones=10-14	bi	truncal	-	88	0.261	0.0100
+subclones=10-14	nbr	truncal	-	88	0.008	0.9430
+subclones=15+	bi	truncal	-	76	0.353	0.0035
+subclones=15+	nbr	truncal	-	76	-0.230	0.0470
+polyclonal_counts	-	-	-	401	FALSE:5;TRUE:396	NA

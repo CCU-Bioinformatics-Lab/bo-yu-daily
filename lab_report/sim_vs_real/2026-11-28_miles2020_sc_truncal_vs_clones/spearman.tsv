@@ -1,0 +1,14 @@
+test	n	rho	perm_p
+A: truncal vs K (all samples)	111	-0.4539	0.0005
+A: truncal vs K_p (all samples)	111	-0.4298	0.0005
+A: n_truncal vs K (all samples)	111	-0.3647	0.0005
+B: partial truncal vs K | n_mut, n_cells	111	-0.2884	0.0030
+B: partial truncal vs K_p | n_mut, n_cells	111	-0.3403	0.0005
+B: K vs n_mut	111	0.6740	0.0005
+B: K vs n_cells	111	0.4016	0.0005
+B: one sample per subject, truncal vs K	98	-0.4242	0.0005
+B: AML only, truncal vs K	60	-0.5636	0.0005
+B: n_mut 3, truncal vs K	36	-0.3089	0.0740
+B: n_mut 4, truncal vs K	15	-0.4274	0.1219
+B: n_mut 5-6, truncal vs K	23	-0.4183	0.0490
+B: n_mut 7+, truncal vs K	20	-0.1133	0.6367

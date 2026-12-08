@@ -1,0 +1,13 @@
+patient	age	driver	n_clades(>=2 col)	largest_clade_ncol	n_driver_col	MRCA_age	time_frac	approx_mut_frac	n_genotypes	frac_coal_within5y	median_coal_after_MRCA_y
+PD7271	24	JAK2	1	19	19	2.3	0.09	0.19	1	0.72	1.4
+PD5182	54.1	JAK2	1	38	38	0.6	0.01	0.06	2	0.03	37.7
+PD5163	37.9	JAK2	1	6	6	8.6	0.23	0.28	1	1	1
+PD5847	45.6	JAK2	1	77	77	23.8	0.52	0.55	2	0.08	10
+PD5179	50.4	JAK2	1	89	89	17.8	0.35	0.39	2	0.02	13.7
+PD6634	60.3	Other	1	34	34	6.1	0.1	0.14	1	0.03	27
+PD9478	68.8	JAK2	1	72	72	9.6	0.14	0.17	3	0.01	40.8
+PD6629	63	JAK2	1	35	35	29.8	0.47	0.5	3	0.47	5.7
+PD6646	85.4	JAK2	1	77	77	59.8	0.7	0.71	2	0.87	3.4
+PD5117	82.7	JAK2	1	49	49	10.2	0.12	0.15	1	0.15	14
+PD4781	86.8	JAK2	1	60	60	0	0	0.03	2	0.02	65
+PD5147	91.7	Other	1	65	65	32.5	0.35	0.37	1	0.41	6.6

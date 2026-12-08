@@ -1,0 +1,11 @@
+item	value
+patients	123
+patients with >=1 bulk-matched gene	81
+tree genes	465
+tree genes without bulk VAF	164
+median sc truncal2 (bulk-matched patients)	1.0000
+median bulk truncal	0.6000
+median (bulk - sc) truncal	0.0000
+patients bulk > sc	23
+patients bulk = sc	31
+patients bulk < sc	27

@@ -1,0 +1,9 @@
+test	n	rho	perm_p
+A def2: truncal2 vs K2	123	-0.9312	0.0005
+A def2: n_truncal2 vs K2	123	-0.6728	0.0005
+A def1 (definitional): truncal1 vs K1	123	-0.6435	0.0005
+B def2: partial truncal2 vs K2 | n_mut	123	-0.9362	0.0005
+B: K2 vs n_mut	123	0.4204	0.0005
+C: bulk_truncal vs sc truncal2	81	0.5231	0.0005
+C: bulk_truncal vs sc K2	81	-0.5621	0.0005
+C: partial bulk_truncal vs sc K2 | n_mut	81	-0.5137	0.0005

@@ -1,0 +1,6 @@
+Parent	Child	CNA_gains	CNA_losses	SNVs	WGD	Truncal
+8	1	0	0	48	0	No
+8	9	0	0	43	0	No
+6	7	0	0	96	0	No
+6	8	0	0	12	0	No
+10	6	550	733	801	0	Yes

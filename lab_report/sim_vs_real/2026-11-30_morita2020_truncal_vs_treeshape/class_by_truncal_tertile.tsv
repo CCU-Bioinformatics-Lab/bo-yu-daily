@@ -1,0 +1,7 @@
+dataset	type	N_set	truncal_tertile	truncal_range	n	linear	mixed	star	frac_linear
+Morita2020	AML	N>=3	T1_low	0.20-0.40	15	2	8	5	0.133
+Morita2020	AML	N>=3	T2_mid	0.50-0.71	20	11	8	1	0.550
+Morita2020	AML	N>=3	T3_high	0.75-1.00	21	19	2	0	0.905
+Morita2020	AML	N=3	T1_low	0.33-0.33	2	1	0	1	0.500
+Morita2020	AML	N=3	T2_mid	0.67-0.67	5	5	0	0	1.000
+Morita2020	AML	N=3	T3_high	1.00-1.00	12	12	0	0	1.000

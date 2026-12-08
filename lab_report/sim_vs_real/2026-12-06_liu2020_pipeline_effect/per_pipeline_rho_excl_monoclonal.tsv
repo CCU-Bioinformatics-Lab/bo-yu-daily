@@ -1,0 +1,17 @@
+pipeline	n_all	share_0sub	n_sub>=1	levels	rho_excl_mono	perm_p
+MuTect-Battenberg-DPClust	288	0.14	247	3	-0.177	0.006
+MuTect-Battenberg-PhyloWGS	281	0.16	237	4	-0.302	0.0005
+MuTect-Battenberg-PyClone	260	0.15	222	12	-0.281	0.0005
+MuTect-Battenberg-sciClone	242	0.29	173	4	-0.094	0.2184
+MuTect-TITAN-DPClust	283	0.12	249	4	-0.479	0.0005
+MuTect-TITAN-PhyloWGS	289	0.1	259	4	-0.195	0.001
+MuTect-TITAN-PyClone	212	0.07	198	11	-0.089	0.2114
+MuTect-TITAN-sciClone	144	0.27	105	4	-0.019	0.8461
+SomaticSniper-Battenberg-DPClust	280	0.54	128	3	-0.216	0.014
+SomaticSniper-Battenberg-PhyloWGS	277	0.81	52	2	0.238	0.0365
+SomaticSniper-Battenberg-PyClone	266	0.76	64	4	-0.07	0.5867
+SomaticSniper-Battenberg-sciClone	120	0.55	54	3	-0.504	0.0005
+SomaticSniper-TITAN-DPClust	282	0.56	124	2	-0.164	0.07
+SomaticSniper-TITAN-PhyloWGS	283	0.41	166	2	-0.116	0.1439
+SomaticSniper-TITAN-PyClone	199	0.55	90	5	-0.047	0.6712
+SomaticSniper-TITAN-sciClone	83	0.52	40	2	-0.267	0.099

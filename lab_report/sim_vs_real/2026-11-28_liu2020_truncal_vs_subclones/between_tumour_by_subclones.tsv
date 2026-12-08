@@ -1,0 +1,5 @@
+subclones_rounded	n_tumours	median_clonal_frac	drawn_on_slide
+0	25	0.831	yes
+1	194	0.693	yes
+2	55	0.605	yes
+3+	4	0.655	no (n<10)

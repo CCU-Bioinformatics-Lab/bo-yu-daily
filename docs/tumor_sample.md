@@ -130,6 +130,8 @@ subsample 檔案命名規則：`<subsample path>/<purity label>/<line>_<purity l
 | ONT ultra-long | `ONT_UL/HG008.bam` | tumor（同一樣本另一次定序） | 54x |
 | PacBio HiFi | `PacBio/HG008.bam`、`HG008-N-P.bam`、`HG008-N-D.bam` | tumor／兩個 normal | 116x／35x／68x |
 
+- **深度定義（2026-12-03 查 NIST FTP 各資料夾 README 的「Tumor coverage statement」）：** tumor 檔名的 63x／54x／116x 是「diploid 區的推算深度」（chr4 看起來是單套，取它的平均深度 × 2，假設沒有全基因體加倍），不是平均深度。平均深度（Cramino，GRCh38）：ONT 45x、ONT-UL 39x、PacBio 79x。本機 `ONT/depth/tumor_mosdepth.mosdepth.summary.txt` 算出 ONT 體染色體平均 44.0x，相符。
+- **官方 tumor-normal somatic SNV（2026-12-03 下載，只取 GRCh38 SNV）：** `/big8_disk/boyu114/benchmark_data/GIAB/HG008/bulk_somatic_tn/`。HKU ClairS v0.4.1（SS、SSRS 兩種模型）：PacBio＝`PacBio_Revio_20240125`（116x）對 N-P；ONT＝`UCSC_ONT_20231003`（63x）對 N-P、N-D、N-D+N-P 合併。md5 已核對。來源 FTP `Liss_lab/analysis/HKU_*_ClairS-v0.4.1-SNV-INDEL_20241201/`。
 - **reference：** 這些 BAM 對齊到 `/big8_disk/yungjen114/data/HG008/reference/GRCh38-GIABv3/GRCh38_GIABv3_no_alt_analysis_set_maskedGRC_decoys_MAP2K3_KMT2C_KCNJ18.fasta.gz`。**不能換成實驗室常用的 `/big8_disk/ref/GRCh38_no_alt_analysis_set.fasta`**（README「References」）。
 - **真值（NIST draft benchmark）：** `NIST/somatic-smvar_v0.4_20261006/`（somatic SNV／indel，偏 clonal／truncal）、`NIST/somatic-stvar-CNV_v0.6_20261006/`（SV 與 CNV）。不是完整的 subclonal 或 cellular purity 真值。
 - **ONT purity 系列（subsample）：** `ONT/subsample/<label>/HG008_<label>.cram`，label 為 `t44_n00`、`t40_n10`、`t30_n20`、`t20_n30`、`t10_n40`、`t00_n25`，normal 用 N-P（`subsample/mix_plan.tsv`、`run.log`）。除了 `t00_n25`，每個都有 ClairS-TO 的 `ClairS_TO_ss_v0_3_0/`、`ClairS_TO_ssrs_v0_3_0/` 結果。`expected_tdf` 是 nominal tumor DNA 比例，不是實測 purity。
