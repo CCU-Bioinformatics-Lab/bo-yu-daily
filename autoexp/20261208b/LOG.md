@@ -499,3 +499,13 @@
 - haploclone 接受 `-c` 加 `--pairs/--segments/--hp-data`（樹6 試跑可行）。比較 MAP 樹形：有／沒有 C4，`-b 1000 -n 3000 --num-chains 4`，seed 1；只看 clone 數對的樹。
 - 預期：有 C4 時 MAP 樹形判對的比例 ≥ 嘗試 36 的規則（3 clone 13/19、5 clone 7/11），沒有 C4 時接近「偏直線」。
 - 22:26：C4 接 cluster file 時有效配對 0 個（配對用 SNV 名稱對應資料點，資料點卻是群）→ 停掉 job。haploclone branch `precluster-pairs`：加 `PairTable::bind_clusters`，用 cluster file 把 SNV 對應到群，每對 SNV 改成評分兩個群的關係（同群配對的關係永遠是「同」，對所有樹是常數）。樹 6：251 個有效配對。binary 複製為 `bin/haploclone_pairs`。重跑 job `c4tree`。
+- 嘗試 37 結果（22:45；clone 數對的樹，MAP 樹形對的數目）：
+  | 組 | 沒有 C4 | 有 C4（群層級） | 嘗試 36 規則 |
+  |---|---|---|---|
+  | 3 clone（19） | 11 | 13 | 13 |
+  | 5 clone 調參（5） | 3 | 4 | 4 |
+  | 5 clone 保留（6） | 2 | 3 | 3 |
+  → C4 在三組都多對 1–2 棵；和手寫規則一樣多。改善穩定但不大。
+
+### 22:46 嘗試 38：C4 改用 `--pair-pool`（同一對群的配對計數先加總再算 Beta 邊際，2026-11-15 的研究版）
+- 預期：群層級時每對群有很多配對，加總後的證據更強（而且不受個別 SNV 分錯影響太大）→ MAP 樹形對的數目再上升。放棄條件：沒有比一般 C4 好。
