@@ -469,3 +469,13 @@
 - 模擬：diplosim branch `cooccur`（從 `clone-alpha`）套回 `docs/removed/2026-11-18_cooccurrence.patch`（params.rs 衝突手動解決：加 `--read-length`、`--snvs-per-mb`）；預設輸出（seed 201）逐位元相同；`cargo test --release` 22 個全過。main_work 的 `tools/diplosim_to_haploclone.py` 也套回 pairs 轉檔部分。
 - 重建構想：同一條 read 上 SNV i、j 的 alt 組合（11／10／01／00）直接給歸屬資訊：同一 clone → 只有 11／00；祖先-後代 → 沒有 01（或 10）；兄弟 → 有 10 也有 01、沒有 11。兄弟 clone CCF 相同時 hVAF 分不開，但共現可以 → 正對 5 clone 的瓶頸。
 - 注意：記憶檔 `cooccurrence-removed.md` 的更新被權限檢查擋下，沒有改（等使用者決定）。
+- 嘗試 34 結果（22:13）：只用 1+1 區擬合
+  | 組 | 看拷貝數（預設）相容對／多切／少切 | 只用 1+1 擬合 |
+  |---|---|---|
+  | subclonal CNA 3 clone | 3／17／0 | 5／15／0 |
+  | subclonal CNA 5 clone | 8／9／3 | 11／5／4 |
+  | HG008 類 CNA 3 clone | 17／1／2 | 17／0／3 |
+  | HG008 類 CNA 5 clone | 4／0／16 | 2／0／18 |
+  | HCC1395 類 CNA 3 clone | 15／1／4 | **7**／0／12 |
+  | HCC1395 類 CNA 5 clone | 2／0／18 | 0／0／20 |
+  → subclonal CNA 只小幅改善（3 → 5，仍多切 15），HCC1395 類（1+1 區少）掉 8 棵 → 觸發放棄條件，**不採用**（選項留在 branch）。subclonal CNA 下仍多切，表示問題不只在擬合用了哪些區段，還在指派（多切的群可能由被錯誤指派的 SNV 撐起）或標成 1+1 的區段本身受 subclonal CNA 影響〔推論，未查〕。
