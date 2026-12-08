@@ -29,3 +29,5 @@ chain: 1 || iter: 600, alpha: 1.000, log_p: 1761.427, num_nodes: 5, num_outliers
 chain: 3 || iter: 600, alpha: 1.000, log_p: 1759.904, num_nodes: 6, num_outliers: 0, num_roots: 1
 chain: 2 || iter: 600, alpha: 1.000, log_p: 1613.598, num_nodes: 8, num_outliers: 0, num_roots: 2
 chain: 1 || iter: 700, alpha: 1.000, log_p: 1656.691, num_nodes: 6, num_outliers: 0, num_roots: 1
+chain: 0 || iter: 700, alpha: 1.000, log_p: 1667.377, num_nodes: 6, num_outliers: 0, num_roots: 1
+chain: 3 || iter: 700, alpha: 1.000, log_p: 1708.369, num_nodes: 6, num_outliers: 0, num_roots: 1

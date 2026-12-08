@@ -130,3 +130,4 @@ chain: 0 || iter: 2100, alpha: 0.199, log_p: 3686.552, num_nodes: 3, num_outlier
 chain: 1 || iter: 2000, alpha: 0.115, log_p: 3696.160, num_nodes: 3, num_outliers: 0, num_roots: 1
 chain: 3 || iter: 2000, alpha: 0.258, log_p: 3671.861, num_nodes: 3, num_outliers: 0, num_roots: 1
 chain: 2 || iter: 2200, alpha: 1.137, log_p: 3688.452, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 1 || iter: 2100, alpha: 0.139, log_p: 3681.506, num_nodes: 3, num_outliers: 0, num_roots: 1

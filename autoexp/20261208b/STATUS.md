@@ -1,8 +1,10 @@
-# 現況（2026-12-08 20:35 更新）
+# 現況（2026-12-08 23:16 更新）
 
-- haploclone 預設分群（Rust，branch `precluster-od`）這輪加了：bootstrap 選群數、正確的零截斷 EM、看拷貝數、沒分相的 SNV 不擬合、可選的 beta-binomial（處理真實資料的位點雜訊）。
-- 模擬（新評分）：5 clone 調參 5/20、保留 6/40（舊 BIC 3、2）；3 clone 19/20、18/20。有 CNA 時看拷貝數把 3 clone 從 0–1/20 救回 15–17/20。
-- 真實 HG008 ONT bulk：主幹（含 A）一群，另有 p23 培養自己的兩個 subclone（hVAF 約 0.53、約 0.21；大多是 8 株參考樹沒有的 SNV），E、D 的 SNV 在 0.21 群。
-- 模擬器：獨立驗證後，CCF 間距、主幹 CCF＝1 都不用改；樹形在 6、7 clone 接近真實；subclone SNV 分配略不均（差 0.07，不改）。
-- 新證據（要你決定）：兩株細胞株中 1 kb 內的 SNV 98%／89% 在同一條 HP、VAF 相同 → 真實有局部 cis 聚集，也是 read 共現的資訊來源。
-- 正在做：確認新版在模擬資料上沒有退步。
+- 重建（haploclone 預設預先分群，Rust branch `precluster-pairs`）：
+  - bootstrap 選群數＋正確的零截斷 EM＋看拷貝數＋未分相 SNV 不擬合＋可選 beta-binomial（`--precluster-rho`）。
+  - 模擬：5 clone 相容對 5/20、6/40（舊 3、2）；有 CNA 時 3 clone 從 0–1/20 救回 15–17/20。弱點：拷貝數錯（subclonal CNA）時大量多切。
+  - **共現（新）**：群層級的 C4＋`--pair-pool`，5 clone 保留集群對關係錯誤 36 → 15 對（40 棵中 16 棵變好、2 棵變差）。
+  - 真實 HG008／HCC1395：主幹在外部 ρ（germline 雜合位點約 0.009）下合成一群；HG008 有疑似 p23 subclone（約 0.53、0.21），HiFi 只部分支持。
+- 模擬（diplosim branch `cooccur`）：恢復 read 共現；新增局部 cis 聚集（預設關）。原本的 CCF 間距、主幹 CCF＝1、樹形都和真實相符，不用改。
+- 正在做：SNV 層級的 A1＋共現，看能不能找回 5 clone 的 clone 數（約 02:30 跑完）。
+- 需要你決定：見 REVIEW（cis 聚集是否預設開、共現預設參數、git 裡 175 MB 暫存檔的清理、記憶更新）。
