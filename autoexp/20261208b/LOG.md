@@ -464,3 +464,8 @@
 ### 22:03 嘗試 34（連意外 9）：只用 1+1 區的 SNV 擬合（`--precluster-fit-diploid`），其他只指派
 - 預期：subclonal CNA 的區段（整數拷貝數非 1+1）不再進入擬合，假群消失；subclonal CNA 組 3 clone 從 3/20 明顯上升；全 clonal CNA 組不明顯變差（1+1 區 SNV 變少，可能少切）。
 - 放棄條件：subclonal CNA 組 3 clone 沒提升，或 clonal CNA 組 3 clone 降 ≥ 3 棵。
+
+### 22:10 嘗試 35（使用者 22:08：沒有限制方向 → 加回 read 共現）
+- 模擬：diplosim branch `cooccur`（從 `clone-alpha`）套回 `docs/removed/2026-11-18_cooccurrence.patch`（params.rs 衝突手動解決：加 `--read-length`、`--snvs-per-mb`）；預設輸出（seed 201）逐位元相同；`cargo test --release` 22 個全過。main_work 的 `tools/diplosim_to_haploclone.py` 也套回 pairs 轉檔部分。
+- 重建構想：同一條 read 上 SNV i、j 的 alt 組合（11／10／01／00）直接給歸屬資訊：同一 clone → 只有 11／00；祖先-後代 → 沒有 01（或 10）；兄弟 → 有 10 也有 01、沒有 11。兄弟 clone CCF 相同時 hVAF 分不開，但共現可以 → 正對 5 clone 的瓶頸。
+- 注意：記憶檔 `cooccurrence-removed.md` 的更新被權限檢查擋下，沒有改（等使用者決定）。

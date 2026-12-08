@@ -11,6 +11,9 @@ Writes to OUT_DIR:
   truth.tsv    mutation_id, clone (where the SNV arose = diplosim CLUSTER), allele (A = HP1, B = HP2),
                true_ccf
   truth_tree.tsv  clone, parent, true_ccf (normal excluded; the truncal clone has parent "root")
+  When the run has <name>_pairs.tsv (diplosim --read-length, 2026-11-15), also the haploclone C4
+  inputs: pairs.tsv (mutation_i, mutation_j, hap, n11, n10, n01, n00), segments.tsv (one segment
+  "s1", 1+1 in both states, phi 0) and a segment_id column ("s1") in data_hp.tsv.
 
 tumour_content is diplosim's true purity, as PhyClone expects a given purity.
 cn_hp1 / cn_hp2 are CN_A / CN_B (A = HP1). In the SNV-only stage they are all 1 / 1.
@@ -46,6 +49,21 @@ for r in rows:
     hp.append({**rec, "snv_hp": observed, "cn_hp1": cn_a, "cn_hp2": cn_b, "ref_hp1": i("HP1_REF"), "alt_hp1": a1,
                "ref_hp2": i("HP2_REF"), "alt_hp2": a2, "ref_unphased": 0, "alt_unphased": 0})
     truth.append({"mutation_id": rec["mutation_id"], "clone": r["CLUSTER"], "allele": r["ALLELE"], "true_ccf": r["TRUE_CCF"]})
+
+pairs_src = src / f"{name}_pairs.tsv"
+if pairs_src.exists():   # SNV-only stage: every position is 1+1, so one segment holds all
+    hp_cols = hp_cols + ["segment_id"]
+    for r in hp:
+        r["segment_id"] = "s1"
+    pairs = [{"mutation_i": f"m{q['VAR_POS_I']}", "mutation_j": f"m{q['VAR_POS_J']}", "hap": q["HAP"],
+              "n11": q["N11"], "n10": q["N10"], "n01": q["N01"], "n00": q["N00"]} for q in tsv(pairs_src)]
+    with open(out / "pairs.tsv", "w", newline="") as f:
+        w = csv.DictWriter(f, ["mutation_i", "mutation_j", "hap", "n11", "n10", "n01", "n00"], delimiter="\t")
+        w.writeheader()
+        w.writerows(pairs)
+    with open(out / "segments.tsv", "w") as f:
+        f.write("segment_id\tsample_id\ta_hp1\ta_hp2\tb_hp1\tb_hp2\tphi\ns1\tS1\t1\t1\t1\t1\t0\n")
+    print(f"{len(pairs)} SNV pairs -> pairs.tsv, segments.tsv")
 
 for fname, cols, data in (("data.tsv", base_cols, base), ("data_hp.tsv", hp_cols, hp),
                           ("truth.tsv", ["mutation_id", "clone", "allele", "true_ccf"], truth)):
