@@ -346,3 +346,12 @@
 - 放棄條件：截斷後「比例 < 0.05 的 subclone 占比」差距 < 0.05 → 不改模擬器。
 - 嘗試 25 結果（19:55）：TRACERx 5-clone 腫瘤最小 subclone 有 5 個 SNV（N＝5）。diplosim 去掉 SNV < 5 的 subclone 只少 4 個；「比例 < 0.05 的 subclone」TRACERx 0.058、diplosim 原始 0.146、截斷後 0.131（差 0.073）。
   → 偵測下限解釋不了差距（> 0.05），但差距 < 0.1（記憶中的規則：單一資料集差距 < 約 0.1 不值得細調），且 TRACERx 只有 120 個 subclone、分群方法也會合併小 cluster。**不改模擬器**，記為已知差異。
+
+### 19:56 嘗試 26（主線，新機制）：預先分群考慮拷貝數
+- 問題：預先分群假設 1+1（hVAF 期望＝CCF）。有 CNA 時，SNV 所在 HP 的拷貝數 k＞1 會讓 hVAF＝CCF×m／k（m＝帶突變的拷貝數，未知）。真實 HG008 約一半基因組 LOH、少量 gain。
+- 做法：只用 k＝1 的 SNV 擬合（LOH 保留的那條、或 1+1），群數照 bootstrap；k＞1 的 SNV 擬合後再指派：對每群的 rate r，似然取 m＝1…k 中 binom(a; d, r·m／k) 的最大值。
+- 資料：diplosim 用 12-07 HG008 自己的 CNA 參數（prop_pos_lost 0.547、loss 事件 loss_A／loss_B／cnloh、prop_pos_gained 0.019），purity 1、depth 60、3 與 5 clone 各 20 棵（seed 801–820）。
+- 基準：現行 Rust 預設（不看拷貝數）。
+- 預期：k＞1 的 SNV 少（gain 只有約 2%），差異主要來自 LOH 區 SNV：在丟失那條 HP 上的 SNV 會消失，保留的 k＝1 → 現行做法其實大致正確；預期兩者接近，CN-aware 在 gain 多的情況才有差〔推論〕。所以另加一組 HCC1395 參數（gain 0.41、second CNA 0.75）。
+- 放棄條件：兩組資料上 CN-aware 都沒有比現行好。
+- 19:58：Rust 加 CN 處理（branch `precluster-cn`，預設開，`--precluster-ignore-cn` 關）；同時修正「整群都是 alt＝0 的 SNV」會變成多出來的節點（之前 100 棵中 1 棵：c5 樹 211，159 個 alt＝0 的 SNV 自成一群）→ 這種群的 SNV 併到有 alt 的最低 rate 群。第一次 job `cn` 跑到一半 binary 被重編，混到兩版 → 停掉，用最終版重跑（job `cn2`，重跑：`bash autoexp/20261208b/run_cn.sh`）。評分 `score_clusters.py` 改成只用自己 HP 拷貝數＝1 的 SNV 估群的 CCF 與 k_oracle（1+1 資料結果不變，已核對 c5、c3t）。

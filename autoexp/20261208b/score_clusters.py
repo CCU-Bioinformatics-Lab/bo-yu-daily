@@ -23,9 +23,26 @@ def k_detect(t, n):
             groups.append([c, m])
     return sum(1 for i, (c, m) in enumerate(groups) if i == 0 or (c >= 0.05 and m >= 15))
 
+def ccfs_cn(data_hp, clusters):
+    """Cluster CCF (pooled own-HP VAF) from SNVs whose haplotype has one copy only (same as
+    feasible_trees.ccfs when every haplotype has one copy). Added 19:58 for attempt 26 (CNA)."""
+    import math
+    cl = {r['mutation_id']: r['cluster_id'] for r in csv.DictReader(open(clusters), delimiter='\t')}
+    a, d = collections.Counter(), collections.Counter(); seen = set()
+    for r in csv.DictReader(open(data_hp), delimiter='\t'):
+        if r['snv_hp'] == 'NA': continue
+        h = r['snv_hp'][-1]
+        if r.get('cn_hp' + h, '1') != '1':
+            if int(r['alt_hp' + h]) > 0: seen.add(cl[r['mutation_id']])
+            continue
+        c = cl[r['mutation_id']]; a[c] += int(r['alt_hp' + h]); d[c] += int(r['alt_hp' + h]) + int(r['ref_hp' + h])
+    out = {c: (a[c] / d[c], math.sqrt(max(a[c] / d[c] * (1 - a[c] / d[c]), 1e-4) / d[c])) for c in d if d[c] > 0}
+    for c in seen - set(out): out[c] = (0.0, 1.0)  # cluster with only multi-copy SNVs (alt > 0)
+    return out
+
 def score(IN, CD, s):
     t, n = truth(IN, s)
-    cc = F.ccfs(f'{IN}/in{s}/data_hp.tsv', f'{CD}/clusters_s{s}.tsv')
+    cc = ccfs_cn(f'{IN}/in{s}/data_hp.tsv', f'{CD}/clusters_s{s}.tsv')
     k_pre, k_true, k_det = len(cc), len(t), k_detect(t, n)
     tp = {r['clone']: r['parent'] for r in t if r['parent'] != 'root'}
     troot = [r['clone'] for r in t if r['parent'] == 'root'][0]
@@ -60,6 +77,8 @@ def k_oracle(IN, s):
         if r['snv_hp'] == 'NA':
             continue
         h = r['snv_hp'][-1]; a = int(r['alt_hp' + h]); d = a + int(r['ref_hp' + h])
+        if r.get('cn_hp' + h, '1') != '1':
+            continue
         if a > 0:
             obs[clone_of[r['mutation_id']]].append((a, d))
     def ll(pts):
