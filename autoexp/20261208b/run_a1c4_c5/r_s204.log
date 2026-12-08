@@ -160,3 +160,7 @@ chain: 0 || iter: 2800, alpha: 0.313, log_p: 1722.477, num_nodes: 5, num_outlier
 chain: 2 || iter: 2800, alpha: 0.654, log_p: 1717.298, num_nodes: 5, num_outliers: 0, num_roots: 1
 chain: 3 || iter: 2800, alpha: 0.343, log_p: 1687.643, num_nodes: 5, num_outliers: 0, num_roots: 1
 chain: 1 || iter: 2800, alpha: 0.295, log_p: 1768.880, num_nodes: 5, num_outliers: 0, num_roots: 1
+chain: 0 || iter: 2900, alpha: 0.118, log_p: 1760.552, num_nodes: 5, num_outliers: 0, num_roots: 1
+chain: 2 || iter: 2900, alpha: 0.561, log_p: 1720.914, num_nodes: 5, num_outliers: 0, num_roots: 1
+chain: 1 || iter: 2900, alpha: 0.324, log_p: 1692.157, num_nodes: 5, num_outliers: 0, num_roots: 1
+chain: 3 || iter: 2900, alpha: 0.145, log_p: 1710.375, num_nodes: 5, num_outliers: 0, num_roots: 1
