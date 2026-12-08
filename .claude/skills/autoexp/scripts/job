@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+# 背景工作管理：啟動、看狀態、看 log、停止。從專案根目錄執行。
+# 每個工作在 jobs 目錄留下 <名稱>.{cmd,start,pid,log,exit}；有 .exit 代表已結束。
+set -uo pipefail
+
+STALE_MIN=${JOB_STALE_MIN:-30}   # log 超過幾分鐘沒更新就標 STALE?
+
+jobs_dir() {
+  if [[ -n ${AUTOEXP_JOBS:-} ]]; then echo "$AUTOEXP_JOBS"; return; fi
+  local run
+  run=$(ls -d autoexp/*/ 2>/dev/null | sort | tail -1)
+  [[ -n $run ]] || { echo "找不到 autoexp/<日期>/（請在專案根目錄執行，或設 AUTOEXP_JOBS）" >&2; exit 2; }
+  echo "${run}jobs"
+}
+
+alive() { [[ -s $1.pid ]] && kill -0 "$(cat "$1.pid")" 2>/dev/null; }
+
+dur() {  # 秒 → 1h02m／5m／42s
+  local s=$1
+  if (( s >= 3600 )); then printf '%dh%02dm' $((s/3600)) $((s%3600/60))
+  elif (( s >= 60 )); then printf '%dm' $((s/60))
+  else printf '%ds' "$s"; fi
+}
+
+cmd_run() {
+  local name=${1:-}; shift || true
+  [[ -n $name && ${1:-} == -- ]] || { echo "用法：job run <名稱> -- <指令...>" >&2; exit 2; }
+  shift
+  (( $# )) || { echo "缺少指令" >&2; exit 2; }
+  local d; d=$(jobs_dir); mkdir -p "$d"
+  local b=$d/$name
+  if alive "$b"; then echo "$name 仍在執行（pid $(cat "$b.pid")）" >&2; exit 1; fi
+  rm -f "$b".{pid,exit,log}
+  printf '%q ' "$@" > "$b.cmd"; echo >> "$b.cmd"
+  date +%s > "$b.start"
+  setsid bash -c 'echo $$ > "$0.pid"; "$@"; echo $? > "$0.exit"' "$b" "$@" > "$b.log" 2>&1 < /dev/null &
+  for _ in 1 2 3 4 5 6 7 8 9 10; do [[ -s $b.pid ]] && break; sleep 0.1; done
+  echo "已啟動 $name（pid $(cat "$b.pid" 2>/dev/null)），log：$b.log"
+}
+
+cmd_status() {
+  local d; d=$(jobs_dir)
+  shopt -s nullglob
+  local starts=("$d"/*.start)
+  (( ${#starts[@]} )) || { echo "（沒有工作）"; return; }
+  local now; now=$(date +%s)
+  printf '%-24s %-10s %8s %8s  %s\n' 名稱 狀態 執行 log閒置 最後一行
+  local f b name state el idle last end
+  for f in "${starts[@]}"; do
+    b=${f%.start}; name=${b##*/}
+    if [[ -e $b.exit ]]; then
+      local code; code=$(cat "$b.exit")
+      case $code in 0) state=完成 ;; killed) state=已停止 ;; *) state="失敗($code)" ;; esac
+      end=$(stat -c %Y "$b.exit")
+    elif alive "$b"; then
+      state=執行中; end=$now
+    else
+      state=中斷; end=$(stat -c %Y "$b.log" 2>/dev/null || echo "$now")
+    fi
+    el=$(( end - $(cat "$f") ))
+    idle=$(( now - $(stat -c %Y "$b.log" 2>/dev/null || echo "$now") ))
+    [[ $state == 執行中 ]] && (( idle > STALE_MIN * 60 )) && state="STALE?"
+    last=$(tail -n 1 "$b.log" 2>/dev/null | tr -d '\r' | cut -c1-80)
+    printf '%-24s %-10s %8s %8s  %s\n' "$name" "$state" "$(dur "$el")" "$(dur "$idle")" "$last"
+  done
+}
+
+cmd_tail() {
+  local d; d=$(jobs_dir)
+  [[ -e $d/${1:?用法：job tail <名稱> [行數]}.log ]] || { echo "沒有 $1" >&2; exit 1; }
+  tail -n "${2:-30}" "$d/$1.log"
+}
+
+cmd_kill() {
+  local d; d=$(jobs_dir); local b=$d/${1:?用法：job kill <名稱>}
+  alive "$b" || { echo "$1 沒有在執行" >&2; exit 1; }
+  kill -- -"$(cat "$b.pid")" 2>/dev/null || kill "$(cat "$b.pid")"
+  echo killed > "$b.exit"
+  echo "已停止 $1"
+}
+
+case ${1:-} in
+  run) shift; cmd_run "$@" ;;
+  status) cmd_status ;;
+  tail) shift; cmd_tail "$@" ;;
+  kill) shift; cmd_kill "$@" ;;
+  *) sed -n '2,3p' "$0"; echo "用法：job {run <名稱> -- <指令...>|status|tail <名稱> [行數]|kill <名稱>}"; exit 2 ;;
+esac

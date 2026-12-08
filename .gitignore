@@ -27,3 +27,6 @@ research/literature/papers/*/paper.xml
 
 # diplosim has its own private repo (GitHub paulboul1013/diplosim) since 2026-12-06
 diplosim/
+
+# autoexp
+autoexp/.unattended_until
