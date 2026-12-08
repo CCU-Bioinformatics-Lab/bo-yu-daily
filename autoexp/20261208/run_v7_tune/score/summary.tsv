@@ -1,0 +1,4 @@
+mode	true_shape	runs	trees	count_ok	shape_ok	full_ok	mean_inf_clones
+pre	全部	40	20	32	21	21	2.80
+pre	直線	24	12	20	19	19	2.83
+pre	分支	16	8	12	2	2	2.75

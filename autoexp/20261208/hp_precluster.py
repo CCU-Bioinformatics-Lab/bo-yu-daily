@@ -58,15 +58,27 @@ def em(data, k, iters=200, seed_rates=None):
         ll_old = ll
     return ll, rates, w, resp
 
+ICL = False
+
+RESTARTS = 0
+
 def fit(data, kmax):
+    import random
+    rng = random.Random(0)
     best = None
     n = len(data)
+    vafs = sorted(a / d for _, _, a, d in data if d)
+    uniq = sorted(set(round(v, 3) for v in vafs))
     for k in range(1, kmax + 1):
-        # quantile seeding of rates
-        vafs = sorted(a / d for _, _, a, d in data if d)
-        seeds = [vafs[int((i + 0.5) * len(vafs) / k)] for i in range(k)]
-        ll, rates, w, resp = em(data, k, seed_rates=seeds)
+        # quantile seeding of rates; with RESTARTS also quantiles of distinct values and random starts
+        starts = [[vafs[int((i + 0.5) * len(vafs) / k)] for i in range(k)]]
+        if RESTARTS:
+            starts.append([uniq[int((i + 0.5) * len(uniq) / k)] for i in range(k)])
+            starts += [sorted(rng.uniform(0.01, 1.0) for _ in range(k)) for _ in range(RESTARTS)]
+        ll, rates, w, resp = max((em(data, k, seed_rates=list(s)) for s in starts), key=lambda x: x[0])
         bic = -2 * ll + (2 * k - 1) * math.log(n)
+        if ICL:  # integrated completed likelihood: add 2 x classification entropy
+            bic += -2 * sum(r * math.log(r) for rr in resp for r in rr if r > 0)
         if best is None or bic < best[0]:
             best = (bic, k, rates, w, resp)
     return best
@@ -78,11 +90,15 @@ def main():
     ap.add_argument("--merge", type=float, default=0.0)
     ap.add_argument("--zero-trunc", action="store_true",
                     help="fit on SNVs with HP alt > 0 (zero-truncated); assign alt = 0 SNVs afterwards")
+    ap.add_argument("--restarts", type=int, default=0, help="extra EM starts per K (distinct-value quantiles + random)")
+    ap.add_argument("--icl", action="store_true", help="choose K by ICL instead of BIC")
     a = ap.parse_args()
-    global TRUNC
+    global TRUNC, ICL, RESTARTS
     alldata = load(a.data_hp)
     data = [x for x in alldata if x[2] > 0] if a.zero_trunc else alldata
     TRUNC = a.zero_trunc
+    ICL = a.icl
+    RESTARTS = a.restarts
     bic, k, rates, w, resp = fit(data, a.kmax)
     if a.zero_trunc:
         TRUNC = False  # assign every SNV (incl. alt = 0) by the untruncated posterior
