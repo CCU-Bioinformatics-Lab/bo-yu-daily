@@ -33,6 +33,40 @@ def lbin(a, d, p):
     return ll
 
 def em(data, k, iters=200, seed_rates=None):
+    try:
+        import numpy  # noqa: F401
+        return em_np(data, k, iters, seed_rates)
+    except ImportError:
+        return em_py(data, k, iters, seed_rates)
+
+def em_np(data, k, iters=200, seed_rates=None):
+    import numpy as np
+    a = np.array([x[2] for x in data], float); d = np.array([x[3] for x in data], float)
+    n = len(data)
+    rates = list(seed_rates or sorted(a / d)[:: max(1, n // k)][:k])
+    while len(rates) < k:
+        rates.append(0.5)
+    r = np.array(rates, float); w = np.full(k, 1 / k)
+    ll_old = -1e300
+    for _ in range(iters):
+        p = np.clip(r, 1e-6, 1 - 1e-6)
+        L = a[:, None] * np.log(p) + (d - a)[:, None] * np.log(1 - p)
+        if TRUNC:
+            L -= np.log(1 - (1 - p) ** d[:, None])
+        L += np.log(w + 1e-300)
+        m = L.max(1, keepdims=True)
+        s = m[:, 0] + np.log(np.exp(L - m).sum(1))
+        ll = s.sum()
+        resp = np.exp(L - s[:, None])
+        w = resp.sum(0) / n
+        den = (resp * d[:, None]).sum(0)
+        r = np.where(den > 0, (resp * a[:, None]).sum(0) / np.where(den > 0, den, 1), 0.5)
+        if ll - ll_old < 1e-6:
+            break
+        ll_old = ll
+    return ll, list(r), list(w), resp.tolist()
+
+def em_py(data, k, iters=200, seed_rates=None):
     n = len(data)
     rates = seed_rates or sorted(a / d for _, _, a, d in data if d)[:: max(1, n // k)][:k]
     while len(rates) < k:
