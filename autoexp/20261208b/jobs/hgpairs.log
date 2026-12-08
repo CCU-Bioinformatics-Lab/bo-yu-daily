@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/bip8_disk/boyu114/main_work/autoexp/20261208b/hg008_pairs.py", line 42, in <module>
+    bb = bases(read, {pp - 1}).get(pp - 1)
+  File "/bip8_disk/boyu114/main_work/autoexp/20261208b/hg008_pairs.py", line 22, in bases
+    if qp is not None and read.query_qualities[qp] >= 10: res[pos] = read.query_sequence[qp]
+TypeError: 'NoneType' object is not subscriptable
