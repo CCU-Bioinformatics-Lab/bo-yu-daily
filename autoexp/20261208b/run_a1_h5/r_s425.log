@@ -61,3 +61,7 @@ chain: 0 || iter: 300, alpha: 0.850, log_p: 3725.415, num_nodes: 4, num_outliers
 chain: 2 || iter: 300, alpha: 0.271, log_p: 3733.197, num_nodes: 4, num_outliers: 0, num_roots: 1
 chain: 1 || iter: 400, alpha: 0.685, log_p: 3735.871, num_nodes: 4, num_outliers: 0, num_roots: 1
 chain: 3 || iter: 400, alpha: 0.499, log_p: 3731.234, num_nodes: 4, num_outliers: 0, num_roots: 1
+chain: 0 || iter: 400, alpha: 0.204, log_p: 3718.246, num_nodes: 4, num_outliers: 0, num_roots: 1
+chain: 2 || iter: 400, alpha: 0.164, log_p: 3734.529, num_nodes: 4, num_outliers: 0, num_roots: 1
+chain: 1 || iter: 500, alpha: 0.246, log_p: 3731.357, num_nodes: 4, num_outliers: 0, num_roots: 1
+chain: 3 || iter: 500, alpha: 0.169, log_p: 3704.951, num_nodes: 4, num_outliers: 0, num_roots: 1

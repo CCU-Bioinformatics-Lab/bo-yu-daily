@@ -40,3 +40,9 @@ chain: 2 || iter: 1000, alpha: 1.000, log_p: 3674.668, num_nodes: 4, num_outlier
 chain: 2 || iter: 0, alpha: 1.000, log_p: 3689.799, num_nodes: 4, num_outliers: 0, num_roots: 1
 chain: 0 || iter: 900, alpha: 1.000, log_p: 3666.543, num_nodes: 5, num_outliers: 0, num_roots: 1
 chain: 1 || iter: 900, alpha: 1.000, log_p: 3665.585, num_nodes: 5, num_outliers: 0, num_roots: 1
+chain: 3 || iter: 900, alpha: 1.000, log_p: 3688.081, num_nodes: 4, num_outliers: 0, num_roots: 1
+chain: 2 || iter: 100, alpha: 0.256, log_p: 3662.391, num_nodes: 4, num_outliers: 0, num_roots: 1
+chain: 0 || iter: 1000, alpha: 1.000, log_p: 3587.373, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 0 || iter: 0, alpha: 1.000, log_p: 3689.768, num_nodes: 4, num_outliers: 0, num_roots: 1
+chain: 1 || iter: 1000, alpha: 1.000, log_p: 3127.070, num_nodes: 6, num_outliers: 0, num_roots: 3
+chain: 1 || iter: 0, alpha: 1.000, log_p: 3691.125, num_nodes: 4, num_outliers: 0, num_roots: 1

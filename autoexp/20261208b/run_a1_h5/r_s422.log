@@ -162,3 +162,4 @@ chain: 3 || iter: 2900, alpha: 0.152, log_p: 4116.559, num_nodes: 3, num_outlier
 chain: 2 || iter: 2900, alpha: 0.171, log_p: 4116.928, num_nodes: 3, num_outliers: 0, num_roots: 1
 chain: 1 || iter: 2700, alpha: 0.165, log_p: 4116.122, num_nodes: 3, num_outliers: 0, num_roots: 1
 chain: 1 || iter: 2800, alpha: 0.542, log_p: 4120.380, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 1 || iter: 2900, alpha: 0.078, log_p: 4113.887, num_nodes: 3, num_outliers: 0, num_roots: 1

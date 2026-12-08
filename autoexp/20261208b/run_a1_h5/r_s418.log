@@ -103,3 +103,6 @@ chain: 0 || iter: 1400, alpha: 0.626, log_p: 3643.625, num_nodes: 4, num_outlier
 chain: 2 || iter: 1500, alpha: 0.659, log_p: 3646.487, num_nodes: 4, num_outliers: 0, num_roots: 1
 chain: 3 || iter: 1300, alpha: 0.137, log_p: 3629.571, num_nodes: 4, num_outliers: 0, num_roots: 1
 chain: 1 || iter: 1400, alpha: 0.316, log_p: 3646.294, num_nodes: 4, num_outliers: 0, num_roots: 1
+chain: 3 || iter: 1400, alpha: 0.283, log_p: 3644.500, num_nodes: 4, num_outliers: 0, num_roots: 1
+chain: 2 || iter: 1600, alpha: 0.288, log_p: 3660.321, num_nodes: 4, num_outliers: 0, num_roots: 1
+chain: 0 || iter: 1500, alpha: 1.078, log_p: 3671.982, num_nodes: 4, num_outliers: 0, num_roots: 1
