@@ -9,3 +9,4 @@
 | 3 | 12-08 16:45 | 各 clone 的 hVAF 在模擬中符合 binomial，BIC 不會多切 | 樹 1（0.17 clone，406 SNV，離散度 1.02）和保留集樹 118 仍被切成兩群（例如 0.21／0.10） | `run_v3/score/per_run.tsv`、`run_v3_holdout/score/per_run.tsv` | 未處理 |
 | 4 | 12-08 16:50 | 預先分群後 haploclone 對分支樹的判斷和 A1 差不多（A1 2/16 次對） | 分支樹在調參集 2/16 次、保留集 0/8 次對；保留集 4 棵分支樹全排成直線 | `run_v3_holdout/score/summary.tsv` | 已處理：分支樹全屬於兩種樹形都可行的情況，haploclone 在這類情況 84% 選直線（同上） |
 | 5 | 12-08 17:01 | purity 0.97 會同時補上兩株真實 VAF 0.85–0.95 的肩 | HCC1395 補上（KS 0.156 → 0.063）；HG008 肩做出來但過量（模擬 12.4% vs 真實 5.3%），VAF ≥ 0.95 反而太少（12.7% vs 21.4%）：HG008 有一部分主幹 SNV 真的在 VAF≈1，另一部分在 0.9 附近，單一 purity 解釋不了 | `/bip8_disk/boyu114/autoexp_20261208_holdout/vaf_p097/compare.tsv`、`vaf_p100/compare.tsv` | 未處理 |
+| 6 | 12-08 17:06 | 3 clone 時預先分群的 clone 數接近 A1，5 clone 也會差不多 | 5 clone 時群數對只有 3/20；即使把 CCF 差 < 0.1 的真值 clone 視為一群，也只有 9/20 對，多數少切 1 群 | `autoexp/20261208/run_5clone_pre/precluster.txt` | 未處理（等 A1 對照） |
