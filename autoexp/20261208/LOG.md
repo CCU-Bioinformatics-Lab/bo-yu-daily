@@ -187,3 +187,13 @@
 
 ### 17:41 收尾
 - 考慮過但沒做的（時間到）：意外 5（HG008 VAF 形狀，需要新機制或實測 purity）；AU／RELL 樹形支持度；參數 bootstrap 選群數；把預先分群搬進 haploclone（Rust）；保留集上的 A1 對照（約 1 小時）。
+
+## 收尾後（使用者 2026-12-08 17:50 指示）
+### 預先分群放進 haploclone（預設執行）
+- haploclone worktree `/bip8_disk/boyu114/haploclone_precluster`（branch `precluster`，從 main；原目錄 exp/float-variants 的未 commit 修改沒動）。新檔 `src/data/precluster.rs`，`src/main.rs` 加 `precluster_step`。
+- 規則：base 模式、輸入有 `snv_hp`、單一 sample、沒給 `-c`、沒加 `--no-precluster` → 先分群，寫 `<out_dir>.precluster.tsv`，再用 cluster 建樹。PhyClone 格式輸入與 A1／A2 行為不變。
+- 驗證：`cargo test --release` 全過（golden 逐位比對不變）。60 棵 3-clone（調參、保留、depth 40）和 Python 原型比：群數 60/60 相同、分法 59/60 相同（d40 316 有 7 個 SNV 不同）。相容集合評分：16/20、19/20、15/20。每次 run（含分群、-n 30000、8 chains）中位數 6.8 秒。
+### 5 clone 分不開：繼續查
+- 同 20 棵樹（同 seed、同真值樹）提高深度：群數＝5 的樹 depth 60 → 120 → 240：3 → 5 → 9 /20。
+- depth 240 仍失敗的 11 棵全部可歸因：兩個 clone CCF 差 < 0.05（208：0.47／0.47、210：0.73／0.73 等 9 棵）、CCF < 0.05、或 clone 只有 4–14 個 SNV。
+- → 5 clone 的瓶頸主要是 diplosim 產生的 CCF 太接近或 clone 太小，單一 sample 只看 CCF 的方法（含 A1）原理上分不開，加深度只能救一部分。下一步要決定：評分是否只算「可偵測」的 clone（例如 CCF 差 ≥ 0.05、SNV ≥ 15），以及真實腫瘤中這種接近的 CCF 有多常見（模擬器逼真度問題）。
