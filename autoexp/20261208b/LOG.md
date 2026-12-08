@@ -172,28 +172,28 @@
 ### 18:59 嘗試 10：資料擬合的亂數起點 3 → 10（Rust `--precluster-restarts 10`；虛無資料擬合不變）
 - 預期：資料擬合找到更好的局部解，5 clone 調參＋保留的 clone 數對與＝k_oracle 至少不降，且 Python／Rust 的差異縮小；3 clone 多切不增加。
 - 放棄條件：3 clone 調參＋保留 clone 數對 < 35，或 5 clone（調參＋保留）clone 數對下降。
-- 嘗試 10 結果（19:22）：restarts 10 和 3 在每一組都差 ≤ 2 棵（5 clone 調參＋保留 clone 數對 11 vs 11、相容 11 vs 11；3 clone 36 vs 37）。Python 修正版跑完保留集後也在同一範圍。→ 不採用（同等表現取簡單、快的 3）。主線連續 3 個嘗試（Python vs Rust、restarts、修正 EM 在保留集）沒有再提升 → 觸發外圈。
+- 嘗試 10 結果（19:20）：restarts 10 和 3 在每一組都差 ≤ 2 棵（5 clone 調參＋保留 clone 數對 11 vs 11、相容 11 vs 11；3 clone 36 vs 37）。Python 修正版跑完保留集後也在同一範圍。→ 不採用（同等表現取簡單、快的 3）。主線連續 3 個嘗試（Python vs Rust、restarts、修正 EM 在保留集）沒有再提升 → 觸發外圈。
 - 目前最好（Rust 修正版，預設）：5 clone 相容集合對 調參 5/20、保留 6/40（BIC v7：3、2）；3 clone 19/20、18/20（BIC v7：16、19）。
 
-### 19:23 嘗試 11（第二線，新機制試探）：樹形逼真度——TRACERx 的 5-clone 樹和 diplosim 的 5-clone 樹，分支程度是否一樣？
+### 19:20 嘗試 11（第二線，新機制試探）：樹形逼真度——TRACERx 的 5-clone 樹和 diplosim 的 5-clone 樹，分支程度是否一樣？
 - 假設卡：
   - 預期：diplosim 的拓樸是隨機二分後修剪（`topology.rs` make_tree／prune_tree），葉子數分布可能和真實不同。
   - 其他解釋：TRACERx 的樹來自多區域重建，分支能被看見；單一區域本來就多半看不出分支（之前的結論），所以真實樹可能比單一 sample 看到的更分支。
   - 放棄條件：無（量測）。量：剛好 5 個 node 的樹，葉子數（1＝直線）與最大深度的分布；TRACERx 用 `tree_edges.tsv`（主樹），diplosim 用 α＝1 的 300 棵（`/bip8_disk/boyu114/autoexp_20261208b_data/alpha/a1`）。
-- 嘗試 11 結果（19:24）：剛好 5 個腫瘤 clone 的樹（diplosim 去掉正常根）
+- 嘗試 11 結果（19:21）：剛好 5 個腫瘤 clone 的樹（diplosim 去掉正常根）
   | | 樹數 | 葉子數 1／2／3 | 最大深度 3／4／5 | 節點最多子節點 1／2／3 |
   |---|---|---|---|---|
   | TRACERx | 30 | 1／21／8 | 22／7／1 | 1／25／4 |
   | diplosim（CONIPHER 拓樸） | 300 | 35／228／37 | 99／166／35 | 35／265／0 |
   → diplosim 的樹太深（深度 3 只占 33%，TRACERx 73%），沒有一個節點有 3 個子節點（TRACERx 13%）。限制：TRACERx 是多區域重建，30 棵。
 
-### 19:25 嘗試 12（第二線，新機制）：diplosim 加 `--topology recursive`（隨機遞迴樹）
+### 19:21 嘗試 12（第二線，新機制）：diplosim 加 `--topology recursive`（隨機遞迴樹）
 - diplosim branch `clone-alpha` 加 `TopologyKind`；預設 conipher，seed 201 輸出逐位元相同。
 - 假設卡：
   - 預期：遞迴樹較淺、會出現多叉 → 深度分布和多叉比例更接近 TRACERx。
   - 量：最大深度分布與「葉子數」分布的總變異距離（TVD），比 CONIPHER 拓樸小才算改善。調參：TRACERx 5 個 clone（30 棵）；保留：6 個 clone（28 棵）、7 個 clone（43 棵）。
   - 放棄條件：調參集深度 TVD 沒有比 CONIPHER 小。
-- 嘗試 12 結果（19:27；各 300 棵）：
+- 嘗試 12 結果（19:23；各 300 棵）：
   | | 深度 TVD | 葉子數 TVD | 多叉 TVD |
   |---|---|---|---|
   | 調參 5 clone：CONIPHER／遞迴 | 0.403／**0.110** | 0.143／0.250 | 0.133／0.200 |
