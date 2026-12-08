@@ -21,3 +21,44 @@
 - 保留集：5 clone seed 401–440 已產生於 `/bip8_disk/boyu114/autoexp_20261208b_data/work5_hold`（沒看）。
 - haploclone：用 `/bip8_disk/boyu114/haploclone_precluster`（branch `precluster`，8194d51）；改動另開 branch。
 - EDA：5 clone 調參 20 棵中，9 棵有 CCF 差 < 0.05 的 clone 對、6 棵有 CCF < 0.05 的 clone、數棵有 SNV < 15 的 clone（上一輪 depth 240 分析）；評估單位（模擬樹）彼此獨立（不同 diplosim seed）。
+
+## 目前瓶頸（17:57）
+- 中間量：Σ(k_oracle − k_pre)（5 clone 調參 20 棵）。k_oracle 分布 3×2、4×9、5×9；預先分群＝k_oracle 7/20，少切 13，多切 0。
+- 解讀：即使知道每個 SNV 屬於哪個 clone，BIC 也只支持 9/20 棵分成 5 群（其他的 clone 太接近或太小，hVAF 原理上分不開）。剩下的差距（13 棵少切）是「不知道歸屬」造成：混合模型的兩群重疊時，EM 得到的似然增益比 oracle 小，BIC 就不分。
+- 競爭假設：
+  H1 BIC 對重疊的混合成分太嚴（未知歸屬時增益被稀釋）；換校準過的選群法（參數 bootstrap 似然比）可能接受。
+  H2 K＝k_oracle 時 EM 仍卡在局部解（上一輪只在 K＝5 驗過）。
+  H3 少切的 clone 在 hVAF 以外有可用訊號（探索線：HP 間的 depth 差、SNV 在 HP1／HP2 的比例），目前沒用。
+- H2 測試（17:58）：13 棵少切中 12 棵，用真值起點、K＝k_oracle 的 BIC 比選出的解差 4–14（多一群的 BIC 懲罰 2 ln n ≈ 13.8）；只有 211 是局部解（差 −4.1）。→ H2 大致否定；主因是 H1：未知歸屬時多分一群的似然增益（2Δll ≈ 0–10）低於 BIC 懲罰。
+
+### 17:58 嘗試 1：參數 bootstrap 似然比檢定選群數（H1；上一輪借來的 McLachlan 1987）
+- 假設卡：
+  - 預期：從 K＝1 往上，K→K+1 的 2Δll 和「在 K 群模型下模擬的資料」的同一統計量比，p < 0.05 才加一群。2Δll ≈ 6–10 的樹（206、209、210、214 等）會被接受 → 5 clone 調參預先分群＝k_oracle 從 7 升到 ≥ 10；3 clone 不多切（虛無分布有校準）。
+  - 其他解釋：bootstrap 的虛無分布若因零截斷或 depth 變化而偏窄，會多切；3 clone 護欄會看出來。
+  - 放棄條件：3 clone 調參＋保留的 clone 數對少於 35（v7 是 16＋19），或 5 clone 調參＝k_oracle 沒增加。
+  - 參數：B＝40、α＝0.05；每次擬合用 2 個分位數起點＋3 個亂數起點（比 v7 少，為了速度）。只跑一組。
+
+### 17:59 嘗試 2（第二線，新機制試探）：真實腫瘤單一區域的 clone CCF 間距，和 diplosim 比
+- 假設卡：
+  - 預期：若 diplosim 的 Dirichlet 切段讓 clone CCF 太擠，真實單一區域中「CCF 相鄰兩群差 < 0.05」的比例會明顯低於 diplosim 5 clone。
+  - 其他解釋（重要）：TRACERx 的 cluster 是多區域分群得到的，單一區域裡 CCF 接近但在別區不同的 cluster 仍會被分開；這反而讓「單一區域 CCF 接近」在真實資料中可見。另一方面，演算法分不開的 clone 已被合併（觀測 ≠ 完整歷程，Q2）。所以比較只能當方向參考。
+  - 放棄條件：無（量測）。
+  - 量：每個 tumour-region，CCF > 0、SNV ≥ 5 的 cluster 依 CCF 排序，相鄰對中差 < 5 個百分點的比例；diplosim 用 5 clone 調參 20 棵＋保留 40 棵的真值（CCF > 0）。
+  - 資料：TRACERx421（Frankell 2023，short read WES 多區域；只當參考）`/big8_disk/boyu114/benchmark_data/TRACERx/Frankell2023_zenodo7822002/derived_tsv/`。
+- 嘗試 2 結果（17:59）：相鄰 clone CCF 差 < 0.05 的比例
+  | | 單位數 | 相鄰對 | 差 < 0.05 的比例 | 至少一對 < 0.05 的單位 |
+  |---|---|---|---|---|
+  | TRACERx 單一區域（全部） | 1,426 區 | 7,421 | 0.43 | 0.75 |
+  | TRACERx 剛好 5 個 cluster 的區域 | 186 | 744 | 0.32 | 0.75 |
+  | TRACERx 只看 subclonal（CCF < 0.95） | 1,208 | 4,504 | 0.34 | 0.55 |
+  | diplosim 5 clone（60 棵） | 60 | 240 | 0.15 | 0.55 |
+  | diplosim 只看 subclonal | 60 | 172 | 0.16 | 0.43 |
+  → **和預期相反**：真實單一區域的 clone CCF 比 diplosim 更擠（相鄰對 0.32–0.43 vs 0.15）。5 clone 分不開不是模擬器把 CCF 弄得太擠；真實單一 bulk 只會更難。注意：TRACERx 的 cluster 靠多區域分開，單一區域原本就分不出這些（這正是單一 sample 的處境）。
+- 嘗試 1 結果（18:02）：
+  | | 5 clone 調參：＝k_oracle／少切／多切 | clone 數＝5 | 3 clone 調參 clone 數對 | 3 clone 保留 clone 數對（多切） |
+  |---|---|---|---|---|
+  | BIC（v7） | 7／13／0 | 3 | 16 | 19（0） |
+  | bootstrap LRT | 10／10／0 | 4 | 17 | 18（3） |
+  - 5 clone ＋3（淨贏 3，達調參門檻）；3 clone 合計 35 → 35（護欄剛好守住），但保留集多切 3 棵：103（多出 2 個 SNV 的 0.69 小群）、113（0.41 clone 切成 0.47／0.37）；111 修好（0.57／0.45 分開）。
+  - 多切的檢定統計量 T＝4.5–6.3，虛無分布 95% 分位只有約 2。推論：虛無資料用較少起點擬合，K+1 的最佳解常找不到，虛無分布偏窄 → 檢定偏寬鬆〔推論，未驗證〕。
+  - 下一步：等 5 clone 保留集（401–440）BIC 與 bootstrap 的結果（job bic_h5、boot_h5）再決定是否採用。
