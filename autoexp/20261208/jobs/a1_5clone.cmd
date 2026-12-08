@@ -1,0 +1,1 @@
+bash autoexp/20261208/run_a1_batch.sh /bip8_disk/boyu114/autoexp_20261208_holdout/work5 /bip8_disk/boyu114/main_work/autoexp/20261208/run_5clone_a1 1 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 217 218 219 220 
