@@ -1,6 +1,6 @@
 # 腫瘤演化樹重建：基本知識複習（BRIEF）
 
-線上版：https://claude.ai/artifact/9F8GcvJwmLQvarcidkLYg9（2026-11-21 建立，Slides artifact type，從本地 `project/` 發佈）。
+線上版：https://claude.ai/artifact/Eps5cu9QRKB7FEHtZHt8VJ（2026-11-25 起，使用者目前帳號，Slides artifact type，從本地 `project/` 發佈）。舊版 https://claude.ai/artifact/9F8GcvJwmLQvarcidkLYg9（2026-11-21 建立，屬另一帳號，停在 11-24 Version 127 之後的版本，不再更新）。
 
 ## 主軸與使用者原話（2026-11-21）
 
@@ -665,3 +665,5 @@ HG008 演化樹（8 株，long read）                 [實際結果]   圖例 H
 - 標題「真實 bulk 有兩成 alt read 沒有 HP 標記，模擬全部都有」。全冊 23 頁。沒有跑冷讀。
 - 2026-11-24 使用者：「把第 21 頁的比例改成用 10,000 次重算」：all_trees.tsv 只分直線／分支，所以同參數重跑 10,000 seed 分類（重現直線 3,335、200 次 200／200 相同）；改為 3,335（33.5%）／4,795（48.1%）／1,833（18.4%），分母 9,963 次成功；設定列與講稿同步。
 - 2026-11-24 使用者在頁面上（Version 120–126）：isa、isa-evidence 移到 hg008-build 前；刪掉 hg008-vs-sim 標題（slidekit NO_TITLE）；tree-types 標題改「跑20次模擬生成，12 棵直線樹、8 棵分支樹」。已寫回 slidekit ORDER、gen_tree_types.py；deck.json s15、s19 的 start 被清空，補回 isa、isa-evidence。注意：我在 Version 127 發佈 sim-tree-types 前沒有重讀線上版，若使用者在 120–126 改過該頁，那些改動被覆蓋。
+- 2026-11-25 使用者：「分母改成 10,000 並直接發布」。三格改 3,335／10,000（33.4%）、4,795／10,000（48.0%）、1,833／10,000（18.3%）；卡片下加一行「另有 37／10,000 次（0.4%）因隨機亂數產生的位置重複而停止，沒有產生樹」；樹縮 1.35 倍避免壓到數字；講稿同步。check_slides.py ✓ 23 頁 0 錯誤。線上版（1795513864-3f02）與改前本地相同。**發佈失敗**：Artifact 工具顯示此 artifact 屬於組織外帳號、目前帳號「可讀不可發佈」，本地已改、線上未更新。
+- 2026-11-25 使用者：「改成我的帳號發布」。用目前帳號從 Slides type 新建 https://claude.ai/artifact/Eps5cu9QRKB7FEHtZHt8VJ，發佈本地 project/ 全部 23 頁（含第 21 頁分母 10,000），Version 2。新 artifact 預設私人。

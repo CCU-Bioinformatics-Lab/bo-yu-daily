@@ -1,0 +1,74 @@
+{
+  "v": 5,
+  "attachments": {},
+  "cover": "outline",
+  "createdOnFiles": {
+    "at": "2026-11-25T12:00:00+08:00",
+    "v": 1
+  },
+  "designSystems": [],
+  "faces": {
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"
+    },
+    "noto-sans-tc": {
+      "family": "Noto Sans TC",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap"
+    },
+    "noto-serif-tc": {
+      "family": "Noto Serif TC",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap"
+    }
+  },
+  "format": {
+    "shared": [
+      "project/deck.css"
+    ],
+    "v": 1
+  },
+  "lists": "css",
+  "order": [
+    "outline",
+    "isa-evidence",
+    "hp-flow",
+    "tree-clarify",
+    "truncal-def",
+    "real-data",
+    "cancer-process",
+    "sweep-topology",
+    "sweep-vs-real",
+    "driver-matters",
+    "subclone-evidence",
+    "sim-improve"
+  ],
+  "sections": {
+    "s0": {
+      "description": "大綱",
+      "start": "outline"
+    },
+    "s1": {
+      "description": "HP 怎麼比",
+      "start": "hp-flow"
+    },
+    "s2": {
+      "before": "tree-clarify",
+      "description": "8 株後代的 HP",
+      "seq": 0,
+      "start": null
+    },
+    "s3": {
+      "description": "兩種樹的關係",
+      "start": "tree-clarify"
+    },
+    "s4": {
+      "description": "truncal 比例",
+      "start": "truncal-def"
+    },
+    "s5": {
+      "description": "附錄：truncal 比例細節",
+      "start": "cancer-process"
+    }
+  },
+  "title": "12-02 週報：HG008 八株 HP 一致率"
+}

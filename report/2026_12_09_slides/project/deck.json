@@ -1,0 +1,83 @@
+{
+  "v": 5,
+  "attachments": {},
+  "cover": "overview",
+  "createdOnFiles": {
+    "at": "2026-12-03T12:00:00+08:00",
+    "v": 1
+  },
+  "designSystems": [],
+  "faces": {
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"
+    },
+    "noto-sans-tc": {
+      "family": "Noto Sans TC",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap"
+    },
+    "noto-serif-tc": {
+      "family": "Noto Serif TC",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap"
+    }
+  },
+  "format": {
+    "shared": [
+      "project/deck.css"
+    ],
+    "v": 1
+  },
+  "lists": "css",
+  "order": [
+    "overview",
+    "clones",
+    "bulk",
+    "clone-tree",
+    "read-length",
+    "sub-wgs",
+    "sub-wes",
+    "sub-sc",
+    "sim-validation",
+    "mcpherson-tree",
+    "partial-check",
+    "a1-cn",
+    "a1-real",
+    "a1-vaf",
+    "a1-hp"
+  ],
+  "sections": {
+    "s0": {
+      "description": "總覽",
+      "start": "overview"
+    },
+    "s1": {
+      "description": "八株（PacBio）",
+      "start": "clones"
+    },
+    "s2": {
+      "description": "兩份 bulk（ONT、PacBio）",
+      "start": "bulk"
+    },
+    "s3": {
+      "description": "八株排成演化樹",
+      "start": "clone-tree"
+    },
+    "s4": {
+      "description": "ONT read 長度",
+      "start": "read-length"
+    },
+    "s5": {
+      "description": "六組資料怎麼數 subclone",
+      "start": "sub-wgs"
+    },
+    "s6": {
+      "description": "前人模擬器怎麼驗證",
+      "start": "sim-validation"
+    },
+    "s7": {
+      "description": "A1：新舊模擬器，開拷貝數後的 HP 層",
+      "start": "a1-cn"
+    }
+  },
+  "title": "HG008 long read bulk 資料"
+}
