@@ -32,7 +32,7 @@ def ccfs_cn(data_hp, clusters):
     for r in csv.DictReader(open(data_hp), delimiter='\t'):
         if r['snv_hp'] == 'NA': continue
         h = r['snv_hp'][-1]
-        if r.get('cn_hp' + h, '1') != '1':
+        if abs(float(r.get('cn_hp' + h, '1')) - 1.0) > 0.05:
             if int(r['alt_hp' + h]) > 0: seen.add(cl[r['mutation_id']])
             continue
         c = cl[r['mutation_id']]; a[c] += int(r['alt_hp' + h]); d[c] += int(r['alt_hp' + h]) + int(r['ref_hp' + h])
@@ -77,7 +77,7 @@ def k_oracle(IN, s):
         if r['snv_hp'] == 'NA':
             continue
         h = r['snv_hp'][-1]; a = int(r['alt_hp' + h]); d = a + int(r['ref_hp' + h])
-        if r.get('cn_hp' + h, '1') != '1':
+        if abs(float(r.get('cn_hp' + h, '1')) - 1.0) > 0.05:
             continue
         if a > 0:
             obs[clone_of[r['mutation_id']]].append((a, d))

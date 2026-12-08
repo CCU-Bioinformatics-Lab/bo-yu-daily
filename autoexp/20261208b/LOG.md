@@ -612,3 +612,13 @@
 - 預期：若真的是兄弟，去重複後 MAP 仍是 0 → 1 → {2, 3}；若 verify_5 的重算正確，可能變回直線。
 - 嘗試 45 結果（03:16）：去重複後 408 對（原 735）。MAP 樹：無共現 seed 1／2／3 都是直線 0 → 1 → 2 → 3；有共現（去重複、排除 chr15:21.3 Mb）seed 1／2／3 都是 0 → 1 → {2, 3}。
   → 加共現後的分支樹在去重複、排除異常位點、換 MCMC seed 下都穩定；但 verify_5 只看 2–3 這一對時證據偏向祖先，分支可能來自其他群對（0–2、0–3、1–x）的共現或 CCF 項，沒有逐項拆解。結論維持「證據不足、傾向分支」，需要單細胞或 HiFi 逐 read 核對。
+
+### 03:20 嘗試 46（試探，連意外 #9）：分群直接接受小數拷貝數
+- haploclone branch `precluster-fraccn`（從 `precluster-pairs`）：cn_hp 讀成小數；只擬合拷貝數 ≈ 1（±0.05）的 SNV；指派時期望 VAF＝rate × m／c（m＝1…⌈c⌉，上限 < 1）。binary `bin/haploclone_fraccn`。轉檔另存 `diplosim_to_haploclone_fraccn.py`（cn_hp 寫小數，major／minor 四捨五入）。
+- 預期：subclonal CNA 3 clone 從 9/20（四捨五入）再上升。放棄條件：沒有比四捨五入好。
+- 嘗試 46 結果（03:26；評分程式改成用 |cn−1| ≤ 0.05 判斷單拷貝，1+1 資料結果不變，已核對 c5）：
+  | subclonal CNA | 截斷：相容／多切／少切 | 四捨五入 | 小數拷貝數 |
+  |---|---|---|---|
+  | 3 clone | 3／17／0 | 9／11／0 | **17／0／3** |
+  | 5 clone | 8／9／3 | 8／0／10 | 1／0／19 |
+  → 小數拷貝數消除多切（3 clone 回到 clonal CNA 的水準 17/20），但 5 clone 大量少切：只用拷貝數 ≈ 1 的 SNV 擬合，這組模擬只剩約三成 SNV 可擬合，bootstrap 證據不足。3＋5 合計 18／40 vs 四捨五入 17／40 → 不採用為預設（留在 branch `precluster-fraccn`）。下一步（未做）：讓拷貝數 ≠ 1 的 SNV 也參與擬合（期望 VAF＝rate × m／c 進 EM），需要在 EM 裡處理 m。
