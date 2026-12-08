@@ -1,0 +1,5 @@
+haploclone: HP pre-clustering: 6 clusters (rho 0.0000), haplotype VAF [1.000, 0.842, 0.660, 0.472, 0.272, 0.065], sizes [500, 17, 109, 248, 56, 70]; wrote autoexp/20261208b/run_noisy_auto_c5/r_s203.precluster.tsv (--no-precluster to skip)
+haploclone: 6 data points, 1 samples, 1 chains, seed 1 (user)
+chain: 0 || iter: 0, alpha: 1.000, log_p: -6315.631, num_nodes: 1, num_outliers: 0, num_roots: 1
+chain: 0 || iter: 1, alpha: 1.000, log_p: -2913.136, num_nodes: 6, num_outliers: 0, num_roots: 1
+chain: 0 || iter: 0, alpha: 1.000, log_p: -2913.136, num_nodes: 6, num_outliers: 0, num_roots: 1
