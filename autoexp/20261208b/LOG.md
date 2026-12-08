@@ -514,4 +514,4 @@
 - 共現能直接區分「同一 clone」和「CCF 相同的兄弟 clone」，但預先分群後群是固定的，C4 只能影響樹形。所以改在 SNV 層級（不預先分群）跑 A1，比較有／沒有 C4。
 - 設定：共現模擬 5 clone 調參 201–220 與保留 401–440；`--hp-mode a1 run -d binomial -b 1000 -n 3000 --num-chains 4 --seed 1`，C4 用預設 eps 0.01。20 個同時跑，預計 60–90 分鐘。
 - 預期：有 C4 時 clone 數對的樹明顯多於沒有 C4（A1 在無共現的 5 clone 上 0/20，嘗試 10）。放棄條件：沒有增加。
-- 22:50 注意：之前的 commit 把 Rust 試跑的 trace 目錄（`run_*/r_s*/`，每個 -n 10，很小）也加進了 git（約 1 萬個檔）。`git rm` 被權限擋下，所以沒有移出；已加 `autoexp/20261208b/.gitignore` 擋之後新增的。只在本機 branch，沒有 push。
+- 22:50 注意：之前的 commit 把 Rust 試跑的 trace 目錄（`run_*/r_s*/`，每個 -n 10）也加進了 git（約 1.08 萬個檔、共約 175 MB）。`git rm` 被權限擋下，所以沒有移出；已加 `autoexp/20261208b/.gitignore` 擋之後新增的。只在本機 branch，沒有 push。
