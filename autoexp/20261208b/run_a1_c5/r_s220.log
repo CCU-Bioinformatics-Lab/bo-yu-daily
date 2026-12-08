@@ -76,3 +76,10 @@ chain: 0 || iter: 700, alpha: 0.053, log_p: 3707.570, num_nodes: 3, num_outliers
 chain: 1 || iter: 700, alpha: 0.587, log_p: 3715.151, num_nodes: 3, num_outliers: 0, num_roots: 1
 chain: 2 || iter: 700, alpha: 0.360, log_p: 3704.561, num_nodes: 3, num_outliers: 0, num_roots: 1
 chain: 3 || iter: 800, alpha: 0.722, log_p: 3701.524, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 0 || iter: 800, alpha: 0.522, log_p: 3709.076, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 1 || iter: 800, alpha: 0.297, log_p: 3699.929, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 2 || iter: 800, alpha: 0.393, log_p: 3703.679, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 3 || iter: 900, alpha: 0.848, log_p: 3717.631, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 1 || iter: 900, alpha: 0.323, log_p: 3698.656, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 0 || iter: 900, alpha: 0.210, log_p: 3690.127, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 2 || iter: 900, alpha: 0.071, log_p: 3708.354, num_nodes: 3, num_outliers: 0, num_roots: 1

@@ -17,3 +17,10 @@ chain: 2 || iter: 300, alpha: 1.000, log_p: 1923.731, num_nodes: 4, num_outliers
 chain: 1 || iter: 300, alpha: 1.000, log_p: 1921.808, num_nodes: 3, num_outliers: 0, num_roots: 1
 chain: 0 || iter: 300, alpha: 1.000, log_p: 1682.793, num_nodes: 4, num_outliers: 0, num_roots: 1
 chain: 3 || iter: 400, alpha: 1.000, log_p: 1733.217, num_nodes: 4, num_outliers: 0, num_roots: 1
+chain: 2 || iter: 400, alpha: 1.000, log_p: 1922.473, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 1 || iter: 400, alpha: 1.000, log_p: 1905.084, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 0 || iter: 400, alpha: 1.000, log_p: 1732.432, num_nodes: 5, num_outliers: 0, num_roots: 1
+chain: 3 || iter: 500, alpha: 1.000, log_p: 1919.238, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 1 || iter: 500, alpha: 1.000, log_p: 1920.125, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 2 || iter: 500, alpha: 1.000, log_p: 1918.608, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 0 || iter: 500, alpha: 1.000, log_p: 1910.364, num_nodes: 5, num_outliers: 0, num_roots: 1
