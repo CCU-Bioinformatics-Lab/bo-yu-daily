@@ -340,3 +340,9 @@
   （HG008 隨機配對同 HP 率 0.68 高於 0.5，因為大片 LOH 讓 SNV 集中在保留的那條 HP。）
   → **兩株都看到：1 kb 內的 SNV 幾乎都在同一條 HP（98%、89%），VAF 也幾乎相同**，距離越遠越接近隨機。這是同一次突變事件產生的 cis 聚集（例如 kataegis）的特徵〔推論〕，不像比對假陽性（假陽性應該約 0.5、VAF 不一致）。
   - 意義：(1) 「每個 SNV 獨立、50% 選 HP」在 1 kb 內不成立，兩株都一樣（之前 COLO829／HG008 只說「≥ 1 kb 沒有否定獨立」，這裡補上 1 kb 內的直接證據）；(2) 這些配對同時是 read 共現的天然資訊來源（同一條 read 上、同一 clone）。兩件都要使用者決定：是否在 diplosim 模擬局部 cis 聚集、是否加回共現。
+
+### 19:55 嘗試 25（外圈候選 B）：diplosim 套上 TRACERx 的偵測下限後，subclone SNV 比例還不同嗎？
+- 偵測下限（事先定一次）：N＝TRACERx 5-clone 腫瘤中最小的 subclone SNV 數（clean cluster）；diplosim 去掉 SNV < N 的 subclone 後重算比例。
+- 放棄條件：截斷後「比例 < 0.05 的 subclone 占比」差距 < 0.05 → 不改模擬器。
+- 嘗試 25 結果（19:55）：TRACERx 5-clone 腫瘤最小 subclone 有 5 個 SNV（N＝5）。diplosim 去掉 SNV < 5 的 subclone 只少 4 個；「比例 < 0.05 的 subclone」TRACERx 0.058、diplosim 原始 0.146、截斷後 0.131（差 0.073）。
+  → 偵測下限解釋不了差距（> 0.05），但差距 < 0.1（記憶中的規則：單一資料集差距 < 約 0.1 不值得細調），且 TRACERx 只有 120 個 subclone、分群方法也會合併小 cluster。**不改模擬器**，記為已知差異。
