@@ -1,0 +1,18 @@
+haploclone: C4 pair term on, 309 eligible pairs
+haploclone: 1000 data points, 1 samples, 4 chains, seed 1 (user)
+chain: 0 || iter: 0, alpha: 1.000, log_p: -9080.997, num_nodes: 1, num_outliers: 0, num_roots: 1
+chain: 3 || iter: 0, alpha: 1.000, log_p: -9080.997, num_nodes: 1, num_outliers: 0, num_roots: 1
+chain: 2 || iter: 0, alpha: 1.000, log_p: -9080.997, num_nodes: 1, num_outliers: 0, num_roots: 1
+chain: 1 || iter: 0, alpha: 1.000, log_p: -9080.997, num_nodes: 1, num_outliers: 0, num_roots: 1
+chain: 1 || iter: 100, alpha: 1.000, log_p: 1866.153, num_nodes: 5, num_outliers: 0, num_roots: 1
+chain: 3 || iter: 100, alpha: 1.000, log_p: 1820.881, num_nodes: 4, num_outliers: 0, num_roots: 1
+chain: 2 || iter: 100, alpha: 1.000, log_p: 1671.326, num_nodes: 5, num_outliers: 0, num_roots: 1
+chain: 0 || iter: 100, alpha: 1.000, log_p: 1853.333, num_nodes: 4, num_outliers: 0, num_roots: 1
+chain: 1 || iter: 200, alpha: 1.000, log_p: 1784.365, num_nodes: 4, num_outliers: 0, num_roots: 1
+chain: 2 || iter: 200, alpha: 1.000, log_p: 1861.340, num_nodes: 4, num_outliers: 0, num_roots: 1
+chain: 3 || iter: 200, alpha: 1.000, log_p: 1831.478, num_nodes: 5, num_outliers: 0, num_roots: 1
+chain: 0 || iter: 200, alpha: 1.000, log_p: 1827.432, num_nodes: 4, num_outliers: 0, num_roots: 1
+chain: 1 || iter: 300, alpha: 1.000, log_p: 1895.951, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 2 || iter: 300, alpha: 1.000, log_p: 1785.917, num_nodes: 4, num_outliers: 0, num_roots: 1
+chain: 0 || iter: 300, alpha: 1.000, log_p: 1898.864, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 3 || iter: 300, alpha: 1.000, log_p: 1834.863, num_nodes: 4, num_outliers: 0, num_roots: 1
