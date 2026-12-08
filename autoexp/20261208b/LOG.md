@@ -453,3 +453,10 @@
 - diplosim 有 CN_PREVALENCE 欄，但轉檔只取 CN_A／CN_B 的整數，等於把 subclonal CNA 當成 clonal → 模擬「拷貝數輸入有錯」的真實情況。
 - 設定：HCC1395 類 CNA 參數，加 `--prop-gained-truncal 0.5 --prop-lost-truncal 0.5`；3／5 clone 各 20 棵（seed 851–870）；比看拷貝數 vs `--precluster-ignore-cn`。
 - 預期：看拷貝數仍比不看好，但比全 clonal CNA（15/20）差。
+- 嘗試 33 結果（22:01）：
+  | clone 數 | 不看拷貝數 相容對／多切 | 看拷貝數 相容對／多切 |
+  |---|---|---|
+  | 3 | 0／20 | 3／17 |
+  | 5 | 0／20 | 8／9（少切 3） |
+  → 一半 CNA 是 subclonal、而輸入的拷貝數只給整數（等於拷貝數有錯）時，看拷貝數的分群也大量多切：3 clone 只有 3/20（全 clonal CNA 時 15/20）。**工具對拷貝數輸入的正確性非常敏感**；真實資料的 subclonal CNA 或拷貝數估錯會直接造成假群（和 HG008 0.53 群混了 46 個主幹 SNV、沿拷貝數區段不均的現象一致）。
+  - 可能的方向（未做）：用 CN_PREVALENCE（拷貝數的細胞比例）建模；或只用拷貝數確定為 clonal 的區段擬合（例如 1+1 與高信心 LOH），其他區段只指派。
