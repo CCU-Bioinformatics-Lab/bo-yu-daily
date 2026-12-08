@@ -123,3 +123,7 @@ chain: 1 || iter: 1800, alpha: 0.213, log_p: 3689.064, num_nodes: 3, num_outlier
 chain: 3 || iter: 1900, alpha: 0.485, log_p: 3674.121, num_nodes: 3, num_outliers: 0, num_roots: 1
 chain: 0 || iter: 1900, alpha: 0.080, log_p: 3685.644, num_nodes: 3, num_outliers: 0, num_roots: 1
 chain: 2 || iter: 2000, alpha: 0.219, log_p: 3690.394, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 1 || iter: 1900, alpha: 0.182, log_p: 3687.692, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 0 || iter: 2000, alpha: 0.479, log_p: 3676.206, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 3 || iter: 2000, alpha: 0.258, log_p: 3671.861, num_nodes: 3, num_outliers: 0, num_roots: 1
+chain: 2 || iter: 2100, alpha: 0.535, log_p: 3690.086, num_nodes: 3, num_outliers: 0, num_roots: 1

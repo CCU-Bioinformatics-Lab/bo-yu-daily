@@ -16,6 +16,7 @@
 - 速度：同取樣設定下約快 100 倍（haploclone 每棵樹 2 個 seed 約 16 秒 vs A1 約 25 分鐘；獨立驗證更正，我原本誤寫 1000 倍）。分群本身用 numpy 版每棵樹約 3 秒（嘗試 15，輸出和純 Python 版逐位元相同）。
 - haploclone 取樣在不可辨認的樹上直線／分支各 50%，和真值無關；只有直線可行時 96% 直線。偏好直線是 MAP 取最高 log_p 造成（直線高約 0.65），不是 prior（兩者 log_prior 相同）。
 - 樹形：所有樹形錯誤都落在「單一 sample 下直線和分支都符合 sum rule」的情況；能分辨時 20/20 對。新寫的 `feasible_trees.py` 列出所有相容樹形，clone 數對的 35 棵中，真值樹形 35/35 在集合內，平均 1.7 種。
+- depth 40（11-22 後的固定設定）、3 clone、20 棵新樹：群數對 15/20，失敗的多是 CCF 差 ≤ 0.06；相容集合 15/15 含真值。A1 沒跑。
 - **5 個 clone 時變差很多**：clone 數對只有 3/20；就算把 CCF 差 < 0.1 的真值 clone 當一群，也只有 9/20。原因是 BIC 判定證據不足（不是程式卡住）。A1 的 5-clone 對照：<見下方，跑完才填>。
 
 **第二線：模擬器逼真度**
@@ -56,13 +57,13 @@
 - 外圈 1 次，動作「換方向」。之後 6、7、11、12 又回到調分群模型。**探索偏窄**：12 個嘗試中 7 個在同一個模型內部。
 
 ## 探索指標
-- 新機制試探數：5（可辨認性判斷、purity 0.97、相容樹形列舉、AIC、haploclone 取樣比例）；升級 1（相容樹形列舉）。
+- 新機制試探數：5（另有 3 個推廣性驗證：保留集、5 clone、depth 40）（可辨認性判斷、purity 0.97、相容樹形列舉、AIC、haploclone 取樣比例）；升級 1（相容樹形列舉）。
 - 被試探結果擋掉的候選 vs 被預估擋掉的：3（加長取樣、ICL、AIC）vs 0。
 - 意外 7 條；改變方向的 2 條（2、4 → 改評分方式與輸出形式）。
 
 ## 這次新增的產物與回溯
 - `autoexp/20261208/`：`hp_precluster.py`、`feasible_trees.py`、`vaf_purity_trial.py`、批次腳本、各 run 的 cluster 檔與評分（trace 目錄在 `.gitignore`，留在磁碟）。
-- `/bip8_disk/boyu114/autoexp_20261208_holdout/`：保留集 20 棵、5 clone 20 棵、purity 試驗的模擬輸出。
+- `/bip8_disk/boyu114/autoexp_20261208_holdout/`：保留集 20 棵（work）、5 clone 20 棵（work5）、depth 40 的 20 棵（work40）、purity 試驗（vaf_p*）。
 - `tools/eval_diplosim_haploclone.py` 被設成唯讀（開場 PROTOCOL 規定）；要恢復：`chmod u+w tools/eval_diplosim_haploclone.py`。
 - 不要這次的成果：`git checkout diplosim-v1`。資料夾不能用 rm 刪（權限擋下），要刪請手動。
 
