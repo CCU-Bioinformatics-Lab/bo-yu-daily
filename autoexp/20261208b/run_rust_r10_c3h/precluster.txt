@@ -1,0 +1,20 @@
+101 pre-clustering: 3 clusters, haplotype VAF [1.000, 0.442, 0.077] secs 2.297943236
+102 pre-clustering: 3 clusters, haplotype VAF [1.000, 0.792, 0.602] secs 2.711334017
+103 pre-clustering: 4 clusters, haplotype VAF [1.000, 0.689, 0.323, 0.226] secs 10.357504782
+104 pre-clustering: 3 clusters, haplotype VAF [1.000, 0.850, 0.661] secs 5.617162542
+105 pre-clustering: 3 clusters, haplotype VAF [1.000, 0.152, 0.075] secs 5.586189960
+106 pre-clustering: 3 clusters, haplotype VAF [1.000, 0.831, 0.159] secs 4.188098410
+107 pre-clustering: 3 clusters, haplotype VAF [1.000, 0.702, 0.445] secs 3.706462256
+108 pre-clustering: 3 clusters, haplotype VAF [1.000, 0.869, 0.520] secs 4.894713179
+109 pre-clustering: 3 clusters, haplotype VAF [1.000, 0.903, 0.625] secs 3.808530078
+110 pre-clustering: 3 clusters, haplotype VAF [1.000, 0.386, 0.022] secs 2.862929950
+111 pre-clustering: 3 clusters, haplotype VAF [1.000, 0.565, 0.436] secs 6.186969499
+112 pre-clustering: 3 clusters, haplotype VAF [1.000, 0.641, 0.235] secs 3.342690716
+113 pre-clustering: 4 clusters, haplotype VAF [1.000, 0.464, 0.361, 0.009] secs 5.750558473
+114 pre-clustering: 3 clusters, haplotype VAF [1.000, 0.195, 0.054] secs 3.655100445
+115 pre-clustering: 3 clusters, haplotype VAF [1.000, 0.513, 0.140] secs 3.377563967
+116 pre-clustering: 3 clusters, haplotype VAF [1.000, 0.399, 0.100] secs 3.981616696
+117 pre-clustering: 4 clusters, haplotype VAF [1.000, 0.665, 0.392, 0.289] secs 9.237727060
+118 pre-clustering: 3 clusters, haplotype VAF [1.000, 0.928, 0.291] secs 5.778265109
+119 pre-clustering: 3 clusters, haplotype VAF [1.000, 0.938, 0.497] secs 6.044047989
+120 pre-clustering: 3 clusters, haplotype VAF [1.000, 0.504, 0.035] secs 2.655339115
