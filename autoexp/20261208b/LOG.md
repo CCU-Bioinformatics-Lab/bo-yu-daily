@@ -627,3 +627,4 @@
 - 每個 SNV i 有拷貝數 c_i（小數）。混合成分 (j, m)：期望 VAF＝min(rate_j × m／c_i, 0.999)，m＝1…⌈c_i⌉ 均勻先驗；零截斷 binomial。M 步：每群用一維最佳化（有界）最大化期望對數似然。群數用 bootstrap（B＝20，虛無資料照同樣的 c_i 與 m 模擬）。
 - 預期：5 clone 不再因為可擬合 SNV 太少而少切（1/20 → ≥ 8/20），3 clone 維持 ≥ 15/20。放棄條件：兩者都沒有比四捨五入好。
 - 03:35 樹 851（5 clone，真值 1／0.86／0.80／0.70／0.03）：分出 4 群 0.999／0.837／0.678／0.024（0.86 與 0.80 合併），約 7 分鐘。全部（subclonal 3／5 clone、clonal CNA 的 HG008／HCC1395 3 clone 護欄）背景 job `bootcn`。
+- 嘗試 47 中間結果（04:04）：subclonal CNA 3 clone 相容 15/20（多切 1、少切 4）；5 clone 3/18（少切 14）。對照：四捨五入 9／8、小數擬合 c≈1 17／1。→ 介於兩者之間，沒有同時解決多切與少切；5 clone 仍少切（subclonal CNA 讓同一 clone 的 hVAF 更分散，bootstrap 證據變弱）〔推論〕。clonal CNA 護欄（HG008／HCC1395 類 3 clone）還在跑。
