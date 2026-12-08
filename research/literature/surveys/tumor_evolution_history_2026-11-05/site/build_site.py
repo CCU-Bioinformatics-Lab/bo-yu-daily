@@ -4,6 +4,8 @@
 Writes index.html. Figures come from ch_a.py and ch_b.py; the paper table comes from ../source.md.
 Prints label problems and the share of vertical space taken by figures.
 """
+import importlib
+import os
 import re
 from html import escape
 from pathlib import Path
@@ -19,6 +21,12 @@ import ch_h
 from lib import PROBLEMS, Book
 
 HERE = Path(__file__).resolve().parent
+# Chapters added 2026-12-01, one module per subagent. Each module has build(bk), which calls bk.chapter() once or more
+# and draws figures. A "@<module>" entry in STORY expands to every chapter that module made, all figures in order.
+# A missing module is skipped, so the site builds while chapters are still being written.
+NEW = ["ch_trunk", "ch_shape", "ch_hidden", "ch_inherit", "ch_simtruth"]
+# OUT=<path> writes the page somewhere else, so several people can build at once without overwriting index.html.
+OUT = Path(os.environ.get("OUT", HERE / "index.html"))
 
 GLOSSARY = [("Clone", "同一個祖先細胞傳下來、帶相同突變的一群細胞。"), ("Subclone", "只占腫瘤一部分的 clone。"),
             ("Coding 突變", "落在基因製造蛋白質那段 DNA 上的突變。"), ("Driver", "真的讓細胞長得更好的突變。"), ("Passenger", "對生長沒有明顯幫助，只是跟著被複製的突變。"),
@@ -125,6 +133,12 @@ def paper_rows():
         if m:
             ids, cite, lvl, url = m.groups()
             out.append(f'<tr><td>{escape(ids)}</td><td>{escape(cite)}</td><td>{lvl}</td><td><a href="{escape(url)}" rel="noreferrer">{escape(url.replace("https://doi.org/", ""))}</a></td></tr>')
+    for f in sorted(HERE.glob("src_*.md")):
+        for line in f.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"\| (.+?) \| (.*?) \| (全文|摘要|網頁片段) \| (\S+) \|", line)
+            if m:
+                ids, cite, lvl, url = m.groups()
+                out.append(f'<tr><td>{escape(ids)}</td><td>{escape(cite)}</td><td>{lvl}</td><td><a href="{escape(url)}" rel="noreferrer">{escape(url.replace("https://doi.org/", ""))}</a></td></tr>')
     # Cancer-type catalog (2026-11-07): | ID | cite | DOI | level | URL |
     level = {"abstract": "摘要", "full text": "全文", "relevant section": "部分段落"}
     for line in (HERE.parent.parent / "cancer_type_evolution_2026-11-07" / "source.md").read_text(encoding="utf-8").splitlines():
@@ -136,6 +150,9 @@ def paper_rows():
             out.append(f'<tr><td>{escape(ids)}</td><td>{escape(cite)}</td><td>{level[lvl]}</td><td><a href="{escape(link)}" rel="noreferrer">{escape(shown)}</a></td></tr>')
     return out
 
+
+# Figures still drawn but left out of the site. The HG008 chapter was removed by the user on 2026-12-01.
+OMIT = {"seeing:10", "seeing:11", "speed:4", "speed:5"}
 
 # The story, in reading order: acts → chapters → figure keys ("<chapter that drew it>:<k>").
 # A lead of None keeps the lead the drawing chapter set. Each lead links back to the chapter before it.
@@ -163,11 +180,15 @@ STORY = [
          [f"patterns:{k}" for k in range(1, 6)]),
         ("cancers", "16 種癌症，一種一張圖", "每種癌症一棵樹：最上面是正常細胞，往下是主幹和分枝。每條邊上的小方塊說明這一步是怎麼知道的；虛線表示原文沒有細節。每張圖都回原文核對過。",
          [f"cancers:{k}" for k in range(1, 17)]),
+        "@ch_trunk",
+        "@ch_shape",
     ]),
     ("第四幕　我們怎麼看腫瘤", [
         ("seeing", "我們怎麼看腫瘤", "前面講的是真實發生的事。從這一章開始換成科學家的角度：我們實際拿到什麼資料，為什麼很難推回歷史。",
          [f"seeing:{k}" for k in range(1, 10)]),
+        "@ch_hidden",
         ("parents", "爸爸、媽媽、HP", None, [f"parents:{k}" for k in range(1, 11)]),
+        "@ch_inherit",
         ("vafrate", "從 VAF 量突變速度", None, [f"vafrate:{k}" for k in range(1, 10)]),
         ("mtime", "從 multiplicity 定時間", None, [f"mtime:{k}" for k in range(1, 9)]),
     ]),
@@ -176,12 +197,11 @@ STORY = [
          ["compete:5", "compete:6"] + [f"rules:{k}" for k in range(1, 7)] + ["speed:6"]),
         ("pipeline", "建樹軟體的流程", "規則有了，軟體怎麼一步一步用？從定序資料到一棵樹，中間有七步。每一步都靠一個假設；前一步錯了，錯誤會一路傳到最後。",
          [f"pipeline:{k}" for k in range(1, 9)]),
-        ("hg008", "真實例子：HG008", "把前面學的用在一個真實細胞株上：兩種證據怎麼拼成一棵樹。細胞株離開病人後，也還在演化。",
-         ["seeing:10", "seeing:11", "speed:4", "speed:5"]),
     ]),
     ("第六幕　反過來做一次：模擬", [
         ("sim", "模擬器怎麼建", "建樹軟體推得對不對？真實腫瘤沒有標準答案，所以研究者自己造一顆有答案的腫瘤：先定好樹，再照著樹產生資料，最後看軟體能不能猜回來。",
          [f"sim:{k}" for k in range(1, 9)]),
+        "@ch_simtruth",
     ]),
     ("尾聲", [
         ("map", "目前知道多少", None, ["map:1", "map:2"]),
@@ -189,11 +209,27 @@ STORY = [
 ]
 
 
+def expand(bk):
+    """Replace "@<module>" entries in STORY with the chapters that module made."""
+    story = []
+    for act, chs in STORY:
+        out = []
+        for c in chs:
+            if isinstance(c, str):
+                for ch in bk.by_module.get(c[1:], []):
+                    out.append((ch["id"], ch["title"], None, list(ch["figs"])))
+            else:
+                out.append(c)
+        if out:
+            story.append((act, out))
+    return story
+
+
 def layout(bk):
     """Number the figures in story order. Returns (acts, chapters, key → number)."""
     leads = {c["id"]: c["lead"] for c in bk.chapters}
     chapters, numbers, acts = [], {}, []
-    for act, chs in STORY:
+    for act, chs in expand(bk):
         acts.append((act, [c[0] for c in chs]))
         for cid, title, lead, keys in chs:
             n = len(chapters)
@@ -202,7 +238,7 @@ def layout(bk):
                     raise SystemExit(f"figure used twice: {key}")
                 numbers[key] = f"{n}.{k}"
             chapters.append({"id": cid, "title": title, "lead": lead or leads[cid], "keys": keys})
-    missing = set(bk.figs) - set(numbers)
+    missing = set(bk.figs) - set(numbers) - OMIT
     if missing:
         raise SystemExit(f"figures not placed in STORY: {sorted(missing)}")
     return acts, chapters, numbers
@@ -218,6 +254,12 @@ def main():
     ch_f.build(bk)
     ch_g.build(bk)
     ch_h.build(bk)
+    bk.by_module = {}
+    for name in NEW:
+        if (HERE / f"{name}.py").exists():
+            n = len(bk.chapters)
+            importlib.import_module(name).build(bk)
+            bk.by_module[name] = bk.chapters[n:]
     ch_b.closing(bk)
     acts, chs, numbers = layout(bk)
     title = {c["id"]: c["title"] for c in chs}
@@ -262,7 +304,7 @@ def main():
     html = f"""{head}<style>{CSS}</style>
 <div class="wrap"><div class="top"><span class="brand">腫瘤演化入門</span></div><nav aria-label="章節">{''.join(nav)}</nav>
 <main>{''.join(sections)}</main></div><script>{JS}</script>"""
-    (HERE / "index.html").write_text(html, encoding="utf-8")
+    OUT.write_text(html, encoding="utf-8")
     heights = [int(h) for h in re.findall(r'viewBox="0 0 \d+ (\d+)"', html)]
     texts = re.findall(r"<figcaption>(.*?)</figcaption>|(<summary>)", html, flags=re.S)
     svg_px = sum(h * 888 / 800 for h in heights)

@@ -164,6 +164,7 @@
   - 兩個 subclone 是手足關係的機率是親子的 3.11 倍。
   - Linear／branching 和 mutation burden 無顯著差異（p=0.594）。
 - **限制與反證：** 只能偵測 CCF 超過 30% 的 subclone。前列腺的修正只有 5 例。
+- **2026-11-27 核對：** 各癌別 subclonal 比例是「平均 ± SD、校正已偵測 subclone 內漏掉的 SNV」，不補沒偵測到的 subclone；樣本為 nrpcc ≥ 10、normal 污染 < 2%、無 artifact signature。open 表再分析的數字對不上論文，見 `lab_report/sim_vs_real/2026-11-27_pcawg_truncal_by_histology/README.md`。
 - **支持哪一層（N3）：** 克隆結構；比例本身屬觀測特徵。
 - **對 diplosim 的意義〔推論〕：** 這篇直接回答 `prop_truncal_snvs` 的問題：觀測值的跨癌別範圍很大，而且受深度影響。真值層比例在這批資料中沒有直接量到。
 
