@@ -281,3 +281,8 @@
 ### 19:46 嘗試 19（推廣性）：接近真實的設定下，haploclone 預設分群表現如何？
 - 設定：purity 0.97、`--clone-alpha 0.3`、depth 40；3 clone 與 5 clone 各 40 棵（seed 701–740）。比 Rust `--precluster-bic` 與預設 bootstrap。purity < 1 時 hVAF 期望值＝CCF × purity，所有 SNV 同一個比例，分群不受影響〔推論〕。
 - 預期：3 clone 仍高（≥ 30/40）；5 clone 低，bootstrap ≥ BIC。
+
+### 19:48 獨立驗證 2（verify_2.md）收回——兩個結論撤回
+- **CCF 間距（嘗試 2、4、13）撤回**：TRACERx 很多區域有 ≥ 2 個 cluster 在該區 CCF ≥ 0.95（186 個 5-cluster 區域中 99 個），它們在單一 bulk 裡等於一個主幹。我重算：把 CCF ≥ 0.95 的 cluster 併成一個主幹後，剛好 5 群的區域相鄰差 < 0.05 比例 LUAD 0.178、LUSC 0.163（門檻 0.9：0.159、0.138；門檻 0.99：0.297、0.306，結果對門檻敏感）；diplosim α＝1 是 0.16。→ **diplosim 原本的 α＝1 就和真實相符**；α＝0.3 是錯誤比較下選出來的。嘗試 7、15、19 中「α＝0.3＝接近真實」的前提不成立，它們只能當「CCF 更擠時」的敏感度分析。`--clone-alpha` 保留為選項，預設不變。
+- **purity（嘗試 5、6）的解讀撤回**：LOH 區失去的那條 HP 上 ref read 很少（HG008 61 條，另有 512 條 alt，表示 HP 誤標約 0.8%），大部分 ref read 和 alt 在同一條 HP → 主要是定序／比對錯誤或亞克隆，不是正常細胞混入。由失去的 HP 推的正常細胞比例：HG008 至多約 0.15%（purity ≈ 0.998）、HCC1395 約 1.7%（≈ 0.98）。所以 0.987／0.962 實際上是吸收 read 雜訊的參數，和「diplosim 不模擬 read 錯誤」（使用者 11-06）衝突；而且 purity 和直方圖改善用的是同一批 VAF ≥ 0.85 的 SNV（循環）；HCC1395 用 0.987 也 KS 0.080，區辨力弱。→ 總 VAF「像」只能寫成：差異主要在 VAF 0.85–1 的兩格，來自 read 層級的 ref 計數（觀測雜訊），不是 diplosim 的演化機制缺漏。
+- 待查（驗證建議）：用 germline 同型合子 alt 位點量 ONT 的 alt→ref 錯誤率，確認 2.5% 的來源。

@@ -4,7 +4,7 @@
 
 | # | 時間 | 原本以為 | 實際看到 | 來源檔案 | 狀態（未處理／處理中／已處理：證據） |
 |---|---|---|---|---|---|
-| 1 | 12-08 17:59 | diplosim 的 clone CCF 比真實腫瘤擠，所以 5 clone 才分不開 | 真實（TRACERx 單一區域）相鄰 cluster CCF 差 < 0.05 的比例 0.32–0.43，diplosim 只有 0.15；真實單一 sample 的 clone 更擠 | `autoexp/20261208b/LOG.md` 嘗試 2；TRACERx `cluster_ccf_region.tsv` | 未處理 |
+| 1 | 12-08 17:59 | diplosim 的 clone CCF 比真實腫瘤擠，所以 5 clone 才分不開 | 真實（TRACERx 單一區域）相鄰 cluster CCF 差 < 0.05 的比例 0.32–0.43，diplosim 只有 0.15；真實單一 sample 的 clone 更擠 | `autoexp/20261208b/LOG.md` 嘗試 2；TRACERx `cluster_ccf_region.tsv` | 已撤回（verify_2）：TRACERx 同一區有多個 CCF≥0.95 的 cluster，併成一個主幹後真實比例 0.16–0.18，和 diplosim α＝1（0.16）相同 |
 | 2 | 12-08 18:06 | 換更好的選群法後，5 clone 還有很大改進空間（相對已知歸屬上限少切 10/20） | 用真值參數、未知歸屬的混合似然當上限時，bootstrap 已有 17/20 達到；剩下的差距是「不知道歸屬」的固有代價 | `autoexp/20261208b/LOG.md` 嘗試 3 | 已撤回（verify_1）：mixture oracle 不是上限，結果隨門檻改變；部分差距來自 EM 的 M 步沒考慮零截斷 |
 | 3 | 12-08 19:23 | diplosim 的 CONIPHER 拓樸整體比真實樹深 | 只有 TRACERx 5 clone 的 30 棵偏淺；6、7 clone 的深度與葉子數和 CONIPHER 接近（7 clone 深度 TVD 0.048），遞迴樹反而差 | `autoexp/20261208b/LOG.md` 嘗試 11、12 | 未處理 |
 | 4 | 12-08 19:26 | 每個 subclone 的 SNV 數，diplosim 和真實差不多 | diplosim 中 15% 的 subclone 只有不到 5% 的 subclonal SNV，TRACERx 只有 6%；diplosim 的分配更不均 | `autoexp/20261208b/LOG.md` 嘗試 16 | 未處理 |
