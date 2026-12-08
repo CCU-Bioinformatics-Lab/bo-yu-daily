@@ -4,3 +4,7 @@
 
 | # | 時間 | 原本以為 | 實際看到 | 來源檔案 | 狀態（未處理／處理中／已處理：證據） |
 |---|---|---|---|---|---|
+| 1 | 12-08 16:40 | 用 HP 的 VAF 做 binomial mixture，群數只會因 CCF 太接近而少切 | 4/20 棵多切出一個 CCF≈0 的群，裡面全是自己 HP 上 alt＝0 的 SNV（真實資料中 caller 不會叫出這種 SNV） | `autoexp/20261208/precluster_v1_tune.txt` | 已處理：擬合時排除 alt＝0（零截斷），4 棵中 3 棵修好（`run_v2/precluster.txt`） |
+| 2 | 12-08 16:45 | 預先分群後樹形隨 seed 跳，是取樣不夠 | 取樣加長 10 倍（-n 30000、8 chains），兩 seed 樹形一致的樹仍是 17/20；同樣 3 棵不一致 | `run_v2/score/per_run.tsv`、`run_v3/score/per_run.tsv` | 處理中：推論是單一 sample 下 sum rule 允許兩種樹形，likelihood 相同 |
+| 3 | 12-08 16:45 | 各 clone 的 hVAF 在模擬中符合 binomial，BIC 不會多切 | 樹 1（0.17 clone，406 SNV，離散度 1.02）和保留集樹 118 仍被切成兩群（例如 0.21／0.10） | `run_v3/score/per_run.tsv`、`run_v3_holdout/score/per_run.tsv` | 未處理 |
+| 4 | 12-08 16:50 | 預先分群後 haploclone 對分支樹的判斷和 A1 差不多（A1 2/16 次對） | 分支樹在調參集 2/16 次、保留集 0/8 次對；保留集 4 棵分支樹全排成直線 | `run_v3_holdout/score/summary.tsv` | 未處理 |
