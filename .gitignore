@@ -31,3 +31,4 @@ diplosim/
 
 # autoexp
 autoexp/.unattended_until
+autoexp/20261208/run_rust/*/
