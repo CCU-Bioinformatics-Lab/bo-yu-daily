@@ -10,6 +10,13 @@
 - 狀態都在檔案與 git，context 被壓縮也能接回來
 - 內圈沿瓶頸做深，外圈定期依資料裡的「意外」選方向；選方向交給不讀紀錄的新 subagent，避免接著自己的思路越走越窄（語意收斂，見 Kong et al. 2026, *Nature Machine Intelligence*, arXiv 2605.17193）
 
+## 本 fork（paulboul1013）
+
+- 來源：`/big8_disk/pingting114/autoexp`，2026-12-08 複製（原 repo 的 git 歷史因權限無法 clone，從檔案重建）。
+- **修改流程：** 只改本 repo（`/bip8_disk/boyu114/auto_exp`），commit 後執行 `./install.sh` 套用到 `main_work/.claude/skills/autoexp`；不要直接改專案裡那份。
+- 和原版的差異：
+  - 2026-12-09：開場讀專案知識庫（`research/findings.md`、`research/index.md`），README 模板加「已知背景」；外圈篩選時每個候選查知識庫並寫進方向卡（提方向的 subagent 仍不看知識庫）。
+
 ## 安裝
 
 ```bash

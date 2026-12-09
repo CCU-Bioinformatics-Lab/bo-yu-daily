@@ -15,6 +15,7 @@
 | 會議需求、決議、待辦 | `meeting_record/index.md` → 最新一次 `_summary.md` |
 | 模擬器 diplosim | `diplosim/`（獨立 repo，GitHub private `paulboul1013/diplosim`）；`diplosim/DECISIONS.md`；測試 `cd diplosim && cargo test` |
 | 樹重建 haploclone | `/bip8_disk/boyu114/haploclone/`（獨立 repo，GitHub private `paulboul1013/haploclone`）；`docs/PORTING.md`、`docs/decisions.tsv` |
+| autoexp skill 原始檔 | `/bip8_disk/boyu114/auto_exp/`（獨立 repo，GitHub `paulboul1013/auto_exp`）；改那份、commit 後跑 `./install.sh` 套用到 `.claude/skills/autoexp`，不直接改專案裡那份 |
 | 投影片 | `report/` |
 
 ## 硬規則（只有這些）
