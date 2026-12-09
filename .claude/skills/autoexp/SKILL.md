@@ -84,6 +84,8 @@ README.md（範圍）、PROTOCOL.md（評估規則）、LOG.md（時間序紀錄
   要改執行中的 shell 腳本就另存新檔；共用同一份快取的工作依序啟動；時間一律用 `date` 取；heredoc 用 `<<'EOF'`。
   長計算用 `job run` 啟動，不依附 subagent（用量上限中斷時 subagent 會被終止），LOG 記下每個 job 的重跑指令。派 subagent 時把這些一起寫進提示
 - 新產物只放進新建、帶日期的資料夾；既有檔案保持原樣，事後才能整份保留或整份丟棄
+- 大型輸出（trace、工具的 `-o` 目錄）一律放在 `run_<名稱>/<子目錄>/`；結果摘要放在 `run_<名稱>/` 直接底下或 `run_<名稱>/score/`。
+  專案 `.gitignore` 要忽略 `autoexp/*/run_*/*/`（`score/` 例外）。commit 前看 `git diff --cached --stat`，有大檔就先移出
 - 評估腳本與資料保持原樣；發現評估有問題，在 PROTOCOL 檔尾追加並說明，指標的任何改變都寫在明處
 - 同等表現下，簡單的做法優先
 - 改了輸入（拿掉位點、換觀測表）就重算所有由它衍生的參數；用 sed 等改設定後 grep 確認改到了

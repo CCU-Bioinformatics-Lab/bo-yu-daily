@@ -15,6 +15,7 @@
 - 來源：`/big8_disk/pingting114/autoexp`，2026-12-08 複製（原 repo 的 git 歷史因權限無法 clone，從檔案重建）。
 - **修改流程：** 只改本 repo（`/bip8_disk/boyu114/auto_exp`），commit 後執行 `./install.sh` 套用到 `main_work/.claude/skills/autoexp`；不要直接改專案裡那份。
 - 和原版的差異：
+  - 2026-12-09：trace 放 `run_*/<子目錄>/`，專案 `.gitignore` 忽略 `autoexp/*/run_*/*/`（`score/` 例外），commit 前查大檔。
   - 2026-12-09：開場讀專案知識庫（`research/findings.md`、`research/index.md`），README 模板加「已知背景」；外圈篩選時每個候選查知識庫並寫進方向卡（提方向的 subagent 仍不看知識庫）。
 
 ## 安裝
