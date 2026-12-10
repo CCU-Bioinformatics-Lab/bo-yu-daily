@@ -102,3 +102,11 @@
 - 正確的輸入形式是「整數拷貝數狀態＋各狀態所佔比例」：DeCiFer（`M19_decifer_2021/fulltext.md:23`、`:51`）每個細胞的基因型 (x, y, m) 為非負整數，另給 copy-number proportions；Battenberg 的 subclonal 片段寫成兩個整數狀態加比例（憑記憶，未查原文）。
 - PhyClone／PyClone-VI 輸入只有一組整數 major／minor（憑記憶，全文未找到描述，待查）。
 - 因此決定 2 改寫為：是否允許「整數狀態＋比例」當 haploclone 輸入（要改輸入格式與似然，不是調參）。使用者尚未決定。
+
+## 下一輪方向（使用者 2026-12-10 決定）
+- **主線轉向模擬器逼真度**：diplosim 的演化樹與 bulk 定序資料都要更接近真實腫瘤，而且跨癌種，不過擬合單一公開資料集（例如 TRACERx）。
+  - 樹：參數從多癌種分布取（PCAWG 38 癌種、TRACERx Renal、TRACERx 421）；檢驗時逐一拿掉一個資料集，看模擬是否仍接近被拿掉的那個。
+  - bulk 資料：用實驗室已有的 long read 腫瘤＋正常（HCC1395、HCC1937、HCC1954、H1437、H2009、Hs578T、COLO829、HG008）量 ρ、HP ref leak、共現等，報告範圍，不只用 HG008 校準。
+  - 資料盤點：`research/literature/surveys/multi_cancer_longread_data_2026-12-10/summary.md`。
+- **haploclone 只能拿來跑小資料驗證，不可修改重建程式**（haploclone、預先分群都不動）。
+- **一定要記錄重建可改進的地方**：跑的過程中看到的重建問題與改進點，寫進 REVIEW 的專節「給重建軟體的改進建議」。
