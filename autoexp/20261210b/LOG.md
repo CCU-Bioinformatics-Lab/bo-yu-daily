@@ -364,3 +364,5 @@
   - 檢驗：模擬端 MUT_CN 比例對上 p；預設輸出逐位元不變；cargo test。
 - B5 實作（19:29）：diplosim branch `gain-timing-20261210`（從 noise-profile-20261210），commit 5fa737b。預設逐位元不變（和凍結 binary 比）；q 0.2 → 主幹 SNV 在 2 拷貝 allele 上 MUT_CN＝2 比例 0.178、q 0.8 → 0.787；cargo test 全過（新增 1 個測試）。凍結 `bin/diplosim_gain`。
 - haploclone 檢驗：job abl_gain（`abl/run_cfg_cn.sh`：無讀數對——diplosim 的 pairs 只支援無 CN；`--prop-pos-gained 0.3`，q 0.2／0.8／不設，seed 401–480）。
+- B5 結果組 400（19:45）：q 0.2 → 0.8 compat_ok 35→27（剛好 8／80，p 0.02）、群數對 35→29、主幹切開 5→0、樹完全對 19→18；群對錯誤 N3 12→11、N5 36→33（不變）。不設（洗牌，約 0.5）：33。
+- 方向和預期相反（增加前的 SNV 多反而較差）；剛好在門檻上 → 在 seed 組 500 重驗（job abl_gain2）再定。
