@@ -97,6 +97,7 @@
 - 意外 8 條；改變方向的 2 條（意外 7、8 → HP 上偵測界這條線）。
 
 ## 這次新增的產物與回溯
+- 最後大小（2026-12-11 08:05）：資料夾 `/bip8_disk/boyu114/autoexp_20261210b_data` 16 G（刪除被擋，待使用者刪，見上）；`autoexp/20261210b` 70 M（含 git 忽略的 jobs/、verify_*/work/）。
 - 新增：`autoexp/20261210b/`、`lab_report/sim_vs_real/2026-12-10b_noise_ablation/`、`/bip8_disk/boyu114/autoexp_20261210b_data/`。
 - diplosim 兩個 branch（見上），還有 CASTLE 下載 `/big8_disk/boyu114/benchmark_data/CASTLE/castle_benchmarks.tar.gz`（6.7 GB）與解出的目錄。
 - 不要這次的成果：`git checkout main`，刪掉上面列出的資料夾，再刪掉 diplosim 的兩個 branch。
