@@ -167,3 +167,8 @@
 - 全開 seed 組：compat_ok 16／18／20（O＝100／200／300）。
 - 問題：密度 30／Mb、1,000 SNV 只有約 240 對（0.24 對／SNV），真實 H2009 約 1 對／SNV、HCC1395 7.6 對／SNV → pairs 可能太少，看不出讀長與 cis 的影響。
 - 嘗試 A2（假設卡）：密度 150／Mb（約 1.2 對／SNV）重跑 無雜訊、只開讀長、只開 cis、無 pairs。預期：若共現資訊夠多，樹完全對在有 pairs 時高於無 pairs，且讀長／cis 可能改變它。放棄條件：150／Mb 下 pairs 仍不改變任何指標 → 讀長與 cis 不放進 profile（理由：在 haploclone 現行用法下對建樹無影響）。重跑：`job run abl_dens -- …`（`DENS=150 bash autoexp/20261210b/abl/run_cfg_dens.sh <名稱> 100 "<旗標>" [NOPAIRS]`）。
+
+## 階段 2 準備：diplosim `--noise-profile ont`（18:42，待 verify_1 與 A2 結果定內容）
+- diplosim branch `noise-profile-20261210`（從 realism-20261210），commit 638fe7a：`--noise-profile none|ont`（預設 none）；ont＝`--hp-ref-leak 0.05 --hp-leak-site-frac 0.2 --hp-rho 0.01 --hp-mistag 0.002`；明確給的旗標優先。
+- 檢查：ont 與四個旗標明寫的輸出逐位元相同；`--noise-profile ont --hp-rho 0` ＝只寫另外三個；預設輸出和凍結 binary 逐位元相同；`cargo test` 全過（新增 1 個測試）。
+- 暫定內容依消融：收 ref 讀數（leak＋位點比例）、hp-rho、錯標；不收深度 NB（兩方向都無影響）；讀長 gamma 與 cis 等 A2 結果。若 A2 顯示有影響，再加進 profile。
