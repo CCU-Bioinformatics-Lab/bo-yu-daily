@@ -13,7 +13,7 @@
    - 原本以為：觀測模型修好後各層都會對上。
    - 實際看到：TRACERx N＝3 真實 72% 星狀、模擬 28%；N＝5 深度 2：73% vs 38%（大樹已重合）。
    - 來源：`base_s*/score_a1/detail_TRACERx421.tsv`。
-4. **PCAWG 間距差不在低 CCF，而在高 CCF subclone**（14:24；部分解釋 15:21：TRACERx 單一區域內 54% 的 subclone CCF > 0.6，單樣本 bulk 只有 8%，較像單樣本分不開接近 clonal 的 subclone；15:39 換表示：直接比 subclone CCF 分布時，偵測窗 0.2–0.6 讓 KS 0.415 → 0.208（探索，未用新資料驗證））
+4. **PCAWG 間距差不在低 CCF，而在高 CCF subclone**（14:24；已處理 17:04：偵測窗 0.2–0.6 在沒看過的半數癌種把 CCF 分布 KS 0.365 → 0.235；部分解釋 15:21：TRACERx 單一區域內 54% 的 subclone CCF > 0.6，單樣本 bulk 只有 8%，較像單樣本分不開接近 clonal 的 subclone；15:39 換表示：直接比 subclone CCF 分布時，偵測窗 0.2–0.6 讓 KS 0.415 → 0.208（探索，未用新資料驗證））
    - 原本以為：真實間距較大是因為 CCF < 0.3 的小 subclone 偵測不到（Dentro 偵測下限）。
    - 實際看到：加下限後 S3 變差（0.185 → 0.265／0.313）。真實 subclone CCF 第 75 百分位 0.48、幾乎沒有 > 0.6 的；模擬有很多 0.6–0.95 的 subclone。單樣本 WGS 可能分不開和主幹 CCF 差 < 0.2–0.3 的 subclone（併進主幹）。
    - 來源：LOG 嘗試 2；`base_s1` 間距分位數。
