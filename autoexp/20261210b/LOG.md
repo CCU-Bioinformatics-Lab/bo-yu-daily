@@ -161,3 +161,9 @@
   - COLO829（75% 是 C>T 雙嘧啶）整體 0.0092，在其他株範圍內（0.0074–0.0188）；株間差 2.5 倍，大於 COLO829 的特殊性。
   - 放棄條件沒觸發 → **單一 `--noise-profile` 夠用，不需要逐癌種雜訊**。依 homopolymer 決定位點 ref 比例（上一輪大膽點子）是可做的細化，但 hp ≥ 4 只佔約 10% 位點、差 < 0.02，依 simulator-not-overfit 不做。
 - 探索軌判定：沒有解釋意外、也沒有新訊號（和現有分數無關的差異）→ 試探結束，不升級。
+
+### 18:41 A1 續：無 pairs 對照、seed 組
+- 無雜訊 有 pairs → 無 pairs：所有分群指標相同，樹完全對 30→25（p 0.125）。無 pairs 時 gamma 讀長、cis 聚集也完全沒影響。
+- 全開 seed 組：compat_ok 16／18／20（O＝100／200／300）。
+- 問題：密度 30／Mb、1,000 SNV 只有約 240 對（0.24 對／SNV），真實 H2009 約 1 對／SNV、HCC1395 7.6 對／SNV → pairs 可能太少，看不出讀長與 cis 的影響。
+- 嘗試 A2（假設卡）：密度 150／Mb（約 1.2 對／SNV）重跑 無雜訊、只開讀長、只開 cis、無 pairs。預期：若共現資訊夠多，樹完全對在有 pairs 時高於無 pairs，且讀長／cis 可能改變它。放棄條件：150／Mb 下 pairs 仍不改變任何指標 → 讀長與 cis 不放進 profile（理由：在 haploclone 現行用法下對建樹無影響）。重跑：`job run abl_dens -- …`（`DENS=150 bash autoexp/20261210b/abl/run_cfg_dens.sh <名稱> 100 "<旗標>" [NOPAIRS]`）。
