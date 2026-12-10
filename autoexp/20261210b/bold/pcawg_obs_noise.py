@@ -16,13 +16,13 @@ rng = random.Random(1); T = rng.sample(T, min(ntum, len(T)))
 os.makedirs(f'{out}/work', exist_ok=True)
 def one(i_r):
     i, r = i_r; tid = r['tumor_id']
-    if i < int(os.environ.get('TMIN', '0')): return []
+    if i < int(os.environ.get('TMIN', '0')) or i >= int(os.environ.get('TMAX', '100000')): return []
     n = int(float(r['N'])) + off
     try: tf = min(0.95, max(0.05, float(r['truncal_fraction'])))
     except ValueError: tf = 0.5
     pur = random.Random(i).uniform(0.5, 0.9); w = f'{out}/work/t{i}'
     for t in range(5):
-        ok = subprocess.run([B, '--n-clones', str(n), '--n-snv', os.environ.get('NSNV', '500'), '--prop-truncal-snvs', str(tf), '--coverage', '40',
+        ok = subprocess.run([B, '--n-clones', str(n), '--n-snv', os.environ.get('NSNV', '500'), '--prop-truncal-snvs', str(tf), '--coverage', os.environ.get('COVX', '40'),
                              '--min-tumour-purity', f'{pur:.3f}', '--max-tumour-purity', f'{pur:.3f}', '--seed', str(10000 + i + 1000 * t),
                              '--out', f'{w}/sim'] + os.environ.get('NOISE', '').split(), capture_output=True).returncode == 0
         if ok: break
