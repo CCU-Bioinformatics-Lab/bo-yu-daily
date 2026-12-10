@@ -109,3 +109,8 @@ diplosim 改動在 branch `realism-20261210`（從 `site-overdispersion` 開，�
 - 第一點（合併 diplosim 的新選項）因此暫緩，改完上面再決定。
 - **下一輪資料（使用者 2026-12-10）**：加入本機 COLO829（黑色素瘤，`/big8_disk/sindian111/COLO829/`、`/big8_disk/boyu114/benchmark_data/COLO829/`、`colo829_t2t_sohn2026/`），讓 bulk 雜訊特徵多一個癌種。POG 病人世代、PacBio 資料、其他新資料都不用。
 - **下一輪必做（使用者 2026-12-10）**：逐項測每個模擬特徵對建樹的影響。haploclone 只跑不改；每次只開／關一項（攜帶 HP ref 讀數、深度 NB、hp-rho、hp-mistag、gamma 讀長、cis／kataegis 聚集），看群數、主幹是否被切開、樹形與群間關係（共現類的特徵要開 `--pair-pool`）。結果用來決定 `--noise-profile` 要保留哪幾項；沒影響的就不放。
+- **使用者決定（2026-12-10）**：
+  1. AML 兩種樹**都比**：Morita（突變樹）與 Miles（clone 樹）都留在評估裡，分開報告，不只挑一種對上。
+  2. 下一輪**試**把樹的 S3（最近 CCF 間距）換成「依觀測 N 分層的 subclone CCF 分布」（寫進新一輪 PROTOCOL，並和舊 S3 並列）。
+  3. **下載** CASTLE `castle_benchmarks.tar.gz`（Zenodo 21611881，6.7 GB）到 `/big8_disk/boyu114/benchmark_data/CASTLE/`，下一輪用 Wakhan 逐株 CN 段取代平衡區代理。
+  4. diplosim 改完 `--noise-profile` 再決定合併；main_work 先 push。
