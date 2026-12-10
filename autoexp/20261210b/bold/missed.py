@@ -4,7 +4,7 @@ usage: missed.py <obs_dir>"""
 import csv, sys, glob, os, collections
 F = collections.Counter(); N = collections.Counter()
 for w in sorted(glob.glob(sys.argv[1] + '/work/t*')):
-    if not os.path.exists(w + '/map.tsv'): continue
+    if not os.path.exists(w + '/map.tsv') or int(w.rsplit('/t', 1)[1]) < int(os.environ.get('TMIN', '0')): continue
     ccf = {r['clone']: float(r['true_ccf']) for r in csv.DictReader(open(w + '/in/truth_tree.tsv'), delimiter='\t')}
     tc = {r['mutation_id']: r['clone'] for r in csv.DictReader(open(w + '/in/truth.tsv'), delimiter='\t')}
     ic = {r['mutation_id']: r['clone_id'] for r in csv.DictReader(open(w + '/map.tsv'), delimiter='\t')}
