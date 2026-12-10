@@ -357,7 +357,7 @@
 - 「漏讀」的解讀要修正：攜帶突變的那條 HP 上不一定全是 alt。longphase-s 的 somatic haplotype 會把 HP1 再分成 HP1-1（帶 somatic alt 的分子）與 HP1（同一條親代 HP、但沒有這個突變的分子）。所以攜帶 HP 上的 ref 讀數可能是**真的分子**（正常細胞、還沒獲得突變的細胞、或該 HP 的另一個拷貝），不一定是定序錯誤。
 - 行動：(1) 用讀數共現區分兩種解釋：若是讀錯，同一條讀數在相鄰兩個主幹 SNV 上的 ref 應各自獨立（不一致的讀數多）；若是真分子，同一條讀數會在兩個 SNV 上都是 ref（一致，HP1 而非 HP1-1）。(2) 查 longphase-s 是否能直接輸出 HP1-1／HP1 標記，能的話在一株小區段試。(3) 先把文件裡的「漏讀」改稱「攜帶 HP 上的 ref 讀數」，等結果再決定機制。
 
-### 16:47 使用者提醒的檢驗：攜帶 HP 上的 ref 讀數是讀錯還是真的 HP1 分子？（`bulk_eval/leak_pairs.py`、`leak_pairs_band.py`）
+### 16:46 使用者提醒的檢驗：攜帶 HP 上的 ref 讀數是讀錯還是真的 HP1 分子？（`bulk_eval/leak_pairs.py`、`leak_pairs_band.py`）
 - longphase-s README：`HP:z:1`／`2`＝只帶 germline 的讀數，`HP:z:1-1`／`2-1`＝帶 somatic 突變、源自 HP1／HP2 的讀數。使用者的意思：攜帶 HP 上的 ref 讀數就是 HP1（未突變）分子。
 - 方法：同 PS、同攜帶 HP、相距 < 10 kb 的兩個 SNV，看同時蓋到兩者的讀數。若 ref 是各位點獨立的讀錯，「一邊 alt 一邊 ref」的讀數比例 ≈ 兩位點 ref 比例之和；若是真的未突變分子，同一條讀數兩邊都是 ref，不一致比例遠低於預期。
 - 結果（不一致比例／讀錯預期）：
