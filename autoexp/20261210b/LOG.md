@@ -362,3 +362,5 @@
   - 預期：p 0.2 vs 0.8 時，增加後的主幹 SNV（hVAF 0.5）變多，haploclone 若沒用多重性就會把它們當 subclone → 多切增加。
   - 放棄條件：p 0.2 vs 0.8 在 haploclone 上沒有任何指標達門檻 → 旗標只當逼真度選項（不進 profile），記錄。
   - 檢驗：模擬端 MUT_CN 比例對上 p；預設輸出逐位元不變；cargo test。
+- B5 實作（19:29）：diplosim branch `gain-timing-20261210`（從 noise-profile-20261210），commit 5fa737b。預設逐位元不變（和凍結 binary 比）；q 0.2 → 主幹 SNV 在 2 拷貝 allele 上 MUT_CN＝2 比例 0.178、q 0.8 → 0.787；cargo test 全過（新增 1 個測試）。凍結 `bin/diplosim_gain`。
+- haploclone 檢驗：job abl_gain（`abl/run_cfg_cn.sh`：無讀數對——diplosim 的 pairs 只支援無 CN；`--prop-pos-gained 0.3`，q 0.2／0.8／不設，seed 401–480）。
