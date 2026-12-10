@@ -458,3 +458,7 @@
 - 可偵測群數（CCF ≥ c、SNV ≥ m）的 N ≤ 2 比例：c0.1 m20 0.30、c0.2 m50 0.60、c0.3 m50 0.71；觀測 N ≤ 2 為 0.96（N=1 18、N=2 97）。→ 寬鬆定義下 haploclone 少切遠超過可偵測極限；嚴格定義（c ≥ 0.3）才接近。
 - 達候選 3 的放棄條件（真值 CCF 不低、仍少切）→ 轉「深入」haploclone 行為。其他解釋：X1 為省時把 MCMC 縮短（burn 500、iter 1,000）且沒用 HP（data.tsv）。
 - 試探：同 30 個腫瘤用預設長度 burn 1,000、iter 3,000（job `bold_pcawg3`；重跑 `NSNV=1500 BURN=1000 NIT=3000 python3 autoexp/20261210b/bold/pcawg_obs2.py <out> 30 1 5`）。預期：若 N=1 消失、N ≤ 2 降到 < 60% → 少切是鏈太短；不動 → haploclone 在純度 0.5–0.9、無 HP 時的極限，寫進 REVIEW 改進建議。
+
+### 22:50 CASTLE 下載完成（castle_dl，6.7 GB，md5 88a33dab…）
+- 完整檔內每株有多組 Wakhan 解（倍性_純度_信心，例：H1395 1.5／1.82／2.87／4.31／5.5；H1437 1.29／2.87；HCC1937 九組）。先前用的 `profiles_*/wakhan_ont.bed` 是其中一組。
+- 可能解釋 verify_3 的「H1395、H1437 的 1+1 段自身覆蓋比不一致」：選到的解和實際倍性不同。不重做（profile 在 1+1 區吻合的結論不依賴它），記進 REVIEW「沒處理的意外」，附路徑 `castle_benchmarks/wakhan/wakhan_<株>/wakhan/<解>/bed_output/`。
