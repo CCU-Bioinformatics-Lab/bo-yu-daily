@@ -2,11 +2,11 @@
 """Per-stratum TVD for one dataset, 3-seed pooled. usage: strata.py <score_subdir> <dataset>"""
 import csv, collections, sys
 sub, ds = sys.argv[1], sys.argv[2]
-D = '/bip8_disk/boyu114/autoexp_20261210_data/sim'
+D = '/bip8_disk/boyu114/autoexp_20261210_data/sim'; P = (sys.argv[3] if len(sys.argv) > 3 else 'base')
 for stat in ('S1', 'S2'):
     tot = collections.defaultdict(collections.Counter)
     for s in (1, 2, 3):
-        for r in csv.DictReader(open(f'{D}/base_s{s}/{sub}/detail_{ds}.tsv'), delimiter='\t'):
+        for r in csv.DictReader(open(f'{D}/{P}_s{s}/{sub}/detail_{ds}.tsv'), delimiter='\t'):
             if r['stat'] == stat and r['end'] in ('real', '0') and (r['end'] != 'real' or s == 1):
                 tot[(r['end'], r['stratum'])][r['category']] += int(r['count'])
     out = []
