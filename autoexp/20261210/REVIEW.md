@@ -108,3 +108,4 @@ diplosim 改動在 branch `realism-20261210`（從 `site-overdispersion` 開，�
   3. 下一輪 autoexp 試「從真實資料直接學」：`--noise-from <真實逐位點表>`，模擬位點從真實位點抽雜訊特徵（深度起伏、攜帶 HP 上 ref 比例、錯標），不用參數化模型；同時測 HG008 學到的能不能轉到其他株。
 - 第一點（合併 diplosim 的新選項）因此暫緩，改完上面再決定。
 - **下一輪資料（使用者 2026-12-10）**：加入本機 COLO829（黑色素瘤，`/big8_disk/sindian111/COLO829/`、`/big8_disk/boyu114/benchmark_data/COLO829/`、`colo829_t2t_sohn2026/`），讓 bulk 雜訊特徵多一個癌種。POG 病人世代、PacBio 資料、其他新資料都不用。
+- **下一輪必做（使用者 2026-12-10）**：逐項測每個模擬特徵對建樹的影響。haploclone 只跑不改；每次只開／關一項（攜帶 HP ref 讀數、深度 NB、hp-rho、hp-mistag、gamma 讀長、cis／kataegis 聚集），看群數、主幹是否被切開、樹形與群間關係（共現類的特徵要開 `--pair-pool`）。結果用來決定 `--noise-profile` 要保留哪幾項；沒影響的就不放。
