@@ -54,3 +54,9 @@
 - haploclone：預先分群（預設）＋ `--pairs`（pair-pool 預設開）＋ -b 1000 -n 3000 --num-chains 4，再 `map`。每棵約 3 秒。
 - cis 比例：上一輪量到群集 SNV 佔 0.1%–37.5%（H1437 22.5%），取 `--cis-cluster-frac 0.2 --cis-cluster-span 1000`。
 - 評分：`abl/eval_ablation.py`（count_ok、compat_ok、主幹切開、多切、少切、群間關係正確數、tree_exact＝群數對且所有群對關係正確）。
+
+## 追加 2（2026-12-10 18:47）：加一個樹層級指標（看過 seed 組 100 的結果之後）
+- 理由：外圈（意外 3、4）發現 compat_ok／樹完全對都要求群數對，5 clone 很少群數對，所以看不到「群間關係」的改變；12-08 的 C4 實驗就是用群對關係錯誤數評估。
+- 新指標 R：每棵樹「推論群對關係錯誤數」（eval_ablation.py 已有的 rel_tot − rel_ok），依 N3／N5 分開；配對符號檢定（變好棵數 vs 變差棵數）。
+- 判定「有影響」（R）：seed 組 100 與另一組沒看過的 seed 組（200）都符號檢定 p < 0.05、同方向。因為是看過資料才加的指標，只認兩組都成立的。
+- 原 PROTOCOL (A) 的判定不變、並列報告；`--noise-profile` 的取捨改成「原判定或 R 任一成立」。
