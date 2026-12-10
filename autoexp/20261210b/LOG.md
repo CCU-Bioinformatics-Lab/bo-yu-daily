@@ -473,6 +473,7 @@
 
 ### 試探 6 卡：HP 能不能救回高 CCF 子克隆（23:45，job `bold_hp`）
 - 同 30 個腫瘤（bold_pcawg3_long 的輸入與真值），只把 haploclone 輸入換成 `data_hp.tsv --hp-data`（重跑：`bash autoexp/20261210b/bold/rerun_hp.sh <src> <out>`）。
+- 00:10 第一次跑錯旗標（`--hp-data` 需要值；HP 路徑是 `-i data_hp.tsv` 自動偵測），全部失敗→移到 trash，修正後重跑 job `bold_hp2`。
 - 預期：若 HP 的單倍型 VAF 讓子克隆在攜帶 HP 上的訊號加倍，CCF 0.5–0.8 的找到率從 ~0 升起來；這直接回答研究主問題的一個切面。
 - 其他解釋：找到率上升也可能來自 HP 路徑的預先分群（不同演算法），而非 HP 訊號本身。
 - 放棄條件：CCF ≥ 0.5 找到率仍 ≤ 2／30 個子克隆 → HP 不改上偵測界。
