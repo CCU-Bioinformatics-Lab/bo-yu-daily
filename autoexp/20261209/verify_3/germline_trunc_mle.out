@@ -1,0 +1,5 @@
+window 0.15-0.85: data n 41311 rho_MLE 0.028  | sim BB0.02 -> 0.02, BB0.01 -> 0.01
+window 0.25-0.75: data n 39939 rho_MLE 0.016  | sim BB0.02 -> 0.02, BB0.01 -> 0.01
+window 0.3-0.7: data n 38406 rho_MLE 0.012  | sim BB0.02 -> 0.02, BB0.01 -> 0.01
+depth 0.7-1.3x, window 0.15-0.85: (np.int64(35597), np.float64(0.016))
+depth 0.7-1.3x, window 0.3-0.7: (np.int64(33573), np.float64(0.01))

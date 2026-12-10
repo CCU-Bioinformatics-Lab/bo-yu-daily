@@ -1,0 +1,8 @@
+1+1: n 107 mean depth 28.5
+  single BB: p 0.478 rho 0.0196 -logL 2099.1 (2 params)
+  2-binomial mix: w 0.44 p 0.561/0.409 -logL 2099.6 (3 params)  dBIC vs BB 5.7
+  2-BB(rho .0072) mix: w 0.41 p 0.551/0.427 -logL 2099.0  dBIC vs BB 4.4  (negative favors mixture)
+own cn1: n 111 mean depth 28.0
+  single BB: p 0.478 rho 0.0206 -logL 2141.4 (2 params)
+  2-binomial mix: w 0.44 p 0.563/0.407 -logL 2141.9 (3 params)  dBIC vs BB 5.5
+  2-BB(rho .0072) mix: w 0.41 p 0.553/0.425 -logL 2141.3  dBIC vs BB 4.3  (negative favors mixture)

@@ -1,0 +1,26 @@
+== hg008: stage1 rates [0.974, 0.531, 0.22]
+  as trunk_rho.py: n 5634 p 0.9747 rho 0.0213
+  other-HP CN among pooled: {np.float64(0.0): 2136, np.float64(1.0): 3407, np.float64(2.0): 90, np.float64(3.0): 1}
+  other-HP CN 0: n 2136 p 0.9765 rho 0.0266
+  other-HP CN 1: n 3407 p 0.9734 rho 0.0182
+  1+1 drop top 2% |z|: rho 0.0061
+  1+1 drop top 5% |z|: rho 0.0000
+  1+1 depth low (mean 19): rho 0.0196
+  1+1 depth mid (mean 25): rho 0.0186
+  1+1 depth high (mean 33): rho 0.0170
+  main in pooled trunk: n 196 hVAF 0.980 rho 0.0138
+  A_not3E4 in pooled trunk: n 65 hVAF 0.938 rho 0.0062
+  without A sites: rho 0.0211
+  synthetic: BB(0.977,rho 0.010) + 6% SNVs at hVAF 0.88, real depths -> rho-hat median 0.0290
+  synthetic: BB(0.977,rho 0.010) alone -> rho-hat median 0.0099
+  synthetic: site-varying leak eps~N(0.023,0.02) clipped, no other noise -> rho-hat median 0.0135
+== hcc1395: stage1 rates [0.961, 0.471, 0.174]
+  as trunk_rho.py: n 617 p 0.9628 rho 0.0201
+  other-HP CN among pooled: {np.float64(0.0): 171, np.float64(1.0): 446}
+  other-HP CN 0: n 171 p 0.9647 rho 0.0180
+  other-HP CN 1: n 446 p 0.9622 rho 0.0209
+  1+1 drop top 2% |z|: rho 0.0095
+  1+1 drop top 5% |z|: rho 0.0000
+  1+1 depth low (mean 16): rho 0.0126
+  1+1 depth mid (mean 19): rho 0.0179
+  1+1 depth high (mean 28): rho 0.0265

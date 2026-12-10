@@ -200,3 +200,4 @@
 |---|---|---|
 | `../autoexp/20261208/`（branch `autoexp/20261208`） | HP 預先分群＋haploclone `-c`：3 clone 時完整重建和 A1 打平（9 vs 9／20）、clone 數 16 vs 13、約快 100 倍；樹形錯誤全在單一 sample 不可辨認的情況；5 clone 時 clone 數只對 3/20（A1 0/20） | 試跑完成，待使用者決定（REVIEW.md） |
 | `../autoexp/20261208b/`（branch `autoexp/20261208b`） | haploclone 預先分群：bootstrap 選群、零截斷 EM、看拷貝數、外部 ρ、群層級共現（pool）；5 clone 保留集群對關係錯誤 36 → 15 對、有 CNA 時 3 clone 0–1 → 15–17／20；diplosim 加回共現與 cis 聚集（預設關）；獨立驗證撤回 α 0.3、purity、HG008 兄弟 lineage | 完成，待使用者決定（REVIEW.md） |
+| `../autoexp/20261209/`（branch `autoexp/20261209`） | 拷貝數取整選 ceil（保留 detect 3c 0→15、5c 2→12）；subclonal CN 再改善需小數拷貝數；ρ：自己估不行，外部固定 ρ＋閘門（主幹被切開才給）救回 3 clone、5 clone 小代價，真實 ρ 定不出單一值（0.008–0.02）；diplosim 加 --site-rho／--hp-rho／--hp-ref-leak（預設關，重現主幹被切開，HG008 校準 0.027／0.020）；TRACERx 淺樹大致由近距 CCF 被併解釋；6 次獨立驗證 | 完成，待使用者決定（REVIEW.md） |

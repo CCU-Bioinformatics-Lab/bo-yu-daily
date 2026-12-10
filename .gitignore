@@ -34,3 +34,10 @@ autoexp/.unattended_until
 # 每次執行 run_*/ 底下的子目錄都是 trace（haploclone -o 等），不進 git；score/ 例外
 autoexp/*/run_*/*/
 !autoexp/*/run_*/score/
+autoexp/*/run_*/*_s[0-9]*
+autoexp/*/run_*/*.log
+autoexp/*/run_*/*.precluster.tsv
+autoexp/*/verify_*/*/
+autoexp/*/*/work/
+autoexp/*/jobs/
+autoexp/**/__pycache__/

@@ -1,0 +1,21 @@
+### r0.008 x1 c3
+953 kpred 4 ktrue 3 split: 0.44(n=58) 0.15(n=442) | true CCFs 1.00 0.44 0.15
+955 kpred 4 ktrue 3 split: - | true CCFs 1.00 0.72 0.26
+958 kpred 4 ktrue 3 split: 0.51(n=165) | true CCFs 1.00 0.51 0.11
+961 kpred 4 ktrue 3 split: 0.18(n=141) | true CCFs 1.00 0.71 0.18
+963 kpred 4 ktrue 3 split: 0.65(n=57) 0.25(n=443) | true CCFs 1.00 0.65 0.25
+over-split trees 5; split clones CCF<0.5: 4, CCF>=0.5: 2
+### r0.008 x2 c3
+958 kpred 4 ktrue 3 split: 0.51(n=165) | true CCFs 1.00 0.51 0.11
+966 kpred 4 ktrue 3 split: 0.20(n=25) 0.04(n=475) | true CCFs 1.00 0.20 0.04
+over-split trees 2; split clones CCF<0.5: 2, CCF>=0.5: 1
+### r0.016 x1 c3
+953 kpred 4 ktrue 3 split: 0.44(n=58) | true CCFs 1.00 0.44 0.15
+958 kpred 4 ktrue 3 split: 0.51(n=165) | true CCFs 1.00 0.51 0.11
+960 kpred 4 ktrue 3 split: 0.54(n=26) | true CCFs 1.00 0.54 0.14
+961 kpred 4 ktrue 3 split: 0.18(n=141) | true CCFs 1.00 0.71 0.18
+963 kpred 4 ktrue 3 split: 0.65(n=57) 0.25(n=443) | true CCFs 1.00 0.65 0.25
+965 kpred 4 ktrue 3 split: - | true CCFs 1.00 0.59 0.02
+over-split trees 6; split clones CCF<0.5: 3, CCF>=0.5: 3
+### r0.016 x2 c3
+over-split trees 0; split clones CCF<0.5: 0, CCF>=0.5: 0

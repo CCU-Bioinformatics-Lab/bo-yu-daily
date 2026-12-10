@@ -1,0 +1,46 @@
+clean	gap 0-0.05	hi	n=8	HP 1.00 [0.63,1.00]	base 0.12 [0.00,0.53]	HP-only 7 base-only 0 McNemar p=0.0156	pairs_with_trunk=8
+clean	gap 0-0.05	lo	n=16	HP 0.12 [0.02,0.38]	base 0.12 [0.02,0.38]	HP-only 0 base-only 0 McNemar p=1	pairs_with_trunk=0
+clean	gap 0.05-0.1	hi	n=10	HP 1.00 [0.69,1.00]	base 0.50 [0.19,0.81]	HP-only 5 base-only 0 McNemar p=0.0625	pairs_with_trunk=9
+clean	gap 0.05-0.1	lo	n=28	HP 0.86 [0.67,0.96]	base 0.79 [0.59,0.92]	HP-only 2 base-only 0 McNemar p=0.5	pairs_with_trunk=0
+clean	gap 0.1-0.15	hi	n=8	HP 1.00 [0.63,1.00]	base 1.00 [0.63,1.00]	HP-only 0 base-only 0 McNemar p=1	pairs_with_trunk=5
+clean	gap 0.1-0.15	lo	n=23	HP 0.87 [0.66,0.97]	base 0.78 [0.56,0.93]	HP-only 2 base-only 0 McNemar p=0.5	pairs_with_trunk=0
+clean	gap 0.15-9	hi	n=78	HP 1.00 [0.95,1.00]	base 1.00 [0.95,1.00]	HP-only 0 base-only 0 McNemar p=1	pairs_with_trunk=58
+clean	gap 0.15-9	lo	n=68	HP 0.97 [0.90,1.00]	base 0.97 [0.90,1.00]	HP-only 0 base-only 0 McNemar p=1	pairs_with_trunk=0
+
+leak0.006	gap 0-0.05	hi	n=4	HP 0.50 [0.07,0.93]	base 0.00 [0.00,0.60]	HP-only 2 base-only 0 McNemar p=0.5	pairs_with_trunk=4
+leak0.006	gap 0-0.05	lo	n=20	HP 0.05 [0.00,0.25]	base 0.05 [0.00,0.25]	HP-only 0 base-only 0 McNemar p=1	pairs_with_trunk=0
+leak0.006	gap 0.05-0.1	hi	n=3	HP 1.00 [0.29,1.00]	base 0.67 [0.09,0.99]	HP-only 1 base-only 0 McNemar p=1	pairs_with_trunk=3
+leak0.006	gap 0.05-0.1	lo	n=8	HP 1.00 [0.63,1.00]	base 0.75 [0.35,0.97]	HP-only 2 base-only 0 McNemar p=0.5	pairs_with_trunk=0
+leak0.006	gap 0.1-0.15	hi	n=5	HP 1.00 [0.48,1.00]	base 1.00 [0.48,1.00]	HP-only 0 base-only 0 McNemar p=1	pairs_with_trunk=4
+leak0.006	gap 0.1-0.15	lo	n=6	HP 0.83 [0.36,1.00]	base 0.67 [0.22,0.96]	HP-only 1 base-only 0 McNemar p=1	pairs_with_trunk=0
+leak0.006	gap 0.15-9	hi	n=39	HP 1.00 [0.91,1.00]	base 1.00 [0.91,1.00]	HP-only 0 base-only 0 McNemar p=1	pairs_with_trunk=30
+leak0.006	gap 0.15-9	lo	n=34	HP 0.97 [0.85,1.00]	base 0.97 [0.85,1.00]	HP-only 0 base-only 0 McNemar p=1	pairs_with_trunk=0
+
+leak0.012	gap 0-0.05	hi	n=4	HP 0.50 [0.07,0.93]	base 0.00 [0.00,0.60]	HP-only 2 base-only 0 McNemar p=0.5	pairs_with_trunk=4
+leak0.012	gap 0-0.05	lo	n=20	HP 0.10 [0.01,0.32]	base 0.10 [0.01,0.32]	HP-only 0 base-only 0 McNemar p=1	pairs_with_trunk=0
+leak0.012	gap 0.05-0.1	hi	n=3	HP 1.00 [0.29,1.00]	base 1.00 [0.29,1.00]	HP-only 0 base-only 0 McNemar p=1	pairs_with_trunk=3
+leak0.012	gap 0.05-0.1	lo	n=8	HP 0.62 [0.24,0.91]	base 0.62 [0.24,0.91]	HP-only 0 base-only 0 McNemar p=1	pairs_with_trunk=0
+leak0.012	gap 0.1-0.15	hi	n=5	HP 1.00 [0.48,1.00]	base 1.00 [0.48,1.00]	HP-only 0 base-only 0 McNemar p=1	pairs_with_trunk=4
+leak0.012	gap 0.1-0.15	lo	n=6	HP 0.83 [0.36,1.00]	base 0.83 [0.36,1.00]	HP-only 0 base-only 0 McNemar p=1	pairs_with_trunk=0
+leak0.012	gap 0.15-9	hi	n=39	HP 1.00 [0.91,1.00]	base 1.00 [0.91,1.00]	HP-only 0 base-only 0 McNemar p=1	pairs_with_trunk=30
+leak0.012	gap 0.15-9	lo	n=34	HP 1.00 [0.90,1.00]	base 0.97 [0.85,1.00]	HP-only 1 base-only 0 McNemar p=1	pairs_with_trunk=0
+
+clean high-CCF gap<0.10 pairs:
+  hold3 109 1.0 0.901 0.099 164 1 1
+  hold3 118 1.0 0.944 0.056 32 1 0
+  hold3 119 1.0 0.942 0.058 322 1 1
+  hold5 401 1.0 0.955 0.045 31 1 0
+  hold5 403 1.0 0.928 0.072 48 1 1
+  hold5 403 0.928 0.854 0.074 77 1 0
+  hold5 404 1.0 0.955 0.045 120 1 1
+  hold5 405 1.0 0.997 0.003 96 1 0
+  hold5 411 1.0 0.909 0.091 220 1 1
+  hold5 421 1.0 0.91 0.09 5 1 0
+  hold5 423 1.0 0.972 0.028 70 1 0
+  hold5 425 1.0 0.911 0.089 36 1 0
+  hold5 430 1.0 0.937 0.063 332 1 1
+  hold5 433 1.0 0.926 0.074 34 1 0
+  hold5 439 1.0 0.962 0.038 369 1 0
+  cnHG 801 1.0 0.973 0.027 39 1 0
+  cnHG 809 1.0 0.98 0.02 6 1 0
+  cnHG 820 1.0 0.992 0.008 173 1 0

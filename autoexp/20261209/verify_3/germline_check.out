@@ -1,0 +1,14 @@
+pileup rows 49999 mine r+a>0 49999 old 49999 identical True
+other-base frac 0.0035  deletion frac 0.0170
+d>=20: n 49436  VAF<0.15 0.015  >0.85 0.150  >0.9 0.142  mean VAF all 0.555
+0.15-0.85: n 41311 mean VAF 0.490 rho 0.0288 robust 0.0203
+VAF hist 0.15-0.85 (0.05 bins): [349, 476, 966, 2062, 3881, 6700, 7051, 8627, 5298, 3336, 1410, 554, 311, 290]
+skew of VAF: mean 0.488 median 0.487; share <0.5 0.520 >0.5 0.426
+sim true rho 0.0, p 0.490: robust-trunc rho -0.0001; hist (scaled to n) [9, 70, 392, 1411, 3623, 7360, 8607, 10300, 5618, 2775, 867, 222, 50, 6]
+sim true rho 0.02, p 0.490: robust-trunc rho 0.0195; hist (scaled to n) [100, 352, 1130, 2461, 4214, 6481, 6438, 7978, 5457, 3752, 1850, 759, 267, 72]
+depth 0-0.7x median(37): n 1744 VAF 0.491 robust rho 0.0204
+depth 0.7-1.3x median(37): n 35597 VAF 0.488 robust rho 0.0162
+depth 1.3-10x median(37): n 3967 VAF 0.486 robust rho 0.0428
+neighbour (100kb) is hom-like: n 5934 VAF 0.500 robust rho 0.0302
+no hom-like neighbour: n 35377 VAF 0.488 robust rho 0.0187
+per-chrom robust rho: [(np.str_('chr1'), 3116, np.float64(0.0213)), (np.str_('chr10'), 4046, np.float64(0.0153)), (np.str_('chr11'), 3230, np.float64(0.0108)), (np.str_('chr12'), 1407, np.float64(0.024)), (np.str_('chr13'), 2446, np.float64(0.0122)), (np.str_('chr14'), 2304, np.float64(0.0191)), (np.str_('chr15'), 2143, np.float64(0.0164)), (np.str_('chr16'), 1329, np.float64(0.018)), (np.str_('chr18'), 808, np.float64(0.0242)), (np.str_('chr2'), 5797, np.float64(0.0134)), (np.str_('chr20'), 1182, np.float64(0.022)), (np.str_('chr3'), 2921, np.float64(0.0162)), (np.str_('chr5'), 1719, np.float64(0.0204)), (np.str_('chr6'), 1740, np.float64(0.0177)), (np.str_('chr7'), 2333, np.float64(0.0193)), (np.str_('chr8'), 2460, np.float64(0.0138))]

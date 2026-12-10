@@ -1,0 +1,2 @@
+all: n 49436 dispersion 7.212 rho 0.1614
+robust |z|<5: n 44236 dispersion 3.736 rho 0.0742

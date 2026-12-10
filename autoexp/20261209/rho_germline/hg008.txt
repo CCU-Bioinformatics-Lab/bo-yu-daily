@@ -1,0 +1,6 @@
+== af
+all: n 734429 dispersion 1.341 rho 0.0072
+robust |z|<5: n 734404 dispersion 1.338 rho 0.0071
+== noaf
+all: n 889601 dispersion 7.108 rho 0.1280
+robust |z|<5: n 787769 dispersion 2.734 rho 0.0370

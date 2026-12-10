@@ -1,0 +1,16 @@
+### tot r0.008 c3
+merged groups 8; top CCF of group >=0.99 (trunk absorbs): 3
+### hv1 r0.008 c3
+merged groups 4; top CCF of group >=0.99 (trunk absorbs): 1
+### tot r0.008 c5
+merged groups 29; top CCF of group >=0.99 (trunk absorbs): 7
+### hv1 r0.008 c5
+merged groups 27; top CCF of group >=0.99 (trunk absorbs): 4
+### tot r0.016 c3
+merged groups 9; top CCF of group >=0.99 (trunk absorbs): 4
+### hv1 r0.016 c3
+merged groups 5; top CCF of group >=0.99 (trunk absorbs): 1
+### tot r0.016 c5
+merged groups 30; top CCF of group >=0.99 (trunk absorbs): 7
+### hv1 r0.016 c5
+merged groups 27; top CCF of group >=0.99 (trunk absorbs): 5

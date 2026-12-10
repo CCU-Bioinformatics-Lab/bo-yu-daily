@@ -1,0 +1,17 @@
+eps 0.05: SNVs 6000 count-inconsistent 0 alt-on-other-HP 0
+  h in [0,0.2): n 1765  sum(alt)/sum(d*h) 0.9616  (expect 0.9500)
+  h in [0.2,0.5): n 892  sum(alt)/sum(d*h) 0.9487  (expect 0.9500)
+  h in [0.5,0.99): n 3343  sum(alt)/sum(d*h) 0.9491  (expect 0.9500)
+eps 0.2: SNVs 6000 count-inconsistent 0 alt-on-other-HP 0
+  h in [0,0.2): n 1765  sum(alt)/sum(d*h) 0.7910  (expect 0.8000)
+  h in [0.2,0.5): n 892  sum(alt)/sum(d*h) 0.8119  (expect 0.8000)
+  h in [0.5,0.99): n 3343  sum(alt)/sum(d*h) 0.8011  (expect 0.8000)
+eps 0.05: SNVs 6000 count-inconsistent 0 alt-on-other-HP 0
+  h in [0,0.2): n 1146  sum(alt)/sum(d*h) 0.9347  (expect 0.9500)
+  h in [0.2,0.5): n 837  sum(alt)/sum(d*h) 0.9412  (expect 0.9500)
+  h in [0.5,0.99): n 1422  sum(alt)/sum(d*h) 0.9511  (expect 0.9500)
+  h in [0.99,1.0001): n 2595  sum(alt)/sum(d*h) 0.9500  (expect 0.9500)
+eps 0.2: SNVs 6000 count-inconsistent 0 alt-on-other-HP 0
+  h in [0,0.2): n 1765  sum(alt)/sum(d*h) 0.8341  (expect 0.8000)
+  h in [0.2,0.5): n 892  sum(alt)/sum(d*h) 0.8080  (expect 0.8000)
+  h in [0.5,0.99): n 3343  sum(alt)/sum(d*h) 0.8037  (expect 0.8000)

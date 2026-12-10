@@ -1,0 +1,12 @@
+== c3: median rho-hat (IQR) | non-trunk SNVs pulled in (median) | true-trunk SNVs left out (median)
+  stage1 bin  : 0.0104 (0.0055-0.0219) zeros 4 | in 5 | out 1
+  stage1 0.011: 0.0103 (0.0039-0.0178) zeros 4 | in 4 | out 1
+  stage1 0.017: 0.0103 (0.0049-0.0180) zeros 4 | in 4 | out 0
+  stage1 0.03 : 0.0140 (0.0078-0.0209) zeros 2 | in 4 | out 0
+  stage1 true : 0.0153 (0.0126-0.0193) zeros 0
+== c5: median rho-hat (IQR) | non-trunk SNVs pulled in (median) | true-trunk SNVs left out (median)
+  stage1 bin  : 0.0102 (0.0000-0.0143) zeros 7 | in 10 | out 2
+  stage1 0.011: 0.0100 (0.0019-0.0143) zeros 4 | in 14 | out 1
+  stage1 0.017: 0.0105 (0.0067-0.0151) zeros 3 | in 15 | out 1
+  stage1 0.03 : 0.0129 (0.0095-0.0154) zeros 1 | in 17 | out 1
+  stage1 true : 0.0127 (0.0104-0.0152) zeros 0

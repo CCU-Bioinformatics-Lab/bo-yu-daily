@@ -1,0 +1,6 @@
+== hg008_np_het (0.15-0.85)
+all: n 41311 dispersion 2.105 rho 0.0288
+robust |z|<5: n 41043 dispersion 1.764 rho 0.0204
+== hcc1395_normal_het_noaf (0.15-0.85)
+all: n 1941908 dispersion 1.225 rho 0.0080
+robust |z|<5: n 1941255 dispersion 1.200 rho 0.0072

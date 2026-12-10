@@ -1,0 +1,5 @@
+single BB MLE: p 0.9735 rho 0.0172  logL -3883.2
+2-comp (shared rho): main p 0.9804, low p2 0.929 (CCF~0.95), weight 0.135 (~460 SNVs), rho 0.0058, logL -3882.0; dLogL 1.1 (2 extra params; BIC needs > 8.1)
+hVAF bins [0, 0.75, 0.8, 0.85, 0.9, 0.95]
+  observed [0, 8, 43, 134, 488, 2732]
+  BB-MLE expected [1.8, 6.6, 34.0, 135.9, 494.9, 2731.8]

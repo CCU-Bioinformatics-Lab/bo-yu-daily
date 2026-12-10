@@ -1,0 +1,1 @@
+trees 20  count_ok 2  detect_ok 10  compat_ok 2  under(vs detect) 4  over 6
