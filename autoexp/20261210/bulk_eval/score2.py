@@ -22,4 +22,4 @@ print('LOLO:')
 for l in LINES:
     others = [x for x in LINES if x != l]
     best = min(cfgs, key=lambda c: st.mean(st.mean(sc[(c, x)]) for x in others))
-    print(f'  leave {l}: pick {best}  left-out {st.mean(sc[(best, l)]):.3f}  base {st.mean(sc[("base", l)]):.3f}')
+    print(f"  leave {l}: pick {best}  left-out {st.mean(sc[(best, l)]):.3f}")
