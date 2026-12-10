@@ -12,8 +12,8 @@ one() {
   $B --n-clones $n --n-snv 1000 --prop-truncal-snvs 0.6 --coverage $c --min-tumour-purity 1 --max-tumour-purity 1 \
      --snvs-per-mb 30 --read-length 15000 --seed $s $NOISE --out $W/sim/s$s > /dev/null 2>&1 || { echo "sim fail $s"; return; }
   CN_MODE=ceil python3 $CONV $W/sim/s$s $W/in/in$s > /dev/null 2>&1 || { echo "conv fail $s"; return; }
-  I=$W/in/in$s; P=""; [ -s $I/pairs.tsv ] && P="--pairs $I/pairs.tsv --segments $I/segments.tsv --hp-data $I/data_hp.tsv"
-  RAYON_NUM_THREADS=2 $H run -i $I/data_hp.tsv $P $HX -o $W/run/r_s$s -d binomial -b 1000 -n 3000 --num-chains 4 --seed 1 > $W/run/r_s$s.log 2>&1
+  I=$W/in/in$s; P=""; [ -s $I/pairs.tsv ] && [ "$HX" != NOPAIRS ] && P="--pairs $I/pairs.tsv --segments $I/segments.tsv --hp-data $I/data_hp.tsv"
+  RAYON_NUM_THREADS=2 $H run -i $I/data_hp.tsv $P ${HX/NOPAIRS/} -o $W/run/r_s$s -d binomial -b 1000 -n 3000 --num-chains 4 --seed 1 > $W/run/r_s$s.log 2>&1
   $H map -i $W/run/r_s$s -o $W/run/r_s${s}_map.tsv -t $W/run/r_s${s}_map.nwk >> $W/run/r_s$s.log 2>&1
   ln -sf ../run/r_s$s.precluster.tsv $W/clusters/clusters_s$s.tsv
 }

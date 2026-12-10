@@ -13,3 +13,12 @@
 ## 第二線 (B) B0：COLO829 逐位點表
 - 做法：上一輪 bulk 流程（`autoexp/20261210b/bulk/{prep,worker}_colo829.py`，只換真值 VCF、phased germline、CRAM 路徑；NYGC 真值沒有 bed，用全部 chr1–22、X）。42,993 SNV，約 247 萬 phased het。
 - 重跑：`python3 autoexp/20261210b/bulk/prep_colo829.py COLO829 && job run colo829_tab -- bash autoexp/20261210b/bulk/run_colo829.sh`。
+
+### 17:57 A0 結果（`abl/summ.py none_o100 all_o100`）
+| 設定 | 棵數 | 群數對 | compat_ok | 主幹切開 | 多切 | 少切 | 樹完全對 | 群對關係 |
+|---|---|---|---|---|---|---|---|---|
+| 無雜訊 | 79 | 35 | 35 | 0 | 17 | 11 | 30 | 292／305 |
+| 全開 | 80 | 24 | 16 | **80** | 70 | 2 | 13 | 525／575 |
+- 各格 compat_ok（N3d40／N3d60／N5d40／N5d60）：無雜訊 14／18／0／3；全開 3／1／8／4。N5 在全開反而變多：主幹多切一群剛好抵掉原本的少切，是巧合，不是改善 → 判斷看 N3 格與「主幹切開」「多切」。
+- 沒觸發放棄條件；逐項消融（abl_batch2）已開跑。
+- 資源修正：haploclone 不受 RAYON_NUM_THREADS 限制，每棵約用 5–6 核；PAR 16 × 2 個 job 時負載衝到 190 → 停掉 abl_batch、改 PAR＝5 重跑（`job run abl_batch2 -- env PAR=5 bash autoexp/20261210b/abl/run_all.sh`）。被停掉的半成品移到 `autoexp_20261210b_data/trash/`。
