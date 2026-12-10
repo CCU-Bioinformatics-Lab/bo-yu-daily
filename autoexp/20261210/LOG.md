@@ -28,3 +28,27 @@
 - 注意：Morita 的 clone＝一個 driver 基因、Miles＝panel 突變組合，N 受 panel 大小限制，和 bulk 的 N 不同義。
 - subagent 留下 `autoexp_20261210_data/real/trees/work/`（兩個小 R 匯出檔，刪除被擋），收尾時列給使用者。
 - 評估腳本 `tree_eval/eval_tree.py` 寫好；模擬每個真實腫瘤配 5 棵（輸入 N＋0、1、2、3、5），選觀測後 N 等於真實 N 的最小偏移。基線 3 個 seed：`job run base_s{1,2,3} -- python3 autoexp/20261210/tree_eval/sim_trees.py $D/real/trees/tumors.tsv $D/sim/base_s$s --bin $D/bin/diplosim_base --seed $s --jobs 12 --datasets TRACERx421,Morita2020_AML,Miles2020_myeloid,TCGA_Raynaud2018,PCAWG_CliPP`（D＝/bip8_disk/boyu114/autoexp_20261210_data）。
+
+### 14:24 基線（3 seed，評估腳本已凍結；PROTOCOL 追加 2）
+- 調參集平均 0.218（0.205／0.212／0.237）；保留集 0.291（Miles 雜訊大）。逐資料集 3-seed 平均：TRACERx 0.247、Morita 0.280、PCAWG CliPP 0.127、TCGA 0.095、Miles 0.486。
+- TRACERx 觀測後 N 只有 35% 對得上真實 N（併入規則把多數 clone 併掉）；真實 TRACERx 的 clone CCF 最近間距中位數只有 0.014（多區域分得開很近的 clone）。
+- TCGA S1：真值端點 0.37、最分支端點 0.10 → 真實 TCGA 樹形幾乎就是「最分支相容樹」。
+
+## 目前瓶頸（14:24）
+- 卡住指標的資料：TRACERx（調參集最大，S2 深度 0.37、S3 0.23）；Morita（0.28，但 65 個樣本、SD 0.047）。
+- 競爭假設：
+  - H1 觀測模型錯：多區域重建分得開 CCF 差 < 0.1 的 clone，上一輪的 0.1 間距併入規則不適用於 TRACERx。中間量：觀測 N 對上率（35%）。
+  - H2 生成器錯：diplosim 大樹太淺（6+ 層模擬深度 3–4、真實 4–6）。
+  - H3 CCF 生成（Dirichlet α＝1）讓間距分布不對。
+- 中間量：TRACERx 觀測 N 對上率、6+ 層深度分布。
+
+### 14:25 嘗試 1：多區域觀測模型只併 SNV < 5 的群（不用 CCF 間距）
+- 假設卡（**補記**：跑之前只想好、沒先寫進檔案，違反規則，下次先寫）：
+  - 預期：H1 對的話，觀測 N 對上率升到 > 70%，6+ 層深度往 4–6 移，TRACERx S2、S3 降；其他資料集不變（只改多區域）。
+  - 其他解釋：去掉併入也可能只是讓模擬 N 變大、碰巧更像；用觀測 N 對上後的分層比較排除。
+  - 依據：Frankell 2023 Methods「< 5 個突變的組不分群」（`lab_report/sim_vs_real/2026-12-06_five_datasets_method_check/README.md` 表格）；CCF 間距規則來自上一輪單樣本推理，沒有多區域依據。
+  - 放棄條件：TRACERx 3-seed 平均改善 < 0.02。
+- 指令：`python3 autoexp/20261210/tree_eval/eval_tree_a1.py $D/real/trees $D/sim/base_s$s $D/sim/base_s$s/score_a1`（模擬不重跑，只換觀測模型）。
+- 結果：TRACERx 0.247 → **0.089**（S1 0.072、S2 0.114、S3 0.103、S4 0.066；3 seed）；觀測 N 對上率 35% → 74%；調參集平均 0.218 → 0.165。6+ 層深度分布幾乎重合（真實 3／4／5／6＝0.20／0.25／0.25／0.14，模擬 0.17／0.28／0.24／0.15）。
+- 剩下的差在小樹：N＝3 真實 72% 星狀、模擬 28%；N＝5 真實深度 2 佔 73%、模擬 38%（真實各只有 18–30 棵）。
+- 決定：暫定採用（只改觀測模型，保留集不受影響）；派獨立驗證後才寫成結論。

@@ -57,12 +57,13 @@ def read(path):
     return list(csv.DictReader(open(path), delimiter='\t'))
 
 def load_trees(edges, clones):
-    T = collections.defaultdict(lambda: {'parent': {}, 'ccf': {}, 'n_snv': {}, 'cf': {}})
+    T = collections.defaultdict(lambda: {'parent': {}, 'ccf': {}, 'n_snv': {}, 'cf': {}, 'trunk': set()})
     for e in edges:
         T[(e['dataset'], e['tumor_id'])]['parent'][e['child']] = e['parent']
     for c in clones:
         t = T[(c['dataset'], c['tumor_id'])]
         f = lambda k: float(c[k]) if c.get(k) not in (None, '', 'NA', 'nan') else None
+        if c.get('is_trunk') in ('1', 'True', 'TRUE'): t['trunk'].add(c['clone_id'])
         t['ccf'][c['clone_id']] = f('ccf'); t['n_snv'][c['clone_id']] = f('n_snv'); t['cf'][c['clone_id']] = f('cell_fraction')
     return T
 
@@ -125,7 +126,7 @@ def main():
                 if r['max_depth'] not in ('', 'NA', 'nan'):
                     realS2[stratum(n)][int(float(r['max_depth']))] += 1
             if key in RT:
-                t = RT[key]; trunk = {c for c, p in t['parent'].items() if p == 'root'} or {c for c in t['ccf'] if t['ccf'][c] is not None and t['ccf'][c] >= 0.999}
+                t = RT[key]; trunk = t['trunk'] or {c for c, p in t['parent'].items() if p == 'root'}
                 if 'S3' in stats: rg += gaps(t['ccf'], trunk)
                 if 'S4' in stats: rs += shares(t['n_snv'], trunk)
             # sim side: pick by observed N
