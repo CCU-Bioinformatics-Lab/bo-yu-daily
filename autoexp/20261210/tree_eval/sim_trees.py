@@ -67,10 +67,23 @@ def main():
     ap.add_argument('tumors'); ap.add_argument('out')
     ap.add_argument('--bin', required=True); ap.add_argument('--seed', type=int, default=1)
     ap.add_argument('--extra', default=''); ap.add_argument('--jobs', type=int, default=16)
+    ap.add_argument('--offsets', default='0,1,2,3,5'); ap.add_argument('--datasets', default='')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     tmproot = os.path.join(a.out, 'work'); os.makedirs(tmproot, exist_ok=True)
-    rows = list(csv.DictReader(open(a.tumors), delimiter='\t'))
+    rows0 = list(csv.DictReader(open(a.tumors), delimiter='\t'))
+    if a.datasets:
+        keep = set(a.datasets.split(','))
+        rows0 = [r for r in rows0 if r['dataset'] in keep and r.get('pass_filter', '1') == '1']
+    rows = []
+    for r in rows0:
+        try:
+            n = int(round(float(r['N'])))
+        except ValueError:
+            continue
+        for off in [int(x) for x in a.offsets.split(',')]:
+            rr = dict(r); rr['N'] = str(n + off); rr['tumor_id'] = f"{r['tumor_id']}|+{off}"
+            rows.append(rr)
     with ThreadPoolExecutor(a.jobs) as ex:
         res = list(ex.map(lambda r: run_one(r, a.bin, a.seed, a.extra, tmproot), rows))
     nf = 0
