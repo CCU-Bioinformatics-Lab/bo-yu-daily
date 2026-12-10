@@ -14,7 +14,8 @@ sys.path.insert(0, '/bip8_disk/boyu114/main_work/autoexp/20261210/bulk_eval')
 import stats
 MIN_D = int(sys.argv[1]) if len(sys.argv) > 1 else 20
 P = '/bip8_disk/boyu114/autoexp_20261210_data/real/bulk/'
-H = '/bip8_disk/boyu114/main_work/lab_report/sim_vs_real/2026-12-07_a1_cn_hp_layer/hg008_ont_hp_counts_allcn.tsv'
+import os
+H = os.environ.get('HG008_TABLE', '/bip8_disk/boyu114/main_work/lab_report/sim_vs_real/2026-12-07_a1_cn_hp_layer/hg008_ont_hp_counts_allcn.tsv')  # B2: rebuilt table via env
 S = '/bip8_disk/boyu114/autoexp_20261210_data/simbulk2'
 LINES = ['HG008', 'HCC1395', 'H2009', 'HCC1937', 'H1437']
 
