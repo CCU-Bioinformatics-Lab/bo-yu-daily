@@ -20,7 +20,7 @@
 - subagent trees：TRACERx 421、Morita、Miles、TCGA、PCAWG（＋Williams、Kamizela 描述用）統一成 tumors／edges／clones 三張表 → `autoexp_20261210_data/real/trees/`；腳本 `autoexp/20261210/trees/`。
 - 我同時寫模擬端：配對模擬產生器與 `eval_tree.py`。
 
-### 14:45 真實樹表完成（subagent trees）
+### 14:16 真實樹表完成（subagent trees）
 - `autoexp_20261210_data/real/trees/{tumors,edges,clones}.tsv`；腳本 `autoexp/20261210/trees/`（build.py、sanity.py、README 寫每個定義）。
 - 通過篩選：TRACERx 401、TCGA 3,421、PCAWG consensus／CliPP 各 1,901、Morita 65、Miles 34（完美系統發生才有樹）；Williams、Kamizela 只描述。
 - 三個已知數字重現：TCGA N＝3 直線 122／1,125；TRACERx N＝3 直線 5／18；TRACERx 5 clone 深度 22／7／1。
