@@ -13,10 +13,11 @@ import stats
 
 def main():
     line, real = sys.argv[1], sys.argv[2]
-    R = stats.summarize(stats.read_real(real))
+    tmin = float(os.environ.get('TRUNK_MIN', '0.6'))
+    R = stats.summarize(stats.read_real(real), tmin)
     vals = []
     for d in sys.argv[3:]:
-        S = stats.summarize(stats.read_sim(os.path.join(d, 'diplosim.tsv')))
+        S = stats.summarize(stats.read_sim(os.path.join(d, 'diplosim.tsv')), tmin)
         v = (stats.ks(R['trunk_hvaf'], S['trunk_hvaf']), stats.ks(R['all_hvaf'], S['all_hvaf']),
              R['leak'], S['leak'], R['frac_eq1'], S['frac_eq1'], R['alt_purity'], S['alt_purity'],
              R['hp_depth_med'], S['hp_depth_med'])

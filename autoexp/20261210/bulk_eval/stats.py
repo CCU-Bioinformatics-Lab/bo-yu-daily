@@ -80,9 +80,9 @@ def read_sim(path):
             rows.append(row)
     return rows
 
-def summarize(rows):
+def summarize(rows, trunk_min=0.6):
     hv = hvaf_rows([r for r in rows if r['balanced']])
-    trunk = [h for h, d, _ in hv if h > 0.6]
+    trunk = [h for h, d, _ in hv if h > trunk_min]
     depth = sorted(d for h, d, _ in hv)
     return {
         'n_bal': len(hv),
