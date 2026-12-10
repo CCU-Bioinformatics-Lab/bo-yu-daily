@@ -44,3 +44,13 @@
 - (A) score_clusters 的單拷貝判斷只看 1+1 區；所有設定都是 1+1，不受影響。
 - (B) `--noise-from` 從真實位點抽，若在同一株學又同一株驗就是循環 → 只認保留株與逐株留一的結果。
 - (C) 新指標是看過上一輪結果才提的（使用者決定採用試行），在 TCGA、Miles 上的結果才算沒看過的驗證。
+
+## 追加 1（2026-12-10 17:56，看任何消融結果之前）：開場檢查後的設計修正
+- 開／關雜訊旗標：真值樹（treeedges、cloneprops、events、genotypes）逐位元相同；每個 SNV 的 clone 與 allele 相同；位置會變（讀長相關旗標改變亂數序列）；cis 聚集會改約 2% SNV 的歸屬（它本來就是在改突變的擺放）。→ 樹層級配對成立。
+- **共現要有資料**：1,000 SNV 散在全基因組只有約 10 個讀數對，讀長與 cis 兩項不可能有影響。所有設定（含「無雜訊」）一律加 `--snvs-per-mb 30 --read-length 15000`（真實 7 株約 10–65 個／Mb，取中間），約 240 對／棵。因此「gamma 讀長」這一項是「固定 15 kb」vs「gamma shape 2、平均 15 kb」。
+- 4 格 seed 分開（同一 seed 不跨格）：N3／深度 40＝O+1..O+20、N3／60＝O+21..40、N5／40＝O+41..60、N5／60＝O+61..80；O＝100（主）、200、300（雜訊組）。
+- 密度壓縮後部分 seed 會抽到重複位置而失敗（diplosim 照 CONIPHER 報錯）；失敗與否隨雜訊旗標變 → 配對只用兩個設定都成功的 seed，失敗數寫進結果。
+- `--hp-mistag` 會讓 alt 讀數出現在兩條 HP；轉檔改用 `abl/convert.py`（上一輪轉檔的複本，只把 SNV HP 判成 alt 較多的那條，相等記 NA）。
+- haploclone：預先分群（預設）＋ `--pairs`（pair-pool 預設開）＋ -b 1000 -n 3000 --num-chains 4，再 `map`。每棵約 3 秒。
+- cis 比例：上一輪量到群集 SNV 佔 0.1%–37.5%（H1437 22.5%），取 `--cis-cluster-frac 0.2 --cis-cluster-span 1000`。
+- 評分：`abl/eval_ablation.py`（count_ok、compat_ok、主幹切開、多切、少切、群間關係正確數、tree_exact＝群數對且所有群對關係正確）。
