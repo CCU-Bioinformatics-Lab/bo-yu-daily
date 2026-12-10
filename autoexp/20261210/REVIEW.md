@@ -107,3 +107,4 @@ diplosim 改動在 branch `realism-20261210`（從 `site-overdispersion` 開，�
   2. `--chain-prob` 不合併（試過都較差）；`--hp-mistag` 只放進組合、不單獨開放。
   3. 下一輪 autoexp 試「從真實資料直接學」：`--noise-from <真實逐位點表>`，模擬位點從真實位點抽雜訊特徵（深度起伏、攜帶 HP 上 ref 比例、錯標），不用參數化模型；同時測 HG008 學到的能不能轉到其他株。
 - 第一點（合併 diplosim 的新選項）因此暫緩，改完上面再決定。
+- **下一輪資料（使用者 2026-12-10）**：加入本機 COLO829（黑色素瘤，`/big8_disk/sindian111/COLO829/`、`/big8_disk/boyu114/benchmark_data/COLO829/`、`colo829_t2t_sohn2026/`），讓 bulk 雜訊特徵多一個癌種。POG 病人世代、PacBio 資料、其他新資料都不用。
