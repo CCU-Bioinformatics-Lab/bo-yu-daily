@@ -42,8 +42,10 @@
 - 純度 0.5–0.9 時多切來自 HP 內過度離散（hp-rho），不是 ref 讀數（只開 ref 讀數＋錯標：多切 1／30）。haploclone 現成的 `--precluster-rho 0.01`（模擬真值 ρ）讓多切 20→3／90，但純找到不變（8／60）。
 - 意涵：主幹切開的來源依樣本而異——純樣本是攜帶 HP 上的 ref 讀數，不純樣本是 HP 內過度離散；兩者都吃掉 HP 對建樹最有價值的部分 → 給重建軟體的建議 1。
 
+- **加深**（兩組各 30 個腫瘤，profile，HP）：40×→80× 讓 0.5–0.8 純找到 4→14／44，但多切 9→37／60；80×＋`--precluster-rho 0.01`：12／44、多切 1／60。
+
 ## diplosim 改動（都沒合併、沒 push）
-- branch `noise-profile-20261210`：`--noise-profile none|ont`（預設 none，輸出不變）＋DECISIONS 條目。
+- branch `noise-profile-20261210`：`--noise-profile none|ont`（預設 none，輸出不變）＋DECISIONS 條目。使用者 12-11 決定下一輪雜訊縮成一個參數（ρ，從生殖系位點估）→ 不建議合併。
 - branch `gain-timing-20261210`（從上一個開）：`--prop-snv-before-gain`（不設＝CONIPHER 洗牌，輸出不變）。
 
 ## 給重建軟體的建議（只記錄）
