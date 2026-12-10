@@ -258,3 +258,7 @@
 - 只對 profile 收的三項（ref 讀數 L、hp-rho R、錯標 M）補齊 2³：已有 無、L、R、M；新跑 LR、LM、RM、LRM（＝profile 本身），seed 組 100；profile 另跑 seed 組 200。
 - 預期：主效應 L 最大（主幹切開、compat_ok）；R 增加多切；交互作用 LR 可能讓 N3 的 compat_ok 比單獨 L 更差。放棄條件：二階交互作用都 < 0.05（4／80）→ 一次一項的結論夠用。
 - 同時回答「profile 本身」對建樹的影響（無雜訊 vs LRM，配對）。重跑：job abl_fact（指令見 jobs/abl_fact.cmd）。
+
+### 18:51 試探 4（意外 1 未完）：HG008 舊表偏高是哪個流程差異
+- 兩表的 het 都是 NIST HG008-N 定相 → 定相來源不是差異。剩：鹼基品質濾（新 -Q 10、舊不濾）、±20 kb 窗 vs 整條讀數、SNV 集（verify_1 已排除）。
+- 做法：新流程只改 `-Q 0`（`bulk/worker_hg008_q0.py`），跑 chr19–22，在同位點比主幹 1 − hVAF。預期：若 BQ 是主因，Q0 會從約 0.010 升到約 0.025。放棄條件：升幅 < 0.005 → BQ 不是主因，記為「窗或其他」，不再拆。
