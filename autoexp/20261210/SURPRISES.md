@@ -16,3 +16,7 @@
    - 原本以為：真實間距較大是因為 CCF < 0.3 的小 subclone 偵測不到（Dentro 偵測下限）。
    - 實際看到：加下限後 S3 變差（0.185 → 0.265／0.313）。真實 subclone CCF 第 75 百分位 0.48、幾乎沒有 > 0.6 的；模擬有很多 0.6–0.95 的 subclone。單樣本 WGS 可能分不開和主幹 CCF 差 < 0.2–0.3 的 subclone（併進主幹）。
    - 來源：LOG 嘗試 2；`base_s1` 間距分位數。
+5. **突變樹觀測模型讓 Morita 從太分支變成太直線**（14:27，未處理）
+   - 原本以為：把 clone 展開成 driver 鏈會補上直線比例的差。
+   - 實際看到：N＝4 直線 0.35 → 0.97（真實 0.59）。driver 數若和 SNV 數成正比，主幹會拿到大部分 driver。真實 AML 的 driver 分布可能和 SNV 分布不同（主幹 driver 少、subclone 各 1 個）。
+   - 來源：LOG 嘗試 4；`base_s*/score_a4/detail_Morita2020_AML.tsv`。
