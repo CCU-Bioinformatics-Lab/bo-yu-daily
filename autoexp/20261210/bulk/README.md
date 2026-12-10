@@ -56,3 +56,19 @@ chrom, pos1, pos2, n_both (tumor reads with ref/alt at both), n_alt_alt, n_alt_r
 ## HG008 equivalent (not regenerated)
 `lab_report/sim_vs_real/2026-12-07_a1_cn_hp_layer/hg008_ont_hp_counts_allcn.tsv` (12,263 ClairS-PASS SNVs inside NIST CNV v0.6 PASS segments; script `hg008_counts_allcn.py`, read rule from `lab_report/hg008_tree/2026-11-13_hg008_bulk_rebuild/build_input.py` `count()`: hets within ±20 kb, MIN_INF 2, AGREE 0.7, MAPQ 20, no BQ filter, NIST full tumor-normal phased VCF).
 Column mapping to this schema: chrom→chrom, pos→pos, ref_hp1→hp1_ref, alt_hp1→hp1_alt, ref_hp2→hp2_ref, alt_hp2→hp2_alt, ref_unphased→unphased_ref, alt_unphased→unphased_alt; ref_count = sum of ref_*; alt_count = sum of alt_*; cn_hp1 / cn_hp2 = NIST integer haplotype CN (no equivalent here). No ref/alt bases, ps, normal counts or loc_* columns. HG008 germline ρ was measured in autoexp 20261209 (REVIEW.md); no germline table here.
+
+## Run of 2026-12-10 (14:13–14:58, 45 min wall, 12 workers; samtools CRAM decode is the bottleneck, ~1 min per 50 Mb per line)
+
+| line | n SNV | SNV with PS | reads phased (ref+alt) | median depth T / N | median VAF | median hVAF | alt HP purity ≥ 0.9 | SNV normal alt ≥ 2 | pairs ≤ 10 kb |
+|---|---|---|---|---|---|---|---|---|---|
+| H1437 | 76,922 | 0.991 | 0.860 | 75 / 47 | 0.375 | 1.00 | 0.996 | 11,878 | 302,962 |
+| H2009 | 137,324 | 0.984 | 0.807 | 95 / 28 | 0.500 | 1.00 | 0.995 | 269 | 137,000 |
+| HCC1395 | 81,968 | 0.801 | 0.472 | 83 / 19 | 0.588 | 1.00 | 0.989 | 221 | 625,091 |
+| HCC1937 | 15,843 | 0.996 | 0.908 | 152 / 24 | 0.276 | 0.40 | 0.993 | 46 | 1,377 |
+| HCC1954 | 20,665 | 0.989 | 0.841 | 72 / 31 | 0.243 | 0.46 | 0.992 | 111 | 6,153 |
+
+Data notes:
+- HCC1395: 57% of its SNVs are in two dense clusters (chr6 28.9k, chr16 18.5k); only 67% of the chr6 SNVs get a PS (LOH / few hets), so the read-phased fraction is low (0.47).
+- H1437: chr9 holds 27.7k SNVs (one dense cluster). On average, truth-SNV VAF in the normal is 2.6% of the tumor VAF (HCC1395: 0.4%), so there is about 2–3% tumor-in-normal signal; 11.9k SNVs have ≥ 2 alt reads in the normal.
+- Germline normal VAF mean 0.49–0.50 in all lines.
+- Intermediates `.../real/bulk/work/` (627 MB) and `.../real/bulk/cn_extract/` (CASTLE extract) still exist: the agent's deletion was blocked by the permission policy. Safe to remove by hand.
