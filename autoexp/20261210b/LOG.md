@@ -565,3 +565,4 @@
 - 解讀：固定 ρ 後多切 6→0、抵消錯誤消失，結果和無雜訊幾乎一樣。預先分群自估 ρ 的路徑在 hp-rho 0.01 下估不準（或沒觸發 refit）。上一輪「gate＋ρ 0.02 只救回 0–6／10」是純樣本、ref 讀數主導的情況，和這裡不衝突。
 - 上界性質：ρ 用的是模擬真值。真實資料可用 `--precluster-rho-germline`（生殖系雜合位點估 ρ）——REVIEW 建議：真實樣本先用生殖系位點估 ρ，再跑 HP 預先分群。
 - 下一步：沒看過的 90 個腫瘤（bold_noise_nohp2 的輸入）跑 `--precluster-rho 0.01` 做驗證（等 bold_noise3 跑完再排，避免負載過高）。
+- 05:52 驗證排程：job `bold_prho2`（等 bold_noise_nohp2 完成後，在其 90 個輸入上跑 `--precluster-rho 0.01` HP 路徑）。
