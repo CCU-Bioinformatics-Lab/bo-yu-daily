@@ -13,7 +13,7 @@
    - 原本以為：觀測模型修好後各層都會對上。
    - 實際看到：TRACERx N＝3 真實 72% 星狀、模擬 28%；N＝5 深度 2：73% vs 38%（大樹已重合）。
    - 來源：`base_s*/score_a1/detail_TRACERx421.tsv`。
-4. **PCAWG 間距差不在低 CCF，而在高 CCF subclone**（14:24，未處理）
+4. **PCAWG 間距差不在低 CCF，而在高 CCF subclone**（14:24；部分解釋 15:21：TRACERx 單一區域內 54% 的 subclone CCF > 0.6，單樣本 bulk 只有 8%，較像單樣本分不開接近 clonal 的 subclone）
    - 原本以為：真實間距較大是因為 CCF < 0.3 的小 subclone 偵測不到（Dentro 偵測下限）。
    - 實際看到：加下限後 S3 變差（0.185 → 0.265／0.313）。真實 subclone CCF 第 75 百分位 0.48、幾乎沒有 > 0.6 的；模擬有很多 0.6–0.95 的 subclone。單樣本 WGS 可能分不開和主幹 CCF 差 < 0.2–0.3 的 subclone（併進主幹）。
    - 來源：LOG 嘗試 2；`base_s1` 間距分位數。
@@ -37,3 +37,7 @@
    - 原本以為：cis 聚集只在 1 kb 內（HG008／HCC1395 之前的量測）。
    - 實際看到：H2009、HCC1937 在平衡區只有 1 kb 內多出 0.17–0.22；HCC1395、H1437、HCC1954 到 100 kb 仍 0.75–0.92（可能是 kataegis 類群集突變，或平衡區代理沒擋掉失衡區）。
    - 來源：LOG 15:17；`bulk_eval/cis_hp.py` 與平衡區版本。
+10. **HP 漏讀隨 homopolymer 長度上升**（15:22，已處理：解釋意外 8 的一部分機制）
+   - 原本以為：漏讀是隨機的位點層級現象，原因未知（verify_3 排除了對稱 HP 錯標）。
+   - 實際看到：緊鄰 SNV 的 homopolymer ≥ 4 時漏讀是 0 時的 2–3 倍（3 株一致），但沒有 homopolymer 的位點也有 16–31% 帶 ref。
+   - 來源：LOG 15:22。
