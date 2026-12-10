@@ -15,7 +15,9 @@ T = [r for r in csv.DictReader(open('/bip8_disk/boyu114/autoexp_20261210_data/re
 rng = random.Random(1); T = rng.sample(T, min(ntum, len(T)))
 os.makedirs(f'{out}/work', exist_ok=True)
 def one(i_r):
-    i, r = i_r; tid = r['tumor_id']; n = int(float(r['N'])) + off
+    i, r = i_r; tid = r['tumor_id']
+    if i < int(os.environ.get('TMIN', '0')): return []
+    n = int(float(r['N'])) + off
     try: tf = min(0.95, max(0.05, float(r['truncal_fraction'])))
     except ValueError: tf = 0.5
     pur = random.Random(i).uniform(0.5, 0.9); w = f'{out}/work/t{i}'
