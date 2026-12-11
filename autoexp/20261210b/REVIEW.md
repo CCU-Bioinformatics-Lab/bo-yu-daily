@@ -57,7 +57,7 @@
 5. 讀數共現（pairs）對群間關係有幫助（5 clone 錯誤 33→10），值得保留。
 
 ## 需要使用者決定的事
-- 合併 diplosim branch `gain-timing-20261210`（沒合併、沒 push）；`noise-profile-20261210` 依使用者 12-11 決定（雜訊縮成一個參數）不建議合併。
+- ~~合併 diplosim branch `gain-timing-20261210`~~：已處理（12-11），只把 `--prop-snv-before-gain` 那個 commit 搬進 diplosim main（`c7a2d5e`、`cae2fbd`），三個 branch 都已 push；`noise-profile-20261210` 依使用者 12-11 決定（雜訊縮成一個參數）不建議合併。
 - 錯標要不要留在 profile：效果真但小。
 - 逼真度要不要另開深度起伏（`--depth-nb-k 15`，已存在）：對建樹沒影響，但分類器靠它分得出真假。
 - haploclone：是否把預先分群的 ρ 改成從生殖系位點估、或設預設值（建議 1）。
