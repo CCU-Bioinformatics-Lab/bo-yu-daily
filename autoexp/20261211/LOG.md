@@ -96,3 +96,13 @@
 ### 10:14 外圈 1（觸發：SURPRISES 4 條未處理）
 - 步驟 1 主動找意外：極端單位＝cnwgd F1（全 1 群，意外 1）；殘差＝嘗試 1 的抵消；沒用到的資料＝真實株共現在增加區的模式（意外 3）；對比探勘＝explore_1（意外 2–5）。
 - 派方向 subagent（只給目標、硬限制、資料摘要、SURPRISES）與其他領域 subagent（可上網，未知整數劑量的混合問題），等回報後寫方向卡。
+
+### 10:16 方向卡 1（`outer_1/DIRECTION.md`、`outer_1/OTHER_FIELDS.md`，子代理原文）
+- 方向 subagent：**換方向**——意外 2–5 指向同一個被推翻的假設「diplosim 的拷貝數像真實腫瘤」；cnloh／cnwgd 上 F1 輸給 F0 可能是模擬器造成的。候選 A：diplosim 片段式拷貝數（片段、一次性擴增 m＝1 或 c、加倍後少數 HP 也有 SNV）；B：共現在 CN 下有害嗎（關 pair-pool 比較）；C：加倍後主幹 CCF 比 2 倍的群合併。
+- 其他領域 subagent：多倍體基因型（updog，Gerard 2018 Genetics）——把未知多重性 m 在似然中加總、並對 m 學一個共用先驗（{1, c} 為主）；WhatsHap polyphase（Schrinner 2020）——用同讀數共現分辨拷貝。癌症裡 MutationTimeR 已做「對 m 加總」。
+- 主代理篩選（知識庫：`research/findings.md` Q5、Q7；`autoexp/20261209/REVIEW.md` 整數 CN 結論；20261210b B5 增加前比例；其餘「知識庫無」）：
+  - B **去掉**：前提不成立——主線格 F1 沒有用共現（沒有 pairs），pair-pool 不影響現有結果；共現的問題已在 LOG 10:10 記為 cn-pairs 作廢。
+  - A 排第一（大膽點子，背景做）：直接回答「現有結論是不是模擬器假象」。先做 30 分鐘試探（不寫程式）：模擬 vs 真實的「自己 HP 為 1 拷貝的比例」與 m 分布。
+  - 多重性加總 EM（updog 式）做第二：當成 haploclone **外部**的預先分群（輸出群檔給 `haploclone --hp-mode base -c`，haploclone 本身不改），特徵組 F1m。直接打 B1、B3。標「探索」；REVIEW 註明這是新分群步驟，是否算「改重建」由使用者決定。
+  - C 放後面（A、F1m 之後若加倍仍切主幹再做）。
+- 走哪一軌：A、F1m 都是新機制 → 探索軌。
