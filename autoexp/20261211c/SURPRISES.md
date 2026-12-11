@@ -15,3 +15,8 @@
 - 實際看到：randml 100× p0.7 s104（真 CCF 1.0、0.82、0.57）：3 個隨機起點時 K=3 的 log-lik（−3747）比 K=2（−3190）還差 → 選 K=2；20 個起點時 K=3 ll −3142 → 選對。不帶 context 的審查（redteam1）發現 randml 的 HP 路徑群數少於真數 30–34／40，主因就是這個。
 - 影響：上一輪 mclust7／8／9 的所有數字可能低估。修正版 `mclust8s.py`、`mclust9s.py`（20 起點＋由 K−1 解巢狀起點，ll 隨 K 不降）。
 - 來源：LOG 本條、`redteam1/REPORT.md`。
+
+## 4. 隨機模式的拷貝移除事件和 SNV 的 HP 綁在一起（處理中）
+- 原本以為：subclone 流失片段裡的祖先 SNV，約一半在被移除的 HP、一半在保留的 HP（真實腫瘤，片段層級事件）。
+- 實際看到：diplosim 隨機模式的事件是逐位置的（CONIPHER）。一般流失只落在 SNV 的另一條 HP；mutation loss 一定落在 SNV 那條 HP。randml 每對 82–87% SNV 在被移除的 HP（設計樹 33–58%）。HP 在這種組成下價值較低（k* 1.2–1.7 vs 設計樹 2.2–3.6），所以隨機格低估 HP。
+- 來源：`outer_1/D1_PROBE.md`；T1 的事件表檢查（LOG T1）；`diplosim/DECISIONS.md` 2026-10-29／10-30 列。

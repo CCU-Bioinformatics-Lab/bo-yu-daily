@@ -133,3 +133,9 @@
   5. B2 讀數層級似然比較候選樹（harp／SCARLET M36：`research/literature/papers/M36_scarlet_2020/summary.md`，loss-supported phylogeny）→ 是 T3 的原則化版本，排在 T3 v2 結果之後；如果 T3 v2 的合併規則已夠好，B2 當驗證。
 - 沒去掉任何候選。連回意外：D1→1、D2→2、D3→3；B1、B2→1。
 - 注意：T1b 的「密度 20 ≈ HG008」換算有疑：findings Q7 說 HG008 約 5.3 SNV／Mb，對應 T1b 密度 5 那列（約 0.05 配對／SNV，和 DECISIONS 的 0.17 不一致，可能是讀長分布不同）→ 以密度 5 與 20 當上下界。
+
+### 22:18 D1 探針結果（`outer_1/D1_PROBE.md` 子代理原文）
+- 放棄條件沒觸發。約束層級的 HP 價值（無 HP 要加深幾倍才追上，k*；n=24）：E2 2.6–3.6、E3 2.2–2.8（保留組也一樣）；E5 只有 0.9–1.8，但兩條 HP 都用（HPF）時 1.6–2.7。→ 在有 subclone 拷貝移除、且祖先 SNV 分散在兩條 HP 的情境，**HP 勝過 2.5× 深度**（主問題的第一個正面答案，配對層級、真群）。
+- 機制修正：不是「每對 SNV 數」，而是 X 的 SNV 在兩條 HP 間的混合度（越接近 50／50，HP 價值越大）。randml 每對 82–87% 的 SNV 落在被移除的 HP → 總 VAF 也看得到缺口，HP 只值 1.2–1.7×。→ SURPRISES 4。
+- 強的無 HP 基線（雙成分自由比例 LRT）反而比較差（錯誤率高）。
+- 注意 HPF 的增益：在探針裡 X 的 CCF 是逐對估；T3 的 CCF 從克隆片段估，另一條 HP 的 SNV 在固定 CCF 下 LLR 為 0。所以 HPF 對 T3 的意義是「用同片段兩條 HP 一起估 CCF_X」，待驗。
