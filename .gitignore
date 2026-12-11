@@ -41,3 +41,6 @@ autoexp/*/verify_*/*/
 autoexp/*/*/work/
 autoexp/*/jobs/
 autoexp/**/__pycache__/
+
+# Python wheel files (third-party packages)
+*.whl
