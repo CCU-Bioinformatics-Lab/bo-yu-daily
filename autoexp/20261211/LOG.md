@@ -247,7 +247,7 @@
   - C 併入 A 的閘門（配對數量）。
   - B 排後：模擬器逼真度，且對 HP 與總讀數同樣有利（候選自己的其他解釋）。
 
-### 11:12 試探 A（方向卡 2）：拷貝標籤讀數（diplosim `--pair-copy-reads`，cn-pairs branch；`copy_probe.py`）
+### 11:07 試探 A（方向卡 2）：拷貝標籤讀數（diplosim `--pair-copy-reads`，cn-pairs branch；`copy_probe.py`）
 - 實作：兩位置該 HP 拷貝數相同時，讀數來自某一份拷貝 k；拷貝數 m 的 SNV 佔據 anchor..anchor+m−1（mod c），anchor 每個 SNV 固定。`cargo test --release` 27 個全過（新增「兩份拷貝時沒有四配子」測試）；預設 6／6 逐位元相同。凍結 `bin/diplosim_cn4`。
 - 試探：4 clone、純度 0.9、cnwgd＋post-wgd-loss 0.3＋cn-contiguous、讀長 20 kb、每 Mb 25 SNV（1k）或 250（10k），各 5 seed；2+2 配對（≥ 8 讀數）模式：
   | 設定 | 同在 | 巢狀 | 分開 | 四配子 | 其他 | 子克隆 SNV 有 ≥ 1 個 8 讀數配對 |
