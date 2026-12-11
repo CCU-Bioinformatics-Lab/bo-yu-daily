@@ -1,0 +1,12 @@
+# D2: subclonal copy-neutral LOH (HP1 lost) on C4 (CCF 0.35), 100 positions
+# diplosim --design (design-tree-20261211b). Fixed 2026-12-11 before any results.
+# 5 clones, 1000 SNVs (trunk 600). Clone ids follow file order: C1..C5 = 1..5, normal = 6.
+# CCFs: C2 0.5 > {C3 0.25, C5 0.2}; C4 0.35 (sum rule: 0.25+0.2 <= 0.5; 0.5+0.35 <= 1).
+# kind  clone  parent  ccf   n_snv
+clone   C1     root    1.0   600
+clone   C2     C1      0.5   150
+clone   C3     C2      0.25  100
+clone   C4     C1      0.35  100
+clone   C5     C2      0.2   50
+# kind  clone  event  n_positions   (A = HP1, B = HP2)
+event   C4     cnloh_A  100
