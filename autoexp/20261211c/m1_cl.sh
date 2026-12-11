@@ -6,6 +6,11 @@ A=/bip8_disk/boyu114/main_work/autoexp/20261211; B=/bip8_disk/boyu114/main_work/
 if [ $F = TC ]; then awk -F'\t' 'FNR==NR{if(FNR>1) k[$1]=1; next} FNR==1{print "mutation_id\tsample_id\tcluster_id"; next} ($1 in k){print $1"\tS1\t"$2}' $I/data.tsv $I/truth.tsv > $O; exit 0; fi   # TC = true clusters
 # K<feat> = reuse the clusters of feature <feat> (to rebuild and keep its MAP tree with run_g2.sh)
 if [ ${F:0:1} = K ]; then cp $W/${F:1}/clusters/clusters_s$s.tsv $O; exit 0; fi
+# H8 / H9 = haploclone --precluster-segstate pre-clusters (H1 branch) on data_hp (HP) / nohp (total reads); short MCMC, clusters only
+if [ $F = H8 ] || [ $F = H9 ]; then HS=/bip8_disk/boyu114/autoexp_20261211c_data/bin/haploclone_segstate; IN=$I/data_hp.tsv
+  [ $F = H9 ] && { python3 $A/nohp.py $I/data_hp.tsv $R/h9_$s.tsv; IN=$R/h9_$s.tsv; }
+  RAYON_NUM_THREADS=1 $HS run -i $IN --precluster-segstate -o $R/hs_$s -d binomial -b 10 -n 10 --num-chains 1 --seed 1 > $R/hs_$s.log 2>&1
+  cp $R/hs_$s.precluster.tsv $O; exit 0; fi
 src=${F:0:1}; cl=${F:1}; mkdir -p $W/seglog; T=$R/cn.$$.tsv
 # U = LR CN, then 10% of SNVs (block-like, by id hash) unphased: realistic long-read phasing (redteam1 #2)
 case $src in T) cp $I/data_hp.tsv $T ;; L) python3 $C/cncall.py $I/data_hp.tsv $T LR ${COV:-40} ${LMB:-5} $(( ${CNSEED:-1}*100000 + s )) $W/seglog/${F}_s$s.tsv ;;
