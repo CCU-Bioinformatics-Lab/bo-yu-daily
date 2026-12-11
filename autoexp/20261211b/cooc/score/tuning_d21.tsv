@@ -1,0 +1,64 @@
+scen	pur	dens	pairs_per_snv	pairs8_per_snv	feat	trees	count_ok	detect_ok	oracle_ok	over	under	trunk_split	pure_all	n_all	tree_exact
+cnwgd	0.5	21	0.341	0.257	F0b	20	0	2	NA	0	18	15	0	57	0
+cnwgd	0.5	21	0.341	0.257	F1	20	0	0	NA	0	20	0	0	57	0
+cnwgd	0.5	21	0.341	0.257	F0m2	20	1	3	NA	0	17	16	1	57	1
+cnwgd	0.5	21	0.341	0.257	F1m2	20	0	2	NA	0	18	9	2	57	0
+cnwgd	0.5	21	0.341	0.257	FC	20	0	2	NA	0	18	12	2	57	0
+cnwgd	0.7	21	0.344	0.270	F0b	20	0	2	NA	0	18	16	0	60	0
+cnwgd	0.7	21	0.344	0.270	F1	20	0	0	NA	0	20	0	0	60	0
+cnwgd	0.7	21	0.344	0.270	F0m2	20	0	2	NA	0	18	11	0	60	0
+cnwgd	0.7	21	0.344	0.270	F1m2	20	0	2	NA	0	18	6	1	60	0
+cnwgd	0.7	21	0.344	0.270	FC	20	0	2	NA	0	18	8	0	60	0
+cnwgd	0.9	21	0.343	0.281	F0b	20	0	2	NA	0	18	15	0	60	0
+cnwgd	0.9	21	0.343	0.281	F1	20	0	0	NA	0	20	0	0	60	0
+cnwgd	0.9	21	0.343	0.281	F0m2	20	0	2	NA	0	18	8	3	60	0
+cnwgd	0.9	21	0.343	0.281	F1m2	20	1	3	NA	0	17	7	3	60	1
+cnwgd	0.9	21	0.343	0.281	FC	20	4	6	NA	1	13	8	5	60	3
+cnwgdL	0.5	21	0.334	0.246	F0b	20	0	2	10/20	0	18	20	0	60	0
+cnwgdL	0.5	21	0.334	0.246	F1	20	0	2	10/20	0	18	8	0	60	0
+cnwgdL	0.5	21	0.334	0.246	F0m2	20	0	2	9/20	0	18	10	1	60	0
+cnwgdL	0.5	21	0.334	0.246	F1m2	20	0	2	10/20	0	18	9	2	60	0
+cnwgdL	0.5	21	0.334	0.246	FC	20	0	2	10/20	0	18	12	1	60	0
+cnwgdL	0.7	21	0.335	0.260	F0b	20	1	3	6/20	0	17	18	0	59	1
+cnwgdL	0.7	21	0.335	0.260	F1	20	1	4	11/20	0	16	7	3	59	1
+cnwgdL	0.7	21	0.335	0.260	F0m2	20	0	2	7/20	0	18	10	4	59	0
+cnwgdL	0.7	21	0.335	0.260	F1m2	20	0	2	7/20	0	18	6	3	59	0
+cnwgdL	0.7	21	0.335	0.260	FC	20	1	3	8/20	0	17	8	3	59	1
+cnwgdL	0.9	21	0.333	0.266	F0b	20	1	1	8/20	1	18	15	0	60	1
+cnwgdL	0.9	21	0.333	0.266	F1	20	2	5	13/20	1	14	13	3	60	2
+cnwgdL	0.9	21	0.333	0.266	F0m2	20	0	2	7/20	0	18	9	4	60	0
+cnwgdL	0.9	21	0.333	0.266	F1m2	20	2	5	11/20	0	15	7	5	60	2
+cnwgdL	0.9	21	0.333	0.266	FC	20	2	6	15/20	0	14	8	5	60	1
+subwgd	0.5	21	0.345	0.241	F0b	20	0	6	0/1	1	13	0	2	59	0
+subwgd	0.5	21	0.345	0.241	F1	20	1	1	1/1	1	18	0	0	59	1
+subwgd	0.5	21	0.345	0.241	F0m2	20	0	5	0/1	1	14	0	6	59	0
+subwgd	0.5	21	0.345	0.241	F1m2	20	0	6	0/1	1	13	0	6	59	0
+subwgd	0.5	21	0.345	0.241	FC	20	0	6	0/1	1	13	0	6	59	0
+subwgd	0.7	21	0.340	0.244	F0b	20	1	5	1/1	2	13	0	3	60	1
+subwgd	0.7	21	0.340	0.244	F1	20	1	1	1/1	1	18	0	0	60	1
+subwgd	0.7	21	0.340	0.244	F0m2	20	0	6	0/1	1	13	0	5	60	0
+subwgd	0.7	21	0.340	0.244	F1m2	20	0	5	0/1	2	13	0	4	60	0
+subwgd	0.7	21	0.340	0.244	FC	20	0	6	0/1	1	13	0	4	60	0
+subwgd	0.9	21	0.342	0.253	F0b	20	1	5	1/1	2	13	0	8	58	1
+subwgd	0.9	21	0.342	0.253	F1	20	1	1	1/1	1	18	0	2	58	1
+subwgd	0.9	21	0.342	0.253	F0m2	20	1	5	1/1	2	13	0	9	58	1
+subwgd	0.9	21	0.342	0.253	F1m2	20	1	5	1/1	2	13	0	7	58	0
+subwgd	0.9	21	0.342	0.253	FC	20	1	6	1/1	2	12	1	7	58	1
+
+# paired: FC vs baseline (pooled over purities and offsets). detect_ok / oracle_ok: FC-only vs base-only, McNemar p; pure: trees with more pure subclones FC vs base, sign p
+ALL	d21	FC vs F0b	trees 180	detect_ok 13 vs 2 p 0.0074	oracle_ok 10 vs 2 p 0.039	count_ok 7 vs 3 p 0.34	pure 23 vs 3 p 8.8e-05
+ALL	d21	FC vs F0m2	trees 180	detect_ok 12 vs 2 p 0.013	oracle_ok 10 vs 0 p 0.002	count_ok 7 vs 1 p 0.07	pure 8 vs 8 p 1
+ALL	d21	FC vs F1	trees 180	detect_ok 30 vs 5 p 2.2e-05	oracle_ok 5 vs 8 p 0.58	count_ok 5 vs 3 p 0.73	pure 27 vs 2 p 1.6e-06
+ALL	d21	FC vs F1m2	trees 180	detect_ok 8 vs 1 p 0.039	oracle_ok 5 vs 0 p 0.062	count_ok 4 vs 0 p 0.12	pure 4 vs 4 p 1
+cnwgd	d21	FC vs F0b	trees 60	detect_ok 5 vs 1 p 0.22	oracle_ok NA	count_ok 4 vs 0 p 0.12	pure 7 vs 0 p 0.016
+cnwgd	d21	FC vs F0m2	trees 60	detect_ok 5 vs 2 p 0.45	oracle_ok NA	count_ok 4 vs 1 p 0.38	pure 4 vs 1 p 0.38
+cnwgd	d21	FC vs F1	trees 60	detect_ok 10 vs 0 p 0.002	oracle_ok NA	count_ok 4 vs 0 p 0.12	pure 7 vs 0 p 0.016
+cnwgd	d21	FC vs F1m2	trees 60	detect_ok 4 vs 1 p 0.38	oracle_ok NA	count_ok 3 vs 0 p 0.25	pure 2 vs 1 p 1
+cnwgdL	d21	FC vs F0b	trees 60	detect_ok 6 vs 1 p 0.12	oracle_ok 10 vs 1 p 0.012	count_ok 3 vs 2 p 1	pure 9 vs 0 p 0.0039
+cnwgdL	d21	FC vs F0m2	trees 60	detect_ok 5 vs 0 p 0.062	oracle_ok 10 vs 0 p 0.002	count_ok 3 vs 0 p 0.25	pure 4 vs 4 p 1
+cnwgdL	d21	FC vs F1	trees 60	detect_ok 2 vs 2 p 1	oracle_ok 5 vs 6 p 1	count_ok 1 vs 1 p 1	pure 5 vs 2 p 0.45
+cnwgdL	d21	FC vs F1m2	trees 60	detect_ok 2 vs 0 p 0.5	oracle_ok 5 vs 0 p 0.062	count_ok 1 vs 0 p 1	pure 1 vs 2 p 1
+subwgd	d21	FC vs F0b	trees 60	detect_ok 2 vs 0 p 0.5	oracle_ok 0 vs 1 p 1	count_ok 0 vs 1 p 1	pure 7 vs 3 p 0.34
+subwgd	d21	FC vs F0m2	trees 60	detect_ok 2 vs 0 p 0.5	oracle_ok 0 vs 0 p 1	count_ok 0 vs 0 p 1	pure 0 vs 3 p 0.25
+subwgd	d21	FC vs F1	trees 60	detect_ok 18 vs 3 p 0.0015	oracle_ok 0 vs 2 p 0.5	count_ok 0 vs 2 p 0.5	pure 15 vs 0 p 6.1e-05
+subwgd	d21	FC vs F1m2	trees 60	detect_ok 2 vs 0 p 0.5	oracle_ok 0 vs 0 p 1	count_ok 0 vs 0 p 1	pure 1 vs 1 p 1
