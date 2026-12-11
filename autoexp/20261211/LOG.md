@@ -44,6 +44,6 @@
 - `run_grid2.sh`：diplosim_cnpairs＋convert2；F2＝F1＋`--pairs --segments --hp-data`（haploclone 只在「同片段、該 HP 兩狀態都 1 拷貝」時用共現）；PyClone-VI 限 1 執行緒。
 - smoke：cnmod、純度 0.7、讀長 15 kb、150 SNV／Mb（約 1.2 對／SNV），seed 951–970：F1 群數對 6、樹全對 1、群對關係 40／50；F2 群數對 6、樹全對 4、群對 44／50（探索，只有 19 棵）。seed 966 模擬失敗（高密度抽到重複位置，diplosim 原本的檢查）→ 記 NA。
 
-### 10:05 探索線 explore_1（subagent，背景）
+### 10:03 探索線 explore_1（subagent，背景）
 - 問題：真實 5 株（Wakhan CN 段）非 1+1 區和 diplosim 差在哪；逐 CN 狀態量 hVAF 分布、增加／未增加 HP 的 SNV 比例、多重性、HP 深度比、沒 alt 讀數比例、共現模式。廣泛找差異，帶回候選特徵或模擬器改動。
 - 中間檔 `autoexp/20261211/explore_1/work/`、`autoexp_20261211_data/explore_1/`；報告由 subagent 回傳，主代理照原文存 `explore_1/REPORT.md`。
