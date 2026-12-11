@@ -38,3 +38,8 @@
 - 檢查：`cargo test --release` 24 個全過；預設、含 CN、SNV-only 開共現三組 × 3 seed 和 main 執行檔逐位元相同（9／9）。凍結 `bin/diplosim_cnpairs`。
 - 限制〔推論〕：diplosim 的位置沒有空間連續的 CN 片段，相鄰兩個 SNV 的拷貝數各自獨立；真實腫瘤相鄰 SNV 多在同一片段。共現在 CN 區的效果可能被低估或高估，結論要標明。
 - A2（片段狀態）在 haploclone 只能逐 SNV 跑 MCMC（預先分群只在 base 模式），1,000 SNV 一棵 > 10 分鐘 → F3 降為小規模試探（少量樹、200 SNV）。
+
+### 10:10 第二線 smoke（`convert2.py`、`run_grid2.sh`）
+- `convert2.py`：沿用 convert.py，再依 `truth/genotypes.tsv` 給每個位置「狀態 a／b＋比例 phi」，相同狀態共用 segment_id（diplosim 沒有空間片段，見上方限制）。
+- `run_grid2.sh`：diplosim_cnpairs＋convert2；F2＝F1＋`--pairs --segments --hp-data`（haploclone 只在「同片段、該 HP 兩狀態都 1 拷貝」時用共現）；PyClone-VI 限 1 執行緒。
+- smoke：cnmod、純度 0.7、讀長 15 kb、150 SNV／Mb（約 1.2 對／SNV），seed 951–970：F1 群數對 6、樹全對 1、群對關係 40／50；F2 群數對 6、樹全對 4、群對 44／50（探索，只有 19 棵）。seed 966 模擬失敗（高密度抽到重複位置，diplosim 原本的檢查）→ 記 NA。
