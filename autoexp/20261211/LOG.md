@@ -221,7 +221,7 @@
 - 模擬 `--hp-rho 0.01`（diplosim_cn3），過濾 alt＝0 後跑 F0、F1（給 `--precluster-rho 0.01`）、F1m2（二項，沒有 ρ），o100＋o200，四情境 × 四純度。
 - 假設卡：預期 F1 對 F0 的優勢保留但變小（20261210b：雜訊讓 HP 好處減半）；F1 多切不增加（有給 ρ）。放棄條件：無（主線一層）。
 
-### 11:05 保留組驗證（gridF o200＋o300，160 棵／情境；`paired.py`；摘要 `score/gridF_o100.tsv`、`score/gridF_o200_o300.tsv`）
+### 11:04 保留組驗證（gridF o200＋o300，160 棵／情境；`paired.py`；摘要 `score/gridF_o100.tsv`、`score/gridF_o200_o300.tsv`）
 | 情境 | 群數＝k_oracle：只有 F0 對／只有 F1 對 | 差（比例） | McNemar p | 子克隆純找到較多的樹 F1 vs F0 |
 |---|---|---|---|---|
 | cn11 | 2／50 | 0.300 | 6e-13 | 30 vs 1 |
