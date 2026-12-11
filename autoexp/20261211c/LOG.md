@@ -209,3 +209,9 @@
 - 文獻：甲基化當 clone 條碼只在單細胞證明過（Gaiti 2019、EPI-Clone 2025）；bulk 只做到演化動力學（EVOFLUx）或事後放 DMR（B01）；沒有 bulk 長讀逐讀甲基化建 clone 樹的方法。可遺傳但會翻轉（約 1e-3 到 1e-2／位點／分裂），不符合無限位點。
 - HCC1395 chr7 2 Mb：同 HP 上 ALT vs REF reads 的甲基化差 ≤ 0.05；HP 內雙峰的 1 kb 區段 0.12%。實驗室已有的 30k SNV 表：|AlleleDelta| > 0.2 只有 1.2%。→ 小區間沒有 clone 特異訊號。
 - 決定：甲基化留長期線；不改模擬器。下一步（若有時間）：subclonal SNV ±2 kb 的置換檢定（約 1 小時），只有出現訊號才做模擬器功能。探索軌判定：沒有新訊號（失敗，記錄條件：一株細胞株、近 clonal SNV、整條 read 平均）。
+
+### 00:04 T3 v3 保留組判定（RD seed 501–520、601–620 × p0.7／0.9 ＝ 80 棵，100×；`/bip8_disk/boyu114/autoexp_20261211c_data/t3e_rdhold.tsv`；重跑 `bash run_t3e.sh 'rd/RD_c100_*_o[56]00' rdhold "TC L8s S9s T9s F0b"`）
+- 真群（期望正確樹數／80）：haploclone 26.0；約束＋HP 37.6；約束 無 HP 33.9；不看讀數（DUMB）23.4。
+- 逐棵符號檢定：HP > haploclone 22 vs 0（p < 0.001）；無 HP > haploclone 18 vs 0（p < 0.001）；HP > 無 HP 13 vs 3（p 0.021）；HP > DUMB 19 vs 10（p 0.14）。
+- 對照事先寫定的判準（比 DUMB 與 haploclone 都多 ≥ 6／80 且 p < 0.05）：對 haploclone 過；對 DUMB 差值 +14 過、p 不過 → **只算部分成立**。說法：「已知真群與真值 subclone 片段時，讀數推得的祖先約束讓單樣本樹形全對從 26 增到 34（無 HP）／38（HP）/80；HP 在樹形層級顯著多於無 HP。」限制：真群、真值片段邊界與事件群。
+- 資料群上（L8s、S9s、T9s、F0b）一對一只有 8–11／80 → 在實際流程裡這個增益目前用不到；瓶頸 A（分群）。
