@@ -537,3 +537,7 @@
 ### 07:14 試探：意外 6 是不是 EM 搜尋問題（`s6_probe.sh`，job s6）；以及大膽點子 B3（SV 斷點綁拷貝數事件，子代理，限 90 分鐘）
 - s6：E3 100× p0.7 保留 20 棵，全分相表用 mclust8s NST＝100；若一對一從 6 升到 ≈ 12（＝10% 未分相的結果）→ 未分相的好處是讓 EM 好搜尋，不是資訊。
 - B3：diplosim branch `sv-cn-20261211c`（從 sv-20261211c），選用旗標：每個 subclone 拷貝數事件產生一個同 clone 的 SV 斷點；量「用 SV 的 CCF 認出事件 clone」vs「用片段 φ 對 clone CCF」的正確率。
+
+### 07:18 B3 結果（`b3/REPORT.md`）：SV 斷點的 CCF 認事件 clone 不如片段 φ
+- diplosim branch `sv-cn-20261211c`（`1358d2e`），`--sv-cn-events`，預設逐位元不變，cargo test 37 過。
+- 180 個 subclone 移除事件：用讀數估的 φ 認對 95%；單一 SV 斷點 CCF 認對 71%（斷點只有約 100 條 read）。→ 負面：SV 的 VAF 不是有用的事件 clone 標記；若有用應在 SV–SNV 同讀數連結（未模擬）。
