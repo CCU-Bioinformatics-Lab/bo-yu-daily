@@ -69,17 +69,13 @@
 - 模擬器偽影：預設的 constant multiplicity 讓 subclone 拷貝數事件不會落在主幹 SNV 上。`--constant-multiplicity false` 只測了部分格子。
 - mclust8 的規則是看過 E5 seed 101–120 後才定的。已在 seed 201–220 與隨機樹上驗證，但隨機樹只跑了 200× 的 40 棵。
 
-## 需要使用者決定的事
-- **diplosim 三個 branch 要不要合併**：都沒 push、沒合併，預設關、逐位元不變、測試全過。
-  - `cn-pairs-20261211`：上一輪。
-  - `design-tree-20261211b`：`--design`。
-  - `pairs-realism-20261211b`：`--pair-copy-tree`、`--pair-read-error`。
-- **外部分群程式（mclust7、mclust8、cooc.py）**算不算「改重建」？haploclone 本身沒改。建議把「片段狀態＋subclone 多重性限 1＋等位拷貝數上限」寫進 haploclone 的預先分群，見 `research/haploclone_improvements_2026-12-11.md` #6–#9。這個改進不依賴 HP，對只用總讀數的路徑也有用。
-- **刪除中間檔**：無人看管時 `rm` 被擋。
-  - `/bip8_disk/boyu114/autoexp_20261211b_data/`：2.6 G。可刪 `explore_1/reads/`（841 MB）、`explore_2/work/`（約 0.5 G）、各格的 `in/`；要保留 `bin/` 與各 `score.tsv`。
-  - `autoexp/20261211b/*/work/`：已被 git 忽略。
-  - 上一輪 `/bip8_disk/boyu114/autoexp_20261211_data/`：18 G，仍待刪。
-- **HCC1937 表格**：要不要用去重版（`autoexp_20261211b_data/explore_2/HCC1937.dedup.*`）取代 20261210 的表。
+## 需要使用者決定的事（2026-12-11 晚已全部決定）
+- **diplosim branch**：`pairs-realism-20261211b`（含 cn-pairs、design-tree）已快轉合併進 diplosim main 並推上 GitHub（`0260625`）；其餘舊 branch（含雜訊旗標的 site-overdispersion、realism、noise-profile、gain-timing）不合併，本機與遠端都已刪（照「雜訊只留一個 ρ」的決定）。
+- **haploclone 要改（使用者：「改」）**：把「片段狀態（兩個整數狀態＋比例）＋subclone 多重性限 1（只在被增加的狀態內 ≤ 2）＋等位拷貝數上限」寫進 haploclone 預先分群（HP 與總讀數兩條路徑），並處理改進清單 #7（未分相 SNV 不可用 m＝2、擬合用全部 SNV）。原型：`autoexp/20261211b/mclust8.py`、`verify_4/work/mclust8_majorcap.py`；清單 `research/haploclone_improvements_2026-12-11.md` #6–#9。
+- **HCC1937 換成去重表（使用者：「換」）**：之後一律用 `/bip8_disk/boyu114/autoexp_20261211b_data/explore_2/HCC1937.dedup.{snv,germline_normal,pairs}.tsv.gz`（和 20261210 表同格式）；舊表 `/bip8_disk/boyu114/autoexp_20261210_data/real/bulk/HCC1937.*` 不再使用（輸入資料唯讀，不覆寫）。HCC1937 模擬覆蓋改 102×（20261210 系列）／111×（explore_1 系列）。
+- **中間檔**：使用者已刪（上一輪 18 G → 1.1 G；這輪 2.6 G → 1.6 G；`autoexp/20261211b` → 6.3 M）。
+- **main_work**：已合併回 main 並推上 GitHub（`db7bc7a9`）；舊 branch 已清，`autoexp/20261208`（1 個未合併 commit）照使用者決定保留。
+- **下一輪 autoexp**：使用者會在新 session 開；方向見下方「下一輪方向」。
 
 ## 沒處理的意外
 - 無。9 條都標「已處理」。subclone 加倍仍失敗，但這屬於結果，不算意外。
@@ -133,7 +129,7 @@
   - 意外 9 → 外圈 2，mclust8。
 
 ## 這次新增的產物與回溯
-- **最後大小**：`/bip8_disk/boyu114/autoexp_20261211b_data` 2.6 G；`autoexp/20261211b` 103 M（主要是被忽略的 `work/` 與 `jobs/`）。
+- **最後大小**：收尾時 `/bip8_disk/boyu114/autoexp_20261211b_data` 2.6 G、`autoexp/20261211b` 103 M；使用者刪中間檔後 1.6 G、6.3 M。
 - **新增**：
   - `autoexp/20261211b/`
   - `lab_report/haploclone_reconstruction/2026-12-11b_subclonal_cn_design_cooc/`
