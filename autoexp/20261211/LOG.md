@@ -150,3 +150,12 @@
   - 放棄條件：子克隆純找到（全部 CCF）低於 F0，或 cnwgd＋cnloh 3 clone 群數對 ≤ F0。
   - 範圍：o100 16 格＋cnwgdL 4 格。
 - 10:26 第一次啟動的評分腳本特徵名寫死成 F1m，kill 後改 `run_f1mx2.sh` 重跑。
+
+### 10:27 大膽點子第 1 步：片段式拷貝數位置＋共現（diplosim `--cn-contiguous`；job `t5_pairs`，重跑 `bash autoexp/20261211/run_t5.sh`）
+- 實作（cn-pairs branch）：保留抽到的位置，但把「各 clone 拷貝數組合相同」的位置分配到相鄰座標，像 CN 片段；不用亂數、只改 CHR／POS。`cargo test --release` 26 個全過；預設 9／9 逐位元相同。相鄰狀態改變比例 0.62→0.01（真實 0.001–0.03）。同時把 `--post-wgd-loss` 改用亂數串流 4（原 3 和 cis 衛星共用；已跑的 cnwgdL 輸入不受影響，因為不重新模擬）。凍結 `bin/diplosim_cn3`。
+- 為何有用：haploclone C4 只在「同片段、該 HP 兩個狀態都 1 拷貝」時用共現；逐 SNV 的拷貝數歷史讓同片段配對很少。1 拷貝 HP 上我先前的共現模型就是正確的（意外 3 的四配子問題只在 ≥ 2 拷貝）。
+- 假設卡：
+  - 預期：F2（F1＋共現）在 cnmod、cnloh 的群對關係錯誤比 F1 少（20261210b 在 1+1：33→10），樹全對增加；群數不一定變。
+  - 其他解釋：共現讓樹形變對，但 compat／群數本來就錯 → 看 rel_ok 與 tree_exact。
+  - 放棄條件：cnmod＋cnloh 的群對關係正確率 F2 − F1 < 5 個百分點。
+  - 範圍：cn11、cnmod、cnloh × 純度 0.5、0.9，o100，讀長 15 kb、150 SNV／Mb。
