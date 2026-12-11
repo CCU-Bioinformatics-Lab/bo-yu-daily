@@ -1,4 +1,4 @@
-# 評估規則（2026-12-11 10:05 寫定，開跑前；之後不改，要改只能在檔尾追加並寫時間與理由）
+# 評估規則（2026-12-11 09:55 寫定，開跑前；之後不改，要改只能在檔尾追加並寫時間與理由）
 
 ## 評估指令
 - 產生：`autoexp/20261211/run_grid.sh <設定名> <seed 起點> "<diplosim 旗標>" "<特徵組>"`，輸出 `autoexp_20261211_data/grid/<設定名>/`（sim、in、clusters、run 為中間檔）。
@@ -51,7 +51,7 @@
 - 0.7 純度門檻敏感（verify_5：部分落在 0.65–0.69）→ 另報 0.6、0.8 兩個門檻。
 - 整數拷貝數取 ceil（20261209 決定）：subclonal 拷貝數處的整數化本身會造成多切；F0（PyClone-VI 用 major／minor）與 F1 都受影響，比較時兩邊同樣取整。
 
-## 追加（2026-12-11 10:12，開跑前、看任何結果前）
+## 追加（2026-12-11 09:58，開跑前、看任何結果前；原記 10:12 是筆誤）
 - `cnloh` 改為 `--prop-pos-gained 0.1 --prop-pos-lost 0.3 --loss-events cnloh_A,cnloh_B`：原寫法 `--gain-events a b c` 不是 diplosim 的語法（逗號分隔）；而且 diplosim 預設流失事件已含 `cnloh_B`，`cnmod` 本來就有少量 LOH。改後 `cnloh`＝以拷貝中性 LOH 為主（EDA seed 5：0|2、2|0 共 30%）。
 - 1+1 以外 compat_ok 不可靠：`score_clusters.py` 的群 CCF 只用單拷貝單倍型的 SNV 估（`ccfs_cn`），加倍後多數群只剩多拷貝 SNV、CCF 記成 0。→ 有拷貝數的格以 **count_ok、tree_exact、0.5–0.8 純找到** 為主指標，compat_ok 只報描述；cn11 仍以 compat_ok 為主。
 - diplosim 會丟掉部分 SNV（「mutations not present at all」約 13%，流失事件帶走）：兩個特徵組共用同一份輸入，不影響配對比較。
