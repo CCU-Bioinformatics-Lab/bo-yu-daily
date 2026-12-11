@@ -97,7 +97,7 @@
 - 步驟 1 主動找意外：極端單位＝cnwgd F1（全 1 群，意外 1）；殘差＝嘗試 1 的抵消；沒用到的資料＝真實株共現在增加區的模式（意外 3）；對比探勘＝explore_1（意外 2–5）。
 - 派方向 subagent（只給目標、硬限制、資料摘要、SURPRISES）與其他領域 subagent（可上網，未知整數劑量的混合問題），等回報後寫方向卡。
 
-### 10:16 方向卡 1（`outer_1/DIRECTION.md`、`outer_1/OTHER_FIELDS.md`，子代理原文）
+### 10:15 方向卡 1（`outer_1/DIRECTION.md`、`outer_1/OTHER_FIELDS.md`，子代理原文）
 - 方向 subagent：**換方向**——意外 2–5 指向同一個被推翻的假設「diplosim 的拷貝數像真實腫瘤」；cnloh／cnwgd 上 F1 輸給 F0 可能是模擬器造成的。候選 A：diplosim 片段式拷貝數（片段、一次性擴增 m＝1 或 c、加倍後少數 HP 也有 SNV）；B：共現在 CN 下有害嗎（關 pair-pool 比較）；C：加倍後主幹 CCF 比 2 倍的群合併。
 - 其他領域 subagent：多倍體基因型（updog，Gerard 2018 Genetics）——把未知多重性 m 在似然中加總、並對 m 學一個共用先驗（{1, c} 為主）；WhatsHap polyphase（Schrinner 2020）——用同讀數共現分辨拷貝。癌症裡 MutationTimeR 已做「對 m 加總」。
 - 主代理篩選（知識庫：`research/findings.md` Q5、Q7；`autoexp/20261209/REVIEW.md` 整數 CN 結論；20261210b B5 增加前比例；其餘「知識庫無」）：
@@ -106,3 +106,17 @@
   - 多重性加總 EM（updog 式）做第二：當成 haploclone **外部**的預先分群（輸出群檔給 `haploclone --hp-mode base -c`，haploclone 本身不改），特徵組 F1m。直接打 B1、B3。標「探索」；REVIEW 註明這是新分群步驟，是否算「改重建」由使用者決定。
   - C 放後面（A、F1m 之後若加倍仍切主幹再做）。
 - 走哪一軌：A、F1m 都是新機制 → 探索軌。
+
+### 10:16 試探 A1（方向卡 A，不寫程式）：模擬的單拷貝比例與多重性
+- 模擬（o100、純度 0.9、克隆 SNV、非 1+1）：自己 HP 為 1 拷貝的比例 cnmod 0.37、cnloh 0.13、**cnwgd 0.00**；c ≥ 2 時多重性 m＝1／c 約各半（cnwgd 中間值 0.12）。
+- 真實類加倍株（explore_1）：HCC1954 3+1／2+1／4+1 有 26–39% SNV 在 1 拷貝的 HP，全株單拷貝比例約 0.13。
+- diplosim 現有旗標做不出加倍後的單拷貝（`--prop-pos-second-cna 0.5` 0.00；加 `--loss-events loss_A,loss_B` 0.03；`--prop-pos-lost 0.4`＋loss 事件模擬失敗）。
+- 結論：cnwgd 上 F1 全 1 群，至少一部分是模擬器假象（真實加倍腫瘤仍有單拷貝 HP）。
+
+### 10:17 方向 A 第一步：diplosim `--post-wgd-loss f`（branch cn-pairs-20261211）＋試探 A2
+- 實作：加倍後在比例 f 的位置，所有腫瘤 clone 一起失去某條 HP 的一份拷貝；該 HP 上的主幹 SNV 以「突變拷貝／拷貝數」機率失去一份突變拷貝（每個位置決定一次）；subclonal SNV 視為發生在流失之後。獨立亂數串流 3，f＝0 輸出不變。
+- 檢查：`cargo test --release` 25 個全過（新增 1 個）；預設與含 CN 兩組 × 3 seed 和 main 執行檔逐位元相同（6／6）。f＝0.3 時單拷貝比例 0.11（真實約 0.13）、不平衡狀態中在少數 HP 的 SNV 0.44。凍結 `bin/diplosim_cn2`。
+- 試探 A2 假設卡（job `t2_wgdloss`；重跑 `bash autoexp/20261211/run_t2.sh`）：
+  - 預期：cnwgd＋post-wgd-loss 0.3（設定名 cnwgdL）下，F1 不再全 1 群；3 clone 群數對回到 cnmod 的 F1 水準（純度 0.9 約 6／10），並高於 F0。
+  - 其他解釋：單拷貝只有 11%，擬合的位點太少，F1 仍少切；或主幹依加倍前後切開（嘗試 1 的機制）。
+  - 放棄條件：F1 群數對（3 clone，四個純度合計）≤ F0，且子克隆純找到不高於 F0 → 模擬器不是主因，回到方法問題（候選 C、F1m）。
