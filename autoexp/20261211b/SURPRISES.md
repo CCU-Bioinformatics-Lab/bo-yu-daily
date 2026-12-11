@@ -8,3 +8,4 @@
 | 2 | 15:10 | long read 40× 加 HP 會比 short read 型總讀數好 | 100× 只用總讀數的子克隆純找到 62／240，40× 加 HP 只有 30–38；同深度時 HP 仍有幫助 | `autoexp/20261211b/score/t3.tsv` | 已處理（成立）：同分群程式 T3b 仍是 100× 總讀數純找到約 2 倍、樹全對也較多；同深度 HP 仍多分出子克隆 |
 | 3 | 15:10 | 部分 SNV 可分相至少不會比完全不分相差 | 100× 時只有 25–50% SNV 可分相，主幹切開 44–50／80，比不分相（11–28）多，純找到也較少（verify_1 更正：30–50） | `autoexp/20261211b/score/t3.tsv` | 處理中：verify_1 指出 haploclone 預先分群對未分相 SNV 允許 m＝2（1+1 區不可能）且只用分相 SNV 擬合 → 已處理：mclust2 下部分分相介於兩者之間（單調），是 haploclone 的實作問題 |
 | 4 | 15:10 | 設計的 5 clone 樹（CCF 0.5、0.35、0.25、0.2）可以分辨 | 沒有拷貝數的 D0 也只有 0／160 子克隆純找到；資訊極限 4 群 | `autoexp/20261211b/score/design.tsv` | 已處理：E 組（CCF 拉開）可以分辨，HP 優勢明顯 |
+| 5 | 15:33 | subclone 拷貝中性 LOH 時，HP 能直接看出哪條單倍型少了，HP 優勢應該變大 | 同一分群程式下：無拷貝數的設計樹 HP 多分出子克隆的樹 21 vs 0，兄弟 clone 各自 LOH 不同 HP 時只剩 3 vs 1；隨機樹 subclone LOH 對 PyClone-VI 的優勢也縮到不顯著（+0.056，p 0.19） | `autoexp/20261211b/score/design_E_paired.txt`、`score/t1_paired.txt` | 未處理 |
