@@ -200,7 +200,7 @@
 - 群數＝k_oracle：F1 5／3／3／2、F0 1／1／2／1 of 10 → 以資訊上限為準，HP 仍較好，但 count_ok（對 k_true）對 5 clone 幾乎不可能。
 - 決定：主結論改以「群數＝k_oracle」為主要群數指標（PROTOCOL 10:13 已加報），count_ok 並列；有拷貝數的格 k_oracle 只用單拷貝 SNV、cnwgd 不可用 → 這些格以子克隆純找到為主。
 
-### 10:49 過濾後（gridF）o100 結果（四個純度合計，每格 40 棵；群數＝k_oracle 的棵數 oracle；子克隆純找到 of 全部子克隆）
+### 10:48 過濾後（gridF）o100 結果（四個純度合計，每格 40 棵；群數＝k_oracle 的棵數 oracle；子克隆純找到 of 全部子克隆）
 | 情境 | clone | F0 總讀數 oracle／純找到 | F1 HP oracle／純找到 | F1m2 oracle／純找到 |
 |---|---|---|---|---|
 | cn11 | 3 | 7／12 of 80 | **20／20** | 12／19 |
