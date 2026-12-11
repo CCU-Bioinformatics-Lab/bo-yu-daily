@@ -11,3 +11,10 @@
 | 5 | **多重性先驗不像真實**：真實多重性大多是 1 或全部拷貝（c） | explore_1（`autoexp/20261211/explore_1/REPORT.md`） | 多重性先驗限 {1, c}，或像 updog 一樣從資料學共用先驗；diplosim 端也可加一次性擴增選項 | 點子，未測 |
 
 相關：主線結論在 `lab_report/haploclone_reconstruction/2026-12-11_cn_purity_longread/README.md`；研究問題現況在 `research/findings.md` Q5。
+
+## 追加（autoexp 20261211b，2026-12-11 晚）
+| # | 問題 | 證據 | 建議改法 | 狀態 |
+|---|---|---|---|---|
+| 6 | **subclone 拷貝數用 ceil 整數表示**：部分細胞的加倍被當成整體加倍（97% SNV 的 HP 拷貝數 > 1，預先分群塌成 1 群）；subclone LOH 位置 SNV 約 75% 錯分 | `autoexp/20261211b/LOG.md` 14:49、15:37；`score/t1_paired.txt` | 預先分群用片段狀態（兩個整數狀態＋比例）似然；SNV 可在 b 群內、a 群內或事件之前（DeCiFer 型），多重性加總時遵守「增加不能讓 m 變 0」。外部原型 `autoexp/20261211b/mclust7.py`（保留組勝過 ceil 版，和 haploclone 預設打平） | 建議，有外部原型 |
+| 7 | **未分相 SNV 在預先分群裡允許 m＝2**（1+1 區不可能），且擬合只用已分相 SNV → 部分分相時主幹切開比不分相還多 | `autoexp/20261211b/verify_1/REPORT.md` §3 | 未分相 SNV 用總讀數＋總拷貝數、m 依拷貝數上限；擬合用全部 SNV（外部 mclust2 這樣做時結果單調） | 建議（與 #2 同處） |
+| 8 | **共現可減少主幹切開** | `autoexp/20261211b/verify_3/REPORT.md` §5：cn11 主幹切開 0 vs 16 棵 | 預先分群加同讀數配對似然（`autoexp/20261211b/cooc/cooc.py`）；不期待多分出子克隆 | 點子，有外部原型 |
