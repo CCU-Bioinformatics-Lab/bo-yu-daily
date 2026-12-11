@@ -196,3 +196,8 @@
 - 數字全部重現、haploclone 樹沒讀錯；但 E 組在 constant multiplicity（預設）下，subclone 事件不會落在祖先 SNV → 「X 在 E 的片段有 SNV」＝「X 不是 E 的祖先」；不看讀數的規則（DUMB）就 40／40。**E 組的 T3 結果作廢**（PROTOCOL 追加）。
 - 有效的只有 randml（16 vs 13，3 勝 0 負，不顯著）與 RD（`--constant-multiplicity false`，有「是祖先」約束）。另：片段邊界、事件群仍來自真值 CN（cncall 也用真值片段）→ 結論上限是「已知 subclone CN 片段」。
 - 處理：(1) RD 保留組加 40 棵（OFF 500、600，100×）；(2) 在 RD 上跑 DUMB 規則對照，確認無洩漏；(3) 報告的說法照 verify_1 建議。
+
+### 23:19 T3 v3（`t3_tree3.py`：平手時隨機挑的期望正確數 comb_exp、DUMB＝不看讀數的對照；`run_t3e.sh`）
+- RD 調參（真群，/20）：haploclone 8／8；HP 11.5／10.9；無 HP 9.5／10.6；**DUMB 10.4／11.3**。→ 調參組裡讀數版沒有明顯勝過不看讀數的規則；部分增益來自「任何『不是祖先』約束都會打破 haploclone 偏好串成一列的傾向」。
+- RD 保留 o500 p0.9（第一格）：haploclone 8、HP 11.3、無 HP 10.8、DUMB 7.2。等保留組全部（o500、o600 × p0.7／0.9＝80 棵）再判。
+- 判準（寫在看保留組之前）：HP 的 comb_exp 合計要比 DUMB 與 haploclone 都多 ≥ 6／80，且符號檢定 p < 0.05，才算「讀數推得的約束」有效；HP vs 無 HP 另報。
