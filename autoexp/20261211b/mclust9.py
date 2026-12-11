@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-T17 (autoexp 20261211b): = verify_4 mclust8_majorcap (no-HP fair control: multiplicity <= major allele CN on NA SNVs). """T15 (autoexp 20261211b, outer_2 candidate B): mclust7 but subclonal clusters use m = 1, except inside the state
+"""T17 (autoexp 20261211b): = verify_4 mclust8_majorcap (fair no-HP control: multiplicity <= major allele CN on NA SNVs).
+T15 (autoexp 20261211b, outer_2 candidate B): mclust7 but subclonal clusters use m = 1, except inside the state
 that was gained relative to the other state of the segment (case i: b_h > a_h; case ii: a_h > b_h; case iii: m_b <= 1 + [b_h > a_h])
 -- avoids multiplicity aliasing (CCF 0.35 at m = 2 == CCF 0.7 at m = 1) seen after clonal WGD.
 

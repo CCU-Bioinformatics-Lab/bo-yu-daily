@@ -389,3 +389,4 @@
 ### 20:18 T17 假設卡：主幹加倍解法的深度曲線（job `t17_wgd_curve`；重跑 `bash autoexp/20261211b/run_t17.sh`）
 - E5 seed 201–220，60／80／150×，純度 0.7／0.9；F1m8（HP）vs F0m9（無 HP 公平版＝verify_4 mclust8_majorcap）；另補 t16 的 100／200× F0m9。
 - 預期：一對一在 100–150× 之間起來；HP 在中間深度（60–100×）領先。放棄條件：無（量測）。
+- 20:20 第一次啟動時 mclust9.py 檔頭插錯（語法錯誤），job kill 後修正重跑（job `t17_wgd_curve2`）。
