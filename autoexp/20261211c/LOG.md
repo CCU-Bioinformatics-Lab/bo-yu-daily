@@ -40,3 +40,8 @@
 ### 21:25 M1 中途（40×／100× 部分格，`summ.py`）
 - 拷貝數狀態正確率（以 SNV 加權、不計方向）：LR 0.955–1.00，SR 0.89–0.96。
 - 重建差異小：純找到 T8／L8／S8 在同一格大多相差 ≤ 3；HP（\*8）vs 無 HP（\*9）的差比 CN 來源的差大。一對一在 40×／100× 都很低（0–7／20），檢定力不足 → 等全格與 200×。
+
+### 21:30 X1 完成（CASTLE 5 株，`x1/REPORT.md` 子代理原文）
+- 同一工具（PURPLE）short vs long 的等位狀態不一致只有 4.7%，不比 ONT vs HiFi（6.6%）大；斷點、LOH、主要 HP 方向都相同（給定同一份分相 VCF，Illumina 的主要 HP 和 long read 一致 ≥ 99.5%）。
+- 最大誤差是工具與倍性解：約 22% 的執行選到不同倍性解（Wakhan 0／8 最好）；Illumina 工具彼此差約 20%。subclone／非整數狀態幾乎不能重現（Wakhan ONT vs HiFi 重疊 0.14–0.50）。
+- 對主線的含意：「long read 拷貝數比較準」在真實資料不成立（同工具時）；long read 的優勢只剩「分相本身」（short read 要靠參考面板分相，CASTLE 沒測）與 Wakhan 的倍性解較穩。→ SURPRISES 2。主線 M1 的 SR 模式（不分相）比真實有分相 VCF 的 Illumina 悲觀，記為限制。
