@@ -19,3 +19,11 @@
 | 7 | **未分相 SNV 在預先分群裡允許 m＝2**（1+1 區不可能），且擬合只用已分相 SNV → 部分分相時主幹切開比不分相還多 | `autoexp/20261211b/verify_1/REPORT.md` §3 | 未分相 SNV 用總讀數＋總拷貝數、m 依拷貝數上限；擬合用全部 SNV（外部 mclust2 這樣做時結果單調） | 建議（與 #2 同處） |
 | 8 | **共現可減少主幹切開** | `autoexp/20261211b/verify_3/REPORT.md` §5：cn11 主幹切開 0 vs 16 棵 | 預先分群加同讀數配對似然（`autoexp/20261211b/cooc/cooc.py`）；不期待多分出子克隆 | 點子，有外部原型 |
 | 9 | **主幹加倍的解法（更新 #1）**：多重性混淆（CCF 0.35、m＝2 ≡ CCF 0.7、m＝1） | `autoexp/20261211b/LOG.md` 19:46–20:17、`verify_4/REPORT.md`：200× 新 seed E5 一對一 HP 44／60、無 HP（主要等位上限）47／60；haploclone 預設 0–4；100× 5 vs 1／60、40× 0 | 預先分群（HP 與總讀數兩條路徑）：片段狀態＋subclone 多重性限 1（只在被增加的狀態內 ≤ 2）＋等位拷貝數上限；不需要 HP | 建議，有外部原型（已驗證） |
+
+## 追加（autoexp 20261211c，2026-12-12）
+| # | 問題 | 證據 | 建議改法 | 狀態 |
+|---|---|---|---|---|
+| 10 | **#9 已實作**：`--precluster-segstate` | `autoexp/20261211c/h1/REPORT.md`：E5 一對一 38／80（haploclone 預設 0）；40% 未分相時 180／240 vs 112 | 預設關，branch `precluster-segstate-20261211c`（`6c3a016`、`c2b80d3`）；EM 起點仍敏感（3 隨機＋split） | 已做（branch），未合併 |
+| 11 | **歧義時樹形偏好直鏈**：群都對時，CCF 加總規則允許的多個樹形中幾乎總選直鏈（3 節點樹 112／118 是直鏈） | `autoexp/20261211c/verify_5/REPORT.md` §3(c)；T8／T9：無配對時分岔樹 10–22 vs 直鏈 98–114 | 檢查 TSSB 先驗的參數（`--prior`、`--prior-alpha-*`）對樹形的偏好；或在 CCF 歧義時輸出多個相容樹形而非單一 MAP | 觀察，需診斷 |
+| 12 | **配對項只進建樹，沒進預先分群** | T4c／C1c 外部拆群都失敗；`--no-precluster` 的 SNV 層級 MCMC 塌成 1 個節點（T6） | 在 segstate EM 加配對似然（同 clone vs 不同 clone）；只期待少量 SNV 改變歸屬（連結覆蓋 1–4%，C3） | 點子 |
+| 13 | **`--pairs` 必須搭 `--segments`** 且片段要是真實的分相拷貝數；轉檔的單一 1+1 片段會讓拷貝數增加區的配對造成假的互斥型 | `autoexp/20261211c/verify_3/REPORT.md` §2(c)、`x2/REPORT.md` | 由 CN caller 的分相片段產生 segments；只用 HP 拷貝數 1 的配對 | 建議 |
