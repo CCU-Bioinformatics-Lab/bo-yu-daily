@@ -29,3 +29,14 @@
 - 隨機樹加 mutation loss（20 棵／組，平均樹形數 → 加約束後；唯一樹形數）：0.02：7.2 → 5.2，5 → 9；0.05：5.6 → 2.9，6 → 10；0.1：7.0 → 3.1，5 → 10。真樹一律保留。
 - 決定：值得做成方法（T3：用資料推約束、選樹形），並在主線加 mutation loss 格。無 HP 時：祖先 clone 的 SNV 在 E 區會分成兩個 VAF 層（A 上的少、B 上的不變），總讀數也看得到但較弱 → T3 要同時比 HP 與無 HP。
 - 重跑：`D=/bip8_disk/boyu114/autoexp_20261211c_data/t1`；模擬指令見本條上方的 bash 歷史（diplosim_main 隨機旗標＋`--prop-mutloss-positions {0.02,0.05,0.1}`、設計 E1/E2/E3/E5 seed 101–103），`python3 t1_order.py $D/<prefix>_* > t1_*.tsv`。
+
+### 21:25 B1 完成（diplosim SV，子代理；摘要 `b1/REPORT.md`）
+- branch sv-20261211c `2de33af`，`--n-sv N`，預設逐位元不變，cargo test 36 過；SV VAF 落在同 clone 的 SNV 群上。binary `bin/diplosim_sv`。
+- 下一步（B2）：SNV＋SV 分群 vs 只用 SNV；SV–SNV 同讀數的先後。預期：SV 只是多幾個標記，價值約等於多幾個 SNV；同讀數先後才可能是新訊號。
+
+### 21:25 T3 初步（E2 40×，`t3_tree.py`）
+- 40× 的群很混（例如 C3＋C4 併成一群），約束會跟著錯群走；HP 版 2／20 唯一且對，NOHP 版的群數較少、反而較常選對。修正：主幹群不當 X、一對一改用 strict.py 規則。改在 100× 的 mutation loss 格評估（job t3_randml100p9）。
+
+### 21:25 M1 中途（40×／100× 部分格，`summ.py`）
+- 拷貝數狀態正確率（以 SNV 加權、不計方向）：LR 0.955–1.00，SR 0.89–0.96。
+- 重建差異小：純找到 T8／L8／S8 在同一格大多相差 ≤ 3；HP（\*8）vs 無 HP（\*9）的差比 CN 來源的差大。一對一在 40×／100× 都很低（0–7／20），檢定力不足 → 等全格與 200×。
