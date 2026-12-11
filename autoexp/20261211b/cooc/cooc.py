@@ -18,11 +18,14 @@ Each read's allele at each SNV is flipped with probability EPS (= 0.01, fixed a 
 are penalised but not -inf). Pair term (the read-dependence part only, so the marginal alt counts already used per SNV are not
 counted twice):
     T_ij(a, b) = log sum_{rel, o} prior * prod_xy p'_xy^n_xy  -  sum_x n_x. log p'_i,x  -  sum_y n_.y log p'_j,y
-with m_i, m_j fixed to the per-SNV MAP multiplicity given the cluster. Pairs whose two SNVs differ in copy number on h, or whose
+with m_i, m_j summed out under their per-SNV posterior given the cluster (T = log sum post post exp T(m_i, m_j)). Pairs whose two SNVs differ in copy number on h, or whose
 own HP is not h, are dropped (no copy-level information).
 Inference: mean-field EM. q(z_i = k, m_i) proportional to w_k p(m|k) p(alt_i | k, m) exp(sum_{j in N(i)} sum_b q_j(b) T_ij(k, b));
-phi_k updated on a 0.01 grid from the per-SNV part only. Objective = mean-field lower bound (per-SNV mixture ELBO + expected pair
-terms); K = 1..6 by BIC with mclust2's penalty; for each K, 3 random starts (VAF-only EM, then pair EM) and the best bound kept.
+Objective = mean-field lower bound (per-SNV mixture ELBO + expected pair
+terms); the relation of two different clusters is ONE latent variable per cluster pair (shared by all their read pairs), with
+its own mean-field posterior; phi_k updated by coordinate ascent (VAF part + expected pair terms). K = 1..6 by BIC with mclust2's
+penalty (stop after BIC worsens for two K); for each K, 3 random starts (10 VAF-only EM iterations, then pair EM) and the best
+bound kept. Constants fixed before tuning-set evaluation: EPS 0.01, prior 1/2, damping 1/2.
 Optional input corruption (stress test): --flip f flips each pair read's alt state at each SNV with prob f (seeded), before fitting.
 usage: cooc.py <in_dir> <out_clusters.tsv> [--flip f] [--kmax 6] [--nopairs]"""
 import os
@@ -44,8 +47,9 @@ ap.add_argument('--nopairs', action='store_true')
 A = ap.parse_args()
 EPS = 0.01
 PI_REL = 0.5
-MAXIT_P = 80  # pair-phase iterations (mean field, damped)
-STEPS = np.array([-8, -4, -2, -1, 0, 1, 2, 4, 8])  # phi coordinate-ascent candidates (grid steps of 0.01)
+MAXIT_P = 100  # pair-phase iterations (mean field, damped)
+WARM = 10  # VAF-only iterations before the pairs are switched on
+STEPS = np.array([-4, -1, 0, 1, 4])  # phi coordinate-ascent candidates (grid steps of 0.01)
 
 rows = list(csv.DictReader(open(f'{A.indir}/data_hp.tsv'), delimiter='\t'))
 GRID = np.linspace(0.01, 1.0, 100)
@@ -142,6 +146,24 @@ def tval2(p, fa, fb, mi, mj):
     return out
 
 
+def tmarg(p, a, b, fa, fb, postm):
+    """(T_shared, T_unrelated) with the multiplicities summed out under their per-SNV posterior given the cluster
+    (postm[i, m-1, k] from the VAF part): T = log sum_{mi, mj} post(mi) post(mj) exp(T(mi, mj))."""
+    acc0 = np.full(len(p), -np.inf); acc1 = np.full(len(p), -np.inf)
+    for mi in range(1, CM + 1):
+        wi = postm[PI[p], mi - 1, a]
+        if not (wi > 1e-3).any(): continue
+        for mj in range(1, CM + 1):
+            wj = postm[PJ[p], mj - 1, b]
+            sel = np.where((wi > 1e-3) & (wj > 1e-3))[0]
+            if len(sel) == 0: continue
+            ps = p[sel]
+            t0, t1 = tval2(ps, fa[sel], fb[sel], np.full(len(sel), mi), np.full(len(sel), mj))
+            lw = np.log(wi[sel]) + np.log(wj[sel])
+            acc0[sel] = np.logaddexp(acc0[sel], lw + t0); acc1[sel] = np.logaddexp(acc1[sel], lw + t1)
+    return acc0, acc1
+
+
 def allowed_unrel(K, phi, top):
     """Cluster pairs (a != b) that may be different lineages: neither is the trunk and phi_a + phi_b <= 1 (sum rule)."""
     A_ = np.arange(K)
@@ -152,7 +174,7 @@ def pair_tables(phi, mmap):
     K = len(phi)
     P, Aa, Bb = np.meshgrid(np.arange(NP), np.arange(K), np.arange(K), indexing='ij')
     P, Aa, Bb = P.ravel(), Aa.ravel(), Bb.ravel()
-    T0, T1 = tval2(P, phi[Aa], phi[Bb], mmap[PI[P], Aa], mmap[PJ[P], Bb])
+    T0, T1 = tmarg(P, Aa, Bb, phi[Aa], phi[Bb], mmap)
     return T0.reshape(NP, K, K), T1.reshape(NP, K, K)
 
 
@@ -184,7 +206,7 @@ def pair_obj_k(k, cand, phi, mmap, top, q, r):
     a = np.where(side == 0, k, Bb); b = np.where(side == 0, Bb, k)
     fk = cand[Gg]
     fa = np.where(a == k, fk, phi[a]); fb = np.where(b == k, fk, phi[b])
-    T0, T1 = tval2(Pp, fa, fb, mmap[PI[Pp], a], mmap[PJ[Pp], b])
+    T0, T1 = tmarg(Pp, a, b, fa, fb, mmap)
     okk = (a != b) & (a != top) & (b != top) & (fa + fb <= 1 + 1e-9)
     rr = np.where(okk, r[a, b], 0.0)
     t = (1 - rr) * T0 + rr * np.where(okk, T1, 0.0)
@@ -192,7 +214,7 @@ def pair_obj_k(k, cand, phi, mmap, top, q, r):
     return out
 
 
-def fit(K, rng, state=None):
+def fit(K, rng, state=None, vaf_its=300):
     """state None: VAF-only EM from a random start. state given: pair (mean-field) EM from that VAF-only solution."""
     usep = state is not None
     if usep:
@@ -202,7 +224,7 @@ def fit(K, rng, state=None):
         g = np.sort(rng.choice(len(GRID), K, replace=False))
         w = np.full(K, 1.0 / K); pc = np.array([0.45, 0.45, 0.10]); q = None
     last = -np.inf; r_prev = None
-    for it in range(MAXIT_P if usep else 300):
+    for it in range(MAXIT_P if usep else vaf_its):
         pm = np.where(V, pc[CAT], 0.0); pm = pm / pm.sum(1, keepdims=True)
         top = GRID[g].argmax(); sub = np.ones(K, bool); sub[top] = False
         lp = LG[:, :, g] + np.log(np.where(V, pm, 1e-300))[:, :, None] + np.log(w)[None, None, :]
@@ -210,7 +232,10 @@ def fit(K, rng, state=None):
         lp[:, 1:, sub] = -np.inf
         lp[:, 0, sub] = (LG[:, 0, :][:, g] + np.log(w)[None, :])[:, sub]
         # MAP multiplicity per (SNV, cluster)
-        mmap = (np.argmax(lp, axis=1) + 1)
+        # posterior of the multiplicity given each cluster (VAF part); called mmap below
+        with np.errstate(invalid='ignore'):
+            mmap = np.exp(lp - np.logaddexp.reduce(lp, axis=1, keepdims=True))
+        mmap = np.nan_to_num(mmap)
         T = None
         if usep:
             T0, T1 = pair_tables(GRID[g], mmap)
@@ -262,14 +287,17 @@ def fit(K, rng, state=None):
 rng = np.random.default_rng(1)
 best = None
 for K in range(1, A.kmax + 1):
-    fits = [fit(K, rng) for _ in range(3)]
-    ll, g, w, pc, q = max(fits, key=lambda f: f[0])  # best VAF-only start
-    if NP:
-        ll, g, w, pc, q = fit(K, rng, (g, w, pc, q))  # then the pair terms on
+    if NP:  # 3 random starts: short VAF-only warm-up (WARM iterations, clusters still distinct), then pair EM; best bound kept
+        fits = [fit(K, rng, fit(K, rng, vaf_its=WARM)[1:]) for _ in range(3)]
+    else:
+        fits = [fit(K, rng) for _ in range(3)]
+    ll, g, w, pc, q = max(fits, key=lambda f: f[0])
     bic = -2 * ll + (2 * K - 1 + 2) * math.log(N)
     print(f'K {K} bound {ll:.1f} bic {bic:.1f} phi {np.round(np.sort(GRID[g])[::-1], 2).tolist()}', file=sys.stderr)
     if best is None or bic < best[0]:
         best = (bic, K, g, w, pc, q)
+    elif K >= best[1] + 2:  # BIC worse for two K in a row: stop (speed)
+        break
 bic, K, g, w, pc, q = best
 lab = q.argmax(1)
 order = np.argsort(-GRID[g]); rank = {k: i for i, k in enumerate(order)}

@@ -1,0 +1,8 @@
+# E-set (autoexp 20261211b, 15:11): same events as the D-set, but subclone CCFs separated (D-set CCFs 0.2-0.5 were at the
+# information limit: D0 without CN found 0/160 pure subclones). Fixed before any E results.
+# 4 clones, 1000 SNVs: C1 trunk 1.0 (500); C2 0.7 (200) under C1; C3 0.35 (150) under C2; C4 0.2 (150) under C1 (C2, C4 siblings).
+clone   C1     root    1.0   500
+clone   C2     C1      0.7   200
+clone   C3     C2      0.35  150
+clone   C4     C1      0.2   150
+wgd     C2
