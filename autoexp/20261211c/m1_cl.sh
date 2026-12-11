@@ -11,6 +11,9 @@ if [ $F = H8 ] || [ $F = H9 ]; then HS=/bip8_disk/boyu114/autoexp_20261211c_data
   [ $F = H9 ] && { python3 $A/nohp.py $I/data_hp.tsv $R/h9_$s.tsv; IN=$R/h9_$s.tsv; }
   RAYON_NUM_THREADS=1 $HS run -i $IN --precluster-segstate -o $R/hs_$s -d binomial -b 10 -n 10 --num-chains 1 --seed 1 > $R/hs_$s.log 2>&1
   cp $R/hs_$s.precluster.tsv $O; exit 0; fi
+# Z<feat> = <feat> clusters split by same-read pairs (split_pairs.py, T4c)
+C=/bip8_disk/boyu114/main_work/autoexp/20261211c
+if [ ${F:0:1} = Z ]; then python3 $C/split_pairs.py $I/data_hp.tsv $I/pairs.tsv $W/${F:1}/clusters/clusters_s$s.tsv $O; exit 0; fi
 src=${F:0:1}; cl=${F:1}; mkdir -p $W/seglog; T=$R/cn.$$.tsv
 # U = LR CN, then 10% of SNVs (block-like, by id hash) unphased: realistic long-read phasing (redteam1 #2)
 case $src in T) cp $I/data_hp.tsv $T ;; L) python3 $C/cncall.py $I/data_hp.tsv $T LR ${COV:-40} ${LMB:-5} $(( ${CNSEED:-1}*100000 + s )) $W/seglog/${F}_s$s.tsv ;;
