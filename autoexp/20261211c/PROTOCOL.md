@@ -41,3 +41,6 @@
 ## 追加（2026-12-11 22:00）：有效樹數與分群器版本（redteam1）
 - 純度 0.7／0.9 的同一 seed 是同一棵樹，E 組每個 seed 是同一棵設計樹只換讀數。配對檢定以「seed × 純度」為單位仍是配對（同讀數），但結論的有效獨立單位以 seed 計（每格最多 20）；報告時同時列合計與「兩純度都對的 seed 數」。
 - 分群器改用多起點版 mclust8s／9s（SURPRISES 3）；舊版數字只當參考，不和新版混比。
+
+## 追加（2026-12-11 23:10）：E 組不能評估樹形約束（verify_1）
+- E1–E5 用 constant multiplicity（預設），subclone 事件不落在祖先 SNV；配合真值片段欄位，「不是祖先」約束可由片段成員直接推出，不需讀數。之後樹形約束（T3）只在 RD（`--constant-multiplicity false`）與 randml 評估，並一律附「不看讀數」規則（DUMB）對照；讀數版要勝過 DUMB 與 haploclone 才算。

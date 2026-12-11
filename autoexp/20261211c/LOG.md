@@ -191,3 +191,8 @@
 | 隨機＋ml | 13 | 16 | 16 |
 - 和調參組一致；約束錯誤 ≤ 2／20 對（randml）。規則在看保留組前已定（t3_tree2.py 22:09 之後未改）。
 - 派獨立驗證（verify_1）：從檔案重算，找反例。
+
+### 23:16 verify_1 結果（`verify_1/REPORT.md` 子代理原文）：E 組的樹形增益是洩漏
+- 數字全部重現、haploclone 樹沒讀錯；但 E 組在 constant multiplicity（預設）下，subclone 事件不會落在祖先 SNV → 「X 在 E 的片段有 SNV」＝「X 不是 E 的祖先」；不看讀數的規則（DUMB）就 40／40。**E 組的 T3 結果作廢**（PROTOCOL 追加）。
+- 有效的只有 randml（16 vs 13，3 勝 0 負，不顯著）與 RD（`--constant-multiplicity false`，有「是祖先」約束）。另：片段邊界、事件群仍來自真值 CN（cncall 也用真值片段）→ 結論上限是「已知 subclone CN 片段」。
+- 處理：(1) RD 保留組加 40 棵（OFF 500、600，100×）；(2) 在 RD 上跑 DUMB 規則對照，確認無洩漏；(3) 報告的說法照 verify_1 建議。
