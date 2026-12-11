@@ -1,0 +1,11 @@
+#!/bin/bash
+# EXTCL for M1 (20261211c). Feature name = <CN source><clusterer>: CN source T (truth) / L (LR cncall) / S (SR cncall);
+# clusterer 8 = mclust8 (HP path), 9 = mclust9 on nohp (total reads, major-CN cap). env: COV, LMB (segment Mb), CNSEED.
+I=$1; O=$2; R=$3; F=$(basename $(dirname $R)); W=$(dirname $(dirname $R)); s=$(basename $O .tsv); s=${s#clusters_s}
+A=/bip8_disk/boyu114/main_work/autoexp/20261211; B=/bip8_disk/boyu114/main_work/autoexp/20261211b; C=/bip8_disk/boyu114/main_work/autoexp/20261211c
+src=${F:0:1}; cl=${F:1}; mkdir -p $W/seglog; T=$R/cn.$$.tsv
+case $src in T) cp $I/data_hp.tsv $T ;; L) python3 $C/cncall.py $I/data_hp.tsv $T LR ${COV:-40} ${LMB:-5} $(( ${CNSEED:-1}*100000 + s )) $W/seglog/${F}_s$s.tsv ;;
+             S) python3 $C/cncall.py $I/data_hp.tsv $T SR ${COV:-40} ${LMB:-5} $(( ${CNSEED:-1}*100000 + s )) $W/seglog/${F}_s$s.tsv ;; esac
+case $cl in 8) python3 $B/mclust8.py $T $O ;;
+            9) python3 $A/nohp.py $T $T.n && python3 $B/mclust9.py $T.n $O; rm -f $T.n ;; esac
+rm -f $T
