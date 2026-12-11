@@ -29,6 +29,6 @@
 - T1 三組 seed（o100／o200／o300，每組 160 棵）的 oracle 率：F0b SD 0.01–0.02、F1 SD 0.04–0.07（submod .53／.40／.44）。PROTOCOL 原門檻「差 > 0.05 且 p < 0.01」中的 0.05 低於 F1 的組間 SD 上限；保留原門檻（配對 McNemar 已控制樹間變異），另要求保留組 o200 與 o300 各自方向一致。
 - subwgd、cnwgd 類情境 k_oracle 常算不出（沒有單拷貝 SNV）→ 只用子克隆純找到（sign test）判斷；`paired2.py`（20261211/paired.py 的副本，k_oracle 例外時記 NA）。
 
-## 追加（2026-12-11 18:45）：評估漏洞——群數與 tree_exact 的抵消（verify_3）
+## 追加（2026-12-11 18:28）：評估漏洞——群數與 tree_exact 的抵消（verify_3）
 - count_ok／oracle_ok 可被「真 subclone 併進主幹＋小碎群補回群數」滿足；tree_exact 對同多數 clone 的群對寬鬆，1 個 SNV 的碎群也算「找到」。
 - 之後的結論另報嚴格標準：一對一（每群多數 clone 不重複、每個 clone 的多數群不重複、群數＝輸入中有 SNV 的 clone 數），`strict.py`。主結論以嚴格標準與子克隆純找到為準，oracle_ok 只當輔助。
