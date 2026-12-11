@@ -25,8 +25,16 @@ phi_k updated on a 0.01 grid from the per-SNV part only. Objective = mean-field 
 terms); K = 1..6 by BIC with mclust2's penalty; for each K, 3 random starts (VAF-only EM, then pair EM) and the best bound kept.
 Optional input corruption (stress test): --flip f flips each pair read's alt state at each SNV with prob f (seeded), before fitting.
 usage: cooc.py <in_dir> <out_clusters.tsv> [--flip f] [--kmax 6] [--nopairs]"""
+import os
+for _v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMBA_NUM_THREADS'):
+    os.environ.setdefault(_v, '1')
 import csv, sys, math, argparse
 import numpy as np
+try:
+    from threadpoolctl import threadpool_limits
+    threadpool_limits(1)
+except ImportError:
+    pass
 from math import comb
 
 ap = argparse.ArgumentParser()
@@ -36,6 +44,8 @@ ap.add_argument('--nopairs', action='store_true')
 A = ap.parse_args()
 EPS = 0.01
 PI_REL = 0.5
+MAXIT_P = 80  # pair-phase iterations (mean field, damped)
+STEPS = np.array([-8, -4, -2, -1, 0, 1, 2, 4, 8])  # phi coordinate-ascent candidates (grid steps of 0.01)
 
 rows = list(csv.DictReader(open(f'{A.indir}/data_hp.tsv'), delimiter='\t'))
 GRID = np.linspace(0.01, 1.0, 100)
@@ -104,20 +114,21 @@ def flip2(p11, p10, p01, p00):
             f * e * p11 + e * e * p10 + f * f * p01 + e * f * p00, e * e * p11 + e * f * (p10 + p01) + f * f * p00)
 
 
-def tval(p, fa, fb, mi, mj, rtype):
-    """Pair term for entries (pair index p, cluster CCFs fa / fb, multiplicities mi / mj, relation type rtype:
-    0 same cluster, 1 related (ancestor-descendant), 2 related or different lineages with prior PI_REL)."""
+def tval2(p, fa, fb, mi, mj):
+    """Pair terms for entries (pair index p, cluster CCFs fa / fb, multiplicities mi / mj): returns (T_shared, T_unrelated),
+    T_shared: cells of the two clusters nested (P_ij = min phi; same cluster or ancestor-descendant),
+    T_unrelated: different lineages (P_ij = 0). Copy overlap o summed out (hypergeometric). Marginal part subtracted."""
     c = PC[p].astype(float); w = PT[p] * c / (PT[p] * c + 1 - PT[p])
     n11, n10, n01, n00 = PN[p].T
     qi = w * fa * mi / c; qj = w * fb * mj / c
     qi = qi * (1 - EPS) + (1 - qi) * EPS; qj = qj * (1 - EPS) + (1 - qj) * EPS
     marg = (n11 + n10) * np.log(qi) + (n01 + n00) * np.log1p(-qi) + (n11 + n01) * np.log(qj) + (n10 + n00) * np.log1p(-qj)
-    terms = []
-    for rel in (0, 1):  # 0: cells shared (P_ij = min phi), 1: different lineages (P_ij = 0)
-        if rel == 0: pr = np.where(rtype == 2, PI_REL, 1.0); Pij = np.minimum(fa, fb)
-        else: pr = np.where(rtype == 2, 1 - PI_REL, 0.0); Pij = np.zeros_like(fa)
+    out = []
+    for rel in (0, 1):
+        Pij = np.minimum(fa, fb) if rel == 0 else np.zeros_like(fa)
+        terms = []
         for o in range(0, CM + 1):
-            hw = HYP[PC[p], mi, mj, o] * pr
+            hw = HYP[PC[p], mi, mj, o]
             if not hw.any(): continue
             p11 = w * Pij * o / c
             p10 = w * (Pij * (mi - o) / c + (fa - Pij) * mi / c)
@@ -127,25 +138,41 @@ def tval(p, fa, fb, mi, mj, rtype):
                 e11, e10, e01, e00 = (np.maximum(x, 1e-300) for x in flip2(p11, p10, p01, p00))
                 ll = n11 * np.log(e11) + n10 * np.log(e10) + n01 * np.log(e01) + n00 * np.log(e00)
                 terms.append(np.where(hw > 0, np.log(np.maximum(hw, 1e-300)) + np.nan_to_num(ll, nan=-np.inf), -np.inf))
-    return np.logaddexp.reduce(np.array(terms), axis=0) - marg
+        out.append(np.logaddexp.reduce(np.array(terms), axis=0) - marg)
+    return out
 
 
-def rtypes(a, b, fa, fb, top):
-    return np.where(a == b, 0, np.where((a == top) | (b == top) | (fa + fb > 1), 1, 2))
+def allowed_unrel(K, phi, top):
+    """Cluster pairs (a != b) that may be different lineages: neither is the trunk and phi_a + phi_b <= 1 (sum rule)."""
+    A_ = np.arange(K)
+    return (A_[:, None] != A_[None, :]) & (A_[:, None] != top) & (A_[None, :] != top) & (phi[:, None] + phi[None, :] <= 1 + 1e-9)
 
 
-def pair_table(phi, mmap, top):
-    """T[p, a, b] for every kept pair p and cluster labels a (of i), b (of j)."""
+def pair_tables(phi, mmap):
     K = len(phi)
     P, Aa, Bb = np.meshgrid(np.arange(NP), np.arange(K), np.arange(K), indexing='ij')
     P, Aa, Bb = P.ravel(), Aa.ravel(), Bb.ravel()
-    fa, fb = phi[Aa], phi[Bb]
-    T = tval(P, fa, fb, mmap[PI[P], Aa], mmap[PJ[P], Bb], rtypes(Aa, Bb, fa, fb, top))
-    return T.reshape(NP, K, K)
+    T0, T1 = tval2(P, phi[Aa], phi[Bb], mmap[PI[P], Aa], mmap[PJ[P], Bb])
+    return T0.reshape(NP, K, K), T1.reshape(NP, K, K)
 
 
-def pair_obj_k(k, cand, phi, mmap, top, q):
-    """Expected pair term sum_p sum_ab q_ia q_jb T_p(a, b) for phi_k set to each candidate value (only entries touching k)."""
+def relation_posterior(T0, T1, q, ok):
+    """Cluster-level relation (shared by all read pairs of the two clusters): r[a, b] = q(different lineages)."""
+    M0 = np.einsum('pab,pa,pb->ab', T0, q[PI], q[PJ]); M1 = np.einsum('pab,pa,pb->ab', T1, q[PI], q[PJ])
+    U0, U1 = M0 + M0.T, M1 + M1.T
+    z = np.clip(U1 + math.log(1 - PI_REL) - U0 - math.log(PI_REL), -50, 50)
+    r = np.where(ok, 1 / (1 + np.exp(-z)), 0.0)
+    # pair part of the bound: diagonal (same cluster) + each unordered cluster pair once
+    K = len(r); iu = np.triu_indices(K, 1)
+    with np.errstate(divide='ignore', invalid='ignore'):
+        ent = -(np.where(r > 0, r * np.log(r), 0) + np.where(r < 1, (1 - r) * np.log(1 - r), 0))
+    pri = np.where(ok, (1 - r) * math.log(PI_REL) + r * math.log(1 - PI_REL), 0.0)
+    off = ((1 - r) * U0 + r * U1 + pri + np.where(ok, ent, 0.0))[iu].sum()
+    return r, np.trace(M0) + off
+
+
+def pair_obj_k(k, cand, phi, mmap, top, q, r):
+    """Expected pair term (relations fixed at r, forced 'shared' where not allowed) with phi_k at each candidate value."""
     K = len(phi); G = len(cand)
     sel = np.where((q[PI, k] > 1e-4) | (q[PJ, k] > 1e-4))[0]
     out = np.zeros(G)
@@ -155,25 +182,27 @@ def pair_obj_k(k, cand, phi, mmap, top, q):
     keep = ~((side == 1) & (Bb == k))  # (k, k) counted once
     Pp, Bb, Gg, side = Pp[keep], Bb[keep], Gg[keep], side[keep]
     a = np.where(side == 0, k, Bb); b = np.where(side == 0, Bb, k)
-    ph = np.broadcast_to(phi, (len(Pp), K)).copy(); ph[np.arange(len(Pp)), k] = cand[Gg]
-    fa, fb = ph[np.arange(len(Pp)), a], ph[np.arange(len(Pp)), b]
-    t = tval(Pp, fa, fb, mmap[PI[Pp], a], mmap[PJ[Pp], b], rtypes(a, b, fa, fb, top))
-    wq = q[PI[Pp], a] * q[PJ[Pp], b]
-    np.add.at(out, Gg, wq * t)
+    fk = cand[Gg]
+    fa = np.where(a == k, fk, phi[a]); fb = np.where(b == k, fk, phi[b])
+    T0, T1 = tval2(Pp, fa, fb, mmap[PI[Pp], a], mmap[PJ[Pp], b])
+    okk = (a != b) & (a != top) & (b != top) & (fa + fb <= 1 + 1e-9)
+    rr = np.where(okk, r[a, b], 0.0)
+    t = (1 - rr) * T0 + rr * np.where(okk, T1, 0.0)
+    np.add.at(out, Gg, q[PI[Pp], a] * q[PJ[Pp], b] * t)
     return out
 
 
-def fit(K, rng):
-    g = np.sort(rng.choice(len(GRID), K, replace=False))
-    w = np.full(K, 1.0 / K); pc = np.array([0.45, 0.45, 0.10])
-    q = None; last = -np.inf; usep = False
-    it = 0
-    while True:
-        it += 1
-        if not usep and it > 300 and NP:
-            usep = True; last = -np.inf; it = 0
-            q = q * np.exp(0.3 * rng.standard_normal(q.shape)); q /= q.sum(1, keepdims=True)
-        elif it > 300: break
+def fit(K, rng, state=None):
+    """state None: VAF-only EM from a random start. state given: pair (mean-field) EM from that VAF-only solution."""
+    usep = state is not None
+    if usep:
+        g, w, pc, q = (x.copy() for x in state)
+        q = q * np.exp(0.3 * rng.standard_normal(q.shape)); q /= q.sum(1, keepdims=True)  # break ties between equal clusters
+    else:
+        g = np.sort(rng.choice(len(GRID), K, replace=False))
+        w = np.full(K, 1.0 / K); pc = np.array([0.45, 0.45, 0.10]); q = None
+    last = -np.inf; r_prev = None
+    for it in range(MAXIT_P if usep else 300):
         pm = np.where(V, pc[CAT], 0.0); pm = pm / pm.sum(1, keepdims=True)
         top = GRID[g].argmax(); sub = np.ones(K, bool); sub[top] = False
         lp = LG[:, :, g] + np.log(np.where(V, pm, 1e-300))[:, :, None] + np.log(w)[None, None, :]
@@ -182,7 +211,13 @@ def fit(K, rng):
         lp[:, 0, sub] = (LG[:, 0, :][:, g] + np.log(w)[None, :])[:, sub]
         # MAP multiplicity per (SNV, cluster)
         mmap = (np.argmax(lp, axis=1) + 1)
-        T = pair_table(GRID[g], mmap, top) if (usep and NP) else None
+        T = None
+        if usep:
+            T0, T1 = pair_tables(GRID[g], mmap)
+            ok = allowed_unrel(K, GRID[g], top)
+            if q is not None and r_prev is None: r_prev, _ = relation_posterior(T0, T1, q, ok)
+            r = np.where(ok, r_prev, 0.0)
+            T = (1 - r)[None] * T0 + r[None] * np.where(ok[None], T1, 0.0)
         if T is not None:
             # mean-field field on i from j and on j from i
             F = np.zeros((N, K))
@@ -201,25 +236,24 @@ def fit(K, rng):
         # bound: E_q[log p(x, z, m)] + H(q) + E_q[T]
         with np.errstate(invalid='ignore', divide='ignore'):
             ent = np.where(R > 0, R * (np.where(np.isfinite(lp), lp, 0) - np.log(np.where(R > 0, R, 1))), 0).sum()
-        bound = ent + (np.einsum('pab,pa,pb->', T, q[PI], q[PJ]) if T is not None else 0.0)
+        if T is not None:
+            r_prev, pb = relation_posterior(T0, T1, q, ok)
+            bound = ent + pb
+        else:
+            bound = ent
         w = np.maximum(q.sum(0) / N, 1e-12)
         obj = np.einsum('imk,img->kg', R, np.where(V[:, :, None], LG, 0.0))
         if T is None:
             g = obj.argmax(1)
         else:
             for k in range(K):
-                lo, hi = max(g[k] - 10, 0), min(g[k] + 11, len(GRID))
-                cand = np.arange(lo, hi)
-                g[k] = cand[np.argmax(obj[k, cand] + pair_obj_k(k, GRID[cand], GRID[g], mmap, top, q))]
+                cand = np.unique(np.clip(g[k] + STEPS, 0, len(GRID) - 1))
+                g[k] = cand[np.argmax(obj[k, cand] + pair_obj_k(k, GRID[cand], GRID[g], mmap, top, q, r_prev))]
         multi = Cn >= 2
         if multi.any():
             rcm = np.array([((R.sum(2) * (CAT == j) * V)[multi]).sum() for j in range(3)])
             pc = np.maximum(rcm / rcm.sum(), 1e-3)
-        if abs(bound - last) < 1e-6:
-            if not usep and NP:  # VAF-only EM converged -> switch the pairs on; jitter q to break ties between equal clusters
-                usep = True; last = -np.inf; it = 0
-                q = q * np.exp(0.3 * rng.standard_normal(q.shape)); q /= q.sum(1, keepdims=True)
-                continue
+        if abs(bound - last) < (1e-3 if usep else 1e-6):
             break
         last = bound
     return bound, g, w, pc, q
@@ -229,7 +263,9 @@ rng = np.random.default_rng(1)
 best = None
 for K in range(1, A.kmax + 1):
     fits = [fit(K, rng) for _ in range(3)]
-    ll, g, w, pc, q = max(fits, key=lambda f: f[0])
+    ll, g, w, pc, q = max(fits, key=lambda f: f[0])  # best VAF-only start
+    if NP:
+        ll, g, w, pc, q = fit(K, rng, (g, w, pc, q))  # then the pair terms on
     bic = -2 * ll + (2 * K - 1 + 2) * math.log(N)
     print(f'K {K} bound {ll:.1f} bic {bic:.1f} phi {np.round(np.sort(GRID[g])[::-1], 2).tolist()}', file=sys.stderr)
     if best is None or bic < best[0]:

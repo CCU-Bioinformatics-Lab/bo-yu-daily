@@ -49,3 +49,19 @@
 - 預期：D0 和 20261211 cn11 同級（F1 > F0）；D1（subclone 增加）：只用總讀數時 C2 的 SNV 在增加區 VAF 上升 → 和 CCF 換算混淆、多切；F1 若 C2 的增加在 B、SNV 在 A，HP 讀數不受影響 → F1 優勢變大。D2／D3（subclone LOH）：總讀數的拷貝數（bulk 混合）用 ceil 整數化 → CCF 偏；HP 可直接看出哪條 HP 少了。D4（subclone 加倍）：C4 的 SNV 在 C4 內是 2／4 拷貝；F1 預先分群只擬合單拷貝 HP → C4 可能被排除後亂指派。D5：所有 HP ≥ 2 拷貝 → F1 預期 1 群（同 20261211 cnwgd）。
 - 其他解釋：一份設計只有一棵樹形，結果可能只反映這棵樹（C3 0.25 vs C5 0.2 很近）→ 用每個 clone 是否被純找到（逐 clone）解讀，不只看群數。
 - 放棄條件：無（量測）；D0 若 F1 ≤ F0 → 設計樹形本身太難，記 SURPRISES、改看逐 clone。
+
+### 14:49 T1／T2 前段（o100＋o200，每情境 3 clone 80＋5 clone 80 棵）
+| 情境 | F0b oracle | F1 | F0m2 | F1m2 | 純找到 F0b／F1／F0m2／F1m2（全部子克隆）|
+|---|---|---|---|---|---|
+| submod | 50／160 | 74 | 22 | 44 | 43／63／45／67 |
+| subloh | 63 | 74 | 33 | 42 | 41／55／42／52 |
+| subwgd | 5 | 7 | 4 | 4 | 34／**4**／45／38 |
+- 對照 20261211 主幹版（o200＋o300）：cnmod F1 66 vs F0b 49（＋0.11）、cnloh 84 vs 59（＋0.16）。subclone 版：submod ＋0.15（持平）、subloh ＋0.07（縮小）。
+- **意外**：subclone 加倍時 F1 子克隆純找到 4／477，比只用總讀數（34）還差。診斷：subwgd p0.7 o100 的 HP 輸入裡 97% 的 SNV 自己 HP 拷貝數 > 1（submod 只有 24%）。原因：convert2 把 bulk 平均拷貝數取 ceil，加倍 clone 只占一部分細胞（例 CCF 0.37 → 平均 1.37 → 2），整個腫瘤就被當成沒有單拷貝 HP。→ SURPRISES 1。
+
+### 14:49 T5 假設卡：整數拷貝數改用「多數細胞的狀態」（探索；job `t5_major`；重跑 `bash autoexp/20261211b/run_t5.sh`）
+- `convert3.py`：major／minor 與 cn_hp1／cn_hp2 改成占最多腫瘤細胞的 (A, B) 基因型（像只報克隆主狀態的 CN caller），其他不變。測試樹：subwgd seed 1 的自己 HP 單拷貝比例 3% → 80%。
+- 預期：subwgd 的 F1 回到 submod 的水準（加倍 clone 本身的 SNV 會被錯放，但主幹與其他 clone 可分）；submod／subloh 小幅變動（ceil 在 subclone 拷貝數區本來就偏）。
+- 其他解釋：多數狀態在 subclone 事件區也會把 subclone 的 SNV 換算錯 → 看 over（多切）是否上升。
+- 放棄條件：subwgd F1 oracle 仍 ≤ F0b → 問題不在整數化。
+- 範圍：submod、subloh、subwgd × 4 純度 × o100（調參）；有效再上 o200／o300。注意：20261209 選 ceil 是在別的情境（主幹 subclonal CN 少），這裡是重新檢驗。
