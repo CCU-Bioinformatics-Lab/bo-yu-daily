@@ -252,7 +252,7 @@
 - 預期：保留組 F1m7 純找到 ≥ F1m2 與 F1，subwgd 明顯較好；cmf 格 F1m7 > F1m5（情況 iii 處理主幹 SNV 的小數多重性）。
 - 放棄條件：保留組 F1m7 − F1m2 純找到較多的樹 ≤ 較少的樹，或 cmf 格 F1m7 ≤ F1m2。
 
-### 17:50 T10 結果（保留組；`score/t10_paired.txt`；oracle 差（p）／純找到較多的樹）
+### 17:49 T10 結果（保留組；`score/t10_paired.txt`；oracle 差（p）／純找到較多的樹）
 | 情境 | F1m7 vs F1m2 | F1m7 vs haploclone F1 | F1m7 vs F0m7（只差 HP）|
 |---|---|---|---|
 | subloh o200＋o300（160）| +0.100（0.003）／13 vs 4 | −0.044（0.34）／10 vs 9 | +0.144（0.004）／19 vs 5 |
