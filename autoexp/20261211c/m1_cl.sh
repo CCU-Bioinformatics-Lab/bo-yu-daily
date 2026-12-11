@@ -18,6 +18,8 @@ case $src in T) cp $I/data_hp.tsv $T ;; L) python3 $C/cncall.py $I/data_hp.tsv $
              S) python3 $C/cncall.py $I/data_hp.tsv $T SR ${COV:-40} ${LMB:-5} $(( ${CNSEED:-1}*100000 + s )) $W/seglog/${F}_s$s.tsv ;; esac
 case $cl in 8) python3 $B/mclust8.py $T $O ;;
             8s) python3 $C/mclust8s.py $T $O ;;
+            8e) python3 $C/mclust8e.py $T $O ;;
+            9e) python3 $A/nohp.py $T $T.n && python3 $C/mclust9e.py $T.n $O; rm -f $T.n ;;
             9s) python3 $A/nohp.py $T $T.n && python3 $C/mclust9s.py $T.n $O; rm -f $T.n ;;
             9) python3 $A/nohp.py $T $T.n && python3 $B/mclust9.py $T.n $O; rm -f $T.n ;; esac
 rm -f $T
