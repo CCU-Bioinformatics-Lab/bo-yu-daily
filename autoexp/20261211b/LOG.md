@@ -224,3 +224,11 @@
 - 預期：保留組 F1m5 ≥ F1m2（subwgd 改善最多，因 ceil 在部分加倍時錯最多）；cmf 情境下主幹 SNV 在 LOH 區的多重性變化 → F1m5 仍優於 F1m2，但差距可能縮小。
 - 其他解釋：分數平均拷貝數本身是真值（無估計誤差）→ 結論限「CN caller 平均拷貝數正確」。
 - 放棄條件：保留組 F1m5 − F1m2 純找到 ≤ 0 且 subwgd 沒改善。
+
+### 16:57 T8 前段（保留組隨機樹 o200＋o300，160 棵；`score/t8_paired.txt`）
+- F1m5（分數平均拷貝數）vs F1m2（ceil）：subloh 純找到較多的樹 9 vs 3（p 0.15）、submod 5 vs 4、subwgd 2 vs 4；oracle 差 ≤ 0.025 → **隨機樹上沒有改善**（放棄條件成立：保留組差 ≈ 0，subwgd 沒改善）。F1m5 vs F0m5（同程式只差 HP）：subloh +0.087（p 0.001）、submod +0.094（p 3e-4）→ HP 優勢在保留組仍成立。F1m5 vs haploclone F1：oracle 少 0.14–0.17（F1 較好），純找到持平。
+- 試跑發現 mclust5 的缺陷：subclone 加倍樹（seed 1）主幹被估成 CCF 0.6，因為主幹 SNV 在加倍細胞是 2 份、其他細胞 1 份，平均多重性是小數，整數 m 表達不了 → 需要 mclust4 的「事件之前」情況。E 組之所以有效，是因為模擬器偽影（subclone 拷貝數區沒有主幹 SNV，verify_2）。
+
+### 16:57 T9 試探（新機制：加倍感知的 subclone 多重性；job `t9_m7`；重跑 `bash autoexp/20261211b/run_t9.sh`）
+- `mclust7.py`＝mclust4＋verify_2 的修正（情況 iii：m_a ≥ 1、|m_a − m_b| ≤ |a_h − b_h|、只有流失才允許 m_b＝0）＋subclone 群允許 m ≤ 2（在 subclone 自己加倍／增加之前的 SNV）。試跑 subwgd seed 1：K 5（1.0、0.81、0.61、0.57、0.22），真值主幹 1.0、subclone ≈ 0.66 → 有多切跡象。
+- 預期：subwgd、E4 的純找到 > F1m2／F1；其他情境不差於 F1m4。放棄條件：subwgd 與 E4 純找到 ≤ F1m2 或多切翻倍。只跑純度 0.7、0.9（o100、E seed 101–120）。
