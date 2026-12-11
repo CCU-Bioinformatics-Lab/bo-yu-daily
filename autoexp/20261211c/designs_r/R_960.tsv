@@ -1,0 +1,15 @@
+# gen_design.py seed 960 n 5 pwgd 0.0 topo chain
+clone	C1	root	1.0	600
+clone	C2	C1	0.796	53
+clone	C3	C2	0.589	66
+clone	C4	C3	0.385	30
+clone	C5	C4	0.215	251
+event	C1	cnloh_A	40
+event	C1	loss_B	79
+event	C1	gain_both	56
+event	C1	cnloh_B	30
+event	C2	gain_A	57
+event	C3	gain_A	49
+event	C4	gain_A	55
+event	C4	gain_both	46
+event	C5	gain_A	76
