@@ -541,3 +541,6 @@
 ### 07:18 B3 結果（`b3/REPORT.md`）：SV 斷點的 CCF 認事件 clone 不如片段 φ
 - diplosim branch `sv-cn-20261211c`（`1358d2e`），`--sv-cn-events`，預設逐位元不變，cargo test 37 過。
 - 180 個 subclone 移除事件：用讀數估的 φ 認對 95%；單一 SV 斷點 CCF 認對 71%（斷點只有約 100 條 read）。→ 負面：SV 的 VAF 不是有用的事件 clone 標記；若有用應在 SV–SNV 同讀數連結（未模擬）。
+
+### 07:18 意外 6 解開（`s6_probe.sh`）
+- E3 100× p0.7 保留 20 棵，全分相 mclust8s：20 起點 6／19 → 100 起點 14／20；10% 未分相（20 起點）12／19。→ 未分相的好處是讓 EM 比較好搜尋；不是資訊。D3 在 rand／randml 上說 20 起點足夠，但在 E3（兄弟 cnLOH）仍不夠 → 起點數依情境而定，記進 REVIEW（haploclone segstate 只有 3 起點＋split）。
