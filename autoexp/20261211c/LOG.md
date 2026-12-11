@@ -81,3 +81,11 @@
 - **新發現（SURPRISES 3）**：mclust8 的 EM 只有 3 個起點，常卡局部最佳（K=3 的 ll 比 K=2 差）。改成 mclust8s／9s（20 起點＋巢狀），s104 從 K=2 變成正確的 K=3（1.0／0.82／0.56）。每棵約 33 秒。
 - 間距掃描（0.1／0.15／0.2）：記下，M2 之後做。
 - 重跑 M1 調參格（job m1s）：`bash run_m1s.sh`；M2b：`bash run_m2b.sh`（等 m2_depth 完成）。
+
+### 21:50 H1 完成（haploclone `--precluster-segstate`，`h1/REPORT.md` 子代理原文節錄）
+- branch precluster-segstate-20261211c（`6c3a016`、`c2b80d3`），預設逐位元不變，cargo test 過。binary `bin/haploclone_segstate`。
+- 第二線完成條件達成：E5 一對一 38 vs mclust8 40／80（每格差 ≤ 1）；E0 78 vs 80；E3 70 vs 61（多了 split 起點）。haploclone 預設在 E5 0／80。
+- 修 #7 有效：40% SNV 未分相時 flag 180／240 vs mclust8 112、haploclone 預設 112。
+- 子代理也獨立發現 EM 起點敏感（呼應 SURPRISES 3）；flag 預設 3 隨機＋split 起點，E3 c100 p0.7 仍低於 haploclone 預設（11 vs 14）。
+- 注意：haploclone_base 的 bootstrap 不理 RAYON_NUM_THREADS，最多 16 執行緒 → F1 類特徵要 taskset。
+- 中間檔約 330 MB 因刪除被權限擋下而留著（h1/target_v2 等），收尾時列給使用者。
