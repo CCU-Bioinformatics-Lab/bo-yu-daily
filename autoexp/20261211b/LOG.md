@@ -211,3 +211,16 @@
 - 隨機樹（前段）：F1m4 ≈ F1m2；F1m4 > F0m4（subwgd 4→14、2→8；subloh 22→28）。
 - 代價：F1m4 主幹切開多（E2 35→60、E3 25→58）。
 - 決定：片段狀態感知分群（mclust4）**對 subclone LOH 有效（探索，E3 調參與保留兩半一致）**，對 subclone 增加不利、隨機樹持平 → 不當成新的預設；記為「subclone LOH 時 HP 要配片段狀態的似然才有用」。下一步：獨立驗證（verify_2）。意外 5 → 已處理。
+
+### 16:28 verify_2（`verify_2/REPORT.md` 子代理原文）
+- 數字重現（E3 F1m2 4、F1m4 24、F0m4 4；兩半 1／3 → 11／13）；機制（ceil 整數拷貝數把 subclone LOH 位置 SNV 換算錯）確認。
+- **但片段狀態不是必要的**：mclust2 只把分母換成精確的分數平均 HP 拷貝數 a(1−φ)+bφ（`mclust2f`），E3 也是 24，E1 20（mclust4 是 8）、E2 23、E0 23 不變。片段模型只讓群數多對（E3 19 vs 7）。
+- 增益全在純度 0.9；≤ 0.7 沒變。mclust4 有可辨識性漏洞（m_b＝0 時情況 iii 等同情況 ii，主幹吸走 CCF＝1−φ_s 的 clone），解釋 E1 變差。
+- **模擬器偽影**：subclone 拷貝數區裡沒有主幹 SNV（diplosim 的 CONIPHER constant-multiplicity 規則），真實腫瘤有 → 測試偏容易。
+- 決定：放棄 mclust4，改用較簡單的 mclust2f（＝`mclust5.py`）。下一步 T8 在保留組與 `--constant-multiplicity false` 上驗證。
+
+### 16:28 T8 假設卡（job `t8_frac`；重跑 `bash autoexp/20261211b/run_t8.sh`）
+- F1m5／F0m5（分數平均拷貝數）vs F1m2／F0m2（ceil）、F1、F0b。格：隨機樹 subloh／submod／subwgd 保留組 o200＋o300；`--constant-multiplicity false`（主幹 SNV 可落在 subclone 拷貝數區）的 subloh／submod o200 與 E1–E3（純度 0.5／0.7／0.9）。
+- 預期：保留組 F1m5 ≥ F1m2（subwgd 改善最多，因 ceil 在部分加倍時錯最多）；cmf 情境下主幹 SNV 在 LOH 區的多重性變化 → F1m5 仍優於 F1m2，但差距可能縮小。
+- 其他解釋：分數平均拷貝數本身是真值（無估計誤差）→ 結論限「CN caller 平均拷貝數正確」。
+- 放棄條件：保留組 F1m5 − F1m2 純找到 ≤ 0 且 subwgd 沒改善。

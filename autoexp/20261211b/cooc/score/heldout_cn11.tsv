@@ -1,0 +1,26 @@
+scen	pur	dens	pairs_per_snv	pairs8_per_snv	feat	trees	count_ok	detect_ok	oracle_ok	over	under	trunk_split	pure_all	n_all	tree_exact
+cn11	0.5	21	0.317	0.190	F0b	40	0	9	7/40	0	31	16	7	120	0
+cn11	0.5	21	0.317	0.190	F1	40	6	15	18/40	2	23	19	8	120	4
+cn11	0.5	21	0.317	0.190	F0m2	40	0	5	3/40	0	35	13	6	120	0
+cn11	0.5	21	0.317	0.190	F1m2	40	0	8	5/40	0	32	11	8	120	0
+cn11	0.5	21	0.317	0.190	FC	40	7	21	22/40	0	19	9	9	120	4
+cn11	0.7	21	0.318	0.191	F0b	40	9	20	13/40	1	19	14	12	120	6
+cn11	0.7	21	0.318	0.191	F1	40	9	20	19/40	4	16	13	20	120	6
+cn11	0.7	21	0.318	0.191	F0m2	40	3	11	6/40	1	28	11	9	120	2
+cn11	0.7	21	0.318	0.191	F1m2	40	4	14	8/40	1	25	8	18	120	2
+cn11	0.7	21	0.318	0.191	FC	40	14	24	21/40	4	12	8	18	120	10
+cn11	0.9	21	0.318	0.192	F0b	40	9	17	13/40	4	19	10	17	120	6
+cn11	0.9	21	0.318	0.192	F1	40	16	22	22/40	6	12	10	33	120	10
+cn11	0.9	21	0.318	0.192	F0m2	40	5	16	7/40	1	23	11	17	120	0
+cn11	0.9	21	0.318	0.192	F1m2	40	10	23	15/40	1	16	9	31	120	7
+cn11	0.9	21	0.318	0.192	FC	40	17	25	30/40	8	7	9	33	120	12
+
+# paired: FC vs baseline (pooled over purities and offsets). detect_ok / oracle_ok: FC-only vs base-only, McNemar p; pure: trees with more pure subclones FC vs base, sign p
+ALL	d21	FC vs F0b	trees 120	detect_ok 33 vs 9 p 0.00027	oracle_ok 45 vs 5 p 4.2e-09	count_ok 21 vs 1 p 1.1e-05	pure 22 vs 0 p 4.8e-07
+ALL	d21	FC vs F0m2	trees 120	detect_ok 48 vs 10 p 4.5e-07	oracle_ok 59 vs 2 p 1.6e-15	count_ok 30 vs 0 p 1.9e-09	pure 25 vs 0 p 6e-08
+ALL	d21	FC vs F1	trees 120	detect_ok 24 vs 11 p 0.041	oracle_ok 27 vs 13 p 0.038	count_ok 13 vs 6 p 0.17	pure 8 vs 10 p 0.81
+ALL	d21	FC vs F1m2	trees 120	detect_ok 35 vs 10 p 0.00025	oracle_ok 48 vs 3 p 2e-11	count_ok 24 vs 0 p 1.2e-07	pure 6 vs 4 p 0.75
+cn11	d21	FC vs F0b	trees 120	detect_ok 33 vs 9 p 0.00027	oracle_ok 45 vs 5 p 4.2e-09	count_ok 21 vs 1 p 1.1e-05	pure 22 vs 0 p 4.8e-07
+cn11	d21	FC vs F0m2	trees 120	detect_ok 48 vs 10 p 4.5e-07	oracle_ok 59 vs 2 p 1.6e-15	count_ok 30 vs 0 p 1.9e-09	pure 25 vs 0 p 6e-08
+cn11	d21	FC vs F1	trees 120	detect_ok 24 vs 11 p 0.041	oracle_ok 27 vs 13 p 0.038	count_ok 13 vs 6 p 0.17	pure 8 vs 10 p 0.81
+cn11	d21	FC vs F1m2	trees 120	detect_ok 35 vs 10 p 0.00025	oracle_ok 48 vs 3 p 2e-11	count_ok 24 vs 0 p 1.2e-07	pure 6 vs 4 p 0.75
