@@ -3,6 +3,7 @@
 # clusterer 8 = mclust8 (HP path), 9 = mclust9 on nohp (total reads, major-CN cap). env: COV, LMB (segment Mb), CNSEED.
 I=$1; O=$2; R=$3; F=$(basename $(dirname $R)); W=$(dirname $(dirname $R)); s=$(basename $O .tsv); s=${s#clusters_s}
 A=/bip8_disk/boyu114/main_work/autoexp/20261211; B=/bip8_disk/boyu114/main_work/autoexp/20261211b; C=/bip8_disk/boyu114/main_work/autoexp/20261211c
+if [ $F = TC ]; then awk -F'\t' 'FNR==NR{if(FNR>1) k[$1]=1; next} FNR==1{print "mutation_id\tsample_id\tcluster_id"; next} ($1 in k){print $1"\tS1\t"$2}' $I/data.tsv $I/truth.tsv > $O; exit 0; fi   # TC = true clusters
 src=${F:0:1}; cl=${F:1}; mkdir -p $W/seglog; T=$R/cn.$$.tsv
 case $src in T) cp $I/data_hp.tsv $T ;; L) python3 $C/cncall.py $I/data_hp.tsv $T LR ${COV:-40} ${LMB:-5} $(( ${CNSEED:-1}*100000 + s )) $W/seglog/${F}_s$s.tsv ;;
              S) python3 $C/cncall.py $I/data_hp.tsv $T SR ${COV:-40} ${LMB:-5} $(( ${CNSEED:-1}*100000 + s )) $W/seglog/${F}_s$s.tsv ;; esac
