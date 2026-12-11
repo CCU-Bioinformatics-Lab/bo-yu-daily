@@ -16,6 +16,8 @@
 
 每篇目錄都有 `summary.md`、`fulltext.md`、`source.md`，另有本機 PDF。`fulltext.md` 和 PDF 只留本機，新 clone 的 repo 沒有這兩種檔；要重建時看 `source.md`。R01 例外：主文 closed access，沒有 `fulltext.md`。
 
+**haploclone 改進清單（2026-12-11）：** 加倍、未分相讀數、少切、共現、多重性先驗 5 項，見 [`haploclone_improvements_2026-12-11.md`](haploclone_improvements_2026-12-11.md)。
+
 **autoexp 候選方向（2026-12-09）：** M13–M43 依未解問題彙整在 [`literature/surveys/phyclone_connected_2026-12-09/summary.md`](literature/surveys/phyclone_connected_2026-12-09/summary.md)。
 
 **文獻空缺：** 在本目錄收錄的論文中，沒找到用 long-read 特徵重建完整 SNV／CN clone tree，再以完整 single-cell 真值樹量化評估的研究。這是本 repo 的空缺。最接近的是 B04，它的 scDNA 只做局部驗證，且與 long-read topology 篩選不在同一病人。〔repo〕B04 `summary.md`
