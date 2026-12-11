@@ -466,3 +466,8 @@
 - 動機：意外 5（E1 上 PyClone-VI 勝過片段狀態 EM）＋瓶頸 A（指派）。把每個 SNV 自己那條 HP 的讀數、該 HP 拷貝數（normal 1）餵給 PyClone-VI，換成變分推論＋不靠 BIC 的群數選擇。
 - 格：RD 調參（o400）、m1 E1；之後保留 RD o500／o600、m2 E1–E3（100×）。對照 F0b（總讀數）、L8s、H8。
 - 預期：P1v 一對一 ≥ max(F0b, L8s) + 3／40（調參）。放棄：P1v ≤ F0b。
+
+### 04:31 T7 結果：PyClone-VI 吃 HP 讀數（P1v）——放棄
+- 調參：E1 100× P1v 32 vs F0b 29 vs L8s 9／40（+3，剛好門檻）；RD 100× o400 P1v 3 vs F0b 6 vs L8s 9／40 → 放棄條件（P1v ≤ F0b）在 RD 成立。
+- 保留（參考）：E2 p0.9 P1v 2 vs F0b 15 vs L8s 20；E3 p0.9 1 vs 6 vs 16；E1 25 vs 29 vs 16。P1v 純找到最多（E2 p0.9 58）但一對一低 → 多切（PyClone-VI 每條 HP 當獨立 sample 的二項，群數偏多）。
+- 意外 5 的部分解讀：E1 上 PyClone-VI（變分、不靠 BIC）勝過片段狀態 EM，但換到其他設計就沒有優勢；不是普遍更好的分群器。
