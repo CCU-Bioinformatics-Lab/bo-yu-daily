@@ -1,0 +1,12 @@
+E0 F1 vs F0b: trees 80  oracle_ok F0b-only 0 F1-only 16  diff 16 (0.200)  McNemar p 3.1e-05 | trees with more pure subclones F1 23 vs F0b 0  sign p 2.4e-07
+E0 F1m2 vs F0m2: trees 80  oracle_ok F0m2-only 0 F1m2-only 6  diff 6 (0.075)  McNemar p 0.031 | trees with more pure subclones F1m2 21 vs F0m2 0  sign p 9.5e-07
+E1 F1 vs F0b: trees 80  oracle_ok F0b-only 1 F1-only 13  diff 12 (0.150)  McNemar p 0.0018 | trees with more pure subclones F1 19 vs F0b 0  sign p 3.8e-06
+E1 F1m2 vs F0m2: trees 80  oracle_ok F0m2-only 2 F1m2-only 1  diff -1 (-0.013)  McNemar p 1 | trees with more pure subclones F1m2 15 vs F0m2 2  sign p 0.0023
+E2 F1 vs F0b: trees 80  oracle_ok F0b-only 1 F1-only 19  diff 18 (0.225)  McNemar p 4e-05 | trees with more pure subclones F1 22 vs F0b 0  sign p 4.8e-07
+E2 F1m2 vs F0m2: trees 80  oracle_ok F0m2-only 0 F1m2-only 4  diff 4 (0.050)  McNemar p 0.12 | trees with more pure subclones F1m2 15 vs F0m2 0  sign p 6.1e-05
+E3 F1 vs F0b: trees 80  oracle_ok F0b-only 1 F1-only 14  diff 13 (0.163)  McNemar p 0.00098 | trees with more pure subclones F1 18 vs F0b 0  sign p 7.6e-06
+E3 F1m2 vs F0m2: trees 80  oracle_ok F0m2-only 0 F1m2-only 2  diff 2 (0.025)  McNemar p 0.5 | trees with more pure subclones F1m2 3 vs F0m2 1  sign p 0.62
+E4 F1 vs F0b: trees 80  oracle_ok F0b-only 0 F1-only 0  diff 0 (0.000)  McNemar p 1 | trees with more pure subclones F1 0 vs F0b 0  sign p 1
+E4 F1m2 vs F0m2: trees 80  oracle_ok F0m2-only 0 F1m2-only 0  diff 0 (0.000)  McNemar p 1 | trees with more pure subclones F1m2 0 vs F0m2 0  sign p 1
+E5 F1 vs F0b: trees 80  oracle_ok F0b-only 0 F1-only 0  diff 0 (0.000)  McNemar p 1 | trees with more pure subclones F1 0 vs F0b 0  sign p 1
+E5 F1m2 vs F0m2: trees 80  oracle_ok F0m2-only 0 F1m2-only 0  diff 0 (0.000)  McNemar p 1 | trees with more pure subclones F1m2 0 vs F0m2 0  sign p 1
