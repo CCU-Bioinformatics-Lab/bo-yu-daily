@@ -5,7 +5,7 @@ I=$1; O=$2; R=$3; F=$(basename $(dirname $R)); W=$(dirname $(dirname $R)); s=$(b
 A=/bip8_disk/boyu114/main_work/autoexp/20261211; B=/bip8_disk/boyu114/main_work/autoexp/20261211b; C=/bip8_disk/boyu114/main_work/autoexp/20261211c
 if [ $F = TC ]; then awk -F'\t' 'FNR==NR{if(FNR>1) k[$1]=1; next} FNR==1{print "mutation_id\tsample_id\tcluster_id"; next} ($1 in k){print $1"\tS1\t"$2}' $I/data.tsv $I/truth.tsv > $O; exit 0; fi   # TC = true clusters
 # K<feat> = reuse the clusters of feature <feat> (to rebuild and keep its MAP tree with run_g2.sh)
-if [ ${F:0:1} = K ]; then G=${F:1}; G=${G%p}; G=${G%%sw*}; G=${G%%w[0-9]*}; cp $W/$G/clusters/clusters_s$s.tsv $O; exit 0; fi   # trailing p = same clusters, tree with pairs (run_g4)
+if [ ${F:0:1} = K ]; then G=${F:1}; G=${G%p}; G=${G%%sw*}; G=${G%%w[0-9]*}; G=${G%upr}; G=${G%tau}; cp $W/$G/clusters/clusters_s$s.tsv $O; exit 0; fi   # trailing p = same clusters, tree with pairs (run_g4)
 # H8 / H9 = haploclone --precluster-segstate pre-clusters (H1 branch) on data_hp (HP) / nohp (total reads); short MCMC, clusters only
 if [ $F = H8 ] || [ $F = H9 ] || [ $F = H8r ] || [ $F = H9r ]; then [ ${F: -1} = r ] && HRHO=${HRHO:-0.01}; HS=/bip8_disk/boyu114/autoexp_20261211c_data/bin/haploclone_segstate; IN=$I/data_hp.tsv
   [ ${F:0:2} = H9 ] && { python3 $A/nohp.py $I/data_hp.tsv $R/h9_$s.tsv; IN=$R/h9_$s.tsv; }
