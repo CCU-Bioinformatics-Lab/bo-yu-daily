@@ -55,3 +55,8 @@
 - `cnloh` 改為 `--prop-pos-gained 0.1 --prop-pos-lost 0.3 --loss-events cnloh_A,cnloh_B`：原寫法 `--gain-events a b c` 不是 diplosim 的語法（逗號分隔）；而且 diplosim 預設流失事件已含 `cnloh_B`，`cnmod` 本來就有少量 LOH。改後 `cnloh`＝以拷貝中性 LOH 為主（EDA seed 5：0|2、2|0 共 30%）。
 - 1+1 以外 compat_ok 不可靠：`score_clusters.py` 的群 CCF 只用單拷貝單倍型的 SNV 估（`ccfs_cn`），加倍後多數群只剩多拷貝 SNV、CCF 記成 0。→ 有拷貝數的格以 **count_ok、tree_exact、0.5–0.8 純找到** 為主指標，compat_ok 只報描述；cn11 仍以 compat_ok 為主。
 - diplosim 會丟掉部分 SNV（「mutations not present at all」約 13%，流失事件帶走）：兩個特徵組共用同一份輸入，不影響配對比較。
+
+## 追加（2026-12-11 10:15，看過 o100 調參組、沒看 o200／o300）
+- 理由：瓶頸批評指出 k_detect 固定 CCF 差 0.05、不看純度與深度，純度 0.3 時大多數「少切」其實是資訊極限。
+- 加報（不取代）：`k_oracle`（`autoexp/20261208b/score_clusters.py` 既有函式：從真值群出發、以 BIC 合併相鄰 CCF 群直到不再改善；只用單拷貝 SNV 的 HP 讀數）與 oracle_ok＝k_pre == k_oracle。cnwgd 沒有單拷貝 SNV，oracle 不可用，標 NA。
+- 所有表格 3 clone、5 clone 分開報。
