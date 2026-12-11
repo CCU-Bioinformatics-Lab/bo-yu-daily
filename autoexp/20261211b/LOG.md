@@ -155,3 +155,12 @@
 - 預期：d* 約 55–70×（子代理預估）；純找到對深度是凹的。
 - 其他解釋：抽樣後的 40× 和直接模擬的 40× 不同（抽樣保留了 100× 時的 SNV 集合，只再過濾 alt＝0）→ 用抽樣 40× 的 F0m2 和 t3 40× 的 F0m2 比（18／24／26）當校正。
 - 放棄條件：曲線太平或太亂，d* 無法框在 ±15× 內。
+
+### 15:39 T7 假設卡：片段狀態感知分群（候選 D；job `t7_seg`；重跑 `bash autoexp/20261211b/run_t7.sh`）
+- 對準瓶頸：subclone 拷貝數位置上的 subclone SNV 錯分約 0.75（意外 5 診斷）。
+- `convert4.py`：convert2（計數與整數 CN 不變）＋每個 SNV 的片段狀態 a、b（整數，每條 HP）與 φ_s（b 狀態占腫瘤細胞比例），即「整數狀態＋比例」的 CN caller 輸出（20261209 決定的表示）。`mclust4.py`：mclust2 推廣，SNV 所在 clone 可能在 b 群內、a 群內，或在事件之前（祖先），三種情況與多重性加總（DeCiFer 型）；φ_s＝0 時等於 mclust2。F1m4（HP）、F0m4（總讀數）。
+- 試跑（subwgd，純度 0.7，seed 1）：真值 subclone CCF ≈ 0.66，mclust4 估 0.64，mclust2 估 0.36。
+- 預期：subwgd、subloh、E2–E4 的事件位置錯分下降（中間量 0.75 → < 0.55），子克隆純找到增加；F1m4 > F0m4（HP 仍有用）；submod 與 E0 不變（沒有 subclone 拷貝數的 SNV 和 mclust2 相同）。
+- 其他解釋：改善來自片段資訊本身（總讀數版也會改善）而不是 HP → 看 F0m4 vs F1m4。片段狀態是真值給的（等於完美 CN caller），結論只適用「CN caller 正確」的情況。
+- 放棄條件：調參組（o100、E seed 101–110）F1m4 純找到比 F1m2 多 < 5 且事件位置錯分沒降。
+- 格：subwgd／subloh／submod × 4 純度 × o100；E0–E5 × 4 純度 × seed 101–120。
