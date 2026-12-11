@@ -65,7 +65,10 @@
    - 配對選群數：無 ρ 時群數對 19 → 39，但 ρ 0.01 下變差，依事前條件放棄。
    - 分群模型加 ρ：更差。
    - SV 當標記：在這個模擬器裡等於多幾個 SNV，沒有跑格子。
-   - 甲基化：文獻只在單細胞證明可當 clone 條碼；HCC1395 2 Mb 沒有 clone 特異訊號。
+   - 甲基化：
+     - 文獻只在單細胞證明可當 clone 條碼。
+     - HCC1395 全基因組 subclonal SNV（1,170 個）的同 HP 局部甲基化差異：30% 位點顯著（背景約 5%），但近 clonal SNV 一樣 34%，效應中位數 0.03。
+     - 結論：分不出「另一個 clone」和「同 clone 另一份拷貝」，只是弱輔助特徵。
 
 ## 產物
 - haploclone：branch `precluster-segstate-20261211c`（`6c3a016`、`c2b80d3`），新選項 `--precluster-segstate`（片段狀態＋subclone 多重性限 1＋未分相 SNV 用總讀數），預設關、逐位元不變；加倍設計 E5 一對一 38／80（haploclone 預設 0）。
