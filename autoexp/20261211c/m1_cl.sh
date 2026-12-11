@@ -5,8 +5,12 @@ I=$1; O=$2; R=$3; F=$(basename $(dirname $R)); W=$(dirname $(dirname $R)); s=$(b
 A=/bip8_disk/boyu114/main_work/autoexp/20261211; B=/bip8_disk/boyu114/main_work/autoexp/20261211b; C=/bip8_disk/boyu114/main_work/autoexp/20261211c
 if [ $F = TC ]; then awk -F'\t' 'FNR==NR{if(FNR>1) k[$1]=1; next} FNR==1{print "mutation_id\tsample_id\tcluster_id"; next} ($1 in k){print $1"\tS1\t"$2}' $I/data.tsv $I/truth.tsv > $O; exit 0; fi   # TC = true clusters
 src=${F:0:1}; cl=${F:1}; mkdir -p $W/seglog; T=$R/cn.$$.tsv
+# U = LR CN, then 10% of SNVs (block-like, by id hash) unphased: realistic long-read phasing (redteam1 #2)
 case $src in T) cp $I/data_hp.tsv $T ;; L) python3 $C/cncall.py $I/data_hp.tsv $T LR ${COV:-40} ${LMB:-5} $(( ${CNSEED:-1}*100000 + s )) $W/seglog/${F}_s$s.tsv ;;
+             U) python3 $C/cncall.py $I/data_hp.tsv $T.u LR ${COV:-40} ${LMB:-5} $(( ${CNSEED:-1}*100000 + s )) && python3 $A/phase_block.py ${UNPH:-0.1} $T.u $T; rm -f $T.u ;;
              S) python3 $C/cncall.py $I/data_hp.tsv $T SR ${COV:-40} ${LMB:-5} $(( ${CNSEED:-1}*100000 + s )) $W/seglog/${F}_s$s.tsv ;; esac
 case $cl in 8) python3 $B/mclust8.py $T $O ;;
+            8s) python3 $C/mclust8s.py $T $O ;;
+            9s) python3 $A/nohp.py $T $T.n && python3 $C/mclust9s.py $T.n $O; rm -f $T.n ;;
             9) python3 $A/nohp.py $T $T.n && python3 $B/mclust9.py $T.n $O; rm -f $T.n ;; esac
 rm -f $T
