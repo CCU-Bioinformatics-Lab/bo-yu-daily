@@ -2,7 +2,7 @@
 """Compare FC (per density cfg) with the baselines (base cfg) on the same trees (autoexp 20261211b second line).
 usage: compare.py <grid dir> <offs comma> <scen comma> <purities comma> <densities comma> <FC feature> [baselines comma]
 Checks data.tsv identical (md5) between base and FC cfg for each seed. Per scenario x purity x density x feature:
-trees, count_ok, detect_ok (k_pre == k_detect), oracle_ok (k_pre == k_oracle; NA for cnwgd where k_oracle is undefined:
+trees, count_ok, detect_ok (k_pre == k_detect), oracle_ok (k_pre == k_oracle; NA for cnwgd (not cnwgdL) where k_oracle is undefined:
 no 1-copy haplotype), over, under, trunk_split, pure_all/n_all, tree_exact. Then McNemar (detect_ok and oracle_ok) and sign test
 (pure subclones per tree) of FC vs each baseline, pooled over everything given. Also pairs/SNV (pairs.tsv rows / 1000 SNVs) and
 pairs with >= 8 reads per SNV."""
@@ -48,7 +48,7 @@ for sc in scen:
                     if os.path.exists(f'{Wf}/in/in{s}/pairs.tsv'):
                         pr = tsv(f'{Wf}/in/in{s}/pairs.tsv'); npair.append(len(pr) / 1000)
                         np8.append(sum(sum(int(q[k]) for k in ('n11', 'n10', 'n01', 'n00')) >= 8 for q in pr) / 1000)
-                    k = None if sc.startswith('cnwgd') else ko(f'{Wb}/in', int(s))
+                    k = None if sc == 'cnwgd' else ko(f'{Wb}/in', int(s))
                     rows = {FC: rf, **{F: Sb[F].get(s) for F in BASES}}
                     if any(v is None for v in rows.values()): continue
                     met = {}
@@ -63,7 +63,8 @@ for sc in scen:
                 M = per[F]
                 if not M: continue
                 tot = lambda c: sum(m[c] for m in M)
-                oo = 'NA' if M[0]['oracle_ok'] is None else tot('oracle_ok')
+                ov = [m['oracle_ok'] for m in M if m['oracle_ok'] is not None]
+                oo = f'{sum(ov)}/{len(ov)}' if ov else 'NA'
                 print('\t'.join(map(str, [sc, p, D, pps, pp8, F, len(M), tot('count_ok'), tot('detect_ok'), oo, tot('over'), tot('under'),
                                           tot('trunk_split'), tot('pure_all'), tot('n_all'), tot('tree_exact')])))
 print()

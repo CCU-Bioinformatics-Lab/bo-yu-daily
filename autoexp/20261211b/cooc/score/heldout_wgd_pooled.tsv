@@ -1,0 +1,27 @@
+d11	FC	n 356	count_ok 13	detect_ok 34	over 9	under 313	trunk_split 75	tree_exact 5	pure_all 53
+d11	F0b	n 356	count_ok 3	detect_ok 31	over 4	under 321	trunk_split 178	tree_exact 2	pure_all 30
+d11	F1	n 356	count_ok 12	detect_ok 20	over 9	under 327	trunk_split 48	tree_exact 7	pure_all 19
+d11	F0m2	n 356	count_ok 3	detect_ok 29	over 6	under 321	trunk_split 125	tree_exact 2	pure_all 45
+d11	F1m2	n 356	count_ok 3	detect_ok 30	over 6	under 320	trunk_split 73	tree_exact 1	pure_all 52
+d11	tree_exact FC-only 5 vs F0b-only 2	p 0.45
+d11	tree_exact FC-only 3 vs F1-only 5	p 0.73
+d11	tree_exact FC-only 5 vs F0m2-only 2	p 0.45
+d11	tree_exact FC-only 4 vs F1m2-only 0	p 0.12
+d21	FC	n 353	count_ok 16	detect_ok 35	over 13	under 305	trunk_split 87	tree_exact 9	pure_all 55
+d21	F0b	n 353	count_ok 3	detect_ok 31	over 4	under 318	trunk_split 178	tree_exact 2	pure_all 30
+d21	F1	n 353	count_ok 12	detect_ok 20	over 9	under 324	trunk_split 48	tree_exact 7	pure_all 19
+d21	F0m2	n 353	count_ok 3	detect_ok 29	over 6	under 318	trunk_split 125	tree_exact 2	pure_all 45
+d21	F1m2	n 353	count_ok 3	detect_ok 29	over 6	under 318	trunk_split 73	tree_exact 1	pure_all 52
+d21	tree_exact FC-only 9 vs F0b-only 2	p 0.065
+d21	tree_exact FC-only 8 vs F1-only 6	p 0.79
+d21	tree_exact FC-only 8 vs F0m2-only 1	p 0.039
+d21	tree_exact FC-only 9 vs F1m2-only 1	p 0.021
+d42	FC	n 353	count_ok 28	detect_ok 53	over 23	under 277	trunk_split 88	tree_exact 14	pure_all 53
+d42	F0b	n 353	count_ok 3	detect_ok 31	over 4	under 318	trunk_split 175	tree_exact 2	pure_all 30
+d42	F1	n 353	count_ok 12	detect_ok 20	over 9	under 324	trunk_split 47	tree_exact 7	pure_all 19
+d42	F0m2	n 353	count_ok 3	detect_ok 29	over 6	under 318	trunk_split 124	tree_exact 2	pure_all 45
+d42	F1m2	n 353	count_ok 3	detect_ok 30	over 6	under 317	trunk_split 71	tree_exact 1	pure_all 52
+d42	tree_exact FC-only 13 vs F0b-only 1	p 0.0018
+d42	tree_exact FC-only 10 vs F1-only 3	p 0.092
+d42	tree_exact FC-only 13 vs F0m2-only 1	p 0.0018
+d42	tree_exact FC-only 13 vs F1m2-only 0	p 0.00024
