@@ -1,0 +1,46 @@
+#!/bin/bash
+# autoexp 20261211b grid runner: simulate (frozen diplosim) -> convert2 -> drop alt=0 (20261211 PROTOCOL 10:37) -> features -> eval_grid (frozen).
+# usage: run_g.sh <cfg> <seed_off> "<diplosim flags>" [features, default "F0b F1 F0m2 F1m2"]
+# seeds off+1..off+10: 3 clones; off+11..off+20: 5 clones (same layout as 20261211). Deletes run/ and sim/ after scoring (keeps in/, clusters/, score.tsv).
+set -u
+CFG=$1; OFF=$2; SIMF=$3; FEATS=${4:-F0b F1 F0m2 F1m2}
+D=/bip8_disk/boyu114/autoexp_20261211b_data; W=$D/grid/$CFG; mkdir -p $W/sim $W/raw $W/in
+B=${DSIM:-$D/bin/diplosim_cn4}; H=$D/bin/haploclone_base; PV=/bip8_disk/boyu114/autoexp_20261211_data/venv_pyclone/bin/pyclone-vi
+A=/bip8_disk/boyu114/main_work/autoexp/20261211
+export B H PV W SIMF A OFF FEATS HXF NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+one() {
+  s=$1; i=$((s-OFF)); if [ $i -le 10 ]; then n=3; else n=5; fi; q=0.$(( s*7919%81 + 10 ))
+  I=$W/in/in$s
+  if [ ! -s $I/data_hp.tsv ]; then
+    $B --n-clones $n --n-snv 1000 --prop-truncal-snvs 0.6 --coverage 40 --prop-snv-before-gain $q $SIMF \
+       --seed $s --out $W/sim/s$s > /dev/null 2>&1 || { echo "sim fail $s"; return; }
+    python3 $A/convert2.py $W/sim/s$s $W/raw/in$s > /dev/null 2>&1 || { echo "conv fail $s"; return; }
+    mkdir -p $I; cp $W/raw/in$s/truth.tsv $W/raw/in$s/truth_tree.tsv $I/
+    for f in data.tsv data_hp.tsv; do awk -F'\t' 'NR==1{for(i=1;i<=NF;i++) if($i=="alt_counts") c=i; print; next} $c>0' $W/raw/in$s/$f > $I/$f; done
+    [ -s $W/raw/in$s/pairs.tsv ] && cp $W/raw/in$s/pairs.tsv $W/raw/in$s/segments.tsv $I/ 2>/dev/null
+  fi
+  for F in $FEATS; do
+    R=$W/$F/run; C=$W/$F/clusters; mkdir -p $R $C; IN=$I/data.tsv
+    case $F in
+      F0b) $PV fit -i $I/data.tsv -o $R/pv_s$s.h5 -c 10 -d binomial -r 10 --seed 1 > $R/pv_s$s.log 2>&1
+           $PV write-results-file -i $R/pv_s$s.h5 -o $R/pv_s$s.tsv >> $R/pv_s$s.log 2>&1
+           cut -f1-3 $R/pv_s$s.tsv > $C/clusters_s$s.tsv ;;
+      F0m2) python3 $A/nohp.py $I/data_hp.tsv $R/nohp_s$s.tsv && python3 $A/mclust2.py $R/nohp_s$s.tsv $C/clusters_s$s.tsv > $R/m_s$s.log 2>&1 ;;
+      F1m2) python3 $A/mclust2.py $I/data_hp.tsv $C/clusters_s$s.tsv > $R/m_s$s.log 2>&1 ;;
+      F1) ;;
+      *) [ -n "${EXTCL:-}" ] && bash -c "$EXTCL" _ $I $C/clusters_s$s.tsv $R > $R/x_s$s.log 2>&1 ;;
+    esac
+    if [ $F = F1 ]; then
+      RAYON_NUM_THREADS=1 $H run -i $I/data_hp.tsv ${HXF:-} -o $R/r_s$s -d binomial -b 1000 -n 3000 --num-chains 4 --seed 1 > $R/r_s$s.log 2>&1
+      cp $R/r_s$s.precluster.tsv $C/clusters_s$s.tsv
+    else
+      RAYON_NUM_THREADS=1 $H run -i $IN -c $C/clusters_s$s.tsv -o $R/r_s$s -d binomial -b 1000 -n 3000 --num-chains 4 --seed 1 > $R/r_s$s.log 2>&1
+    fi
+    $H map -i $R/r_s$s -o $R/r_s${s}_map.tsv -t $R/r_s${s}_map.nwk >> $R/r_s$s.log 2>&1
+  done
+}
+export -f one
+seq $((OFF+1)) $((OFF+20)) | xargs -P ${PAR:-15} -I{} bash -c 'one {}'
+for F in $FEATS; do python3 $A/eval_grid.py $W $F $OFF > $W/$F/score.tsv; cp $W/$F/run/r_s*_map.nwk $W/$F/clusters/ 2>/dev/null; rm -rf $W/$F/run; done
+rm -rf $W/sim $W/raw
+echo "done $CFG"
