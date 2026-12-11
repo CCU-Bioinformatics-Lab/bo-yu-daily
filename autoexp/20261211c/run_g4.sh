@@ -1,5 +1,5 @@
 #!/bin/bash
-# runner v4 (= v3; features ending in "p" build the tree with haploclone C4 read pairs: --pairs in/pairs.tsv --hp-data). v3 (= v2; DESIGN may contain the word SEED, replaced by the tree seed: per-seed random designs). v2: keeps MAP tree: $W/$F/maps/r_s<seed>_map.{tsv,nwk}); based on run_g.sh = (20261211c copy of 20261211b/run_g5.sh; data dir + default simulator changed).
+# runner v4 (= v3; features ending in "p" build the tree with haploclone C4 read pairs: --pairs in/pairs.tsv --hp-data in/data_hp_seg.tsv --segments in/segments_cn.tsv from mkseg.py). v3 (= v2; DESIGN may contain the word SEED, replaced by the tree seed: per-seed random designs). v2: keeps MAP tree: $W/$F/maps/r_s<seed>_map.{tsv,nwk}); based on run_g.sh = (20261211c copy of 20261211b/run_g5.sh; data dir + default simulator changed).
 # usage: run_g.sh <cfg> <seed_off> "<diplosim flags>" [features, default "F0b F1 F0m2 F1m2"]
 # seeds off+1..off+10: 3 clones; off+11..off+20: 5 clones (same layout as 20261211). Deletes run/ and sim/ after scoring (keeps in/, clusters/, score.tsv).
 set -u
@@ -36,7 +36,7 @@ one() {
       RAYON_NUM_THREADS=1 $H run -i $HPIN ${HXF:-} -o $R/r_s$s -d binomial -b 1000 -n 3000 --num-chains 4 --seed 1 > $R/r_s$s.log 2>&1
       cp $R/r_s$s.precluster.tsv $C/clusters_s$s.tsv
     else
-      PX=""; [ "${F: -1}" = p ] && [ -s $I/pairs.tsv ] && PX="--pairs $I/pairs.tsv --hp-data $I/data_hp.tsv"
+      PX=""; [ "${F: -1}" = p ] && [ -s $I/pairs.tsv ] && { [ -s $I/segments_cn.tsv ] || python3 /bip8_disk/boyu114/main_work/autoexp/20261211c/mkseg.py $I; PX="--pairs $I/pairs.tsv --hp-data $I/data_hp_seg.tsv --segments $I/segments_cn.tsv"; }
       RAYON_NUM_THREADS=1 $H run -i $IN -c $C/clusters_s$s.tsv $PX -o $R/r_s$s -d binomial -b 1000 -n 3000 --num-chains 4 --seed 1 > $R/r_s$s.log 2>&1
     fi
     $H map -i $R/r_s$s -o $R/r_s${s}_map.tsv -t $R/r_s${s}_map.nwk >> $R/r_s$s.log 2>&1

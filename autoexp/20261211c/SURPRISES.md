@@ -20,3 +20,9 @@
 - 原本以為：subclone 流失片段裡的祖先 SNV，約一半在被移除的 HP、一半在保留的 HP（真實腫瘤，片段層級事件）。
 - 實際看到：diplosim 隨機模式的事件是逐位置的（CONIPHER）。一般流失只落在 SNV 的另一條 HP；mutation loss 一定落在 SNV 那條 HP。randml 每對 82–87% SNV 在被移除的 HP（設計樹 33–58%）。HP 在這種組成下價值較低（k* 1.2–1.7 vs 設計樹 2.2–3.6），所以隨機格低估 HP。
 - 來源：`outer_1/D1_PROBE.md`；T1 的事件表檢查（LOG T1）；`diplosim/DECISIONS.md` 2026-10-29／10-30 列。
+
+## 5. subclone 增加（E1）時 PyClone-VI 勝過所有片段狀態分群器（未處理）
+- 原本以為：片段狀態分群（mclust8s／9s，含 HP）至少和 PyClone-VI 一樣好（其他情境都是）。
+- 實際看到：E1 100× 一對一 PyClone-VI 29／40，真值 CN＋HP 15、LR-CN＋HP 9、無 HP 2–4。
+- 猜測：mclust8 的「subclone 多重性限 1（被增加的狀態內才可到 2）」在 subclone 增加時設錯（增加 clone 自己的 SNV 在增加前 m＝2）。
+- 來源：`m1s_summ.tsv`、LOG 本條。
