@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-研究：用模擬器 diplosim 產生帶 HP1／HP2 的 long read bulk 腫瘤資料與真值演化樹，測試 HP 資訊能否改善樹重建（haploclone）。舊版規則全文備份在 `docs/claude_md_backup_2026-12-08.md`，只當背景參考，不是限制（使用者 2026-12-08）。Claude 自行判斷、直接動手。
+研究：用模擬器 diplosim 產生帶 HP1／HP2 的 long read bulk 腫瘤資料與真值演化樹，測試 long read 的特徵（不限定序平台；HP 分相只是其中一種，另有同讀數共現、分相拷貝數、SV 與 SNV 同讀數、甲基化等）能否改善樹重建（haploclone）。舊版規則全文備份在 `docs/claude_md_backup_2026-12-08.md`，只當背景參考，不是限制（使用者 2026-12-08）。Claude 自行判斷、直接動手。
 
 ## 去哪裡找
 
