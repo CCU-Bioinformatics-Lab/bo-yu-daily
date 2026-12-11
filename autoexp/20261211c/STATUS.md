@@ -1,6 +1,7 @@
-# 現況（autoexp 20261211c，截止 12-12 13:00）
-- 主線（short read vs long read 的拷貝數準確度 → 重建）：模擬的 CN caller 已完成。LR 估對約 96–100% 的 SNV 所在片段，SR 約 89–96%。但重建結果目前差不多：「有沒有 HP」比「CN 從哪來」影響大。全格還在跑。
-- 新線索：subclone 流失帶走祖先突變時，讀數能看出「哪個 clone 是祖先」。真值上界：樹形歧義約減半，唯一樹形 5 → 10／20。隨機模擬預設不會產生這種事件（已加 mutation loss 格）。正在用資料（不是真值）測試。
-- haploclone 移植 mclust8：子代理進行中。
-- diplosim SV 模擬：完成（新 branch，預設關），下一步測 SV 有沒有用。
-- 真實 CASTLE short/long CN 比較：子代理進行中。
+# 現況（autoexp 20261211c，截止 12-12 13:00；更新 22:15）
+- 主線答案（負面）：long read 的拷貝數「比較準」不會讓重建變好。模擬裡 long-read 與 short-read CN 的分群結果一樣；真實 CASTLE 5 株中，同一工具 short vs long 的 CN 差異（4.7%）不比 ONT vs HiFi 大。真正有差的是 SNV 的 HP（設計樹 100×：33 vs 17、22 vs 7／40）。
+- 新方向（最有希望）：subclone 流失帶走祖先突變時，讀數直接看得出「誰是祖先」。群都對時，這個約束把樹形定下來（E2 20／20，haploclone 只有 3–6）；同讀數配對是第二個約束來源（相容樹形砍到 1／3–1／2）。正在做：和 haploclone 合併、接到資料分群。
+- 修到一個 bug：外部分群器 EM 起點太少（3 個），常卡局部最佳；改 20 起點後重跑中。
+- haploclone 新選項 `--precluster-segstate`（新 branch、預設關）已完成並通過比對；加倍時 haploclone 預設 0／80 → 38／80。
+- diplosim SV 模擬完成（新 branch、預設關），還沒測效益。
+- 正在跑：保留組深度曲線（short read 加深能不能追上 long read）、HP 增益 vs 每對 SNV 數的交叉點、分群失敗是搜尋還是資訊。
