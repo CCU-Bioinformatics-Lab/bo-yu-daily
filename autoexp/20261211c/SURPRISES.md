@@ -10,7 +10,7 @@
 - 實際看到：同一工具 PURPLE short vs long 不一致 4.7%，ONT vs HiFi 6.6%；主要 HP 方向由分相 VCF 決定，與定序平台無關。誤差主要來自工具與倍性解（22% 的執行錯）。
 - 來源：`x1/REPORT.md`、`/bip8_disk/boyu114/autoexp_20261211c_data/x1/out/`。
 
-## 3. mclust7/8/9 的 EM 常卡在局部最佳（處理中）
+## 3. mclust7/8/9 的 EM 常卡在局部最佳（已處理：20 起點＋巢狀後殘留搜尋失敗 ≤ 2／80，D3；`d3/REPORT.md`）
 - 原本以為：mclust8／9 的 BIC 選群數反映資料（上一輪的主要外部分群器，結論都靠它）。
 - 實際看到：randml 100× p0.7 s104（真 CCF 1.0、0.82、0.57）：3 個隨機起點時 K=3 的 log-lik（−3747）比 K=2（−3190）還差 → 選 K=2；20 個起點時 K=3 ll −3142 → 選對。不帶 context 的審查（redteam1）發現 randml 的 HP 路徑群數少於真數 30–34／40，主因就是這個。
 - 影響：上一輪 mclust7／8／9 的所有數字可能低估。修正版 `mclust8s.py`、`mclust9s.py`（20 起點＋由 K−1 解巢狀起點，ll 隨 K 不降）。
