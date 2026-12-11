@@ -62,7 +62,7 @@
 - 逼真度要不要另開深度起伏（`--depth-nb-k 15`，已存在）：對建樹沒影響，但分類器靠它分得出真假。
 - haploclone：是否把預先分群的 ρ 改成從生殖系位點估、或設預設值（建議 1）。
 - ~~子代理寫報告檔要不要放寬~~：已處理（2026-12-11），原因是工具本身禁止，改由主代理照原文存檔，見「這次的規則」。
-- **刪除中間檔**（無人看管時刪除被擋；用 `du -sh` 檢查）：
+- ~~**刪除中間檔**~~：使用者已刪（2026-12-11），資料夾剩 133 M。原清單：
   - `/bip8_disk/boyu114/autoexp_20261210b_data/` 下的 `abl/`（6.2 G）、`bold_*` 各 work 目錄（約 8 G）、`trash/`、`real/bulk/work*`
   - `autoexp/20261210b/verify_*/work/`
   - 要保留的只有各 `score.tsv`、`obs_clones.tsv`、`real/bulk/*.snv.tsv.gz`、`bin/`。
@@ -97,7 +97,7 @@
 - 意外 8 條；改變方向的 2 條（意外 7、8 → HP 上偵測界這條線）。
 
 ## 這次新增的產物與回溯
-- 最後大小（2026-12-11 08:05）：資料夾 `/bip8_disk/boyu114/autoexp_20261210b_data` 16 G（刪除被擋，待使用者刪，見上）；`autoexp/20261210b` 70 M（含 git 忽略的 jobs/、verify_*/work/）。
+- 最後大小（2026-12-11 08:05）：資料夾 `/bip8_disk/boyu114/autoexp_20261210b_data` 16 G；使用者 12-11 刪除中間檔後 133 M；`autoexp/20261210b` 70 M（含 git 忽略的 jobs/、verify_*/work/）。
 - 新增：`autoexp/20261210b/`、`lab_report/sim_vs_real/2026-12-10b_noise_ablation/`、`/bip8_disk/boyu114/autoexp_20261210b_data/`。
 - diplosim 兩個 branch（見上），還有 CASTLE 下載 `/big8_disk/boyu114/benchmark_data/CASTLE/castle_benchmarks.tar.gz`（6.7 GB）與解出的目錄。
 - 不要這次的成果：`git checkout main`，刪掉上面列出的資料夾，再刪掉 diplosim 的兩個 branch。
