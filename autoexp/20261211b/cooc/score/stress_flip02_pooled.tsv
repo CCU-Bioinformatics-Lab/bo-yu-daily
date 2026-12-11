@@ -1,0 +1,9 @@
+d42	FCf	n 353	count_ok 61	detect_ok 90	over 42	under 221	trunk_split 118	tree_exact 44	pure_all 64
+d42	F0b	n 353	count_ok 3	detect_ok 31	over 4	under 318	trunk_split 175	tree_exact 2	pure_all 30
+d42	F1	n 353	count_ok 12	detect_ok 20	over 9	under 324	trunk_split 47	tree_exact 7	pure_all 19
+d42	F0m2	n 353	count_ok 3	detect_ok 29	over 6	under 318	trunk_split 124	tree_exact 2	pure_all 45
+d42	F1m2	n 353	count_ok 3	detect_ok 30	over 6	under 317	trunk_split 71	tree_exact 1	pure_all 52
+d42	tree_exact FCf-only 43 vs F0b-only 1	p 5.1e-12
+d42	tree_exact FCf-only 40 vs F1-only 3	p 3e-09
+d42	tree_exact FCf-only 43 vs F0m2-only 1	p 5.1e-12
+d42	tree_exact FCf-only 43 vs F1m2-only 0	p 2.3e-13
