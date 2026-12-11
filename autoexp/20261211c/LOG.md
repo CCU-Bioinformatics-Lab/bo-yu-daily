@@ -139,3 +139,9 @@
 - 機制修正：不是「每對 SNV 數」，而是 X 的 SNV 在兩條 HP 間的混合度（越接近 50／50，HP 價值越大）。randml 每對 82–87% 的 SNV 落在被移除的 HP → 總 VAF 也看得到缺口，HP 只值 1.2–1.7×。→ SURPRISES 4。
 - 強的無 HP 基線（雙成分自由比例 LRT）反而比較差（錯誤率高）。
 - 注意 HPF 的增益：在探針裡 X 的 CCF 是逐對估；T3 的 CCF 從克隆片段估，另一條 HP 的 SNV 在固定 CCF 下 LLR 為 0。所以 HPF 對 T3 的意義是「用同片段兩條 HP 一起估 CCF_X」，待驗。
+
+### 22:20 隨機設計樹（RD；SURPRISES 4 的處理；`gen_design.py`、`run_g_rd.sh`、runner v3 `run_g3.sh`）
+- 為何：隨機模式的拷貝移除事件與 SNV 的 HP 綁在一起；設計樹的事件是片段層級（片段內 SNV 兩條 HP 都有）。另發現：constant multiplicity 開著時，設計的 subclone 事件不能落在祖先的 SNV 上 → E 組只有「不是祖先」約束。RD 改用 `--constant-multiplicity false`。
+- 生成：3 或 5 clone、主幹 600 SNV、主幹 2–4 個事件、每個 subclone 0–2 個事件（30–100 位置），型別在 7 種中均勻抽。
+- T1 上界（真值，seed 401–420，100×）：3 clone 相容樹形 1.9 → 1.4；5 clone 9.6 → 4.0；20 棵都保留真樹。
+- 假設卡（job rd400；重跑 `bash run_g_rd.sh`；OFF=400 調參、OFF=500 保留）：特徵 TC（真群）、T8s、L8s、S9s、T9s、F0b（PyClone-VI）。預期：L8s 一對一高於 S9s（HP 對片段事件的價值比 randml 大，D1：k* 2–3）；樹形層級 T3 v2 在 TC 上比 haploclone 多對 ≥ 3／20（5 clone）。放棄：L8s ≤ S9s ＋ 1 且 T3 ≤ haploclone → 片段層級事件下 HP 與約束都不比加深好。

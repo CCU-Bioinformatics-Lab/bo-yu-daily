@@ -1,0 +1,8 @@
+# gen_design.py seed 410 n 3 pwgd 0.0
+clone	C1	root	1.0	600
+clone	C2	C1	0.205	84
+clone	C3	C1	0.645	316
+event	C1	cnloh_A	76
+event	C1	gain_A	77
+event	C2	gain_A	69
+event	C2	loss_B	56
