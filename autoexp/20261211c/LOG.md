@@ -574,3 +574,5 @@
   5. Pore-C／Hi-C 遠距共現：需要新的模擬器功能，數小時內做不完 → 記 REVIEW。
   6. 意外 5（E1 PyClone-VI 指派較好）：T7 試過把 HP 給 PyClone-VI，不穩；剩下要比對兩者的似然細節，影響只限一種設計 → 記 REVIEW。
 - 外圈 4 之後沒有範圍內可做的新候選 → 開始收尾（07:55，距截止約 5 小時）。
+
+### 07:51 收尾完成：REVIEW、STATUS、lab_report、findings、INDEX、improvements 已更新；.unattended_until 設 0；停止 /loop。
