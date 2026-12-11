@@ -526,3 +526,6 @@
 ### 06:46 T11 假設卡（新機制：haploclone 樹先驗與直鏈偏好；runner v8 `run_g8.sh`；job t11）
 - 依 verify_5：haploclone 在 CCF 歧義時幾乎都輸出直鏈。假設來自 TSSB／fscrp 先驗。換 uniform-partition 或 tau 0.5 看分岔樹是否變多而直鏈不掉。
 - 放棄：兩個變體在 901–940 都不比預設多 ≥ 4（δ 0 總數）。
+
+### 07:01 T2b 結果（甲基化，HCC1395 真實資料；`t2b/REPORT.md`）
+- subclonal SNV 的同 HP ALT vs REF 局部甲基化差異：30% 位點 p < 0.01（背景約 5%）；但近 clonal 一樣 34% → 分不出「另一個 clone」和「同 clone 另一份拷貝」。效應中位數 0.03。→ 甲基化只是弱輔助特徵，不當 clone 標記；不改模擬器（長期線）。
