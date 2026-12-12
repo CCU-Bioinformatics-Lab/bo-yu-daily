@@ -1,0 +1,12 @@
+tune c20d5                 exact ours 34 (lin 18 br 16) hpp 24 (lin 15 br 9) pa 25 (lin 16 br 9) | ours vs hpp 10:0 p 0.002 | ours vs pa 9:0 p 0.0039 /50
+tune c20d5                 g     ours 33 (lin 18 br 15) hpp 25 (lin 16 br 9) pa 24 (lin 15 br 9) | ours vs hpp 9:1 p 0.021 | ours vs pa 9:0 p 0.0039 /50
+holdout c20d5 (150)        exact ours 94 (lin 46 br 48) hpp 85 (lin 47 br 38) | ours vs hpp 13:4 p 0.049 /150
+holdout c20d5 (150)        g     ours 95 (lin 44 br 51) hpp 82 (lin 44 br 38) | ours vs hpp 16:3 p 0.0044 /150
+tune c100d25               exact ours 35 (lin 17 br 18) hpp 29 (lin 16 br 13) pa 36 (lin 18 br 18) | ours vs hpp 7:1 p 0.07 | ours vs pa 2:3 p 1 /50
+tune c100d25               g     ours 26 (lin 15 br 11) hpp 29 (lin 16 br 13) pa 38 (lin 19 br 19) | ours vs hpp 7:10 p 0.63 | ours vs pa 1:13 p 0.0018 /50
+hold1 c100d25              exact ours 33 (lin 14 br 19) hpp 30 (lin 17 br 13) pa 32 (lin 17 br 15) | ours vs hpp 6:3 p 0.51 | ours vs pa 4:3 p 1 /50
+hold1 c100d25              g     ours 25 (lin 12 br 13) hpp 28 (lin 15 br 13) pa 36 (lin 19 br 17) | ours vs hpp 7:10 p 0.63 | ours vs pa 3:14 p 0.013 /50
+hold2 c100d25              exact ours 65 (lin 29 br 36) hpp 65 (lin 29 br 36) pa 71 (lin 34 br 37) | ours vs hpp 8:8 p 1 | ours vs pa 4:10 p 0.18 /100
+hold2 c100d25              g     ours 59 (lin 31 br 28) hpp 62 (lin 28 br 34) pa 74 (lin 35 br 39) | ours vs hpp 17:20 p 0.74 | ours vs pa 9:24 p 0.014 /100
+tune c100d25c (callable)   exact ours 31 (lin 17 br 14) hpp 26 (lin 15 br 11) pa 32 (lin 18 br 14) | ours vs hpp 6:1 p 0.12 | ours vs pa 0:1 p 1 /50
+tune c100d25c (callable)   g     ours 19 (lin 14 br 5) hpp 21 (lin 13 br 8) pa 28 (lin 17 br 11) | ours vs hpp 5:7 p 0.77 | ours vs pa 1:10 p 0.012 /50
