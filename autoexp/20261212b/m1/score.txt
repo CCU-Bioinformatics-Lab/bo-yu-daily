@@ -1,0 +1,4 @@
+base h1:exact 28 h2:exact 25 h3:exact 26 | majority k lin 20 br 20 all 40 o2o lin 18 br 15 all 33 exact lin 18 br 7 all 25
+arm h1:exact 41 h2:exact 39 h3:exact 36 | majority k lin 23 br 25 all 48 o2o lin 23 br 25 all 48 exact lin 23 br 15 all 38
+exact majority arm vs base 13:0 p 0.00024  up [4, 10, 25, 28, 39, 8, 12, 19, 32, 34, 35, 60, 71]  down []
+still wrong (arm majority): [(20, 2, 3, '-'), (24, 2, 3, '-'), (5, 3, 3, 'o2o'), (9, 3, 3, 'o2o'), (22, 3, 3, 'o2o'), (26, 3, 3, 'o2o'), (36, 3, 3, 'o2o'), (41, 3, 3, 'o2o'), (42, 3, 3, 'o2o'), (45, 3, 3, 'o2o'), (63, 3, 3, 'o2o'), (77, 3, 3, 'o2o')]
