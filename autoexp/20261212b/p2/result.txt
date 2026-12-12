@@ -1,0 +1,2 @@
+c100d25h trees 100, trees with an invisible clone 31 | hpp: k 21 o2o 10 exact 10 | ps: k 48 o2o 14 exact 14 | orp: k 83 o2o 83 exact 79
+c100d25 trees 50, trees with an invisible clone 8 | hpp: k 4 o2o 0 exact 0 | ps: k 17 o2o 6 exact 5 | orp: k 47 o2o 47 exact 40
