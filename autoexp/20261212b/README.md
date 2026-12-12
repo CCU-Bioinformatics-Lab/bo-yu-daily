@@ -43,7 +43,7 @@
 - **新機制試探：** 每 3 小時至少 1 個。
 
 ## 資源
-- 同時程序上限 60（112 核）；`*_NUM_THREADS=1`。
+- 同時程序上限 60（112 核）；`*_NUM_THREADS=1`。22:48 實測：haploclone 每個程序約 2 核（4 條 chain），另有其他使用者（hifiasm 約 25 核）→ 之後 haploclone 平行數上限 25（約 50 核）。
 - 計算量：一棵樹的 haploclone（-b 1000 -n 3000，4 chains）約 11 秒；50 棵 × 2 個 seed 平行 50 約 40 秒。讀長 100 kb、密度 25 的模擬要先試一棵估時間與配對表大小。
 - 磁碟上限 30 GB；資料放 `/bip8_disk/boyu114/autoexp_20261212b_data/`（磁碟剩 1.6 T）。
 - bin（凍結，`<資料夾>/bin/`）：diplosim main `0260625`（md5 395f8ff1）、haploclone main `a4fb55f`（35971df2）、haploclone `c2b80d3`（segstate，9b19a70d）。

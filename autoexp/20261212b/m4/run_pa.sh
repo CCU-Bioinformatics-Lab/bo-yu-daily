@@ -14,5 +14,5 @@ one() {
   $B/haploclone_main --hp-mode base $P map -i $O/run -o $O/map.tsv -t $O/map.nwk > $O/map.log 2>&1
 }
 export -f one; export C ARM N B R OMP_NUM_THREADS=1
-for hs in 1 2 3; do for s in $SEEDS; do echo $s $hs; done; done | xargs -P 50 -n 2 bash -c 'one "$@"' _
+for hs in 1 2 3; do for s in $SEEDS; do echo $s $hs; done; done | xargs -P 25 -n 2 bash -c 'one "$@"' _
 echo done

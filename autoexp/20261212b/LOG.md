@@ -89,3 +89,7 @@
   - 注意：一對一救回的 s36 是 0 alt 的低 CCF clone（意外 1）；s38、s7 也是低 CCF。→ 需要可偵測版與讀錯壓力測試。
 - 決定：M4 進入驗證：(1) 讀錯 0.01（q2 排隊中）；(2) 可偵測版 c100d25c；(3) 保留組（seed 101 起 25＋25，c100d25）。通過才採用。
 - 指令：`job run m4c -- bash autoexp/20261212b/m4/run_callable_cfg.sh c100d25`
+
+## 2026-12-12 22:49 驗證 M4：排程
+- q2：讀錯壓力 c100d25e（`--pair-read-error 0.01`，s17 用 seed 1017）＋ pa。m4c：可偵測版 c100d25c（hpp、pa）。q3：保留組（`hold/shapes.txt`：seed 101–200 中 72 直線、28 分支；取前 25＋25，`hold/lin.txt`、`hold/br.txt`；直接用 c100d25 設定模擬，不經 design），hpp vs pa，3 seed。
+- 平行數改 25（haploclone 每程序約 2 核；機器另有使用者）。README 資源已改。
