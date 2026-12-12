@@ -1,0 +1,24 @@
+c20d5       hpp  k lin 21 br 20 all 41 | o2o lin 16 br 16 all 32 | exact lin 15 br  9 all 24 | g lin 16 br  9 all 25
+c20d5       pa   k lin 21 br 20 all 41 | o2o lin 16 br 15 all 31 | exact lin 16 br  9 all 25 | g lin 15 br  9 all 24
+c20d5       orp  k lin 23 br 25 all 48 | o2o lin 23 br 25 all 48 | exact lin 23 br 11 all 34 | g lin 23 br 11 all 34
+   exact pa vs hpp: 1:0 p 1 up [30] down []
+c50d5       hpp  k lin 21 br 20 all 41 | o2o lin 16 br 16 all 32 | exact lin 16 br 12 all 28 | g lin 17 br 12 all 29
+c50d5       pa   k lin 21 br 20 all 41 | o2o lin 16 br 15 all 31 | exact lin 15 br 13 all 28 | g lin 15 br 15 all 30
+c50d5       orp  k lin 23 br 25 all 48 | o2o lin 23 br 25 all 48 | exact lin 23 br 18 all 41 | g lin 23 br 18 all 41
+   exact pa vs hpp: 2:2 p 1 up [7, 75] down [11, 32]
+c100d5      hpp  k lin 21 br 20 all 41 | o2o lin 16 br 16 all 32 | exact lin 16 br 12 all 28 | g lin 17 br 11 all 28
+c100d5      pa   k lin 20 br 20 all 40 | o2o lin 16 br 15 all 31 | exact lin 16 br 14 all 30 | g lin 17 br 17 all 34
+c100d5      orp  k lin 23 br 25 all 48 | o2o lin 23 br 25 all 48 | exact lin 23 br 21 all 44 | g lin 23 br 21 all 44
+   exact pa vs hpp: 2:0 p 0.5 up [5, 7] down []
+c20d5x100   hpp  k lin 20 br 21 all 41 | o2o lin 17 br 20 all 37 | exact lin 17 br 18 all 35 | g lin 19 br 18 all 37
+c20d5x100   pa   k lin 19 br 21 all 40 | o2o lin 17 br 20 all 37 | exact lin 17 br 19 all 36 | g lin 18 br 19 all 37
+c20d5x100   orp  k lin 24 br 25 all 49 | o2o lin 24 br 25 all 49 | exact lin 24 br 23 all 47 | g lin 24 br 23 all 47
+   exact pa vs hpp: 2:1 p 1 up [20, 42] down [25]
+c50d5x100   hpp  k lin 21 br 21 all 42 | o2o lin 18 br 20 all 38 | exact lin 18 br 17 all 35 | g lin 20 br 17 all 37
+c50d5x100   pa   k lin 19 br 21 all 40 | o2o lin 17 br 20 all 37 | exact lin 17 br 18 all 35 | g lin 17 br 19 all 36
+c50d5x100   orp  k lin 24 br 25 all 49 | o2o lin 24 br 25 all 49 | exact lin 24 br 23 all 47 | g lin 24 br 23 all 47
+   exact pa vs hpp: 1:1 p 1 up [42] down [25]
+c100d5x100  hpp  k lin 21 br 21 all 42 | o2o lin 18 br 20 all 38 | exact lin 18 br 18 all 36 | g lin 20 br 18 all 38
+c100d5x100  pa   k lin 23 br 22 all 45 | o2o lin 19 br 20 all 39 | exact lin 19 br 20 all 39 | g lin 21 br 21 all 42
+c100d5x100  orp  k lin 25 br 25 all 50 | o2o lin 25 br 25 all 50 | exact lin 25 br 24 all 49 | g lin 25 br 24 all 49
+   exact pa vs hpp: 4:1 p 0.38 up [13, 33, 19, 42] down [25]
