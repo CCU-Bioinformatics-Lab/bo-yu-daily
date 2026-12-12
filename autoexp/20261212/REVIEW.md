@@ -1,6 +1,6 @@
 # autoexp 20261212 總結
 
-期間：2026-12-12 10:30～<結束>（截止 14:00）。branch `autoexp/20261212`（從 `autoexp/20261211c`），起點 tag `autoexp-start-20261212`。
+期間：2026-12-12 10:30～12:45（截止 14:00；提早收尾理由見 LOG 12:41：外圈 3 給不出範圍內能提高一對一的候選）。branch `autoexp/20261212`（從 `autoexp/20261211c`），起點 tag `autoexp-start-20261212`。
 
 ## 結果（目標：單一 bulk 樣本的分群能不能做得更好）
 **一句話：** 分群沒有找到在真實條件下站得住的改善。VAF＋HP 已接近資訊上限；唯一明顯的增益（拷貝數片段比例當群中心，保留組 56 vs 43／160）要求 φ 誤差 ≪ 0.03，而真實工具的誤差是 0.03–0.12。另有一個 long read 專屬的真實發現：帶突變的 read 的甲基化能標出一條支系。
@@ -37,7 +37,7 @@
 - haploclone：這次沒改（沒有方法過門檻）。
 
 ## 沒處理的意外
-- 全部 5 條都已處理。
+- 全部 7 條都已處理（意外 7：成對 z 高估可分性，整棵樹層級就是 D3 的檢定）。
 
 ## 大膽但沒做的點子
 - diplosim 原生的讀數層級甲基化（目前是外部 `addmeth.py` 產生每 SNV 統計量，不是每條 read）。
@@ -46,7 +46,7 @@
 
 ## 方向分布（`review_dist/REPORT.md` 子代理原文）
 - 依機制 17 個嘗試：推論細節 4、per-SNV 新通道（模擬）5、HG008 甲基化探勘 5、φ 錨定 3。最大一群 29%；依資訊來源算甲基化相關 9／17（53%）。
-- 外圈 2 次都選「換表示」；沒選過深入以外的相鄰問題／換方向。從頭重做（restart）帶來最大增益。
+- 外圈 3 次：兩次「換表示」，第 3 次「相鄰問題」（可辨識上限）。從頭重做（restart）帶來最大增益（但真實條件下站不住）。
 - 地形：崎嶇。改善沒有互相累積，最大增益來自不帶 context 的重做，深入一層多半變差。
 
 ## 探索指標（跨次比較用）
@@ -54,9 +54,13 @@
 - 意外 5 條；改變方向的：1（甲基化 → M1）、4（繼承 → M1c、外圈 2）。
 - 多樣性：開場主流探測主案 5／5 配對、備案 4／5 拷貝數錨定；外圈最大一群 40%、44%；禁用清單 1：配對、拷貝數錨定、推論細節；2：再加 per-SNV 通道。
 
+## 中間檔
+- 資料夾 `/bip8_disk/boyu114/autoexp_20261212_data/` 共 2.0 G（grid 模擬輸入與分群、restart／restart_r1、explore 讀數表、verify_*、p1 解壓的 CASTLE 工具輸出、src/ 的三個 worktree）。
+- 這個 session 的刪除被權限擋下，所以沒有刪。要清理：`git -C /bip8_disk/boyu114/main_work/diplosim worktree remove <data>/src/diplosim`、`git -C /bip8_disk/boyu114/haploclone worktree remove <data>/src/haploclone`、`.../src/haploclone_seg`，再刪整個資料夾。摘要與報告都已在 `autoexp/20261212/`。
+
 ## 這次新增的產物與回溯
 - main_work：`autoexp/20261212/`；`research/findings.md` Q5 更新；`lab_report/haploclone_reconstruction/2026-12-12b_clustering_information/`、`lab_report/INDEX.md` 一列；`research/literature/papers/autonomous_research_science_2026/`（前一個任務，未 commit）。
-- 資料：`/bip8_disk/boyu114/autoexp_20261212_data/`（<大小>）；diplosim／haploclone worktree 在其 `src/`（`git worktree remove` 移除）。
+- 資料：`/bip8_disk/boyu114/autoexp_20261212_data/`（2.0 G；中間檔沒刪：這個 session 不能刪檔，見下）；diplosim／haploclone worktree 在其 `src/`（`git worktree remove` 移除）。
 - 不要這次的成果：`git checkout main`；`git branch -D autoexp/20261212`；`git tag -d autoexp-start-20261212`；刪資料夾；還原 findings／INDEX。
 
 ## 這次的規則
@@ -65,4 +69,6 @@
 - 缺少的／出錯的：
   - **禁用清單要依程式核對機制**：開場我把「φ 當群中心」當成「mclust8 已經做過」而禁用，實際沒做過；這正是全輪最大的增益。禁用前要確認現有程式真的實作了那個機制。
   - 共用輸出資料夾名的平行 job 會互相覆蓋：runner 應以參數命名特徵資料夾。
-  - 依設計（不是依樹×格）檢定要寫進 compare 工具，不只寫在 PROTOCOL。
+  - 依設計（不是依樹×格）檢定要寫進 compare 工具，不只寫在 PROTOCOL（我一度報了 p 0.008，獨立驗證更正成 0.13）。
+  - 模擬特性的捷徑：基線與新方法都用了精確的 φ；「拿掉模擬才精確的輸入」應列入 PROTOCOL 的已知漏洞並開場就做壓力測試（這次是事後才加 φ 雜訊）。
+  - LOG 時間戳：數次用估計值，事後才用 date 更正。
