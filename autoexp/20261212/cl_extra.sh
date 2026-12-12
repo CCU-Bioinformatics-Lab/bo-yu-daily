@@ -16,8 +16,8 @@ r=list(csv.DictReader(open('$I/data_hp_sig.tsv'),delimiter='\t')); t=[x['mut96']
 w=csv.DictWriter(open('$R/x$s.tsv','w'),fieldnames=list(r[0].keys()),delimiter='\t',lineterminator='\n'); w.writeheader()
 for x,y in zip(r,t): x['mut96']=y; w.writerow(x)"
        SIG=1 QUOTA=1 python3 $C/mclust8g.py $R/x$s.tsv $O ;;                                         # S1 control: shuffled types
-  M8q|M8x) s=$(basename $O .tsv); s=${s#clusters_s}; MF=$I/data_hp_meth_${MSC:-0.045}.tsv
-       [ -s $MF ] || { python3 $C/addmeth.py $I $s ${MSC:-0.045} ${MSR:-0.15} ${MSS:-0.02} && mv $I/data_hp_meth.tsv $MF && mv $I/meth_truth.tsv $I/meth_truth_${MSC:-0.045}.tsv; }
+  M8q|M8x) s=$(basename $O .tsv); s=${s#clusters_s}; MF=$I/data_hp_meth_${MSC:-0.045}${MPN:+_p$MPN}.tsv
+       [ -s $MF ] || { python3 $C/addmeth.py $I $s ${MSC:-0.045} ${MSR:-0.15} ${MSS:-0.02} ${MPN:-1} && mv $I/data_hp_meth.tsv $MF && mv $I/meth_truth.tsv $I/meth_truth_${MSC:-0.045}${MPN:+_p$MPN}.tsv; }
        if [ $F = M8x ]; then python3 -c "
 import csv,random
 r=list(csv.DictReader(open('$MF'),delimiter='\t')); t=[(x['dmeth'],x['vmeth']) for x in r]; random.Random(1).shuffle(t)

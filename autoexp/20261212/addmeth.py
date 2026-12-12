@@ -4,15 +4,18 @@ Model (parameters from HG008, explore/REPORT.md + verify_meth): each clone c has
 delta_c = delta_parent + N(0, SC) (trunk 0, normal cells 0). Alt reads of an SNV in clone c come from cells of c's
 subtree (exclusive-CCF weighted); same-HP ref reads from all other cells (other tumour cells + normal, by purity).
 Per-SNV d = mean(alt reads) - mean(ref reads) ~ N(mu_alt - mu_ref, SR^2 (1/na + 1/nr) + SS^2).
-usage: addmeth.py <in_dir> <seed> [SC SR SS] -> <in_dir>/data_hp_meth.tsv (+ dmeth, vmeth), meth_truth.tsv"""
+usage: addmeth.py <in_dir> <seed> [SC SR SS [PNEW]] -> <in_dir>/data_hp_meth.tsv (+ dmeth, vmeth), meth_truth.tsv"""
 import csv, sys, numpy as np
 I, seed = sys.argv[1], int(sys.argv[2])
 SC, SR, SS = (float(x) for x in sys.argv[3:6]) if len(sys.argv) > 5 else (0.045, 0.15, 0.02)
+PNEW = float(sys.argv[6]) if len(sys.argv) > 6 else 1.0  # X1/SURPRISES 4: prob. a subclone gets a NEW shift; else inherits parent's exactly
 tsv = lambda p: list(csv.DictReader(open(p), delimiter='\t'))
 rng = np.random.default_rng(seed * 17 + 3)
 tt = tsv(f'{I}/truth_tree.tsv'); par = {r['clone']: r['parent'] for r in tt}; ccf = {r['clone']: float(r['true_ccf']) for r in tt}
 order = sorted(par, key=lambda c: -ccf[c]); dl = {}
-for c in order: dl[c] = 0.0 if par[c] == 'root' else dl[par[c]] + rng.normal(0, SC)
+for c in order:
+    z = rng.normal(0, SC); u = rng.random()
+    dl[c] = 0.0 if par[c] == 'root' else dl[par[c]] + (z if u < PNEW else 0.0)
 kids = {c: [k for k in par if par[k] == c] for c in par}
 exc = {c: ccf[c] - sum(ccf[k] for k in kids[c]) for c in par}
 def sub(c): return [c] + [x for k in kids[c] for x in sub(k)]
