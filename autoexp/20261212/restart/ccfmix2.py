@@ -76,6 +76,10 @@ def em_fixed(fixed, nfree, tries=int(A.get('tries', 6))):
             ll = (mx[:, 0] + np.log(sm[:, 0])).sum(); wn = r.mean(0) + 1e-12
             nm = mu.copy()
             if nfree: nm[len(fixed):] = np.argmax(r[:, len(fixed):].T @ LL, axis=1)
+            if A.get('soft'):  # R5 (autoexp 20261212): anchored centres may move within +-soft of their anchor (trunk stays 1.0)
+                for k in range(1, len(fixed)):
+                    win = np.where(np.abs(G - G[fixed[k]]) <= float(A['soft']))[0]
+                    nm[k] = win[np.argmax(r[:, k] @ LL[:, win])]
             if np.array_equal(nm, mu) and np.allclose(wn, w, atol=1e-6): w = wn; break
             mu = nm; w = wn
         if best is None or ll > best[0]: best = (ll, mu, w, r)
