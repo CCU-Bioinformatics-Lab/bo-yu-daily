@@ -25,3 +25,36 @@ The pre-cluster files from my flagged runs are also identical to `hpp/h1`.
 **Worth knowing:** 4 of the 5 trees stop at the 30-iteration cap rather than settling, so the assignment probably keeps flipping. The Python does the same thing, which is why the results still match.
 
 Everything else is in `/bip8_disk/boyu114/autoexp_20261212b_data/port/work/`; `runall.sh` reruns the comparison runs.
+
+# 子代理原文（M9 拆群移植，2026-12-13 03:1x）
+
+I added `--precluster-pairs-split` and committed it as **1898157** on branch precluster-pairs-20261212b (worktree /bip8_disk/boyu114/autoexp_20261212b_data/src/haploclone; not pushed or merged). All 9 trees match pairsplit_k7.py with 0 differing SNVs.
+
+**Files changed**
+- New: src/data/precluster/pairsplit.rs, the port of m5/pairsplit.py with KMAX = 7 and MINSIZE = 5.
+- src/data/precluster/pairs.rs: input loading moved into a shared function used by both steps; the M4 refinement results are unchanged.
+- src/data/precluster.rs: exports for the new step.
+- src/main.rs: the new flag. It needs `--pairs` and does the pair refinement itself. It writes `<out>.precluster_pairs.tsv` (before splits) and `<out>.precluster_pairs_split.tsv`, and places the second one. In meta.json, `pairs_refinement` is kept and a new `pairs_split` entry sits next to it: kmax, minsize, penalty, the kept splits with their gains, final K, rates and sizes.
+- docs/decisions.tsv: one new row.
+
+**Tests:** one new unit test (two sibling subclones at nearly the same VAF split into n2; nothing split without pairs). `cargo test --release`: 129 passed, 0 failed, no warnings.
+
+**Byte-identical check (s601):** new binary vs ce99214, flags off and `--precluster-pairs` alone: run files, meta.json, precluster tsvs, map tsv/nwk identical; only run.log differs (parallel chain print order).
+
+**Equivalence:** regenerated pre-cluster file identical to hpp/h1/run.precluster.tsv on all 9 trees; vs ps/clusters.tsv labels and kept-split gains identical.
+
+| Tree | Differing SNVs | K |
+|---|---|---|
+| k5/c100d25 s601 | 0 | 4 |
+| s602 | 0 | 4 |
+| s603 | 0 | 5 |
+| s610 | 0 | 4 |
+| s620 | 0 | 4 |
+| mixk s841 | 0 | 3 |
+| s850 | 0 | 3 |
+| s885 | 0 | 4 |
+| s900 | 0 | 5 |
+
+**Differences:** none on these inputs. When splitting is on, the first EM follows M5, not M4: it re-reads the cluster set every iteration, so a cluster that empties disappears. It also adds the pair terms in M5's order.
+
+Scratch files and logs are in /bip8_disk/boyu114/autoexp_20261212b_data/port9/work/.

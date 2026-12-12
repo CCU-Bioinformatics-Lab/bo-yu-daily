@@ -320,3 +320,4 @@
 - 依 PROTOCOL 追加條件（群數對 ≥ +10、p < 0.05、3 clone 減 ≤ 2）→ **M9 採用（高密度）**。M9 = M4＋拆群，整棵全對也 ≥ M4 → 高密度的建議做法改為 M9。
 - ours 在混合群數保留組（次要比較）：`job run mixko -- bash autoexp/20261212b/mixk/run_ours.sh`（等 k5o）
 - 背景：M9 拆群移植進 haploclone（同 branch `precluster-pairs-20261212b`，`--precluster-pairs-split`，預設關）。
+- M9 移植完成（`port/REPORT.md`）：haploclone `precluster-pairs-20261212b` 1898157，`--precluster-pairs-split`（預設關，關閉時逐位元相同），9 棵樹和 Python 逐 SNV 相同；129 個測試通過。
