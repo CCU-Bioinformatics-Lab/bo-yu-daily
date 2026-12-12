@@ -1,0 +1,10 @@
+tune c20d5                 exact ours 34 (lin 18 br 16) m7f 30 (lin 16 br 14) hpp 24 (lin 15 br 9) pa 25 (lin 16 br 9) | m7f-ours 0:4 | m7f-hpp 6:0 | m7f-pa 5:0 /50
+tune c20d5                 g     ours 33 (lin 18 br 15) m7f 29 (lin 15 br 14) hpp 25 (lin 16 br 9) pa 24 (lin 15 br 9) | m7f-ours 1:5 | m7f-hpp 6:2 | m7f-pa 5:0 /50
+holdout c20d5 (150)        exact ours 94 (lin 46 br 48) m7f 83 (lin 40 br 43) hpp 85 (lin 47 br 38) | m7f-ours 1:12 | m7f-hpp 9:11 /150
+holdout c20d5 (150)        g     ours 95 (lin 44 br 51) m7f 86 (lin 40 br 46) hpp 82 (lin 44 br 38) | m7f-ours 2:11 | m7f-hpp 10:6 /150
+tune c100d25               exact ours 35 (lin 17 br 18) m7f 36 (lin 17 br 19) hpp 29 (lin 16 br 13) pa 36 (lin 18 br 18) | m7f-ours 3:2 | m7f-hpp 7:0 | m7f-pa 1:1 /50
+tune c100d25               g     ours 26 (lin 15 br 11) m7f 38 (lin 18 br 20) hpp 29 (lin 16 br 13) pa 38 (lin 19 br 19) | m7f-ours 14:2 | m7f-hpp 10:1 | m7f-pa 1:1 /50
+hold1 c100d25              exact ours 33 (lin 14 br 19) m7f 34 (lin 17 br 17) hpp 30 (lin 17 br 13) pa 32 (lin 17 br 15) | m7f-ours 3:2 | m7f-hpp 4:0 | m7f-pa 2:0 /50
+hold1 c100d25              g     ours 25 (lin 12 br 13) m7f 38 (lin 19 br 19) hpp 28 (lin 15 br 13) pa 36 (lin 19 br 17) | m7f-ours 16:3 | m7f-hpp 10:0 | m7f-pa 2:0 /50
+hold2 c100d25              exact ours 65 (lin 29 br 36) m7f 69 (lin 33 br 36) hpp 65 (lin 29 br 36) pa 71 (lin 34 br 37) | m7f-ours 8:4 | m7f-hpp 6:2 | m7f-pa 0:2 /100
+hold2 c100d25              g     ours 59 (lin 31 br 28) m7f 71 (lin 34 br 37) hpp 62 (lin 28 br 34) pa 74 (lin 35 br 39) | m7f-ours 22:10 | m7f-hpp 10:1 | m7f-pa 0:3 /100
