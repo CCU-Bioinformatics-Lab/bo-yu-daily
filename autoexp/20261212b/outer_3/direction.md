@@ -1,0 +1,4 @@
+# 子代理原文摘錄（外圈 3：方向，動作 = 換表示）
+A. Replace the sampler with exact enumeration of tree shapes given fixed clusters (surprises 3, 7): ≤125 labelled trees for K ≤ 5; sum-rule CCF fit; posterior over shapes, no seeds. Expected +5–10/150 on branching trees with few pairs. Alt: likelihood flat → only ties. Stop: with true clusters, < +3/50 over the sampler, or > half of branching trees tie.
+B. Phased subclonal copy-number events as timing markers (surprises 2, 5): opt-in simulator gains/LOH on edges; SNVs before/after a gain differ in alt fraction on that haplotype. Stop: true-parameter before/after call < 80% right. Cost ~30 min + haploclone wiring.
+C. Score against an information ceiling (surprises 2, 6): true parameters + true clusters ceiling; split identifiable vs not; report method as fraction of ceiling. Stop: identifiability split does not separate success from failure (< 20 points).
