@@ -1,0 +1,3 @@
+c20d5 true clusters, posterior mass of true shape (>0.7 right / 0.3-0.7 ambiguous / <0.3 wrong): {('br', 'ambiguous'): 13, ('br', 'right'): 11, ('br', 'wrong'): 1, ('lin', 'ambiguous'): 4, ('lin', 'right'): 21}
+c100d5 true clusters, posterior mass of true shape (>0.7 right / 0.3-0.7 ambiguous / <0.3 wrong): {('br', 'ambiguous'): 3, ('br', 'right'): 21, ('br', 'wrong'): 1, ('lin', 'ambiguous'): 1, ('lin', 'right'): 24}
+c100d25 true clusters, posterior mass of true shape (>0.7 right / 0.3-0.7 ambiguous / <0.3 wrong): {('br', 'ambiguous'): 4, ('br', 'right'): 19, ('br', 'wrong'): 2, ('lin', 'ambiguous'): 1, ('lin', 'right'): 24}

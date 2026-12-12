@@ -1,0 +1,6 @@
+5 clones c20d5        k: hpp 2 M9 1 true 43 (0:1) | o2o: hpp 0 M9 0 true 43 (0:0) | exact: hpp 0 M9 0 true 17 (0:0)
+5 clones c100d25      k: hpp 3 M9 17 true 47 (15:1) | o2o: hpp 0 M9 3 true 47 (3:0) | exact: hpp 0 M9 2 true 38 (2:0)
+5 clones c100d50      k: hpp 3 M9 23 true 46 (21:1) | o2o: hpp 0 M9 8 true 46 (8:0) | exact: hpp 0 M9 8 true 34 (8:0)
+5 clones c100d100     k: hpp 3 M9 30 true 48 (27:0) | o2o: hpp 0 M9 18 true 48 (18:0) | exact: hpp 0 M9 16 true 33 (16:0)
+5 clones c20d5x100    k: hpp 12 M9 11 true 43 (1:2) | o2o: hpp 10 M9 7 true 43 (0:3) | exact: hpp 6 M9 4 true 23 (0:2)
+5 clones c100d25x100  k: hpp 13 M9 26 true 47 (17:4) | o2o: hpp 11 M9 11 true 47 (3:3) | exact: hpp 10 M9 11 true 41 (3:2)
