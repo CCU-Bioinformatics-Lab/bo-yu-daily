@@ -61,6 +61,14 @@
 - **12-12 更新（特徵檢查 2，同 50 棵＋20 kb read、每 Mb 5 個 SNV）：** 給 HP 再加讀數配對，整棵樹全對 19 → 28／50（9:0，p 0.004），分支樹 3 → 10／25；配對只修樹形，分群不變（親子 CCF 太接近 0／4 救回）。〔實測〕[報告](../lab_report/haploclone_reconstruction/2026-12-12d_feature_eval_pairs/README.md)
 - **12-12 更新（特徵檢查 3，拷貝數區域：同 50 棵＋主幹 gain 50%／loss 30%）：** 整棵樹全對 不給 HP 5 → 給 HP 14（p 0.035）→ ＋讀數配對 24（p 0.002）／50；1+1 是 4／19／28。HP 效果變小：掉分的 SNV 有 70% 在 gain 片段（份數 1 或 2 換算錯）；讀數配對照拷貝走仍有用（分支 2 → 10）。〔實測〕[報告](../lab_report/haploclone_reconstruction/2026-12-12f_feature_eval_cn/README.md)
 - **12-12 更新（拷貝數區域＋`--precluster-segstate`）：** 預先分群改用片段狀態模型後，分群一對一 27 → 34／50（p 0.039），整棵樹全對 給 HP 14 → 21、＋讀數配對 24 → 29（1+1 是 19、28）→ 拷貝數區域的掉分主要是份數換算，segstate 補得回來（整棵樹的提升 p 0.09–0.18，方向一致）。〔實測〕[報告](../lab_report/haploclone_reconstruction/2026-12-12f_feature_eval_cn/README.md)
+- **12-13 更新（autoexp 20261212b，1+1 固定參數下失敗的樹）：**
+  - 責任：基線（3 seed 多數決）25／50；給真值分群 38 → 分群錯 13、排樹錯 12（10 棵兄弟被排成上下）。群層級多數可辨識（46／50），但真參數逐 SNV 指派一對一只有 37／50 → 分群失敗是逐 SNV 指派的資訊極限。
+  - **排樹**：真值分群下，20 kb、每 Mb 5 個 SNV 時約三分之一的樹樹形後驗約各半（原理上分不出）；haploclone 打平時選直線。讀長 100 kb、每 Mb 25 個時真值分群 48／50。
+  - **真實密度（20 kb、每 Mb 5 個）**：從頭重做的推論（窮舉樹形＋配對對群標籤求和）保留組 94 vs 85／150（p 0.049；讀錯 1%、alt ≥ 2 也成立；脆弱，主要修正偏直線）。
+  - **高密度（100 kb、每 Mb 25 個）**：配對參與逐 SNV 指派（M4）＋依配對拆群（M9）：三個保留組勝 haploclone；混合 3／4／5 clone 保留組群數對 47 → 66／120（p 0.002）、全對 31 → 37。已移植進 haploclone branch `precluster-pairs-20261212b`（`--precluster-pairs`、`--precluster-pairs-split`，預設關）。
+  - **5 clone**：預先分群幾乎全部少切（群數對 3／50）；VAF 上限 3／50；M9 隨配對密度上升（每 Mb 25／50／100 個：全對 2／8／16 of 50）；真實密度無解。31％的 5 clone 樹含原理上看不到的 clone（< 5 個 alt ≥ 2 的 SNV）。
+  - 評估：模擬保留 0 alt SNV（基線多算約 4／50）；使用者的相容集合評分在同 K 資料上主要量群數（瑣碎規則可鑽）；haploclone 少數 seed 會卡住。
+  - 〔實測〕[報告](../lab_report/haploclone_reconstruction/2026-12-12g_1plus1_failures/README.md)
 - **狀態：** 進行中。加倍情境 haploclone 已有選用的 `--precluster-segstate`（branch，預設關）。下一步是配對進入預先分群，以及 haploclone 樹形先驗（歧義時偏直鏈）的處理。
 
 ## Q6 HG008 單細胞能獨立建出和 8 株一樣的樹嗎？
