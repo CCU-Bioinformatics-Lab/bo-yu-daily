@@ -1,0 +1,3 @@
+holdout c20d5 base               ours 94 (lin 46 br 48) hpp 85 (lin 47 br 38) | 13:4 p 0.049
+holdout c20d5 read error 0.01    ours 97 (lin 49 br 48) hpp 85 (lin 47 br 38) | 14:2 p 0.0042
+holdout c20d5 callable alt>=2    ours 90 (lin 46 br 44) hpp 83 (lin 47 br 36) | 9:2 p 0.065
