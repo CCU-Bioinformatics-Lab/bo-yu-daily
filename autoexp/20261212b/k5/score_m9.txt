@@ -1,0 +1,10 @@
+c100d25 k hpp 3 pa 2 ps 17 orp 47 /50 | ps vs hpp 15:1 p 0.00052
+c100d25 o2o hpp 0 pa 1 ps 3 orp 47 /50 | ps vs hpp 3:0 p 0.25
+c100d25 exact hpp 0 pa 0 ps 2 orp 38 /50 | ps vs hpp 2:0 p 0.5
+c100d25 g hpp 0 pa 1 ps 4 orp 34 /50 | ps vs hpp 4:0 p 0.12
+c20d5 k hpp 2 pa 1 ps 1 orp 43 /50 | ps vs hpp 0:1 p 1
+c20d5 o2o hpp 0 pa 0 ps 0 orp 43 /50 | ps vs hpp 0:0 p 1
+c20d5 exact hpp 0 pa 0 ps 0 orp 17 /50 | ps vs hpp 0:0 p 1
+c20d5 g hpp 0 pa 0 ps 0 orp 17 /50 | ps vs hpp 0:0 p 1
+compatible-set c100d25 hpp 3 (set 0.5) pa 2 (set 0.3) ps 17 (set 3.1) orp 45 (set 9.5) | ps vs hpp 15:1 p 0.00052
+compatible-set c20d5 hpp 2 (set 0.4) pa 0 (set 0.0) ps 0 (set 0.0) orp 41 (set 8.7) | ps vs hpp 0:2 p 0.5
