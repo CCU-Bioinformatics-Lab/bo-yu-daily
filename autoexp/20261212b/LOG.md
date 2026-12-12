@@ -69,3 +69,15 @@
 - 真 CCF＋真權重下逐 SNV 做 MAP 指派：一對一只有 **37／50**；失敗的 13 棵 = s4 s10 s20 s24 s25 s28 s39 s8 s12 s19 s34 s60 s71，幾乎就是推論分群失敗的那組（推論額外失敗的只有 s32、s35）。
 - → 分群失敗不是「找不到群」（群數與群中心多半可辨識，M2），而是**每個 SNV 自己的讀數不足以指派**：小 clone 的 SNV 多數 VAF 落在大群的範圍裡，一對一（真 clone 的多數 SNV 在同一群）原理上做不到。VAF＋HP 的天花板 ≈ 37 一對一。
 - 決定：主線 ③ 改為「**每個 SNV 多一份資訊**」：讓配對進入逐 SNV 指派（高密度時每個 SNV 都可能和別的 SNV 同 read）。先量 c100d25 下小 clone SNV 有配對證據的比例。
+
+## 2026-12-12 22:39 嘗試 M4：配對參與逐 SNV 指派（主線 ③，新程式 `m4/pairassign.py`）
+- 目前瓶頸：分群 = 逐 SNV 指派的資訊極限（M2b）。中間量：一對一（c100d25 hpp 32／50）與小 clone 的指派大小。配對覆蓋（`m4/paircov.txt`）：subclone SNV 有帶 alt 的 subclone 配對：c20d5 4%、c100d5 19%、c20d25 18%、**c100d25 63%**。
+- 做法：從 haploclone 的預先分群出發，分類 EM（K 固定）：每輪估群率與群關係（主幹在上；其他群依配對選「上下」或「兄弟」），逐 SNV 用 VAF＋配對多項式似然重新指派；再 `haploclone -c`＋配對排樹。
+- 假設卡：預期 c100d25 上 K 已對但大小錯的樹（s19、s71、s12、s32、s35 類）一對一變對，一對一 32 → ≥ 37，全對 29 → ≥ 33；c20d5 幾乎不動（覆蓋 4%）。對照 pa0（同 EM 不用配對）排除「分類 EM 本身」的效果（試跑 s19：pa0 會把小群吃光 → 預期 pa0 變差）。不能修 K 少切的樹（s4 類）。
+- 其他解釋：配對同時改了群關係推論；若改善來自群關係而非指派，一對一不會動、只有全對動。
+- 放棄條件：c100d25 一對一 < +3 → 配對進指派不夠（換「拆群」或放棄）。參數：EPS 0.005、iters 30（固定，不掃）。親代：G1 c100d25 hpp（29 全對、32 一對一）。
+- 試跑：s19 配對版大小 405／95（真值 383／117；無配對版 477／23）。
+- 指令：`job run m4 -- bash -c 'bash autoexp/20261212b/m4/run_pa.sh c100d25 pa; bash autoexp/20261212b/m4/run_pa.sh c100d25 pa0; bash autoexp/20261212b/m4/run_pa.sh c20d5 pa; bash autoexp/20261212b/m4/run_pa.sh c50d25 pa'`；評分 `ARMS="hpp pa pa0" python3 autoexp/20261212b/g1/score_grid.py c100d25`
+
+## 2026-12-12 22:40 探索線 X1：對比探勘（不帶 context 的 subagent）
+- 給 c20d5 原始輸出（sim/、in/）與基線結果；禁用：取樣器內聯合分群、甲基化、更多配對／更長 read／更密 SNV。請它找 VAF 以外能分開「小 clone 的 SNV」與「被混淆的大 clone SNV」的訊號，並標出模擬產物。中間檔 `/bip8_disk/boyu114/autoexp_20261212b_data/explore/work/`。

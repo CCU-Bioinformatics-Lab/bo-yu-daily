@@ -18,7 +18,7 @@ def sc(cfg, s, arm, h):
     return S.score(f'{W}/sc_{arm}_h{h}', 'x')
 res = {}
 for cfg in sys.argv[1:]:
-    for arm in ('hp', 'hpp', 'orp'):
+    for arm in (sys.argv[0] and __import__('os').environ.get('ARMS', 'hp hpp orp').split()):
         r = {s: [sc(cfg, s, arm, h) for h in (1, 2, 3)] for s in L + B}
         if any(None in v for v in r.values()): print(cfg, arm, 'incomplete'); continue
         res[(cfg, arm)] = {s: {m: int(sum(x[m] for x in v) >= 2) for m in ('k', 'o2o', 'exact')} for s, v in r.items()}

@@ -1,0 +1,5 @@
+c20d5 subclone SNVs with subclone partner 0.05 informative 0.04 | smallest clone 0.04 / 0.04
+c100d5 subclone SNVs with subclone partner 0.22 informative 0.19 | smallest clone 0.22 / 0.18
+c20d25 subclone SNVs with subclone partner 0.21 informative 0.18 | smallest clone 0.22 / 0.18
+c100d25 subclone SNVs with subclone partner 0.70 informative 0.63 | smallest clone 0.71 / 0.63
+c20d5x100 subclone SNVs with subclone partner 0.05 informative 0.05 | smallest clone 0.05 / 0.04
