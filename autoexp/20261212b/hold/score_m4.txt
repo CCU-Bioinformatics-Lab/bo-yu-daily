@@ -1,0 +1,4 @@
+pa k lin 21 br 20 all 41 | o2o lin 17 br 17 all 34 | exact lin 17 br 15 all 32
+hpp k lin 21 br 20 all 41 | o2o lin 18 br 17 all 35 | exact lin 17 br 12 all 29
+o2o pa vs hpp: 0:1 p 1 up [] down ['123']
+exact pa vs hpp: 3:0 p 0.25 up ['114', '116', '159'] down []
