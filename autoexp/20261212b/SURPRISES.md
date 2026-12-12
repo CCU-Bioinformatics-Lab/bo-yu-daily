@@ -25,7 +25,7 @@
 - 實際看到：保留組一對一 35 → 34；10 棵低於天花板的樹一棵都沒救回；全對的增益只來自排樹。
 - 來源：`hold/score_m4.txt`、上面 LOG。
 
-## 6. haploclone seed 1 與 2 給出相同的 MAP 樹，seed 3 常不同且較差（2026-12-12 23:30，處理中）
+## 6. haploclone seed 1 與 2 給出相同的 MAP 樹，seed 3 常不同且較差（2026-12-12 23:30，已處理：seed 3 在約 30% 樹上卡在錯誤局部（主幹排到 subclone 下）；seed 1、4、5 一致）
 - 原本以為：3 個 seed 是 3 次獨立的樹搜尋，多數決能壓雜訊。
 - 實際看到：150 棵保留樹上 seed 1、2 的 map 完全相同；seed 3 有 44 棵不同、全對少很多（保留組 1：18 vs 29）。單一樹 s114 用 seed 1–6 都給同一棵樹（trace 不同）。
 - 來源：`verify_m4/REPORT.md`、`/bip8_disk/boyu114/autoexp_20261212b_data/seedtest/`。處理：補 seed 4、5。

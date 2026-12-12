@@ -1,0 +1,3 @@
+tune c100d25 best-logp exact hpp 29 pa 36 /50  7:0 p 0.016 | stuck runs (>5 log_p below best): hpp-h1 0 hpp-h3 16 hpp-h4 0 hpp-h5 0 pa-h1 0 pa-h3 17 pa-h4 0 pa-h5 0
+holdout 1    best-logp exact hpp 30 pa 32 /50  3:1 p 0.62 | stuck runs (>5 log_p below best): hpp-h1 0 hpp-h3 12 hpp-h4 0 hpp-h5 0 pa-h1 0 pa-h3 14 pa-h4 0 pa-h5 0
+holdout 2    best-logp exact hpp 65 pa 71 /100  6:0 p 0.031 | stuck runs (>5 log_p below best): hpp-h1 0 hpp-h3 31 hpp-h4 0 hpp-h5 0 pa-h1 0 pa-h3 29 pa-h4 0 pa-h5 1
