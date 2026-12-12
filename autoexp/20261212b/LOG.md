@@ -318,3 +318,5 @@
 | 相容集合 | 47 | 45 | 64 |
 - 分 K：3 clone 群數對 28 → 29（未減）、4 clone 15 → 23、5 clone 4 → 14；整棵全對 4 clone 5 → 12（7:0）。
 - 依 PROTOCOL 追加條件（群數對 ≥ +10、p < 0.05、3 clone 減 ≤ 2）→ **M9 採用（高密度）**。M9 = M4＋拆群，整棵全對也 ≥ M4 → 高密度的建議做法改為 M9。
+- ours 在混合群數保留組（次要比較）：`job run mixko -- bash autoexp/20261212b/mixk/run_ours.sh`（等 k5o）
+- 背景：M9 拆群移植進 haploclone（同 branch `precluster-pairs-20261212b`，`--precluster-pairs-split`，預設關）。
