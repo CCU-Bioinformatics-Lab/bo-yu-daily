@@ -1,0 +1,12 @@
+exact hpp 53 (lin 26 br 27) pa 63 (lin 29 br 34) ours 59 (lin 25 br 34) m8 66 (lin 30 br 36)
+   exact m8 vs pa: 4:1 p 0.38
+   exact m8 vs hpp: 13:0 p 0.00024
+   exact m8 vs ours: 10:3 p 0.092
+   exact pa vs hpp: 10:0 p 0.002
+   exact ours vs hpp: 9:3 p 0.15
+g hpp 49 (lin 25 br 24) pa 69 (lin 33 br 36) ours 67 (lin 36 br 31) m8 74 (lin 33 br 41)
+   g m8 vs pa: 9:4 p 0.27
+   g m8 vs hpp: 27:2 p 1.6e-06
+   g m8 vs ours: 13:6 p 0.17
+   g pa vs hpp: 20:0 p 1.9e-06
+   g ours vs hpp: 23:5 p 0.00091
