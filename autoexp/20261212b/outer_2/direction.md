@@ -1,0 +1,4 @@
+# 子代理原文摘錄（外圈 2：方向，動作 = 換表示）
+1. Integrated (marginal) tree likelihood over the sum-rule CCF polytope (surprises 5, 7): max-likelihood ties linear/branching; integrating over each tree's CCF space breaks the tie. Expected +4–8/150 at realistic density without linear loss. Alt: shift of implicit prior toward branching. Stop: net < +3/150 or branching gain = linear loss.
+2. Opt-in subclonal phased copy-number events (LOH / one-haplotype loss) as order markers (surprises 2, 5): ancestor's SNVs on the lost HP lose alt reads only in descendant cells; siblings unaffected. Expected: oracle-cluster failures with ≥ 1 event; control unphased version. Stop: < 3/50 gain under oracle clusters.
+3. (deepen, control) Identifiability ceiling first (surprise 2): fit true and best wrong tree with true clusters; sort failures into unidentifiable vs method-limited. Stop: > 70% unidentifiable → score with the true-shape-in-compatible-set rule and only pursue new information (candidate 2).

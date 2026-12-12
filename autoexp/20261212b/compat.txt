@@ -1,0 +1,8 @@
+tune c20d5       hpp 40/50 (set size 1.44) | pa 40/50 (set size 1.42) | orp 47/50 (set size 1.70) | ours 40/50 (set size 1.44)
+holdout c20d5    hpp 114/150 (set size 1.36) | ours 124/150 (set size 1.49)
+tune c100d25     hpp 40/50 (set size 1.44) | pa 42/50 (set size 1.52) | ours 45/50 (set size 1.64)
+hold1+2 c100d25  hpp 114/150 (set size 1.36) | pa 116/150 (set size 1.38) | ours 129/150 (set size 1.53)
+paired compatible-set holdout c20d5: ours vs hpp 14:4 p 0.031
+paired compatible-set hold1+2 c100d25: ours vs hpp 21:6 p 0.0059
+paired compatible-set hold1+2 c100d25: pa vs hpp 2:0 p 0.5
+paired compatible-set hold1+2 c100d25: ours vs pa 19:6 p 0.015
