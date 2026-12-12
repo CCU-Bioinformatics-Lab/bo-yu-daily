@@ -150,3 +150,6 @@
 - 試跑（可偵測版 c20d5，alt ≥ 2）：截斷版把低 CCF 群率估回真值（s23 0.325／0.123 vs 真 0.323／0.119；不截斷 0.374／0.168）；s38 截斷版 K 3（真 3）、不截斷 K 2。
 - 假設卡：預期可偵測版上低 CCF clone 的樹（V1 掉的 s23 s30 s38 s7 s72 s75）救回 ≥ 2 棵；中間量：群數對、群率誤差。對照 tr0（同程式不截斷）分開「截斷」與「換了 EM／BIC」。其他解釋：增益來自 BIC 選 K（不是截斷）→ tr0 也會有。放棄條件：tr 比 hpp 與 tr0 都多不到 2 棵。親代：可偵測版 hpp（V1：21／50）。
 - 指令：`job run b1 -- bash -c 'bash autoexp/20261212b/b1/run_tr.sh /bip8_disk/boyu114/autoexp_20261212b_data/v1 /bip8_disk/boyu114/autoexp_20261212b_data/b1/c20d5c'`
+
+## 2026-12-12 23:26 大膽點子（背景）：M4 移植進 haploclone
+- subagent 在 haploclone worktree（branch `precluster-pairs-20261212b`，從 main c2b80d3；`/bip8_disk/boyu114/autoexp_20261212b_data/src/haploclone`）實作 `--precluster-pairs`（預設關、逐位元不變），並和 Python 版在 5 棵樹上比對。
