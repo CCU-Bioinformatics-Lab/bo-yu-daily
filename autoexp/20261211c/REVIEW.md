@@ -71,7 +71,7 @@
   2. 要不要授權改 haploclone 的樹似然或輸出。目的是處理「歧義時偏好直鏈」（改進清單 #11），例如輸出多個相容樹形，或檢查 Occam 效應。這超出這次的授權（只授權改預先分群）。
 - **diplosim**：branch `sv-20261211c`（`--n-sv`）、`sv-cn-20261211c`（`--sv-cn-events`）要不要合併。兩者都預設關、逐位元不變、cargo test 過；但這次的評估顯示用處小。
 - **評估**：之後是否改用「可辨識真值」計分（CCF 差 < δ 的親子 clone 併成一個）當主指標之一。
-- **刪除中間檔**：這個 session 不能刪檔，腳本也照規則不刪。資料夾 `/bip8_disk/boyu114/autoexp_20261211c_data/` 共 23 G：
+- **刪除中間檔**：已處理（2026-12-12，使用者手動刪除資料夾、移除 haploclone_wt 工作副本；branch 保留）。原紀錄：這個 session 不能刪檔，腳本也照規則不刪。資料夾 `/bip8_disk/boyu114/autoexp_20261211c_data/` 共 23 G：
   - rdp 11 G、x1 2.8 G、np 1.9 G、verify_5 1.8 G、verify_2 1.5 G、haploclone_wt 766 M（git worktree，要用 `git worktree remove`）、m2 719 M，其他較小。
   - 每個子資料夾裡的 `sim/`、`raw/`、`*/run/`、`t3d_work/`、`t3f_work/`、`unph_work/` 都是中間檔。
   - 摘要已存在 `autoexp/20261211c/` 與 `score_*.txt`。
