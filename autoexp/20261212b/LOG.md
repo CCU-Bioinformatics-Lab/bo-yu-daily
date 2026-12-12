@@ -153,3 +153,4 @@
 
 ## 2026-12-12 23:26 大膽點子（背景）：M4 移植進 haploclone
 - subagent 在 haploclone worktree（branch `precluster-pairs-20261212b`，從 main c2b80d3；`/bip8_disk/boyu114/autoexp_20261212b_data/src/haploclone`）實作 `--precluster-pairs`（預設關、逐位元不變），並和 Python 版在 5 棵樹上比對。
+- 移植完成（`port/REPORT.md` 子代理原文）：haploclone `precluster-pairs-20261212b` ce99214，`--precluster-pairs`（預設關，關閉時 6 個輸出逐位元相同），5 棵樹和 Python 逐 SNV 相同、最終樹相同。發現：5 棵中 4 棵在 30 輪上限仍未收斂（指派來回翻）→ M6 候選（收斂／阻尼）。
