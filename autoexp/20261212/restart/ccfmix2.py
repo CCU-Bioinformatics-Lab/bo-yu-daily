@@ -167,6 +167,20 @@ def score(K):
     return ll - PEN * 0.5 * (2 * K - 1) * np.log(n)
 Kb = max(res, key=score)
 ll, mu, w, r = res[Kb]; lab = (LL[:, mu] + AW * np.log(w)).argmax(1)
+if A.get('boot'):  # R3 (autoexp 20261212): bootstrap-chosen assignment bias also for free centres (copied from anch2)
+    K = len(mu); AWS = [0, 0.25, 0.5, 0.75, 1, 1.5, 2]; sco = np.zeros(len(AWS)); brng = np.random.default_rng(1)
+    Fk = np.clip(FB[:, mu], 1e-4, 1 - 1e-4)
+    for b in range(int(A.get('boot'))):
+        z = brng.choice(K, n, p=w / w.sum()); alt = brng.binomial(NN, Fk[np.arange(n), z])
+        L2 = binom.logpmf(alt[:, None], NN[:, None], Fk)
+        for j, aw in enumerate(AWS):
+            lb = (L2 + aw * np.log(w)).argmax(1)
+            tab = np.zeros((K, K)); np.add.at(tab, (z, lb), 1)
+            rows = [k for k in range(K) if tab[k].sum() > 0]; cols = [k for k in range(K) if tab[:, k].sum() > 0]
+            tm = [tab[k].argmax() for k in rows]; cm = [tab[:, k].argmax() for k in cols]
+            sco[j] += len(rows) == len(cols) == K and len(set(tm)) == len(tm) and len(set(cm)) == len(cm)
+    ab = AWS[int(np.argmax(sco + 1e-3 * (np.array(AWS) == 0.5)))]; lab = (LL[:, mu] + ab * np.log(w)).argmax(1)
+    sys.stderr.write(f"boot aw={ab} sco={sco}\n")
 with open(OUT, 'w') as fo:
     fo.write('mutation_id\tsample_id\tcluster_id\n')
     for i, x in enumerate(R): fo.write(f"{x['mutation_id']}\tS1\t{lab[i]}\n")
