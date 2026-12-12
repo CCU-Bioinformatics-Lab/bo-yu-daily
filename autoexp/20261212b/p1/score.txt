@@ -1,0 +1,6 @@
+c20d5       orp  k lin 23 br 25 all 48 | o2o lin 23 br 25 all 48 | exact lin 23 br 11 all 34 | g lin 23 br 11 all 34
+c20d5       orpn k lin 22 br 25 all 47 | o2o lin 22 br 25 all 47 | exact lin 22 br 11 all 33 | g lin 22 br 11 all 33
+c20d5       hpp  k lin 21 br 20 all 41 | o2o lin 16 br 16 all 32 | exact lin 15 br  9 all 24 | g lin 16 br  9 all 25
+c20d5       hppn k lin 20 br 20 all 40 | o2o lin 16 br 16 all 32 | exact lin 15 br  9 all 24 | g lin 15 br  9 all 24
+   exact orpn vs orp: 0:1 p 1 up [] down [10]
+   exact hppn vs hpp: 0:0 p 1 up [] down []
