@@ -154,3 +154,12 @@
 ## 2026-12-12 23:26 大膽點子（背景）：M4 移植進 haploclone
 - subagent 在 haploclone worktree（branch `precluster-pairs-20261212b`，從 main c2b80d3；`/bip8_disk/boyu114/autoexp_20261212b_data/src/haploclone`）實作 `--precluster-pairs`（預設關、逐位元不變），並和 Python 版在 5 棵樹上比對。
 - 移植完成（`port/REPORT.md` 子代理原文）：haploclone `precluster-pairs-20261212b` ce99214，`--precluster-pairs`（預設關，關閉時 6 個輸出逐位元相同），5 棵樹和 Python 逐 SNV 相同、最終樹相同。發現：5 棵中 4 棵在 30 輪上限仍未收斂（指派來回翻）→ M6 候選（收斂／阻尼）。
+
+## 2026-12-12 23:33 B1 結果（`b1/score_c20d5c.txt`）：失敗
+- 可偵測版 c20d5（seed 1、4、5）：全對 hpp 21、截斷 tr 21、不截斷 tr0 20（tr vs hpp 1:1）。截斷把群率估準了，但樹沒有因此變對 → 放棄條件觸發。探索試探計 1 個新機制（換表示），失敗；差距 0 < T（3），但沒有明顯可改良的弱點（群率已對），不再給改良輪。
+
+## 2026-12-12 23:33 嘗試 G2：真實密度（每 Mb 5 個）下讀長 × 深度，加上 M4（第二線延伸）
+- 問題：真實常見密度下，long read 特徵（讀長）和深度各能走多遠；M4 在 50／100 kb 時有沒有用（覆蓋 19%）。
+- 假設卡：預期 orp 隨讀長上升（已知 33 → 44）；hpp 靠深度（25 → 34）；pa 在 c100d5 比 hpp 多 1–3 棵（覆蓋 19%），在 c100d5x100 最好。其他解釋：100× 下配對也多 2.5 倍（配對數隨深度成正比）。放棄條件：無（掃描）。親代：G1。
+- 設定：c20d5、c50d5、c100d5（40×）＋ c20d5x100、c50d5x100、c100d5x100；hpp／pa／orp；seed 1、4、5。
+- 指令：`job run g2 -- bash autoexp/20261212b/queue6.sh`

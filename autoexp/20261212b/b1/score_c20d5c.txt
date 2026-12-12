@@ -1,0 +1,9 @@
+hpp k lin 17 br 18 all 35 | o2o lin 15 br 14 all 29 | exact lin 15 br 6 all 21 | g lin 12 br 6 all 18
+tr k lin 17 br 16 all 33 | o2o lin 16 br 15 all 31 | exact lin 15 br 6 all 21 | g lin 13 br 6 all 19
+tr0 k lin 16 br 16 all 32 | o2o lin 15 br 14 all 29 | exact lin 14 br 6 all 20 | g lin 12 br 6 all 18
+exact tr vs hpp: 1:1 p 1 up [23] down [2]
+g tr vs hpp: 1:0 p 1 up [23] down []
+exact tr vs tr0: 1:0 p 1 up [23] down []
+g tr vs tr0: 1:0 p 1 up [23] down []
+exact tr0 vs hpp: 0:1 p 1 up [] down [2]
+g tr0 vs hpp: 0:0 p 1 up [] down []
