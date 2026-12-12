@@ -1,0 +1,9 @@
+[linear] k hp 21/25 hpp 20/25 (0:1 p 1) | o2o hp 18/25 hpp 18/25 (0:0 p 1) | exact hp 16/25 hpp 18/25 (2:0 p 0.5)
+[branch] k hp 20/25 hpp 20/25 (0:0 p 1) | o2o hp 15/25 hpp 15/25 (0:0 p 1) | exact hp 3/25 hpp 10/25 (7:0 p 0.016)
+[all] k hp 41/50 hpp 40/50 (0:1 p 1) | o2o hp 33/50 hpp 33/50 (0:0 p 1) | exact hp 19/50 hpp 28/50 (9:0 p 0.0039)
+check-1 failure groups rescued by pairs (exact):
+  close CCF parent-child (gap<0.1): 0/4
+  other: 2/3
+  tiny clone (CCF<0.05 or <30 SNV): 3/14
+  siblings look nested (CCF sum<=1): 4/10
+pairs per tree: median 52 min 38 max 71

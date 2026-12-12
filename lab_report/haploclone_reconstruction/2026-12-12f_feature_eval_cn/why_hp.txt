@@ -1,0 +1,2 @@
+trees right in 1+1 but wrong with CN (hp arm): 7 {'SNVs misassigned': 3, 'shape wrong': 4}
+SNVs in gained own-HP segments: 3291/7000 = 0.47; among misassigned SNVs: 509/724 = 0.70

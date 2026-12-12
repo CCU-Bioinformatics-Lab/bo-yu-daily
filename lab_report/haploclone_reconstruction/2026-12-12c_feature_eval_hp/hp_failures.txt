@@ -1,0 +1,43 @@
+4	linear	K fewer	close CCF parent-child (gap<0.1)	0.38	91
+10	linear	SNVs misassigned	close CCF parent-child (gap<0.1)	0.82	101
+16	linear	tree shape wrong	other	0.14	71
+20	linear	SNVs misassigned	tiny clone (CCF<0.05 or <30 SNV)	0.05	194
+24	linear	K fewer	close CCF parent-child (gap<0.1)	0.92	88
+25	linear	K fewer	other	0.31	37
+28	linear	K fewer	tiny clone (CCF<0.05 or <30 SNV)	0.49	16
+38	linear	tree shape wrong	other	0.05	243
+39	linear	SNVs misassigned	close CCF parent-child (gap<0.1)	0.1	127
+5	branch	tree shape wrong	tiny clone (CCF<0.05 or <30 SNV)	0.05	20
+6	branch	tree shape wrong	siblings look nested (CCF sum<=1)	0.1	188
+7	branch	tree shape wrong	tiny clone (CCF<0.05 or <30 SNV)	0.04	237
+8	branch	K fewer	tiny clone (CCF<0.05 or <30 SNV)	0.43	1
+9	branch	SNVs misassigned	tiny clone (CCF<0.05 or <30 SNV)	0.23	23
+12	branch	SNVs misassigned	siblings look nested (CCF sum<=1)	0.33	158
+18	branch	tree shape wrong	siblings look nested (CCF sum<=1)	0.18	65
+19	branch	SNVs misassigned	siblings look nested (CCF sum<=1)	0.08	117
+26	branch	tree shape wrong	siblings look nested (CCF sum<=1)	0.08	140
+32	branch	SNVs misassigned	siblings look nested (CCF sum<=1)	0.19	56
+34	branch	K fewer	tiny clone (CCF<0.05 or <30 SNV)	0.19	19
+35	branch	tree shape wrong	siblings look nested (CCF sum<=1)	0.32	215
+36	branch	tree shape wrong	tiny clone (CCF<0.05 or <30 SNV)	0.0	203
+41	branch	K fewer	tiny clone (CCF<0.05 or <30 SNV)	0.0	94
+42	branch	K fewer	tiny clone (CCF<0.05 or <30 SNV)	0.01	194
+45	branch	tree shape wrong	tiny clone (CCF<0.05 or <30 SNV)	0.04	154
+51	branch	tree shape wrong	siblings look nested (CCF sum<=1)	0.18	227
+60	branch	K fewer	tiny clone (CCF<0.05 or <30 SNV)	0.25	17
+71	branch	SNVs misassigned	siblings look nested (CCF sum<=1)	0.21	52
+72	branch	tree shape wrong	tiny clone (CCF<0.05 or <30 SNV)	0.04	121
+75	branch	tree shape wrong	siblings look nested (CCF sum<=1)	0.08	150
+77	branch	tree shape wrong	tiny clone (CCF<0.05 or <30 SNV)	0.19	22
+--- counts (shape, type, cause)
+5	branch	K fewer	tiny clone (CCF<0.05 or <30 SNV)
+4	branch	SNVs misassigned	siblings look nested (CCF sum<=1)
+1	branch	SNVs misassigned	tiny clone (CCF<0.05 or <30 SNV)
+6	branch	tree shape wrong	siblings look nested (CCF sum<=1)
+6	branch	tree shape wrong	tiny clone (CCF<0.05 or <30 SNV)
+2	linear	K fewer	close CCF parent-child (gap<0.1)
+1	linear	K fewer	other
+1	linear	K fewer	tiny clone (CCF<0.05 or <30 SNV)
+2	linear	SNVs misassigned	close CCF parent-child (gap<0.1)
+1	linear	SNVs misassigned	tiny clone (CCF<0.05 or <30 SNV)
+2	linear	tree shape wrong	other

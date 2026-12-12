@@ -1,0 +1,14 @@
+nohp {'K fewer': 40, 'shape_linear_fail': 31, 'shape_branch_fail': 16, 'exact': 3, 'shape_linear_ok': 1, 'tree shape wrong': 7, 'shape_branch_ok': 2}
+   K fewer: n 40, median min parent-child CCF gap 0.20
+   exact: n 3, median min parent-child CCF gap 0.39
+   tree shape wrong: n 7, median min parent-child CCF gap 0.41
+hp {'exact': 23, 'shape_linear_ok': 21, 'K fewer': 8, 'shape_linear_fail': 11, 'tree shape wrong': 11, 'shape_branch_fail': 16, 'SNVs misassigned': 8, 'shape_branch_ok': 2}
+   exact: n 23, median min parent-child CCF gap 0.20
+   K fewer: n 8, median min parent-child CCF gap 0.52
+   tree shape wrong: n 11, median min parent-child CCF gap 0.36
+   SNVs misassigned: n 8, median min parent-child CCF gap 0.44
+hp_a1 {'K fewer': 21, 'shape_linear_fail': 21, 'exact': 12, 'shape_linear_ok': 11, 'SNVs misassigned': 5, 'shape_branch_fail': 17, 'shape_branch_ok': 1, 'tree shape wrong': 12}
+   K fewer: n 21, median min parent-child CCF gap 0.12
+   exact: n 12, median min parent-child CCF gap 0.24
+   SNVs misassigned: n 5, median min parent-child CCF gap 0.44
+   tree shape wrong: n 12, median min parent-child CCF gap 0.37

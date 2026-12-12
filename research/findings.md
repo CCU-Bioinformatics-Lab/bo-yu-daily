@@ -57,6 +57,10 @@
   - **HG008 真實 long read：帶突變的 read 的甲基化標出一條支系**（E 支 PacBio +0.031、ONT +0.048，兩平台、獨立驗證）；平移沿支系繼承，分不開 VAF 接近的 clone；模擬加進分群只有小而不顯著的增益（依設計 4:0）。
   - **subclone 拷貝數片段比例 φ 當群中心**：φ 精確時保留組一對一 56 vs 43／160（設計 8:1）；每片段 φ 誤差 0.03 就反轉（36 vs 46）。真實工具做不到：CASTLE 5 株兩邊都判 subclonal 的片段，φ 差 SD 0.03–0.12。
   - 〔實測〕[報告](../lab_report/haploclone_reconstruction/2026-12-12b_clustering_information/README.md)
+- **12-12 更新（特徵檢查 1，固定參數 3 clone、1000 SNV、40×、purity 1、無雜訊；樹形平衡 直線 25＋分支 25，CCF 不設限）：** 整棵樹全對 不給 HP 4／50 → 給 HP（haploclone 預設預先分群）19／50（p 0.0015），HP 留下。直線樹 1 → 16／25，**分支樹 3 → 3／25**：HP 救回分群（分支樹 15 棵一對一），但 12 棵兩個兄弟 subclone 被排成上下 → 下一個檢查讀數配對。不給 HP 時失敗 46 棵中 38 棵是群數太少（3 併 2）。「給 HP」同時含預先分群，兩者分不開。〔實測〕[報告](../lab_report/haploclone_reconstruction/2026-12-12c_feature_eval_hp/README.md)
+- **12-12 更新（特徵檢查 2，同 50 棵＋20 kb read、每 Mb 5 個 SNV）：** 給 HP 再加讀數配對，整棵樹全對 19 → 28／50（9:0，p 0.004），分支樹 3 → 10／25；配對只修樹形，分群不變（親子 CCF 太接近 0／4 救回）。〔實測〕[報告](../lab_report/haploclone_reconstruction/2026-12-12d_feature_eval_pairs/README.md)
+- **12-12 更新（特徵檢查 3，拷貝數區域：同 50 棵＋主幹 gain 50%／loss 30%）：** 整棵樹全對 不給 HP 5 → 給 HP 14（p 0.035）→ ＋讀數配對 24（p 0.002）／50；1+1 是 4／19／28。HP 效果變小：掉分的 SNV 有 70% 在 gain 片段（份數 1 或 2 換算錯）；讀數配對照拷貝走仍有用（分支 2 → 10）。〔實測〕[報告](../lab_report/haploclone_reconstruction/2026-12-12f_feature_eval_cn/README.md)
+- **12-12 更新（拷貝數區域＋`--precluster-segstate`）：** 預先分群改用片段狀態模型後，分群一對一 27 → 34／50（p 0.039），整棵樹全對 給 HP 14 → 21、＋讀數配對 24 → 29（1+1 是 19、28）→ 拷貝數區域的掉分主要是份數換算，segstate 補得回來（整棵樹的提升 p 0.09–0.18，方向一致）。〔實測〕[報告](../lab_report/haploclone_reconstruction/2026-12-12f_feature_eval_cn/README.md)
 - **狀態：** 進行中。加倍情境 haploclone 已有選用的 `--precluster-segstate`（branch，預設關）。下一步是配對進入預先分群，以及 haploclone 樹形先驗（歧義時偏直鏈）的處理。
 
 ## Q6 HG008 單細胞能獨立建出和 8 株一樣的樹嗎？
@@ -71,4 +75,5 @@
 - **結論：** HG008 的 SNV 密度（每 Mb 約 5.3 個）下，加共現的上限和只看計數一樣；SNV 密度高很多時才明顯有幫助。模擬的共現偏樂觀。〔實測〕
 - **文獻：** [long-read 建樹補搜](literature/surveys/longread_tree_search_2026-10-19/summary.md)、[B04 肺癌 long read 定相](literature/papers/B04_lung_longread_phasing_2022/summary.md)
 - **實驗：** [HG008 SNV 對](../lab_report/cooccurrence/2026-11-15_hg008_snv_pairs/README.md)、[共現上限](../lab_report/cooccurrence/2026-11-16_cooccurrence_oracle/README.md)、[3 群群層級](../lab_report/cooccurrence/2026-11-17_clone3_group_level/README.md)
+- **12-12 更新（真實 ONT 4 株）：** 有 ≥ 8 條 read 跨過且合法的 SNV 配對，H2009 92.8%、H1437 83.4%、HCC1954 43.1%、HCC1937 33.1% 的真值 SNV 有；違反樹 < 0.1%；覆蓋主要看突變密度，不看拷貝數。〔實測〕[報告](../lab_report/cooccurrence/2026-12-12_real_ont_pair_coverage/README.md)
 - **狀態：** 暫停。diplosim 的共現程式 2026-11-18 暫時移除（`diplosim/DECISIONS.md`）。

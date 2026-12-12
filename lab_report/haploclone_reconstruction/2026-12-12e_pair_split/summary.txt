@@ -1,0 +1,20 @@
+[linear] k hpp 20/25 split 16/25 (1:5 p 0.22) | o2o hpp 18/25 split 13/25 (0:5 p 0.062) | exact hpp 18/25 split 13/25 (0:5 p 0.062)
+[branch] k hpp 20/25 split 16/25 (3:7 p 0.34) | o2o hpp 15/25 split 12/25 (0:3 p 0.25) | exact hpp 10/25 split 8/25 (0:2 p 0.5)
+[all] k hpp 40/50 split 32/50 (4:12 p 0.077) | o2o hpp 33/50 split 25/50 (0:8 p 0.0078) | exact hpp 28/50 split 21/50 (0:7 p 0.016)
+trees with a split: 16 [3, 15, 17, 25, 29, 38, 7, 12, 19, 32, 34, 35, 41, 47, 60, 71]
+  s3: K true 3, hpp K 3 exact 1 -> split K 4 exact 0
+  s15: K true 3, hpp K 3 exact 1 -> split K 4 exact 0
+  s17: K true 3, hpp K 3 exact 1 -> split K 4 exact 0
+  s25: K true 3, hpp K 2 exact 0 -> split K 3 exact 0
+  s29: K true 3, hpp K 3 exact 1 -> split K 4 exact 0
+  s38: K true 3, hpp K 3 exact 1 -> split K 4 exact 0
+  s7: K true 3, hpp K 3 exact 1 -> split K 4 exact 0
+  s12: K true 3, hpp K 3 exact 0 -> split K 4 exact 0
+  s19: K true 3, hpp K 3 exact 0 -> split K 4 exact 0
+  s32: K true 3, hpp K 3 exact 0 -> split K 4 exact 0
+  s34: K true 3, hpp K 2 exact 0 -> split K 3 exact 0
+  s35: K true 3, hpp K 3 exact 0 -> split K 5 exact 0
+  s41: K true 3, hpp K 2 exact 0 -> split K 3 exact 0
+  s47: K true 3, hpp K 3 exact 1 -> split K 4 exact 0
+  s60: K true 3, hpp K 2 exact 0 -> split K 3 exact 0
+  s71: K true 3, hpp K 3 exact 0 -> split K 4 exact 0

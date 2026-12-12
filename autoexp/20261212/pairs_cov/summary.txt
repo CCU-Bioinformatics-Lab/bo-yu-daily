@@ -1,0 +1,11 @@
+trees 240, under-split 161, merged clone pairs 353
+any linking pair row       215/353
+>=1 row with separating rd 157/353
+>=1 row with >=3 sep reads 116/353
+  anc: sep>=1 83/200
+  sib: sep>=1 74/153
+  c100: sep>=1 59/135
+  c40: sep>=1 98/218
+  dCCF<0.1: sep>=1 100/231 ; dCCF>=0.1: 57/122
+median linking rows per merged pair 1
+under-split trees where every merged pair has separating reads: 49/161

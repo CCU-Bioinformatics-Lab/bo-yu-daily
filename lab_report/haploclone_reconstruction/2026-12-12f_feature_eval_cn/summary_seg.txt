@@ -1,0 +1,3 @@
+[linear, of 25] k hp 19 hps 19 hpp 19 hpps 19 [hps vs hp 0:0 p 1] [hpps vs hpp 0:0 p 1] | o2o hp 14 hps 17 hpp 14 hpps 17 [hps vs hp 4:1 p 0.38] [hpps vs hpp 4:1 p 0.38] | exact hp 12 hps 15 hpp 14 hpps 17 [hps vs hp 5:2 p 0.45] [hpps vs hpp 4:1 p 0.38]
+[branch, of 25] k hp 18 hps 17 hpp 18 hpps 17 [hps vs hp 2:3 p 1] [hpps vs hpp 2:3 p 1] | o2o hp 13 hps 17 hpp 13 hpps 17 [hps vs hp 4:0 p 0.12] [hpps vs hpp 4:0 p 0.12] | exact hp 2 hps 6 hpp 10 hpps 12 [hps vs hp 5:1 p 0.22] [hpps vs hpp 3:1 p 0.62]
+[all, of 50] k hp 37 hps 36 hpp 37 hpps 36 [hps vs hp 2:3 p 1] [hpps vs hpp 2:3 p 1] | o2o hp 27 hps 34 hpp 27 hpps 34 [hps vs hp 8:1 p 0.039] [hpps vs hpp 8:1 p 0.039] | exact hp 14 hps 21 hpp 24 hpps 29 [hps vs hp 10:3 p 0.092] [hpps vs hpp 7:2 p 0.18]
