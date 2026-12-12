@@ -51,6 +51,12 @@
     - HP 在分群層級約 1.5–2 倍深度。
     - 瓶頸是分群的資訊極限：真參數也只有 23／80 一對一。
   - 〔實測〕[報告](../lab_report/haploclone_reconstruction/2026-12-12_longread_features_vs_depth/README.md)
+- **12-12 更新（autoexp 20261212，分群還能改善多少）：**
+  - 瓶頸是 VAF 的資訊量：真參數硬指派和推論一樣（4／20）；給真 K 也只有 3／20；改指派規則、AIC／ICL 都沒用。
+  - clone 專屬 signature（TRACERx421 實測權重）0 增益：同腫瘤各 subclone 的 signature 太像。
+  - **HG008 真實 long read：帶突變的 read 的甲基化標出一條支系**（E 支 PacBio +0.031、ONT +0.048，兩平台、獨立驗證）；平移沿支系繼承，分不開 VAF 接近的 clone；模擬加進分群只有小而不顯著的增益（依設計 4:0）。
+  - **subclone 拷貝數片段比例 φ 當群中心**：φ 精確時保留組一對一 56 vs 43／160（設計 8:1）；每片段 φ 誤差 0.03 就反轉（36 vs 46）。真實工具做不到：CASTLE 5 株兩邊都判 subclonal 的片段，φ 差 SD 0.03–0.12。
+  - 〔實測〕[報告](../lab_report/haploclone_reconstruction/2026-12-12b_clustering_information/README.md)
 - **狀態：** 進行中。加倍情境 haploclone 已有選用的 `--precluster-segstate`（branch，預設關）。下一步是配對進入預先分群，以及 haploclone 樹形先驗（歧義時偏直鏈）的處理。
 
 ## Q6 HG008 單細胞能獨立建出和 8 株一樣的樹嗎？
