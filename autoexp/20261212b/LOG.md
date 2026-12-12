@@ -197,3 +197,6 @@
 - 檢查：ours.py 只讀 data_hp.tsv 與 pairs.tsv（不讀真值）。
 - 假設卡 R1（驗證）：預期保留組（150 棵，c20d5 設定直接模擬）上 ours 比 hpp 多 ≥ 6 棵、p < 0.05（PROTOCOL 追加的保留組門檻）；高密度 c100d25 上 ≥ M4。放棄條件：保留組 < +6 或 p ≥ 0.05。
 - 指令：`job run r1 -- bash autoexp/20261212b/restart/run_val.sh`
+
+## 2026-12-12 23:57 卡住有多普遍（`seeds/result.txt`）
+- 10 棵樹 × seed 3、6–15：卡住（比最佳低 > 5）只出現在 seed 3（2 棵）與 seed 7（1 棵）；seed 1 永遠在最佳 2 以內。→ 卡住依 seed 而定、非每次都發生；預設從 OS 熵抽 seed 的使用者偶爾會碰到。建議 haploclone 多 seed／多起點取最高 log_p（記進 REVIEW）。
