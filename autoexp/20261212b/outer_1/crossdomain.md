@@ -1,0 +1,4 @@
+# 子代理原文摘錄（外圈 1：其他領域；子代理自述引用憑記憶、未上網查證）
+1. Viral quasispecies — CliqueSNV (Knyazev et al., NAR 2021): 2x2 read-type tables per pair of variant sites → linkage graph → cliques = variants → EM frequencies. Mapping: both-alt = ordering edge, one-only both directions = different-branch edge; conflict-free SNV groups = clone seeds, then VAF EM. Expected: splits small overlapping clones at pair coverage ≥ 30%. Alt: gains only where SNVs dense. Stop: no exact-K gain at coverage ≤ 20%, or false splits.
+2. Semi-supervised mixtures with soft must-link / cannot-link (Shental et al. NIPS 2003; Lu & Leen NIPS 2004): pairwise penalty in EM, mean-field / Gibbs. Mapping: binomial per clone; one-only both directions = cannot-link; both-alt no one-only = soft must-link; ancestral-line constraint feeds parent search; one weight fixed once. Stop: < 3 more exact on the 22 failing trees at fixed weight.
+Also: Newman & Clauset (Nat Commun 2016) attribute + edge block model.
