@@ -293,3 +293,4 @@
 - 指令：`job run m9 -- bash autoexp/20261212b/k5/run_ps.sh`
 - 5 clone 的資訊上限（`k5/limits.txt`，真參數）：所有群兩兩可辨識（合併損失 > log n）只有 20／50；真 CCF 逐 SNV 指派一對一只有 **3／50**（最小 clone 中位數 24 個 SNV）。→ 只靠 VAF＋HP，5 clone 的一對一原理上幾乎做不到；要靠配對（高密度）或更深。
 - **M9 結果（`k5/score_m9.txt`，調參組）**：高密度 群數對 hpp 3 → **17**（15:1，p 0.0005）；一對一 3、全對 2（真值分群 38）；相容集合 3 → 17（平均集合大小 3.1）。真實密度不動（0）。→ 拆群找回群數，但 SNV 指派仍到不了一對一。保留組判定見 PROTOCOL 追加。指令：`job run k5h -- bash autoexp/20261212b/k5/hold_all.sh`
+- ours 在 5 clone 一棵 17 秒（混合 BIC 選 K 3 → 窮舉小）；加跑 ours（調參 100 棵＋保留 100 棵，事先列為次要比較，不改 M9 的判定）。指令：`job run k5o -- bash autoexp/20261212b/k5/run_ours.sh`
