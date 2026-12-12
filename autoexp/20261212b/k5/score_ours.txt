@@ -1,0 +1,2 @@
+5-clone tuning c100d25 k hpp 3 ps 17 ours 4 | o2o hpp 0 ps 3 ours 1 | exact hpp 0 ps 2 ours 0 | compat hpp 3 ps 17 ours 4
+5-clone tuning c20d5 k hpp 2 ps 1 ours 0 | o2o hpp 0 ps 0 ours 0 | exact hpp 0 ps 0 ours 0 | compat hpp 2 ps 0 ours 0

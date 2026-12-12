@@ -321,3 +321,6 @@
 - ours 在混合群數保留組（次要比較）：`job run mixko -- bash autoexp/20261212b/mixk/run_ours.sh`（等 k5o）
 - 背景：M9 拆群移植進 haploclone（同 branch `precluster-pairs-20261212b`，`--precluster-pairs-split`，預設關）。
 - M9 移植完成（`port/REPORT.md`）：haploclone `precluster-pairs-20261212b` 1898157，`--precluster-pairs-split`（預設關，關閉時逐位元相同），9 棵樹和 Python 逐 SNV 相同；129 個測試通過。
+
+## 2026-12-13 03:25 ours 在 5 clone（`k5/score_ours.txt`）
+- 調參 50 棵：高密度群數對 ours 4（M9 17、hpp 3）；真實密度 0。→ ours 的群數選擇（混合 BIC＋最多多一群）在 5 clone 也少切；不推廣。停掉剩下的 ours 次要比較（k5o 的保留組只跑了 32／100、mixko），省資源。
