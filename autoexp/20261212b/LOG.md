@@ -126,3 +126,15 @@
 - **缺陷：haploclone seed 1 與 2 在 150 棵保留樹上輸出完全相同**（seed 3 有 44 棵不同、分數較低）→「3 seed 多數決」≈ seed 1。預先分群與 pa 的群檔不隨 seed 變（確定性）；樹搜尋各 seed 的 trace 不同（`seedtest`：s114 六個 seed 同一棵 MAP 樹）。
 - 也影響 PROTOCOL 的雜訊估計（28／25／26 中，前兩個不是獨立 seed 的對比——原始 28 與 noise h2 的 25 是同一 seed 1 輸入的不同跑？待查）。
 - 處理：補 seed 4、5（hpp、pa；調參 c100d25＋兩個保留組），用 seed {1,3,4,5} 重新判 M4：每棵樹取 4 個 seed 的全對比例，pa−hpp 的配對符號檢定。指令：`job run seeds45 -- bash autoexp/20261212b/m4/run_more_seeds.sh`。
+
+## 2026-12-12 23:15 外圈 1 方向卡（`outer_1/`）
+- 觸發：一個方向做完（M4 過保留組門檻）。
+- 主動找意外：最極端的樹（調參 s60、s8 K 少切；保留組 s113 小 clone CCF 0.01 被排成上下）；殘差：seed 3 系統性較差（意外 6）；沒用到的資料：X1 已掃過逐 SNV 欄位（無訊號）。
+- 多樣性（`outer_1/diversity.md`）：5 群，最大一群 3／9（33%，配對推論；真值上限並列）。結果距離：pa 與 ps 逐樹高度相關（同一路線）。地形：嘗試少，未估。
+- 其他領域（`outer_1/crossdomain.md`）：CliqueSNV（病毒準種）、帶 must-link／cannot-link 的混合模型 → 都和 M4／M5 同機制（配對進分群），不另開。
+- 方向 subagent（`outer_1/direction.md`）：A 相鄰問題（群層級計分、對指派求和）；B 換表示（caller 截斷的似然，對應意外 1）；C 第二個逐 SNV 標記（signature）。
+- 篩選：
+  - A：知識庫 = 使用者 11-17 決定「先群數＋CCF，再樹，逐 SNV 不是目標」（memory close-ccf-goal）。便宜試探已做（`outer_1/gtable.txt`，不重跑）：群層級全對（K 對、CCF 差 ≤ 0.05、親代對）≈ 原指標（c20d5 hpp 26 vs 25；c100d25 pa 38 vs 36）→ A 的假設（群層級可到 44–46）**不成立**：失敗不是「指派錯但結構對」。但 pa 在群層級的增益更大（保留 1 9:0、保留 2 12:0）。A 改為次指標，不另開方法。
+  - B：排第一個試探。知識庫：haploclone 預先分群已是 alt ≥ 1 的零截斷；alt ≥ 2 的截斷沒做過。
+  - C：去掉。autoexp 20261212 已用 TRACERx421 實測權重試過 signature，0 增益（13 vs 13／80），條件沒變（`autoexp/20261212/REVIEW.md` 結果 2）。
+- 動作：換表示（B），走探索軌；主線同時完成 M4 的 seed 4、5 判定。
