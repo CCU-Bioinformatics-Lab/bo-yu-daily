@@ -1,0 +1,13 @@
+setting	K	n	VAF_errfree	VAF_E0.01	pairs_errfree	pairs_real	L36e_errfree(eps only)	gained_by_pairs(real)	lost_by_pairs(real)	R1_only_real
+L36	3	40	30	28	33	31	32	3	0	1
+L36	4	40	14	12	27	23	24	11	0	4
+L36	5	40	2	1	12	10	12	9	0	1
+L36	all	120	46	41	72	64	68	23	0	6
+L111	3	40	30	28	35	35	-	7	0	1
+L111	4	40	14	12	28	25	-	13	0	7
+L111	5	40	2	1	16	13	-	12	0	1
+L111	all	120	46	41	79	73	-	32	0	9
+
+per-tree flips vs error-free (setting: VAF lost, VAF gained, pairs lost, pairs gained)
+L36	5	0	8	0
+L111	5	0	6	0
