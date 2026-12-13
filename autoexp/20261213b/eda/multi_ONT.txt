@@ -1,0 +1,10 @@
+ONT	SNVs=9810	reads_covering>=1_SNV=406238
+SNVs_in_read_span	reads	share
+1	357181	0.8792
+2	40643	0.1000
+3	5661	0.0139
+4	1277	0.0031
+5	343	0.0008
+6+	1133	0.0028
+read_span_bp (reads covering>=1 SNV): median 35722 p90 52199 p99 65834 max 245381
+SNV-read incidences on reads with >=2 SNVs: 0.2385; >=3: 0.0652
