@@ -5,10 +5,9 @@ import argparse, csv, gzip, importlib.util, sys
 from multiprocessing import Pool
 from pathlib import Path
 ROOT = Path('/bip8_disk/boyu114/main_work')
-spec = importlib.util.spec_from_file_location('build_input', ROOT / 'lab_report/hg008_tree/2026-11-13_hg008_bulk_rebuild/build_input.py')
-bi = importlib.util.module_from_spec(spec); sys.modules['build_input'] = bi; spec.loader.exec_module(bi)
+bi = None
 spec2 = importlib.util.spec_from_file_location('allcn', ROOT / 'lab_report/sim_vs_real/2026-12-07_a1_cn_hp_layer/hg008_counts_allcn.py')
-ac = importlib.util.module_from_spec(spec2); sys.modules['allcn'] = ac; spec2.loader.exec_module(ac)
+ac = importlib.util.module_from_spec(spec2); sys.modules["allcn"] = ac; spec2.loader.exec_module(ac); bi = ac.bi
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('vcf'); ap.add_argument('out', type=Path); ap.add_argument('--jobs', type=int, default=24)
     a = ap.parse_args(); seg = ac.segments(); sites, af = [], {}

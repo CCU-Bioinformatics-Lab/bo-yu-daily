@@ -18,3 +18,7 @@
 - 刪檔：含 `rm -rf` 的 job 指令被安全檢查擋 → 中間檔不刪（每個 haploclone run 約 1 MB），收尾時列給使用者。
 - 基線雜訊 job：`job run base -- bash -c 'bash autoexp/20261213/base/run.sh clean; bash autoexp/20261213/base/run.sh ont --noise-profile ont'`（調參組 120 單位 × clean／暫定 ont × seed 1 4 5）。
 - 校準第一步（`calib/hg008_tn.py`，既有 HG008 每 HP 讀數表）：見意外 1、2。HG008 ClairS T/N 1+1 區：假／真 0.153；假 SNV 有分相 alt 的 466 個中 alt 跨兩 HP 92（20%）；VAF < 0.2 的假 SNV 104 個（有分相 alt 35 個，跨 HP 2）。
+
+### 13:20 嘗試 M1：分群前逐 SNV 過濾（主流 HP 似然比 vs 只看總讀數）
+- 假設卡：預期在暫定雜訊（假 SNV 75% 跨 HP）上，hplr 濾掉約一半假 SNV（alt 2–3 條的分不出），spur（假 SNV 自成 clone）0.27 → 約 0.1，全對 10 → 13–15；hphard 類似但略少；只看總讀數的 alt3 誤刪低 CCF clone 的真 SNV，全對下降；vafmix 抓不到（s1 試跑 0 個）。oracle 為上限。其他解釋：全對變化也可能來自少了 SNV 讓預先分群改變（看 clean 上的護欄）。放棄條件：hplr 在暫定雜訊上對 hpp 不顯著 → HP 在最有利的設定下都沒用，校準後更不會有。參數：不掃（規則凍結：hphard p 0.001、ε 0.002；alt3 門檻 3；hplr／vafmix 用 EM）。親代：基線 hpp（ont 10／120，clean 18／120）。
+- 指令：`job run m1 -- bash -c 'bash autoexp/20261213/m1/run.sh tune/ont oracle hplr hphard alt3 vafmix; bash autoexp/20261213/m1/run.sh tune/clean hplr hphard alt3'`；評分 `python3 autoexp/20261213/agg.py <set> hpp <arm>`。

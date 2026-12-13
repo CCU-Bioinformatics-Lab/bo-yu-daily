@@ -1,0 +1,1 @@
+TP 4306 FP 658 FP/TP 0.1528; table sites 470; minor rate > 0: 64 (0.136); median major rate 1.000

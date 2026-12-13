@@ -35,3 +35,8 @@
 - **假 SNV 沒有配對、不在任何 read pair 裡**（diplosim 限制）：用「有沒有配對」辨認假 SNV 的做法會虛高；不允許這類特徵，或先讓 diplosim 把假 SNV 放進配對。
 - **假 SNV 的 HP 模式由模擬設定決定**（alt 兩條 HP 的比例）：HP 做法的增益直接受這個值控制 → 一律用校準值，並報這個值換成真實範圍上下限時的結果。
 - 真值過濾是上限，不是方法。
+
+## 追加 2026-12-13 13:40：校準後的雜訊（階段 1 的產物）
+- 有正常樣本（T/N）情境 `cal_tn`：diplosim branch `artifact-from-20261213`（1866dfd，bin `diplosim_af` md5 8a7bbcac；預設和 main 逐位元相同）`--noise-profile ont --artifact-frac 0.153 --artifact-from calib/fp_rates_clairs_tn.tsv`。來源：HG008 ClairS T/N PASS、NIST CNV 1+1、smvar v0.4 bed 內，假／真 = 658／4306 = 0.153（`calib/hg008_tn.txt`）；逐位點讀數率表 470 個位點（兩條 HP 各 ≥ 10 條分相 read）。錯標維持 0.002（5 株）。
+- tumor-only 情境 `cal_to`：ClairS-TO 跑完後同法產生（追加記錄）。
+- 這兩個情境是主要評估；暫定 `ont`（75% 跨 HP）只當「對 HP 最有利」的上限情境。
