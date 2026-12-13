@@ -68,3 +68,7 @@
 - 規則（看樹前凍結，`m2/real_filters.py` unph）：alt ≥ 2 且 ≥ 一半的 alt read 未分相 → 濾掉；hpu = HP 跨相 或 unph。真實 HG008：unph 濾 36% 假 SNV（VAF < 0.2：80%），誤刪真 17.6%；hpu 41%（80%），誤刪 18.1%。
 - 假設卡：預期 unph 比 m2_hp（8）好，但真 SNV 隨機丟 18% 會傷低 SNV 數 clone，整體 ≈ 9–11；若 ≥ m2_end（10）代表「分相失敗」是和 read 末端同級的 long read 訊號。其他解釋：真 SNV 在模擬是隨機丟，真實裡未分相的真 SNV 偏低深度區，不一定隨機。放棄條件：≤ cal_tn 7。親代：m2_hp 8。
 - 指令：`job run q5 -- bash autoexp/20261213/queue5.sh`。
+
+### 15:15 相容集合評分（使用者的評分；`compat_noise.py`、`compat_tune.txt`）
+- 調參組 120：cal_tn 42、clean 39、m2_hp 39、m2_end 47、m2_lr 47、m2_dens 41（都 p > 0.5）。這個評分在這裡對雜訊不敏感（無雜訊反而較低）：假 SNV 自成的 clone 補上 K = 4／5 本來就少切的群數 → 群數「對」得矇。結論以整棵全對為準，相容集合並列。
+- 方向分布（不帶 context 的 subagent 讀 LOG）：2 群；A「分群前逐 SNV 過濾」M1、M2、M3、從頭做 = 4（80%）；B「共現收區塊」P1 = 1（前提被推翻）。外圈 1 選換表示，但 P1 否掉後退回 A → 沒帶來新機制。地形：全是基線直接衍生的一代，算不出相關。
