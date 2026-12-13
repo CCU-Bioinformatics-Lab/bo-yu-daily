@@ -1,0 +1,15 @@
+== L36
+  K=3 n=40 ident 30 | exact all 20 | exact among ident 20/30 | fail 20: a 10 b 6 c 4 (c with >1 feasible tree 4) | exact among unident 0
+  K=4 n=40 ident 14 | exact all 7 | exact among ident 6/14 | fail 33: a 25 b 7 c 1 (c with >1 feasible tree 1) | exact among unident 1
+  K=5 n=40 ident 2 | exact all 0 | exact among ident 0/2 | fail 40: a 38 b 2 c 0 (c with >1 feasible tree 0) | exact among unident 0
+  K=all n=120 ident 46 | exact all 27 | exact among ident 26/46 | fail 93: a 73 b 15 c 5 (c with >1 feasible tree 5) | exact among unident 1
+== L20
+  K=3 n=40 ident 30 | exact all 19 | exact among ident 19/30 | fail 21: a 10 b 6 c 5 (c with >1 feasible tree 5) | exact among unident 0
+  K=4 n=40 ident 14 | exact all 6 | exact among ident 6/14 | fail 34: a 26 b 7 c 1 (c with >1 feasible tree 1) | exact among unident 0
+  K=5 n=40 ident 2 | exact all 0 | exact among ident 0/2 | fail 40: a 38 b 2 c 0 (c with >1 feasible tree 0) | exact among unident 0
+  K=all n=120 ident 46 | exact all 25 | exact among ident 25/46 | fail 95: a 74 b 15 c 6 (c with >1 feasible tree 6) | exact among unident 0
+== L111
+  K=3 n=40 ident 30 | exact all 22 | exact among ident 22/30 | fail 18: a 10 b 6 c 2 (c with >1 feasible tree 2) | exact among unident 0
+  K=4 n=40 ident 14 | exact all 8 | exact among ident 6/14 | fail 32: a 24 b 7 c 1 (c with >1 feasible tree 1) | exact among unident 2
+  K=5 n=40 ident 2 | exact all 0 | exact among ident 0/2 | fail 40: a 38 b 2 c 0 (c with >1 feasible tree 0) | exact among unident 0
+  K=all n=120 ident 46 | exact all 30 | exact among ident 28/46 | fail 90: a 72 b 15 c 3 (c with >1 feasible tree 3) | exact among unident 2
