@@ -5,6 +5,7 @@ stratum), rules fixed before any tree result:
   div   alt reads' divergence minus ref reads' > 0.02                                       (read level)
   dens  >= 2 other PASS calls within 10 kb                                                   (position)
   norm  >= 2 alt reads in the matched normal                                                (needs normal)
+  unph  (added 14:50, frozen before tree results) >= 2 alt reads and >= half of them unphased (long read: phasing); hpu = hp OR unph
   lr    hp OR end OR div (long-read read-level combination); all = any of the five
 TP removal is weighted to the full TP VAF strata (1+1 in-bed TP: VAF<0.2 10, 0.2-0.4 / >=0.4 from calib/hg008_tn counts).
 Writes per filter the rate table of the FPs that survive (same rule as calib/fp_table.py) to OUTDIR/fp_rates_<f>.tsv and prints
@@ -18,7 +19,8 @@ def flags(r):
     a1, a2 = int(r['alt_hp1']), int(r['alt_hp2']); ta = a1 + a2; mn = min(a1, a2)
     hp = ta > 0 and binom.sf(mn - 1, ta, 0.002) < 0.001
     end = f(r, 'alt_relpos') < 0.2; div = f(r, 'd_div') > 0.02; dens = f(r, 'nb10k') >= 2; norm = f(r, 'n_norm_alt') >= 2
-    d = dict(hp=hp, end=end, div=div, dens=dens, norm=norm); d['lr'] = hp or end or div; d['all'] = any(d[k] for k in ('hp', 'end', 'div', 'dens', 'norm'))
+    au = int(r['alt_unph']); unph = (au + ta) >= 2 and au / (au + ta) >= 0.5
+    d = dict(hp=hp, end=end, div=div, dens=dens, norm=norm, unph=unph, hpu=hp or unph); d['lr'] = hp or end or div; d['all'] = any(d[k] for k in ('hp', 'end', 'div', 'dens', 'norm'))
     return d
 # full 1+1 in-bed TP VAF strata (same selection as calib/hg008_tn.py)
 import gzip, bisect, collections
@@ -42,7 +44,7 @@ for r in csv.DictReader(open('/bip8_disk/boyu114/main_work/lab_report/sim_vs_rea
     a = sum(int(r[k]) for k in ('alt_hp1', 'alt_hp2', 'alt_unphased')); d = a + sum(int(r[k]) for k in ('ref_hp1', 'ref_hp2', 'ref_unphased'))
     v = a / d if d else 0; full['lt0.2' if v < 0.2 else '0.2-0.4' if v < 0.4 else 'ge0.4'] += 1
 nT = sum(full.values()); print('full TP strata', dict(full))
-FL = ['hp', 'end', 'div', 'dens', 'norm', 'lr', 'all']
+FL = ['hp', 'end', 'div', 'dens', 'norm', 'lr', 'all', 'unph', 'hpu']
 fp = [r for r in rows if r['label'] == 'FP']; tp = [r for r in rows if r['label'] == 'TP']
 F = {id(r): flags(r) for r in rows}
 print(f"{'filter':6} {'FP removed':>11} {'FP<0.2 removed':>15} {'TP removed (weighted)':>22}")
