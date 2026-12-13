@@ -84,3 +84,9 @@
 ### 15:42 M3 結果（調參組 120；`agg.py`）
 - m2_unph 7（vs cal_tn 3:3，vs m2_hp 1:2）；spur 0.54 → 0.36，但真 SNV 隨機誤刪 17.6% 抵掉增益。碰到放棄條件（≤ 7）。「未分相」訊號在真實資料上能分低 VAF 假 SNV，但凍結規則的誤刪太高；若要用，要和其他特徵合用（從頭做的分類器在誤刪 5% 下 HP 欄位 40–45%）。
 - 停掉 q5（hpu ≈ unph、div 次要）與 q6，改跑 q7 = tumor-only（cal_to）基線＋oracle＋hphard，不等待。
+
+### 16:27 tumor-only（cal_to，假／真 1.81，HG008 ClairS-TO 讀數率表）
+- 調參組 120：hpp 0（spur 1.92）；oracle 16（16:0，p 3e-5）；hphard 0（假 SNV 進 clone 1810 → 1764）。HP 對 tumor-only 的假 SNV 也無效（88% 單一 HP、多像生殖系）。
+
+### 16:28 收尾
+- 考慮過但不做（時間 < 35 分）：m2 的 div／norm／all／hpu 臂（同機制、次要）；tumor-only 的 read 層轉移（要先在 ClairS-TO 假 SNV 上量 read 特徵）；模擬器成簇假 SNV（大膽點子，要新程式）。
