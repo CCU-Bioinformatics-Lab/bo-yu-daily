@@ -205,3 +205,7 @@
 - 方向子代理（`outer_2/REPORT_dir.md`，動作：換方向）：C1 可辨識子集計分＋回傳樹集合；C2 允許丟掉一個假群（假 SNV）；C3 用每群 SNV 數當樹形先驗。
 - 篩選：C1 → 知識庫：使用者 12-08 已定相容集合評分（memory scoring-compatible-set），ident／idp 已有標籤 → 做成診斷 D2（D1 完成後，便宜）。C2 → 這輪使用者固定無雜訊；20261213 REVIEW 的雜訊決定（離群步驟、artifact-from 合併）還在等使用者 → 排最後，不做，寫進 REVIEW。C3 → 知識庫無（diplosim 的 SNV 數依產生器隨機，可能循環）→ 試探 P1（AUC，30 分鐘）。
 - 走探索軌：P1 試探；D2 診斷。
+
+### 22:28 P1 試探（`p1/REPORT.md`）→ 放棄（兩個放棄條件都成立）
+- 模糊的兄弟／子代 141 對：只用 SNV 數 AUC 0.46–0.57；只用 CCF 0.66–0.72 但來自 diplosim 的 CONIPHER 二分樹＋Dirichlet 比例（兄弟對的親代 68／68 剛好兩個子代），沒有生物依據。SC4 失敗的 6 棵 SNV 數方向不一致。HG008 8 株內部／末端枝長比 0.24（diplosim 第 5 百分位）。
+- 結論：剩下約 5 棵排樹錯在 diplosim 上是資訊上限。

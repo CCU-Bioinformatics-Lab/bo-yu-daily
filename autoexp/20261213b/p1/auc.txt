@@ -1,0 +1,33 @@
+## ambiguous (full sum rule): n=141 child=73 sibling=68 trees=93
+  AUC[snv] = 0.556 (sd over 20 CV repeats 0.020)
+  AUC[ccf] = 0.658 (sd over 20 CV repeats 0.016)
+  AUC[both] = 0.646 (sd over 20 CV repeats 0.020)
+  child: median nA 97 nB 57 ccfA 0.326 ccfB 0.098 ccfA-ccfB 0.169 slack 0.358
+  sibling: median nA 134 nB 110 ccfA 0.510 ccfB 0.154 ccfA-ccfB 0.294 slack 0.214
+## ambiguous, CCF_B < 0.1: n=62 child=37 sibling=25 trees=47
+  AUC[snv] = 0.460 (sd over 20 CV repeats 0.038)
+  AUC[ccf] = 0.717 (sd over 20 CV repeats 0.023)
+  AUC[both] = 0.693 (sd over 20 CV repeats 0.031)
+  child: median nA 79 nB 30 ccfA 0.196 ccfB 0.044 ccfA-ccfB 0.165 slack 0.508
+  sibling: median nA 66 nB 45 ccfA 0.515 ccfB 0.053 ccfA-ccfB 0.507 slack 0.260
+## simple rule (task wording): n=174 child=91 sibling=83 trees=101
+  AUC[snv] = 0.567 (sd over 20 CV repeats 0.013)
+  AUC[ccf] = 0.657 (sd over 20 CV repeats 0.007)
+  AUC[both] = 0.653 (sd over 20 CV repeats 0.010)
+  child: median nA 100 nB 63 ccfA 0.435 ccfB 0.132 ccfA-ccfB 0.170 slack 0.312
+  sibling: median nA 139 nB 119 ccfA 0.519 ccfB 0.178 ccfA-ccfB 0.298 slack 0.181
+## all sib/child pairs: n=254 child=171 sibling=83 trees=120
+  AUC[snv] = 0.499 (sd over 20 CV repeats 0.018)
+  AUC[ccf] = 0.664 (sd over 20 CV repeats 0.008)
+  AUC[both] = 0.666 (sd over 20 CV repeats 0.011)
+  child: median nA 112 nB 80 ccfA 0.580 ccfB 0.268 ccfA-ccfB 0.196 slack 0.030
+  sibling: median nA 139 nB 119 ccfA 0.519 ccfB 0.178 ccfA-ccfB 0.298 slack 0.181
+## SC4 failure trees (s3006 3027 3032 3065 3066 3080), ambiguous pairs:
+  s3006 A5(n458,ccf0.531) B3(n4,ccf0.004) P ccf 1.000 true=child
+  s3027 A5(n98,ccf0.435) B1(n278,ccf0.057) P ccf 1.000 true=child
+  s3032 A2(n42,ccf0.508) B5(n142,ccf0.018) P ccf 1.000 true=sibling
+  s3065 A7(n75,ccf0.743) B4(n31,ccf0.005) P ccf 0.890 true=child
+  s3066 A7(n19,ccf0.515) B6(n55,ccf0.007) P ccf 1.000 true=sibling
+  s3066 A7(n19,ccf0.515) B3(n57,ccf0.164) P ccf 1.000 true=child
+  s3080 A1(n281,ccf0.484) B6(n58,ccf0.194) P ccf 1.000 true=sibling
+  s3080 A6(n58,ccf0.194) B3(n78,ccf0.032) P ccf 1.000 true=child
