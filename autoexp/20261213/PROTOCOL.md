@@ -40,3 +40,9 @@
 - 有正常樣本（T/N）情境 `cal_tn`：diplosim branch `artifact-from-20261213`（1866dfd，bin `diplosim_af` md5 8a7bbcac；預設和 main 逐位元相同）`--noise-profile ont --artifact-frac 0.153 --artifact-from calib/fp_rates_clairs_tn.tsv`。來源：HG008 ClairS T/N PASS、NIST CNV 1+1、smvar v0.4 bed 內，假／真 = 658／4306 = 0.153（`calib/hg008_tn.txt`）；逐位點讀數率表 470 個位點（兩條 HP 各 ≥ 10 條分相 read）。錯標維持 0.002（5 株）。
 - tumor-only 情境 `cal_to`：ClairS-TO 跑完後同法產生（追加記錄）。
 - 這兩個情境是主要評估；暫定 `ont`（75% 跨 HP）只當「對 HP 最有利」的上限情境。
+
+## 追加 2026-12-13 14:28：M2 的保留組判定（看保留組結果前寫定）
+- M2 不是重建端的新方法，而是「真實資料上的過濾規則」：規則在 HG008 上凍結（`m2/real_filters.py`），它留下的假 SNV 與誤刪的真 SNV 套回模擬。調參組比較 = 同一棵樹（同 diplosim seed、同真 SNV 讀數）在不同的假 SNV 集合下重建；配對單位仍是樹。
+- 保留組（`hold/run.sh`，seed 1001–1120 × purity 1.0／0.7 = 240 單位，只用一次）：cal_tn（不過濾）、m2_hp（HP 規則）、m2_end（read 末端規則，以區為單位仍濾 60%，比 dens 穩）。
+- 判定：m2_end 比 cal_tn 多數決全對多 ≥ 3 棵且 McNemar p < 0.05 → 「read 末端過濾讓樹變好」成立；m2_hp 對 cal_tn 同樣標準報告。各格（K × purity）減少 > 2 棵另記。
+- 注意：dens、end 的真實濾除率在位點層與區層差很大（96% vs 50%、78% vs 60%；`verify_1/REPORT.md`），M2 用位點層的數字 → 結論要標「位點層濾除率下」。
