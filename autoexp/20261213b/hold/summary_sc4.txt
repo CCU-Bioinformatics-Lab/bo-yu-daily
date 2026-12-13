@@ -13,3 +13,4 @@
   K=4 n=39 | exact base 7 sc 11 (6:2 p 0.29) | compat base 15 sc 31 (17:1 p 0.00014) | k base 16 sc 32 (17:1 p 0.00014) | o2o base 9 sc 13 (6:2 p 0.29)
   K=5 n=39 | exact base 0 sc 1 (1:0 p 1) | compat base 2 sc 12 (11:1 p 0.0063) | k base 2 sc 12 (11:1 p 0.0063) | o2o base 0 sc 1 (1:0 p 1)
   K=all n=118 | exact base 29 sc 39 (12:2 p 0.013) | compat base 47 sc 79 (34:2 p 1.9e-08) | k base 48 sc 80 (34:2 p 1.9e-08) | o2o base 34 sc 42 (10:2 p 0.039)
+  K=all n=120 | exact base 30 sc 39 (12:3 p 0.035) | compat base 48 sc 81 (35:2 p 1e-08) | k base 50 sc 82 (34:2 p 1.9e-08) | o2o base 35 sc 42 (10:3 p 0.092)
