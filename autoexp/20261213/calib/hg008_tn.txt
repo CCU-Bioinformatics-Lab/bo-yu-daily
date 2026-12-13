@@ -1,0 +1,7 @@
+TP: n 4306  VAF median 0.48  VAF<0.2 10  phased-alt sites 3833  alt on both HPs 446 (0.116)  minor-HP alt share 0.0057  unphased alt share 0.200
+   VAF deciles [0.15, 0.38, 0.41, 0.44, 0.46, 0.48, 0.5, 0.52, 0.55, 0.58]
+   VAF<0.2 with phased alt: 9, alt on both HPs 1 (0.111)
+FP: n 658  VAF median 0.38  VAF<0.2 104  phased-alt sites 466  alt on both HPs 92 (0.197)  minor-HP alt share 0.0292  unphased alt share 0.287
+   VAF deciles [0.07, 0.17, 0.23, 0.3, 0.35, 0.38, 0.4, 0.44, 0.49, 0.53]
+   VAF<0.2 with phased alt: 35, alt on both HPs 2 (0.057)
+FP/TP 0.153
