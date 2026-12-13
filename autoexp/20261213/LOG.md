@@ -47,3 +47,8 @@
 - 假設卡：預期 hp ≈ cal_tn 基線 7；dens 接近 oracle；lr、end 介於中間（剩 25–34 個假 SNV／1000）。其他解釋：真 SNV 隨機丟 4–8% 本身可能改變樹（低 SNV clone 掉光）；用 oracle（cal_tn m1）與無雜訊 18 夾住。放棄條件：無（量測）。參數：規則凍結，不掃。親代：cal_tn hpp 7／120。
 - 限制：真實假 SNV 表只來自 HG008 的約 42 個區；真 SNV 誤刪率用 HG008 真 SNV 的 VAF 分層加權、在模擬中當隨機丟。
 - 指令：`job run m2 -- bash autoexp/20261213/queue3.sh`（依序 hp end div dens norm lr all）。
+
+### 14:25 獨立驗證 1（`verify_1/REPORT.md`）
+- 數字重算一致（HP 5.0%、end 77.8%、dens 95.9%，誤刪真 0.5%／4.1%／4.1%）。**措辭修正**：HP 濾得少，原因是檢定力與分相失效，不是 HP 本質沒用：29% 假 SNV 沒有分相 alt；VAF < 0.2 的 104 個中 69 個沒有分相 alt、89 個分相 alt < 5（「0%」是檢定力為零）；旁系同源區 HP 標籤等於 alt 所在那份序列。以 42 個區為單位：HP 17%、end 60%、dens 50%（dens 的 96% 由最大幾區撐起）；HP 5% 的區 bootstrap 95% CI 1.9–13%。順序 HP < end、dens 不變。
+- 影響 M2：M2 用位點層的留下比例（dens 0.6% 假 SNV），以區為單位時 dens 只濾一半 → M2 的 dens 臂是樂觀上限；結論改以 end（區層 60%）為較穩的代表，並報這個差距。
+- 另：區內有 449 個不在 HP 表（拷貝數不明）的假 SNV → 校準的假／真 0.153 可能偏低。
