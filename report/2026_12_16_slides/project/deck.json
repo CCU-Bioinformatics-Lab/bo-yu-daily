@@ -38,6 +38,7 @@
     "hp-gaps",
     "read-pairs",
     "pairs-result",
+    "limit-1p1",
     "cn-result",
     "seg-result",
     "body-events",

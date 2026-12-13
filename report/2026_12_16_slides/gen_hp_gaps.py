@@ -3,6 +3,8 @@
 Numbers only from lab_report/haploclone_reconstruction/2026-12-12c_feature_eval_hp/ (README 「給 HP 仍分不好的 31 棵」,
 hp_failures.txt): 31 of 50 wrong with HP; siblings look nested 10, close parent-child CCF (gap < 0.1) 4,
 tiny clone (CCF < 0.05 or < 30 SNV) 14, other 3.
+CCF labels (user comment 2026-12-13): true CCFs of seed 12 (siblings 0.42 + 0.33) and seed 24 (parent 0.94, child 0.92),
+from feature_eval_20261212_data/hp/s{12,24}/in/truth_tree.tsv.
 Each row: true tree -> reconstructed tree, count, arrow to the feature (② read pairs, or grey deeper sequencing).
 Tree drawing and colours as gen_hp_result.py; read glyphs as gen_read_pairs.py. Pure picture.
 """
@@ -95,13 +97,12 @@ for i in range(3):
     s.rect(0, y0, W, ROW_H, "panel", r=14)
 
 # Row labels (column 1) and counts
-LABELS = [("CCF 相近的兄弟 clone 群被排成父子", "10 棵"), ("相鄰 clone 間的 CCF 數值相差 0.1 以下", "4 棵"), ("很小的 clone", "14 棵")]
+# Short labels (user comment 2026-12-13: 精簡文字)
+LABELS = [("兄弟被排成父子", "10 棵"), ("父子 CCF 太接近", "4 棵"), ("少量突變的 subclone", "14 棵")]
 for (y0, cy), (lab, n) in zip(rows, LABELS):
-    two = {"CCF 相近的兄弟": ("CCF 相近的兄弟 clone 群", "被排成父子"), "相鄰 clone": ("相鄰 clone 間的 CCF", "數值相差 0.1 以下")}
-    key = next((k for k in two if lab.startswith(k)), None)
-    if key:  # long label: two lines so it does not run into the tree
-        s.text(24, cy - 30, two[key][0], "h", "start", "ink")
-        s.text(24, cy - 4, two[key][1], "h", "start", "ink")
+    if lab.endswith(" subclone"):  # two lines so it does not run into the tree
+        s.text(24, cy - 30, lab[:-9], "h", "start", "ink")
+        s.text(24, cy - 4, "subclone", "h", "start", "ink")
         s.text(24, cy + 38, n, "big", "start", "mut")
         continue
     s.text(24, cy - 6, lab, "h", "start", "ink")
@@ -109,16 +110,22 @@ for (y0, cy), (lab, n) in zip(rows, LABELS):
 
 # ---- row 1: branching -> linear chain (siblings stacked) ----
 y0, cy = rows[0]
-branch_tree(250, cy, dy=34)
-s.arrow(372, cy, 588, cy, None, "ink2", 2.5)
-chain(610, cy, ["normal", "c1", "c2", "c3"])
+(c2x, c2y), (c3x, c3y) = branch_tree(250, cy, dy=34)
+s.text(c2x + 22, c2y + 7, "0.42", "s", "start", "mut")
+s.text(c3x + 22, c3y + 7, "0.33", "s", "start", "mut")
+s.arrow(410, cy, 588, cy, None, "ink2", 2.5)
+pts = chain(610, cy, ["normal", "c1", "c2", "c3"])
+s.text(pts[2][0], cy + 38, "0.42", "s", "middle", "mut")
+s.text(pts[3][0], cy + 38, "0.33", "s", "middle", "mut")
 
 # ---- row 2: linear with close CCF -> merged ----
 y0, cy = rows[1]
 pts = chain(238, cy + 6, ["normal", "c1", "c2", "c3"], gap=40)
 (c2x, c2y), (c3x, c3y) = pts[2], pts[3]
 s.path(f"M{c2x},{c2y - 17} Q{(c2x + c3x) / 2},{c2y - 42} {c3x},{c3y - 17}", "mut", 2.5, dash=True)
-s.text((c2x + c3x) / 2, c2y - 40, "差 < 0.1", "s", "middle", "mut")
+s.text((c2x + c3x) / 2, c2y - 40, "差 0.02", "s", "middle", "mut")
+s.text(c2x - 4, c2y + 38, "0.94", "s", "middle", "mut")
+s.text(c3x + 6, c3y + 38, "0.92", "s", "middle", "mut")
 s.arrow(392, cy + 6, 588, cy + 6, None, "ink2", 2.5)
 chain(610, cy + 6, ["normal", "c1", ("c2", "c3")])
 
@@ -160,7 +167,7 @@ NOTES = ("給 HP 之後，50 棵裡還有 31 棵分不好，這頁看是哪些�
          "第二種 4 棵：直線樹，親代和子代的 CCF 差不到 0.1，兩群被併成一群。"
          "這兩種，下一個特徵讀數配對可以處理：兄弟 clone 之間不會有 11 的 read，上下就會有；"
          "祖先有、後代沒有的 10 read，直接證明是兩群。"
-         "第三種 14 棵：有一個很小的 clone，CCF 小於 0.05，或少於 30 個 SNV；"
+         "第三種 14 棵：有一個少量突變的 subclone，CCF 小於 0.05，或少於 30 個 SNV；"
          "在 40× 下哪個特徵都救不了，SNV 太少，配對更少，要更深定序或更多 SNV。"
          "剩下 3 棵是其他原因。所以讀數配對可能幫上忙的是 14 棵。")
 

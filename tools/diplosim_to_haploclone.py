@@ -8,8 +8,8 @@ Writes to OUT_DIR:
   data_hp.tsv  data.tsv + the A1 columns: snv_hp, cn_hp1, cn_hp2, ref/alt_hp1, ref/alt_hp2,
                ref/alt_unphased (always 0: diplosim has no unphased reads, DECISIONS 2026-11-06).
                snv_hp is the observed HP, the one carrying alt reads; "NA" when there is no alt read.
-  truth.tsv    mutation_id, clone (where the SNV arose = diplosim CLUSTER), allele (A = HP1, B = HP2),
-               true_ccf
+  truth.tsv    mutation_id, clone (where the SNV arose = diplosim CLUSTER; 0 = artefact SNV from
+               --noise-profile), allele (A = HP1, B = HP2, NA for artefacts), true_ccf
   truth_tree.tsv  clone, parent, true_ccf (normal excluded; the truncal clone has parent "root")
   When the run has <name>_pairs.tsv (diplosim --read-length, 2026-11-15), also the haploclone C4
   inputs: pairs.tsv (mutation_i, mutation_j, hap, n11, n10, n01, n00), segments.tsv (one segment
@@ -43,8 +43,9 @@ for r in rows:
            "major_cn": max(cn_a, cn_b), "minor_cn": min(cn_a, cn_b), "normal_cn": 2, "tumour_content": r["PURITY"]}
     assert rec["ref_counts"] == i("HP1_REF") + i("HP2_REF") and rec["alt_counts"] == i("HP1_ALT") + i("HP2_ALT")
     a1, a2 = i("HP1_ALT"), i("HP2_ALT")
-    assert a1 == 0 or a2 == 0, "diplosim puts every alt read on the SNV's HP"
-    observed = "HP1" if a1 > 0 else "HP2" if a2 > 0 else "NA"
+    # --noise-profile (diplosim 2026-12-13) mis-tags reads and adds artefacts, so alt can sit on both
+    # HPs: the observed HP is the one with more alt reads ("NA" on a tie or no alt).
+    observed = "HP1" if a1 > a2 else "HP2" if a2 > a1 else "NA"
     base.append(rec)
     hp.append({**rec, "snv_hp": observed, "cn_hp1": cn_a, "cn_hp2": cn_b, "ref_hp1": i("HP1_REF"), "alt_hp1": a1,
                "ref_hp2": i("HP2_REF"), "alt_hp2": a2, "ref_unphased": 0, "alt_unphased": 0})
