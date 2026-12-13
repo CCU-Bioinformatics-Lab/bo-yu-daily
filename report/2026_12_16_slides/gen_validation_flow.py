@@ -108,6 +108,8 @@ for y, coloured, lab in ((YA, False, "不加"), (YB, True, "加")):
         col = ("hp1" if i in (0, 3, 4) else "hp2") if coloured else "unphased"
         s.bar(FX + 9 + dx, y - 30 + (i // 2) * 20, w, col, 8)
     s.text(FX + FW / 2, y + FH / 2 + 30, lab, "b", "middle", "ink")
+    if not coloured:
+        s.text(FX + FW / 2, y - FH / 2 - 12, "baseline", "s", "middle", "ink2")
 s.text(FX + 22, YB + 37, "HP1", "s", "middle", "hp1")
 s.text(FX + 64, YB + 37, "HP2", "s", "middle", "hp2")
 
@@ -193,7 +195,7 @@ lw = lib.width("下一個特徵", lib.SIZES["b"]) + 26
 s.rect(600 - lw / 2, LY - 18, lw, 36, "paper", "c4", r=18, sw=2.5)
 s.text(600, LY + 7, "下一個特徵", "b", "middle", "c4")
 
-TITLE = "驗證流程"
+TITLE = "模擬和重建的驗證流程"
 NOTES = ("這頁是驗證每個特徵的循環。"
          "diplosim 用骰子隨機產生 50 棵樹，直線 25、分支 25；固定 3 個 clone、1000 個 SNV、purity 1.0、40×。"
          "真值樹從上面送到右邊。"

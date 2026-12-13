@@ -5,7 +5,7 @@
 
 <div style="position:absolute; left:128px; right:128px; bottom:64px; display:flex; flex-direction:row; justify-content:space-between">
 <p style="font-size:24px; color:#5A6A62">模擬器 diplosim 與 CONIPHER</p>
-<p style="font-size:24px; color:#5A6A62">10 / 17</p>
+<p style="font-size:24px; color:#5A6A62">10 / 18</p>
 </div>
 
 <aside>這頁回答：最簡單的 1+1、只有 SNV，同樣那 50 棵，剩下的錯是誰的問題。給 HP 加讀數配對，三個 seed 取多數是 25 棵全對；錯的 25 棵，一半是分群、一半是樹形。左邊是分群。一棵實際的樹有 CCF 0.89 和 0.82 兩個 clone；兩個 clone 的 CCF 太接近，每個 SNV 的讀數分不出它屬於哪一群，最後被合併成一群，CCF 大約 0.83。就算把真的 CCF 和比例都告訴它，逐個 SNV 去分，0.89 那群 101 個 SNV 也只分到 5 個。分群錯的有 13 棵，給正確分群就全部救回，所以這部分是每個 SNV 讀數不夠，不是樹的問題。右邊是樹形。另一棵樹，兩個兄弟 CCF 0.32 和 0.05，加起來不到 1，排成分支或直線都符合；兄弟之間沒有讀數配對時，兩種樹的機率大約各半。給正確分群仍錯 12 棵，其中 10 棵是兄弟被排成父子。固定參數：3 個 clone、1000 個 SNV、purity 1.0、40×、無拷貝數事件、無定序錯誤；讀長 20 kb、每 Mb 5 個 SNV。</aside>
