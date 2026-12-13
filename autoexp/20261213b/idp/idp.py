@@ -45,12 +45,13 @@ def qtensor(c, M, eps):
     """(K,K,4) pattern probabilities 11,10,01,00 for labels (A,B)."""
     c = np.asarray(c, float); cA = c[:, None] * np.ones((1, len(c))); cB = cA.T
     p11 = np.where(M, cB, np.where(M.T, cA, 0.0))
-    p = np.clip(np.stack([p11, cA - p11, cB - p11, 1 - cA - cB + p11], -1), 0, 1)
+    p = np.clip(np.stack([p11, cA - p11, cB - p11, 1 - cA - cB + p11], -1), 0, 1); p = p / p.sum(-1, keepdims=True)
     if eps > 0:
         s, f = 1 - eps, eps
         p = np.stack([p[..., 0] * s * s, p[..., 0] * s * f + p[..., 1] * s, p[..., 0] * s * f + p[..., 2] * s,
                       p[..., 0] * f * f + (p[..., 1] + p[..., 2]) * f + p[..., 3]], -1)
-    return p * (1 - 4 * E) + E
+    p = p * (1 - 4 * E) + E
+    return p / p.sum(-1, keepdims=True)
 
 
 class Plan:

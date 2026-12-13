@@ -12,7 +12,8 @@ Model (generative; labels z_s iid ~ w; given labels, VAF and pair counts indepen
 - Pair (s,t) with n_st spanning reads: (n11,n10,n01,n00) ~ Mult(n_st, q(z_s,z_t)). True patterns from cell fractions:
   A ancestor-or-equal of B -> p11 = c_B, p10 = c_A - c_B, p01 = 0, p00 = 1 - c_A (and symmetric);
   unrelated (siblings, or different roots of a forest) -> p11 = 0, p10 = c_A, p01 = c_B, p00 = 1 - c_A - c_B.
-  Negative entries clipped to 0. Read error (alt->ref per SNV per read, prob eps):
+  Negative entries clipped to 0, then renormalised to sum 1
+  (implementation fix 20:33, before any result: without it invalid H0 forests gave sums > 1 and the bootstrap crashed). Read error (alt->ref per SNV per read, prob eps):
   q11 = p11 s^2, q10 = p11 s e + p10 s, q01 = p11 s e + p01 s, q00 = p11 e^2 + (p10+p01) e + p00 (s = 1-eps, e = eps).
   Floor: q <- q(1-4E) + E, E = 1e-3 (as scratch/sc2).
 - Likelihood = sum over all labels, computed exactly per connected component of the pair graph (multinomial
