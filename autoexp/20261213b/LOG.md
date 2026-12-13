@@ -264,3 +264,8 @@
 - 主因：truncal SNV 在自己的 HP 上平均 2.9% 是 ref read（42% 的 truncal SNV 至少 1 條）——HP 錯標＋定序錯誤；比模型 E 0.001 大 30 倍、和 L111 vs truncal 的 CCF 差（0.07）同量級。truncal×L111 可用配對只有 23 對。
 - 意外 12：真實 SNV 所在 HP 上的錯誤率約 3%（模擬 HP 錯標 0.2%、SC6 用 0.01）。
 - 下一步 R3（便宜，lab 集 17 分鐘）：SC4 架構、VAF 項 E 由資料估（CCF≈1 的主幹群在自己 HP 上的 ref 比例，不用標籤；HG008 即約 0.029），看真實資料上 truncal 是否不再被切、L111 是否成群。
+
+### 02:12 假設卡 R3：SC7 = SC4＋VAF 項 E 由資料估（規則 r3/est_e.py：自己 HP 上 VAF ≥ 0.8 的 SNV 合併 ref 比例，下限 1e-3；跑前寫定）
+- 估計：真實 HG008 lab 集 E = 0.0256；乾淨模擬 = 0.001（下限）→ 乾淨模擬上 SC7 ≡ SC4。
+- 預期：真實 lab 集 truncal 不再被切、L111 比較集中；n2/oracle（HP 錯標 0.2%）上多切減少、贏基線。
+- 放棄條件：真實 lab 集仍把 truncal 切成 ≥ 2 群，或 oracle 上不贏基線。jobs r3_real_lab、r3_oracle。md5 ad6ed5b3。
