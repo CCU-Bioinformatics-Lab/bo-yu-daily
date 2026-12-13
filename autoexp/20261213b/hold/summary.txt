@@ -1,0 +1,20 @@
+== L36: trees 120/120
+  K=3 n=40 | exact base 20 sc 23 (3:0 p 0.25) | compat base 30 sc 30 (1:1 p 1) | k base 30 sc 30 (1:1 p 1) | o2o base 25 sc 27 (2:0 p 0.5)
+  K=4 n=40 | exact base 7 sc 3 (0:4 p 0.12) | compat base 14 sc 11 (3:6 p 0.51) | k base 16 sc 11 (3:8 p 0.23) | o2o base 10 sc 10 (3:3 p 1)
+  K=5 n=40 | exact base 0 sc 0 (0:0 p 1) | compat base 3 sc 0 (0:3 p 0.25) | k base 3 sc 0 (0:3 p 0.25) | o2o base 0 sc 0 (0:0 p 1)
+  K=all n=120 | exact base 27 sc 26 (3:4 p 1) | compat base 47 sc 41 (4:10 p 0.18) | k base 49 sc 41 (4:12 p 0.077) | o2o base 35 sc 37 (5:3 p 0.73)
+== L36e: trees 120/120
+  K=3 n=40 | exact base 20 sc 22 (2:0 p 0.5) | compat base 30 sc 30 (1:1 p 1) | k base 30 sc 30 (1:1 p 1) | o2o base 25 sc 27 (2:0 p 0.5)
+  K=4 n=40 | exact base 6 sc 3 (0:3 p 0.25) | compat base 15 sc 11 (2:6 p 0.29) | k base 17 sc 11 (2:8 p 0.11) | o2o base 10 sc 10 (3:3 p 1)
+  K=5 n=40 | exact base 0 sc 0 (0:0 p 1) | compat base 3 sc 0 (0:3 p 0.25) | k base 3 sc 0 (0:3 p 0.25) | o2o base 0 sc 0 (0:0 p 1)
+  K=all n=120 | exact base 26 sc 25 (2:3 p 1) | compat base 48 sc 41 (3:10 p 0.092) | k base 50 sc 41 (3:12 p 0.035) | o2o base 35 sc 37 (5:3 p 0.73)
+== L20: trees 120/120
+  K=3 n=40 | exact base 19 sc 21 (2:0 p 0.5) | compat base 30 sc 30 (1:1 p 1) | k base 30 sc 30 (1:1 p 1) | o2o base 25 sc 27 (2:0 p 0.5)
+  K=4 n=40 | exact base 6 sc 5 (2:3 p 1) | compat base 14 sc 11 (3:6 p 0.51) | k base 16 sc 11 (3:8 p 0.23) | o2o base 10 sc 10 (3:3 p 1)
+  K=5 n=40 | exact base 0 sc 0 (0:0 p 1) | compat base 3 sc 0 (0:3 p 0.25) | k base 3 sc 0 (0:3 p 0.25) | o2o base 0 sc 0 (0:0 p 1)
+  K=all n=120 | exact base 25 sc 26 (4:3 p 1) | compat base 47 sc 41 (4:10 p 0.18) | k base 49 sc 41 (4:12 p 0.077) | o2o base 35 sc 37 (5:3 p 0.73)
+== L111: trees 120/120
+  K=3 n=40 | exact base 22 sc 25 (3:0 p 0.25) | compat base 30 sc 30 (1:1 p 1) | k base 30 sc 30 (1:1 p 1) | o2o base 25 sc 27 (2:0 p 0.5)
+  K=4 n=40 | exact base 8 sc 8 (2:2 p 1) | compat base 15 sc 11 (2:6 p 0.29) | k base 17 sc 11 (2:8 p 0.11) | o2o base 10 sc 10 (3:3 p 1)
+  K=5 n=40 | exact base 0 sc 0 (0:0 p 1) | compat base 3 sc 0 (0:3 p 0.25) | k base 3 sc 0 (0:3 p 0.25) | o2o base 0 sc 0 (0:0 p 1)
+  K=all n=120 | exact base 30 sc 33 (5:2 p 0.45) | compat base 48 sc 41 (3:10 p 0.092) | k base 50 sc 41 (3:12 p 0.035) | o2o base 35 sc 37 (5:3 p 0.73)
