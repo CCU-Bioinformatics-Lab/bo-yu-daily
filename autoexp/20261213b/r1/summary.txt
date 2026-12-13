@@ -1,0 +1,5 @@
+L20kb per-seed exact [27, 25, 26] | majority k 39 o2o 30 exact 26 | exact lin 16 br 10 hard8 5
+L36kb per-seed exact [28, 28, 28] | majority k 40 o2o 31 exact 28 | exact lin 17 br 11 hard8 5
+L111kb per-seed exact [29, 29, 29] | majority k 40 o2o 31 exact 29 | exact lin 17 br 12 hard8 5
+L36 vs L20 exact 3:1 p 0.62 up [1, 7, 75] down [18]
+L111 vs L20 exact 3:0 p 0.25 up [1, 7, 75] down []
