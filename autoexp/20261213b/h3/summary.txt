@@ -1,0 +1,10 @@
+== ont: trees 120/120
+  K=3 n=40 | exact base 22 sc 22 (2:2 p 1) | compat base 24 sc 31 (8:1 p 0.039) | k base 24 sc 32 (9:1 p 0.021) | o2o base 23 sc 23 (1:1 p 1)
+  K=4 n=40 | exact base 0 sc 4 (4:0 p 0.12) | compat base 10 sc 23 (15:2 p 0.0023) | k base 10 sc 25 (17:2 p 0.00073) | o2o base 4 sc 7 (4:1 p 0.38)
+  K=5 n=40 | exact base 0 sc 0 (0:0 p 1) | compat base 1 sc 7 (7:1 p 0.07) | k base 1 sc 8 (8:1 p 0.039) | o2o base 0 sc 0 (0:0 p 1)
+  K=all n=120 | exact base 22 sc 26 (6:2 p 0.29) | compat base 35 sc 61 (30:4 p 6.2e-06) | k base 35 sc 65 (34:4 p 6e-07) | o2o base 27 sc 30 (5:2 p 0.45)
+== pb: trees 120/120
+  K=3 n=40 | exact base 21 sc 24 (3:0 p 0.25) | compat base 27 sc 31 (6:2 p 0.29) | k base 27 sc 31 (6:2 p 0.29) | o2o base 23 sc 25 (2:0 p 0.5)
+  K=4 n=40 | exact base 1 sc 7 (6:0 p 0.031) | compat base 13 sc 26 (14:1 p 0.00098) | k base 13 sc 28 (16:1 p 0.00027) | o2o base 6 sc 11 (5:0 p 0.062)
+  K=5 n=40 | exact base 0 sc 1 (1:0 p 1) | compat base 1 sc 6 (6:1 p 0.12) | k base 1 sc 8 (8:1 p 0.039) | o2o base 0 sc 1 (1:0 p 1)
+  K=all n=120 | exact base 22 sc 32 (10:0 p 0.002) | compat base 41 sc 63 (26:4 p 5.9e-05) | k base 41 sc 67 (30:4 p 6.2e-06) | o2o base 29 sc 37 (8:0 p 0.0078)
