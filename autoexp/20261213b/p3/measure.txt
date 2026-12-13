@@ -1,0 +1,10 @@
+unmasked check: 0 / 3692 SNVs differ from real/lab/in/data_hp.tsv
+depth retained 167573/208856 = 0.8023 (removed 19.77%)
+masked snv_hp NA (dropped): {'truncal': 1}; flipped HP: {}; kept 3691 {'truncal': 3421, 'other_clade': 148, 'L111': 115, 'L16': 2, 'L48': 5}
+pairs: lab candidates 825, unmasked recount differs 0; masked with reads 804
+pairs kept (cap 5) 629; reads 11/10/01/00 [7592, 41, 22, 16]; by layer [(('truncal', 'truncal'), 579), (('L111', 'truncal'), 22), (('other_clade', 'other_clade'), 16), (('L111', 'L111'), 5), (('other_clade', 'truncal'), 5), (('L48', 'L48'), 1)]
+[unmasked, orig snv_hp] truncal own-HP VAF 0.9709 (ref frac 0.0291; SNVs with >=1 ref 41.8%; n 3422, reads 86079); L111 0.9483 (n 115, reads 2882); gap 0.0226, SE boot 0.0049 binom 0.0042, gap/SE 4.63; others {'other_clade': '0.9571(n148)', 'L16': '0.2157(n2)', 'L48': '0.4017(n5)'}
+[masked, orig snv_hp] truncal own-HP VAF 0.9931 (ref frac 0.0069; SNVs with >=1 ref 6.0%; n 3422, reads 69470); L111 0.9719 (n 115, reads 2312); gap 0.0212, SE boot 0.0043 binom 0.0035, gap/SE 4.89; others {'other_clade': '0.9742(n148)', 'L16': '0.2432(n2)', 'L48': '0.3855(n5)'}
+[masked, masked snv_hp [verdict]] truncal own-HP VAF 0.9933 (ref frac 0.0067; SNVs with >=1 ref 6.0%; n 3421, reads 69457); L111 0.9719 (n 115, reads 2312); gap 0.0214, SE boot 0.0045 binom 0.0035, gap/SE 4.75; others {'other_clade': '0.9742(n148)', 'L16': '0.2432(n2)', 'L48': '0.3855(n5)'}
+unmasked truncal: >=1 own-HP ref 41.8%, median own-HP depth 25 L111: >=1 own-HP ref 60.9%, median own-HP depth 26
+masked truncal: >=1 own-HP ref 6.0%, median own-HP depth 20 L111: >=1 own-HP ref 36.5%, median own-HP depth 20

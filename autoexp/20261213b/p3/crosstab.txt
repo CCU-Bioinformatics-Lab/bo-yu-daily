@@ -1,0 +1,56 @@
+
+== /bip8_disk/boyu114/autoexp_20261213b_data/p3/sc7_lab_bq20_E0.0097/sc7_map.tsv
+   tree (((1,3)2)0)root;   N 3691
+   clone  ccf     truncal     L111      L48      L16 other_clade     none   medVAF(HP)
+       0 1.000      3394      112        0        0      142        0   1.000
+       2 0.853        16        3        0        0        2        0   0.842
+       3 0.557         7        0        2        0        1        0   0.576
+       1 0.296         4        0        3        2        3        0   0.293
+
+== /bip8_disk/boyu114/autoexp_20261213b_data/p3/sc7_lab_bq20_E0.0067/sc7_map.tsv
+   tree (((1,3)2)0)root;   N 3691
+   clone  ccf     truncal     L111      L48      L16 other_clade     none   medVAF(HP)
+       0 1.000      3387      109        0        0      142        0   1.000
+       2 0.874        23        6        0        0        2        0   0.833
+       3 0.575         7        0        2        0        1        0   0.576
+       1 0.299         4        0        3        2        3        0   0.293
+
+== /bip8_disk/boyu114/autoexp_20261213b_data/p3/lab_bq20/hpp_h1_map.tsv
+   tree ((((3)2)1)0)root;   N 3691
+   clone  ccf     truncal     L111      L48      L16 other_clade     none   medVAF(HP)
+       0 0.980      3369       99        0        0      140        0   1.000
+       1 0.920        38       15        0        0        4        0   0.862
+       2 0.850        10        1        1        0        1        0   0.613
+       3 0.440         4        0        4        2        3        0   0.294
+
+== /bip8_disk/boyu114/autoexp_20261213b_data/p3/lab_bq20/hpp_h4_map.tsv
+   tree ((((3)2)1)0)root;   N 3691
+   clone  ccf     truncal     L111      L48      L16 other_clade     none   medVAF(HP)
+       0 0.980      3369       99        0        0      140        0   1.000
+       1 0.920        38       15        0        0        4        0   0.862
+       2 0.850        10        1        1        0        1        0   0.613
+       3 0.440         4        0        4        2        3        0   0.294
+
+== /bip8_disk/boyu114/autoexp_20261213b_data/p3/lab_bq20/hpp_h5_map.tsv
+   tree ((((3)2)1)0)root;   N 3691
+   clone  ccf     truncal     L111      L48      L16 other_clade     none   medVAF(HP)
+       0 0.980      3369       99        0        0      140        0   1.000
+       1 0.920        38       15        0        0        4        0   0.862
+       2 0.850        10        1        1        0        1        0   0.613
+       3 0.440         4        0        4        2        3        0   0.294
+
+== /bip8_disk/boyu114/autoexp_20261213b_data/real/sc7_lab_e0.032/sc7_map.tsv
+   tree (((2,3)1)0)root;   N 3692
+   clone  ccf     truncal     L111      L48      L16 other_clade     none   medVAF(HP)
+       0 1.000      3299      103        0        0      140        0   1.000
+       1 0.911       107       12        0        0        4        0   0.850
+       2 0.599        10        0        2        0        1        0   0.609
+       3 0.312         6        0        3        2        3        0   0.293
+
+== /bip8_disk/boyu114/autoexp_20261213b_data/real/lab/hpp_h1_map.tsv
+   tree ((((3)2)1)0)root;   N 3692
+   clone  ccf     truncal     L111      L48      L16 other_clade     none   medVAF(HP)
+       0 0.970      3131       87        0        0      132        0   1.000
+       1 0.880       271       28        0        0       12        0   0.889
+       2 0.740        14        0        2        0        1        0   0.613
+       3 0.550         6        0        3        2        3        0   0.293
