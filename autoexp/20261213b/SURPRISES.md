@@ -33,7 +33,7 @@
 - 原本以為：成簇只是位置分布不同，diplosim `--cis-cluster-frac` 就能重現。
 - 實際看到：1 kb 內同 HP 的 SNV 由同一批 read 讀到，read 狀態一致 91–92%，群內 VAF 變異只有獨立抽樣的 0.10–0.15 倍；diplosim cis 衛星是獨立抽讀數。12% 的 SNV 屬於 1 kb 內多 SNV 事件（DBS、APOBEC 群聚）。
 - 來源：`x1/REPORT.md` 意外 1、表 1。
-- 處理狀態：未處理（重建端：1 kb 內合併成一個事件或降權；模擬端：衛星共用錨點讀數）。
+- 處理狀態：**已處理**（B1）：diplosim `--cis-shared-reads`（branch，預設關）較接近真實；但 7% 成簇對 haploclone 全對只差 2／40（不顯著），合併修正也沒效。
 
 ## 6. ≥ 3 SNV read 沒有配對以外的資訊（X1）
 - 原本以為：成簇讓多 SNV read 變多，可能提供跨分枝的連結。
