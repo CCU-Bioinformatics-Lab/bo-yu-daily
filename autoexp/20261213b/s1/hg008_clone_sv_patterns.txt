@@ -1,0 +1,42 @@
+# SV groups with VAF >= 0.25 in >= 1 clone (PASS, chr1-22/X); 'with weak' = pattern using any PASS call VAF >= 0.05
+pattern(strong)	pattern(with weak)	n
+private	private	115
+off-tree (incompatible)	off-tree (incompatible)	72
+truncal	truncal	66
+off-tree (incompatible)	truncal	21
+private	off-tree (incompatible)	13
+A (7 clones, not 3E4)	A (7 clones, not 3E4)	6
+A (7 clones, not 3E4)	truncal	4
+{2D6,2E6}	{2D6,2E6}	3
+{SC14,SC28}	{SC14,SC28}	3
+private	truncal	2
+off-tree (incompatible)	A (7 clones, not 3E4)	1
+{SC24,SC9}	off-tree (incompatible)	1
+
+# totals by strong pattern: {'off-tree (incompatible)': 94, 'truncal': 66, '{2D6,2E6}': 3, 'private': 130, 'A (7 clones, not 3E4)': 10, '{SC14,SC28}': 3, '{SC24,SC9}': 1} sum 307
+
+# SVTYPE x strong pattern
+BND	A (7 clones, not 3E4)	1
+BND	off-tree (incompatible)	25
+BND	private	18
+BND	truncal	20
+BND	{2D6,2E6}	1
+DEL	A (7 clones, not 3E4)	6
+DEL	off-tree (incompatible)	9
+DEL	private	49
+DEL	truncal	20
+DEL	{2D6,2E6}	2
+DEL	{SC14,SC28}	1
+DUP	A (7 clones, not 3E4)	3
+DUP	off-tree (incompatible)	24
+DUP	private	21
+DUP	truncal	12
+DUP	{SC14,SC28}	2
+INS	off-tree (incompatible)	29
+INS	private	24
+INS	truncal	12
+INS	{SC24,SC9}	1
+INV	off-tree (incompatible)	1
+sBND	off-tree (incompatible)	6
+sBND	private	18
+sBND	truncal	2

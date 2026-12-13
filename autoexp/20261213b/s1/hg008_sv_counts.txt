@@ -1,0 +1,66 @@
+## GRCh38_HG008-T-V0.6_somatic-stvar_PASS.draftbenchmark.vcf.gz
+FILTER records: {'PASS': 211}
+class	SUBCLONAL	FILTER	n (BND pairs counted once)
+CN-changing (DEL / DUP / unbalanced TRA)	n	PASS	84
+CN-changing (DEL / DUP / unbalanced TRA)	y	PASS	20
+INS (incl. MEI; copy-neutral marker)	n	PASS	14
+copy-neutral (INV / balanced TRA)	n	PASS	15
+copy-neutral (INV / balanced TRA)	y	PASS	5
+other:BFB	n	PASS	5
+other:BND	n	PASS	2
+other:BND	y	PASS	2
+other:CHROMOPLEXY	n	PASS	4
+other:CNV:TR	n	PASS	20
+other:CNV:TR	y	PASS	1
+other:INV:DUP	n	PASS	2
+other:INV:DUP	y	PASS	1
+EVENTTYPE x SUBCLONAL: [(('BFB', 'n'), 5), (('BND', 'n'), 2), (('BND', 'y'), 2), (('CHROMOPLEXY', 'n'), 4), (('CNV:TR', 'n'), 20), (('CNV:TR', 'y'), 1), (('DEL', 'n'), 36), (('DEL', 'y'), 11), (('DUP:TANDEM', 'n'), 47), (('DUP:TANDEM', 'y'), 9), (('INS:ME', 'n'), 14), (('INV', 'n'), 9), (('INV', 'y'), 5), (('INV:DUP', 'n'), 2), (('INV:DUP', 'y'), 1), (('TRA:BALANCED', 'n'), 6), (('TRA:UNBALANCED', 'n'), 1)]
+VAF ('CN-changing (DEL / DUP / unbalanced TRA)', 'n') n=83 median=0.43
+VAF ('CN-changing (DEL / DUP / unbalanced TRA)', 'y') n=20 median=0.14
+VAF ('INS (incl. MEI; copy-neutral marker)', 'n') n=14 median=0.55
+VAF ('copy-neutral (INV / balanced TRA)', 'n') n=10 median=0.45
+VAF ('copy-neutral (INV / balanced TRA)', 'y') n=2 median=0.05
+VAF ('other:BFB', 'n') n=3 median=0.29
+VAF ('other:BND', 'n') n=2 median=0.32
+VAF ('other:CHROMOPLEXY', 'n') n=4 median=0.37
+VAF ('other:CNV:TR', 'n') n=17 median=0.38
+VAF ('other:CNV:TR', 'y') n=1 median=0.09
+VAF ('other:INV:DUP', 'y') n=1 median=0.25
+TOTAL by FILTER x SUBCLONAL: [(('PASS', 'n'), 146), (('PASS', 'y'), 29)]
+## GRCh38_HG008-T-V0.6_somatic-stvar_ALL.draftbenchmark.vcf.gz
+FILTER records: {'LT50': 5, 'PASS': 211, 'CENSAT': 20, 'VAFlt5percent': 9}
+class	SUBCLONAL	FILTER	n (BND pairs counted once)
+CN-changing (DEL / DUP / unbalanced TRA)	n	CENSAT	5
+CN-changing (DEL / DUP / unbalanced TRA)	n	LT50	3
+CN-changing (DEL / DUP / unbalanced TRA)	n	PASS	84
+CN-changing (DEL / DUP / unbalanced TRA)	y	PASS	20
+CN-changing (DEL / DUP / unbalanced TRA)	y	VAFlt5percent	9
+INS (incl. MEI; copy-neutral marker)	n	LT50	1
+INS (incl. MEI; copy-neutral marker)	n	PASS	14
+copy-neutral (INV / balanced TRA)	n	CENSAT	1
+copy-neutral (INV / balanced TRA)	n	PASS	15
+copy-neutral (INV / balanced TRA)	y	PASS	5
+other:BFB	n	CENSAT	1
+other:BFB	n	PASS	5
+other:BND	n	PASS	2
+other:BND	y	PASS	2
+other:CHROMOPLEXY	n	CENSAT	3
+other:CHROMOPLEXY	n	PASS	4
+other:CNV:TR	n	LT50	1
+other:CNV:TR	n	PASS	20
+other:CNV:TR	y	PASS	1
+other:INV:DUP	n	PASS	2
+other:INV:DUP	y	PASS	1
+EVENTTYPE x SUBCLONAL: [(('BFB', 'n'), 6), (('BND', 'n'), 2), (('BND', 'y'), 2), (('CHROMOPLEXY', 'n'), 7), (('CNV:TR', 'n'), 21), (('CNV:TR', 'y'), 1), (('DEL', 'n'), 39), (('DEL', 'y'), 19), (('DUP:TANDEM', 'n'), 47), (('DUP:TANDEM', 'y'), 10), (('INS', 'n'), 1), (('INS:ME', 'n'), 14), (('INV', 'n'), 10), (('INV', 'y'), 5), (('INV:DUP', 'n'), 2), (('INV:DUP', 'y'), 1), (('TRA:BALANCED', 'n'), 6), (('TRA:UNBALANCED', 'n'), 6)]
+VAF ('CN-changing (DEL / DUP / unbalanced TRA)', 'n') n=86 median=0.44
+VAF ('CN-changing (DEL / DUP / unbalanced TRA)', 'y') n=29 median=0.07
+VAF ('INS (incl. MEI; copy-neutral marker)', 'n') n=15 median=0.51
+VAF ('copy-neutral (INV / balanced TRA)', 'n') n=10 median=0.45
+VAF ('copy-neutral (INV / balanced TRA)', 'y') n=2 median=0.05
+VAF ('other:BFB', 'n') n=3 median=0.29
+VAF ('other:BND', 'n') n=2 median=0.32
+VAF ('other:CHROMOPLEXY', 'n') n=4 median=0.37
+VAF ('other:CNV:TR', 'n') n=18 median=0.38
+VAF ('other:CNV:TR', 'y') n=1 median=0.09
+VAF ('other:INV:DUP', 'y') n=1 median=0.25
+TOTAL by FILTER x SUBCLONAL: [(('CENSAT', 'n'), 10), (('LT50', 'n'), 5), (('PASS', 'n'), 146), (('PASS', 'y'), 29), (('VAFlt5percent', 'y'), 9)]
