@@ -10,6 +10,6 @@ hc() { W=$1; m=$2; h=$3; I=$W/f_$m; O=$W/$m/h$h; mkdir -p $O; [ -s $O/map.nwk ] 
 fl() { W=$1; m=$2; [ -s $W/f_$m/filt.log ] || python3 $R/m1/filt.py $W/in $W/f_$m $m > $W/f_$m.err 2>&1; }
 export -f hc fl; export N B R OMP_NUM_THREADS=1
 WS=$(ls -d $N/$S/p*/s*)
-for W in $WS; do for m in $MODES; do echo $W $m; done; done | xargs -P 40 -n 2 bash -c 'fl "$@"' _
-for W in $WS; do for m in $MODES; do for h in 1 4 5; do echo $W $m $h; done; done; done | xargs -P 40 -n 3 bash -c 'hc "$@"' _
+for W in $WS; do for m in $MODES; do echo $W $m; done; done | xargs -P 25 -n 2 bash -c 'fl "$@"' _
+for W in $WS; do for m in $MODES; do for h in 1 4 5; do echo $W $m $h; done; done; done | xargs -P 25 -n 3 bash -c 'hc "$@"' _
 echo done

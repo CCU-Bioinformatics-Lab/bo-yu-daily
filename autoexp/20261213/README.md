@@ -60,3 +60,4 @@
 
 ## 回溯
 - 起點：tag `autoexp-start-20261213`；這段期間的 commit 都在 branch `autoexp/20261213`，主線不動
+- **13:10 追加**：兩個 haploclone 佇列同時跑（各 40 平行）讓負載到 744（每個 haploclone 約 2 核、最多 17 執行緒）→ 停掉 base_tn，之後 haploclone 一次只跑一個佇列、平行 ≤ 25（約 50 核）。

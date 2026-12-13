@@ -12,6 +12,6 @@ hc() { W=$1; arm=$2; h=$3; I=$W/in; O=$W/$arm/h$h; mkdir -p $O; [ -s $O/map.nwk 
   $B/haploclone_main --hp-mode base $P run -i $I/data_hp.tsv -o $O/run -d binomial -b 1000 -n 3000 --num-chains 4 --seed $h > $O/run.log 2>&1 &&
   $B/haploclone_main --hp-mode base $P map -i $O/run -o $O/map.tsv -t $O/map.nwk > $O/map.log 2>&1; }
 export -f sim hc; export N B T Z OMP_NUM_THREADS=1
-for p in 1.0 0.7; do for s in $(seq 1 60); do k=$(( (s-1)/20 + 3 )); echo $k $s $p; done; done | xargs -P 40 -n 3 bash -c 'sim "$@"' _
-for p in 1.0 0.7; do for s in $(seq 1 60); do for h in 1 4 5; do echo $N/tune/$Z/p$p/s$s hpp $h; done; done; done | xargs -P 40 -n 3 bash -c 'hc "$@"' _
+for p in 1.0 0.7; do for s in $(seq 1 60); do k=$(( (s-1)/20 + 3 )); echo $k $s $p; done; done | xargs -P 25 -n 3 bash -c 'sim "$@"' _
+for p in 1.0 0.7; do for s in $(seq 1 60); do for h in 1 4 5; do echo $N/tune/$Z/p$p/s$s hpp $h; done; done; done | xargs -P 25 -n 3 bash -c 'hc "$@"' _
 echo done

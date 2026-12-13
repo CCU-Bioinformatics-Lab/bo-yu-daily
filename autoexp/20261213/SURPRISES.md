@@ -8,3 +8,5 @@
 | 2 | 12-13 13:00 | 假 SNV 的 alt 會散在兩條 HP（暫定 75%） | HG008 1+1 區有分相 alt 的假 SNV 只有 20% 兩條 HP 都有 alt；VAF < 0.2 的假 SNV 只有 6%（2／35）；真 SNV 因錯標也有 12% 兩條都有（較少 alt 落在少數 HP：真 0.6%、假 2.9%） | `calib/hg008_tn.txt` | 未處理 |
 | 3 | 12-13 12:48 | 開 PhyClone 離群模型（-l 0.01）會把假 SNV 判成離群 | 20 棵 pilot 和不開逐棵相同：0 個離群，1000 個假 SNV 全進 clone | `eda/pilot.sh`、資料 `/bip8_disk/boyu114/autoexp_20261213_data/pilot/` | 未處理 |
 | 4 | 12-13 12:55 | 真實流程的 HP 過濾要由重建端做 | ClairS-TO 已內建 `MultiHap` 過濾（HG008 benchmark 區內 3239 個位點被它標掉） | `eda/hg008_fp.py` | 未處理 |
+| 5 | 12-13 13:35 | 假 SNV 是散在各處、彼此獨立的定序錯誤（diplosim 也這樣產生） | HG008 的 658 個假 SNV 只來自約 42 個 100 kb 區（chr16:55.8 Mb 一處 222 個）；97% 在 10 kb 內有別的 PASS call（真 SNV 19%）；高 VAF、單一 HP 的假 SNV 附近生殖系雜合位點中位 181 個（真 24 → 20），像旁系同源序列錯比成一整段單倍型 | `explore/REPORT.md` | 未處理 |
+| 6 | 12-13 13:35 | 能分辨假 SNV 的主要是 HP | HP 以外的訊號更強且和 HP 無關（|ρ| ≤ 0.14）：成簇 AUC 0.98、alt 落在 read 末端（位點群為單位 AUC 0.17）、alt read 錯配率（<0.2 層 0.148 vs 0.024）、正常樣本有少量 alt | `explore/REPORT.md` | 未處理 |
