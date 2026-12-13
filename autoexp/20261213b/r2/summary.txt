@@ -1,0 +1,1 @@
+L20 base n=50 k 39 o2o 30 exact 26 lin 16 br 10 K dist h1 {2: 11, 3: 39}
