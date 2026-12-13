@@ -57,3 +57,9 @@
 - 判定（比原保留組規則嚴）：L36 上 SC4 全對比基線多 ≥ 4 **且** McNemar p < 0.05（score.py），任一 K 子集全對減少 ≤ 2；L36e（資料讀錯 0.026，SC4 以 eps 0.026 執行，C3 顯示 ε 可從真實資料估到 2 倍內）方向不可反轉。另報群數對、一對一、相容集合。
 - 不論結果，SC4 的「調參組未過門檻」照實寫進 REVIEW；hold2 只用這一次。
 - 補充（22:09，看結果前）：s4072 diplosim 模擬失敗（in/ 沒產生，已知的 duplicate CHR/POS 類問題），兩個設定都排除，hold2 為 119 棵。
+
+## 追加 2026-12-14 04:23：第三保留組 H3（真實錯誤下 SC7 的判定；看任何 H3 結果前寫定）
+- 理由：B3 在 tune2 上顯示 SC7（E＝讀錯＋HP 錯標）在 PacBio／ONT 型錯誤下贏基線，但 SC7g 的 E 規則是看過 tune2 才定的（探索）。hold2 已用過 → 新開第三保留組，只用一次。
+- 資料：seed 7001–7120（K 3／4／5 各 40），36 kb、5.3／Mb，diplosim branch read-error-20261214（d058c8d）`--noise-profile ont --artifact-frac 0`（HP 錯標 0.002）＋ ONT 型 alt→ref 0.026、ref→alt 0.006；PacBio 型 0.004、0.0016。指令 `h3/run.sh`。
+- 受檢：SC7（凍結 r3/sc7.py md5 ad6ed5b3），SC7_E＝alt→ref＋0.002（ONT 0.028、PacBio 0.006，= 生殖系 SNP 會量到的總錯誤），eps＝alt→ref。基線 hpp seed 1／4／5 多數決。
+- 判定（每個平台各自）：全對多 ≥ 4 且 McNemar p < 0.05（score.py）、任一 K 子集減少 ≤ 2 → 採用。另報群數對、一對一、相容集合。
