@@ -1,0 +1,3 @@
+ONT clusters 47 median within-cluster VAF var 0.0004 binomial-independent expectation 0.0039 ratio median nan
+PacBio clusters 49 median within-cluster VAF var 0.0000 binomial-independent expectation 0.0021 ratio median nan
+ONT_UL clusters 47 median within-cluster VAF var 0.0007 binomial-independent expectation 0.0047 ratio median nan
