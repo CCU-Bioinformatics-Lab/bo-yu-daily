@@ -22,3 +22,7 @@
 ### 13:20 嘗試 M1：分群前逐 SNV 過濾（主流 HP 似然比 vs 只看總讀數）
 - 假設卡：預期在暫定雜訊（假 SNV 75% 跨 HP）上，hplr 濾掉約一半假 SNV（alt 2–3 條的分不出），spur（假 SNV 自成 clone）0.27 → 約 0.1，全對 10 → 13–15；hphard 類似但略少；只看總讀數的 alt3 誤刪低 CCF clone 的真 SNV，全對下降；vafmix 抓不到（s1 試跑 0 個）。oracle 為上限。其他解釋：全對變化也可能來自少了 SNV 讓預先分群改變（看 clean 上的護欄）。放棄條件：hplr 在暫定雜訊上對 hpp 不顯著 → HP 在最有利的設定下都沒用，校準後更不會有。參數：不掃（規則凍結：hphard p 0.001、ε 0.002；alt3 門檻 3；hplr／vafmix 用 EM）。親代：基線 hpp（ont 10／120，clean 18／120）。
 - 指令：`job run m1 -- bash -c 'bash autoexp/20261213/m1/run.sh tune/ont oracle hplr hphard alt3 vafmix; bash autoexp/20261213/m1/run.sh tune/clean hplr hphard alt3'`；評分 `python3 autoexp/20261213/agg.py <set> hpp <arm>`。
+- **13:33 結果（暫定 ont，調參組 120，多數決全對；`agg.py tune/ont hpp <arm>`）：** hpp 10；oracle 16（7:1，p 0.07）；hplr 11（2:1，p 1；濾掉假 SNV 28.2／50、真 SNV 0.7）；hphard 12（2:0）；alt3 10（5:5；誤刪真 SNV 87.5）；vafmix 10（EM 塌成 0 個假 SNV）。spur：hpp 0.27 → hplr 0.16、oracle 0。
+- 中間量照預期動（假 SNV 進 clone 50 → 22），但指標幾乎不動 → 剩下 22 個（alt 少、碰巧單 HP）仍足以弄壞樹；真值上限也只有 +6。
+- **決定：** 碰到放棄條件（hplr 在對 HP 最有利的設定下對 hpp 不顯著）。主流做法（HP 似然比 → 逐 SNV 離群）不採用。校準雜訊（cal_tn）的同組比較在 q1 照跑，當作真實情境下的數字。
+- 13:25 探索線完成（`explore/REPORT.md`）→ 意外 5、6。SURPRISES 累積 6 條未處理 → 觸發外圈 1。
