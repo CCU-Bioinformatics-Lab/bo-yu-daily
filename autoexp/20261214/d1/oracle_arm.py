@@ -58,11 +58,6 @@ tl = {r['mutation_id']: r['clone'] for r in tsv(f'{W}/in/truth.tsv') if r['mutat
 tl = {m: tl[m] for m in ids}
 used = set(tl.values()); tt = {c: p for c, p in tt.items() if c in used or any(tt.get(x) == c for x in used)}
 par_t, z_t = to_par(tt, tl)
-# sc7
-sl = {r['mutation_id']: r['clone_id'] for r in tsv(f'{W}/sc7_map.tsv')}
-sp = parse_nwk(open(f'{W}/sc7_map.nwk').read()); sp = {c: (None if p == 'root' else p) for c, p in sp.items()}
-par_s, z_s = to_par(sp, sl)
-if par_s[0] != -1 or sum(p == -1 for p in par_s) != 1: print('PARSE_FAIL', W); sys.exit()
 em = g['em']
 ft = em(d, par_t, eps, z0=z_t)
 K = len(par_t)

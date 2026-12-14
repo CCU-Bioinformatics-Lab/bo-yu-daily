@@ -49,3 +49,13 @@
 - 假設卡：預期 111 kb（配對多約 3 倍）讓 orc 全對與群數對明顯上升，SC7 跟著升；80× 當深度參考（每 SNV 資訊加倍）。其他解釋：一對一卡在每 SNV 資訊，配對只蓋 24–48% 的 SNV，可能只動群數、不動全對。放棄條件：111 kb 的 orc 全對比 36 kb 多不到 4 棵 → 配對無法打破一對一上限，主線改打群數或換評估。
 - 成簇 SNV 不掃：X1（`autoexp/20261213b/x1/REPORT.md`）顯示 1 kb 內同 HP 的 SNV 由同一批 read 讀到，一群約等於一個量測，沒有配對以外的資訊。
 - 指令：`job run e1_ont80 -- bash autoexp/20261214/e1/run.sh ont80`、`job run e1_ont111 -- bash autoexp/20261214/e1/run.sh ont111`（只跑 orc；SC7 要 `SC7=1`）、`job run d1b_pb -- bash autoexp/20261214/d1/run_arm.sh pb 0.006 0.004`。
+
+### 15:00 瓶頸審查（不帶 context 的子代理；摘要，原文 `d1/CRITIQUE.md`）
+- 主張：「SC7 已到上限、只剩新資訊」證據不足。(1) orc 贏 SC7 的 15 棵裡 5 棵是 SC7 多切 → 更嚴的群數準則可救；(2) 7 棵只錯樹形且 F 打平（樹形不可分辨；orc 贏是因為拿到真樹）→ 上限 40 對這 7 棵是高估；(3) orc 拿真 K 群數對卻只有 93，因為 argmax 解碼把小 clone 清空 → 上限可能是解碼器的假象。
+- 檢查 1（群數準則，15:05）：用 SC7 記錄的每步 LR（2ΔF）重算 K：門檻 6 → 群數對 60、少切 57、多切 3；門檻 10 → 57；13.8（BIC 型）→ 55。SC7 原本 60。**更嚴的準則把多切救回，但少切增加更多，淨值 0 或負** → 推翻審查第 (1) 點的「可救」。
+- 檢查 2（解碼器上限 D1c）：真參數、一次 E-step、用真群大小做保持大小的指派（`d1/oracle_size.py` → orcsz）。s3003 仍一對一錯。全部 120 棵在跑：`job run d1c_ont -- bash autoexp/20261214/d1/run_size.sh ont 0.028 0.026`。
+
+### 15:10 PacBio 型調參組（`tune/pb/scores_*.tsv`）
+- SC7 34（hpp 26）、orc 43、orcfix 42；SC7 群數對 70、orc 96。
+- 對照 ONT 型（SC7 25、orc 40；群數對 60／93）：**ONT 錯誤讓上限只降 3 棵，SC7 卻降 9 棵**；多出的損失在群數（SC7 60 vs 70，orc 93 vs 96）。這是在現有資訊內、ONT 特有的差距 → 新的對症目標（假設 H4：SC7 的錯誤模型在 ONT 下讓群數選擇過度保守）。
+- E1 修正：oracle_arm.py 原本殘留讀 sc7_map 的程式，導致沒有 SC7 輸出的資料夾全部 orcFAIL（ont111、ont80 前段）；已拿掉（不影響已算出的 ont／pb 結果，那裡 SC7 都已存在），重跑 `job run e1_ont111b -- bash autoexp/20261214/e1/run.sh ont111`；ont80 等 SC7 跑完再補 orc。
