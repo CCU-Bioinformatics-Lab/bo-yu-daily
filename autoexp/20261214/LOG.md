@@ -114,3 +114,6 @@
 - 親代：SC7（ontbad 16、ontbadf 18、ont 25）。s3001（ontbadf）單棵：SC7 多切成 4 群 → A3 全對。
 - 分類：貢獻（long read 同讀數資訊的正確用法）。
 - 指令：`job run a3_<setting> -- bash autoexp/20261214/a3/run.sh <setting>`（ontbad、ontbadf、ont）。
+
+### 15:00 時間戳更正
+- 上面 15:00 之後的標題時間（15:00、15:10、15:20、15:35、15:40、15:55、16:20、16:35）是我估的，不是 `date` 取的；實際時間在 14:35～15:00 之間，順序正確。PROTOCOL「追加 16:20（T）」實際寫於約 14:58。之後一律用 `date`。
