@@ -80,3 +80,14 @@
 ### 15:40 D1c（審查檢查 2）與 E1（111 kb）結果
 - D1c（`tune/ont/scores_orcfix_orcsz.tsv`）：真參數下，把逐 SNV argmax 換成「依真群大小保持大小」的指派，全對 **37 → 53**（16:0），群數對 93 → 120，一對一 37 → 53。→ **上限有一大塊是 argmax 解碼造成的**（審查第 (3) 點成立）。A1 在 s3003 一棵上就放棄太早；改為全部 120 棵重跑（用擬合的群大小，不是真值）：`job run a1_ont -- bash autoexp/20261214/a1/run.sh tune ont`。
 - E1 111 kb（`tune/ont111/scores_orcfix_orc.tsv`）：orcfix 全對 40、群數對 100（36 kb：37、93）。**讀長 3 倍只讓全對上限 +3**，碰到放棄條件（< +4）。失敗類型：資訊上限（配對讓 clone 可偵測，但不改善「多數 SNV 指派」）。未端到端：111 kb 的 SC7 沒跑（單棵可能 > 1 小時）。
+
+### 15:55 中途數字與 E2（真實錯誤結構下的調參組）
+- A1（大小保持標籤，擬合群大小）部分結果 67 棵：全對 21 → 23；A2（不對稱錯誤）109 棵：25 → 27。都小。
+- **ε 壓力測試（evar，`tune/ont/scores_sc7_sc7_e05.tsv`）**：SC7 的 E、eps 減半 → 全對 25 → **3**（0:22），一對一 32 → 5、群數對 60 → 46。SC7 對錯誤率校準極敏感：E 低估就大量多切。（e15 還在跑。）
+- diplosim branch `badreads-20261214`（9dd931a，`bad/REPORT.md` 子代理原文）：壞 read 混合錯誤（預設關、關時逐位元不變、50 測試過），計數表、配對、read 型樣都來自同一批 read；`--drop-bad-reads` 模擬「丟掉平均 BQ < 20 的 read」。
+- 嘗試 E2（探索 → 準備做主線的真實條件）：調參組同 seed，用 HG008 實測的壞 read 混合（好 read 0.014／0.003、7% 壞 read 0.20／0.05、HP 錯標 0.002；平均 ALT→REF 0.027 = 原 ONT 設定）。兩個設定：ontbad（全部 read）與 ontbadf（丟壞 read）。SC7 的 E 照原規則（生殖系可量到的平均 ALT→REF + 0.002：0.029／0.016）。
+  - 預期：(1) ontbad 的 SC7 全對低於獨立錯誤的 25（壞 read 讓 VAF 過度分散、配對同時錯）；(2) ontbadf 高於 25、接近 PacBio 型的 34（錯誤降到約 1.4%，深度只少 7%）。
+  - 其他解釋：ontbadf 的增益可能主要來自「E 變小」本身，而不是去掉相關錯誤；可再拿一組獨立錯誤 0.014／0.003、37× 對照。
+  - 放棄條件：ontbadf 比 ontbad 全對多不到 4 棵 → 過濾壞 read 不值得。
+  - 分類：「平均 BQ 過濾」是 long read 的 read 層級特徵 → 算貢獻候選；E 規則不變。
+  - 指令：`job run e2_ontbad -- bash autoexp/20261214/e2/run.sh ontbad`、`job run e2_ontbadf -- bash autoexp/20261214/e2/run.sh ontbadf`。
