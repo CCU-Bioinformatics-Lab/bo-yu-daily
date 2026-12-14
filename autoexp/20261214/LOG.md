@@ -334,3 +334,12 @@
 - 乾淨 worktree（cfda7229）重跑 H3 的 6 棵 A7、2 棵 SC7：逐位元相同；protected.sha256 17 個全 OK；計分路徑無特判、無寫死值；所有報告的保留組都是 120／120；LOG 的保留組數字全部對得上。
 - 設計上的打折：保留組開了 3 份（H 否決 A5 後，H2 加了在調參組上看過的新雜訊條件）；H2 沿用 H 的 seed 且 Rv 為 oracle；H2、H3 沒有 PacBio 護欄；H3 的 Rv 4.72 仍來自同一模擬器（用真值 truncal 標籤量）。
 - 外部來源：Chandler & Bate 2007 只當靈感（A4 是一致參數 bootstrap，不是調整式）；Banfield & Raftery 1993 → A8 未採用；beta-binomial 為標準模型。
+- PacBio 護欄補做（描述用，H 已用過）：A7（Rv 4.72、E 0.006）on hold/hpb，`job run review_pb -- bash autoexp/20261214/review/run_pb.sh`。
+
+### 01:43 模擬審查補充實驗（部分）與 PacBio 護欄
+- 偶數 seed 60 棵、A7 Rv 固定 4.72：
+  | 設定 | SC7 | A5 | A7 | A7 對 SC7 | 相容集合 SC7 → A7 |
+  |---|---|---|---|---|---|
+  | 位點變異 12（模型假設約 5–6） | 2 | 9 | 9 | 8:1 | 20 → 30 |
+  | 讀長 15 kb | 5 | 8 | 9 | 4:0（p 0.12） | 25 → 29 |
+- PacBio 護欄（hold/hpb，無位點變異，描述用）：全對 SC7 18、A5 33、A7 32；**相容集合 SC7 65、A5 61、A7 53**（A5 → A7 1:9，p 0.02）。→ 把 ONT 的 Rv 用在 PacBio 型資料會少切；Rv 必須依平台校準（PacBio 型的位點變異要另外量；Rv = 0 時 A7 = A5）。
