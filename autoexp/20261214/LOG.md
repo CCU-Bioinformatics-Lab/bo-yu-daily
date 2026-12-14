@@ -270,3 +270,8 @@
 - 群數：SC7 多切 55／少切 20；A5 27／38；A7g 11／61。群數對依 K：SC7 11／15／19，A7g 29／14／5（K=5 仍少切）。
 - 條件：Rv = 6 = 模擬值；真實資料的 Rv 校準未解（生殖系量會高估約 6 倍；A7 高估 ≥ 2 倍會崩，低估 2→6 只差 −1）。
 - 消融（採用前必做）：在調參組 ontsdf 上跑「拿掉一個元件」：ab_noboot（獨立 bootstrap）、ab_nosize（argmax 標籤）、ab_odonly（只開過度分散 = 兩個都拿掉）。已有：SC7 5、A4 9（只開 bootstrap）、A5 12（bootstrap＋大小）、A7g 24。指令 `job run abl -- bash autoexp/20261214/abl/run.sh`。
+
+### 20:59 外圈 2 候選 3：評估指標的 read 重抽雜訊（`noise/REPORT.md` 子代理原文）
+- diplosim `readseed-20261214`（06d05a7）`--read-seed`：同一棵樹、同一批 SNV，只重抽 read。ontsdf 120 棵 × 3 次 read（原本、rs1、rs2），SC7 與 A7g。
+- A7g − SC7：全對 +19／+18／+23（成對差 SD ≈ 2.8 → 約 7 SD，穩固）；相容集合 +12／+14／+9（SD ≈ 5.5 → 約 2 SD）；群數對 +8／+5／+2。K=5 三次都 A7g 較差（相容集合 −7／−3／−11）。
+- **相容集合的 read 雜訊 SD ≈ 4–5.5 棵 > PROTOCOL 的否決容忍 3 棵**（意外 8 的量化；第一保留組 A5 的 −12 約 2 SD，仍是真退步）。只量了 read 雜訊，換一批樹的雜訊另計。
