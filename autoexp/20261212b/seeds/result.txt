@@ -1,0 +1,11 @@
+1 seed1 below best by 0.4 stuck seeds []
+3 seed1 below best by 1.6 stuck seeds []
+13 seed1 below best by 1.6 stuck seeds [3]
+4 seed1 below best by 0.4 stuck seeds []
+5 seed1 below best by 0.4 stuck seeds []
+6 seed1 below best by 0.8 stuck seeds [3]
+7 seed1 below best by 0.4 stuck seeds []
+8 seed1 below best by 0.7 stuck seeds []
+9 seed1 below best by 0.9 stuck seeds []
+10 seed1 below best by 0.7 stuck seeds [7]
+stuck count per seed {3: 2, 7: 1}

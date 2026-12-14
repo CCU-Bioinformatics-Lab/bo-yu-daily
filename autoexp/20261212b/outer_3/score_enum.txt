@@ -1,0 +1,4 @@
+3cl c20d5: true clusters, exact: haploclone sampler 34 vs enumeration 39 (6:1 p 0.12) | branching: orp 11 oen 16; linear: orp 23 oen 23
+3cl c100d5: true clusters, exact: haploclone sampler 44 vs enumeration 45 (3:2 p 1) | branching: orp 21 oen 22; linear: orp 23 oen 23
+3cl c100d25: true clusters, exact: haploclone sampler 48 vs enumeration 45 (1:4 p 0.38)
+5cl c100d25: true clusters, exact: haploclone sampler 38 vs enumeration 16 (2:24 p 1e-05)

@@ -1,0 +1,7 @@
+5-clone holdout (100, dense) compatible-set: hpp 12 ps 35 orp 75 | ps vs hpp 26:3 p 1.5e-05
+k hpp 12 ps 36 orp 79 | ps vs hpp 27:3 p 8.4e-06
+o2o hpp 3 ps 8 orp 79 | ps vs hpp 6:1 p 0.12
+exact hpp 2 ps 4 orp 64 | ps vs hpp 3:1 p 0.62
+3-clone c100d25 compatible-set hpp 40 pa 42 ps 43 | M5 ps vs M4 pa 3:2 p 1
+3-clone c100d25e compatible-set hpp 40 pa 42 ps 44 | M5 ps vs M4 pa 4:2 p 0.69
+3-clone c100d25c compatible-set hpp 33 pa 34 ps 42 | M5 ps vs M4 pa 8:0 p 0.0078

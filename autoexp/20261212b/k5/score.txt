@@ -1,0 +1,8 @@
+c100d25 k hpp 3 pa 2 orp 47 /50 | pa vs hpp 0:1 p 1
+c100d25 o2o hpp 0 pa 1 orp 47 /50 | pa vs hpp 1:0 p 1
+c100d25 exact hpp 0 pa 0 orp 38 /50 | pa vs hpp 0:0 p 1
+c100d25 g hpp 0 pa 1 orp 34 /50 | pa vs hpp 1:0 p 1
+c20d5 k hpp 2 pa 1 orp 43 /50 | pa vs hpp 0:1 p 1
+c20d5 o2o hpp 0 pa 0 orp 43 /50 | pa vs hpp 0:0 p 1
+c20d5 exact hpp 0 pa 0 orp 17 /50 | pa vs hpp 0:0 p 1
+c20d5 g hpp 0 pa 0 orp 17 /50 | pa vs hpp 0:0 p 1

@@ -1,0 +1,6 @@
+tune c100d25 exact     mean/seed hpp 25.2 pa 32.0 | trees pa>hpp 8 pa<hpp 0 sign p 0.0078 | h1: hpp 29 pa 36 h3: hpp 14 pa 19 h4: hpp 29 pa 36 h5: hpp 29 pa 37
+tune c100d25 structure mean/seed hpp 25.2 pa 34.0 | trees pa>hpp 11 pa<hpp 1 sign p 0.0063 | h1: hpp 29 pa 38 h3: hpp 14 pa 21 h4: hpp 29 pa 38 h5: hpp 29 pa 39
+holdout 1    exact     mean/seed hpp 26.8 pa 28.5 | trees pa>hpp 4 pa<hpp 4 sign p 1 | h1: hpp 29 pa 32 h3: hpp 18 pa 18 h4: hpp 30 pa 32 h5: hpp 30 pa 32
+holdout 1    structure mean/seed hpp 24.8 pa 32.5 | trees pa>hpp 10 pa<hpp 4 sign p 0.18 | h1: hpp 27 pa 36 h3: hpp 16 pa 22 h4: hpp 28 pa 36 h5: hpp 28 pa 36
+holdout 2    exact     mean/seed hpp 57.8 pa 63.8 | trees pa>hpp 6 pa<hpp 0 sign p 0.031 | h1: hpp 65 pa 71 h3: hpp 36 pa 42 h4: hpp 65 pa 71 h5: hpp 65 pa 71
+holdout 2    structure mean/seed hpp 55.0 pa 66.8 | trees pa>hpp 12 pa<hpp 0 sign p 0.00049 | h1: hpp 62 pa 74 h3: hpp 34 pa 45 h4: hpp 62 pa 74 h5: hpp 62 pa 74

@@ -42,7 +42,7 @@ FONT = "Noto Sans TC, Arial, sans-serif"
 MONO = "JetBrains Mono, Courier New, monospace"
 
 DECK_TITLE = "模擬器 diplosim 與 CONIPHER"
-ORDER = ["arch", "two-data", "validation-flow", "features", "conipher-vs-diplosim", "hp-result", "hp-gaps", "read-pairs", "pairs-result", "cn-result", "seg-result", "body-events", "event-trees", "second-event", "mut-loss", "multicopy-pairs"]
+ORDER = ["arch", "two-data", "validation-flow", "features", "conipher-vs-diplosim", "hp-result", "hp-gaps", "read-pairs", "pairs-result", "limit-1p1", "cn-result", "seg-result", "body-events", "event-trees", "second-event", "mut-loss", "multicopy-pairs"]
 SECTIONS = {
  "arch": "研究架構",
  "two-data": "模擬器的兩種資料",
@@ -109,7 +109,7 @@ def svg_markup(s, label, max_h=None):
 NO_EYEBROW = set(ORDER)  # user 2026-12-12: pure pictures, no text
 # user 2026-12-12: from the HP page on, each page shows the feature name from the overview page as its title
 FEATURE_TITLE = {"validation-flow": "驗證流程", "conipher-vs-diplosim": "HP 分相", "hp-result": "HP 分相：重建結果",
- "hp-gaps": "HP 分相：還沒解決的樹",
+ "hp-gaps": "HP 分相：還沒解決的樹", "limit-1p1": "1+1 只有 SNV：分群和樹形都到資料上限",
  "pairs-result": "讀數配對：重建結果", "read-pairs": "讀數配對", "pairs-result": "讀數配對：重建結果", "cn-result": "拷貝數區域：重建結果", "seg-result": "拷貝數區域：分群加入拷貝數狀態", "body-events": "拷貝數事件",
                  "event-trees": "拷貝數事件", "second-event": "第二次事件", "mut-loss": "突變消失",
                  "multicopy-pairs": "多拷貝配對"}

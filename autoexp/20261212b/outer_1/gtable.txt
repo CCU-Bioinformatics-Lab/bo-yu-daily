@@ -1,0 +1,28 @@
+tune c20d5 orig: base hpp    exact lin 18 br  7 all  25 | structure-exact lin 17 br  8 all  25 /50
+tune c20d5: hp               exact lin 16 br  0 all  16 | structure-exact lin 17 br  0 all  17 /50
+tune c20d5: hpp              exact lin 16 br  9 all  25 | structure-exact lin 17 br  9 all  26 /50
+tune c20d5: pa               exact lin 15 br  9 all  24 | structure-exact lin 15 br  9 all  24 /50
+tune c20d5: orp              exact lin 22 br 11 all  33 | structure-exact lin 22 br 11 all  33 /50
+tune c100d5: hp              exact lin 16 br  0 all  16 | structure-exact lin 17 br  0 all  17 /50
+tune c100d5: hpp             exact lin 16 br 12 all  28 | structure-exact lin 17 br 11 all  28 /50
+tune c100d5: orp             exact lin 23 br 21 all  44 | structure-exact lin 23 br 21 all  44 /50
+tune c100d25: hp             exact lin 16 br  0 all  16 | structure-exact lin 17 br  0 all  17 /50
+tune c100d25: hpp            exact lin 16 br 13 all  29 | structure-exact lin 16 br 13 all  29 /50
+tune c100d25: pa             exact lin 18 br 18 all  36 | structure-exact lin 19 br 19 all  38 /50
+tune c100d25: ps             exact lin 18 br 19 all  37 | structure-exact lin 20 br 19 all  39 /50
+tune c100d25: orp            exact lin 25 br 23 all  48 | structure-exact lin 25 br 23 all  48 /50
+tune c100d25c: hpp           exact lin 14 br 12 all  26 | structure-exact lin 12 br  9 all  21 /50
+tune c100d25c: pa            exact lin 16 br 16 all  32 | structure-exact lin 15 br 13 all  28 /50
+tune c100d25c: ps            exact lin 17 br 18 all  35 | structure-exact lin 16 br 16 all  32 /50
+tune c20d5x100: hp           exact lin 18 br  2 all  20 | structure-exact lin 20 br  2 all  22 /50
+tune c20d5x100: hpp          exact lin 17 br 17 all  34 | structure-exact lin 19 br 17 all  36 /50
+tune c20d5x100: orp          exact lin 24 br 20 all  44 | structure-exact lin 24 br 20 all  44 /50
+hold c100d25: hpp            exact lin 17 br 12 all  29 | structure-exact lin 15 br 12 all  27 /50
+hold c100d25: pa             exact lin 17 br 15 all  32 | structure-exact lin 19 br 17 all  36 /50
+hold2 c100d25: hpp           exact lin 29 br 36 all  65 | structure-exact lin 28 br 34 all  62 /100
+hold2 c100d25: pa            exact lin 34 br 37 all  71 | structure-exact lin 35 br 39 all  74 /100
+structure tune c100d25: pa vs tune c100d25: hpp: 10:1 p 0.012
+structure hold c100d25: pa vs hold c100d25: hpp: 9:0 p 0.0039
+structure hold2 c100d25: pa vs hold2 c100d25: hpp: 12:0 p 0.00049
+structure tune c20d5x100: hpp vs tune c20d5: hpp: 13:3 p 0.021
+structure tune c100d25: hpp vs tune c20d5: hpp: 4:1 p 0.38

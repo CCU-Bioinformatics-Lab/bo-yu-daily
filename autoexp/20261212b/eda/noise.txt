@@ -1,0 +1,5 @@
+hseed 1: k lin 20 br 20 all 40 | o2o lin 18 br 15 all 33 | exact lin 18 br 10 all 28
+hseed 2: k lin 20 br 20 all 40 | o2o lin 18 br 15 all 33 | exact lin 18 br 7 all 25
+hseed 3: k lin 20 br 20 all 40 | o2o lin 18 br 15 all 33 | exact lin 18 br 8 all 26
+trees whose exact flips across seeds: 4 [22, 36, 63, 77]
+exact in all 3 seeds: 25

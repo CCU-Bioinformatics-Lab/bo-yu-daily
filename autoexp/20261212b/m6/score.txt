@@ -1,0 +1,5 @@
+c100d25     hpp  k lin 21 br 20 all 41 | o2o lin 16 br 16 all 32 | exact lin 16 br 13 all 29 | g lin 16 br 13 all 29
+c100d25     pa   k lin 21 br 21 all 42 | o2o lin 18 br 19 all 37 | exact lin 18 br 18 all 36 | g lin 19 br 19 all 38
+c100d25     icm  k lin 21 br 21 all 42 | o2o lin 18 br 19 all 37 | exact lin 18 br 18 all 36 | g lin 19 br 19 all 38
+   exact icm vs pa: 0:0 p 1 up [] down []
+   exact icm vs hpp: 7:0 p 0.016 up [3, 38, 5, 7, 19, 71, 77] down []

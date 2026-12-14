@@ -1,7 +1,10 @@
-"""Page 8 (pairs-result): read-pair reconstruction result (BRIEF 第 8 頁, user 2026-12-12「開始檢查讀數配對」). Pure picture.
+"""Page 9 (pairs-result): read-pair reconstruction result (BRIEF 第 8 頁, user 2026-12-12「開始檢查讀數配對」). Pure picture.
 
 Numbers only from lab_report/haploclone_reconstruction/2026-12-12d_feature_eval_pairs/ (README, summary.txt):
-same 50 trees as page 5; exact hp 19 -> hpp 28 of 50 (9:0, p 0.0039); linear 16 -> 18 of 25; branching 3 -> 10 of 25;
+same 50 trees as page 6. 2026-12-13 (user: 改成 25): 3-seed majority for both arms (HP seeds 2, 3 rerun in
+feature_eval_20261212_data/hp_seeds_20261213; HP+pairs majority from autoexp/20261212b m1/score.txt): exact hp 18 -> hpp 25 (7:0, p 0.016);
+linear 17 -> 18, branching 1 -> 7; HP-majority problem trees (same rule as hp_failures.py): siblings 4 of 11, close CCF 0 of 4, tiny 2 of 15.
+Old seed-1 numbers below: exact hp 19 -> hpp 28 of 50 (9:0, p 0.0039); linear 16 -> 18 of 25; branching 3 -> 10 of 25;
 page-6 problem trees rescued: siblings look nested 4 of 10, close parent-child CCF 0 of 4, tiny clone 3 of 14;
 pairs per tree median 52; one-to-one clustering 33 -> 33; branching still wrong 15 = 10 clustering wrong + 5 shape (2 with 0 sibling pairs).
 Layout copies gen_hp_result.py (page 5); problem-row icons copy gen_hp_gaps.py (page 6), drawn smaller.
@@ -75,7 +78,7 @@ for v in range(0, 51, 10):
     s.text(X0 - 14, yy + 7, str(v), "n", "end", "mute")
 s.line(X0, YT, X0, Y0, "ink2", 2.5)
 s.line(X0, Y0, 540, Y0, "ink2", 2.5)
-bars = [("給 HP", 19, "hp1l", "ink2"), ("給 HP＋讀數配對", 28, "hp1", "hp1")]
+bars = [("給 HP", 18, "hp1l", "ink2"), ("給 HP＋讀數配對", 25, "hp1", "hp1")]
 BWID = 90
 for i, (lab, v, fill, tc) in enumerate(bars):
     cx = X0 + 115 + i * 200
@@ -86,7 +89,7 @@ for i, (lab, v, fill, tc) in enumerate(bars):
     s.text(cx, Y0 + 34, lab, "b", "middle", tc)
 tw = slidekit.lib.width("模擬結果，50 棵", slidekit.SIZES["s"]) + 24
 tag(s, 285 - tw / 2, 522, "模擬結果，50 棵", "real")
-s.text(W / 2, H + 36, "固定參數：3 個 clone、1000 個 SNV、purity 1.0、深度 40×、沒有拷貝數事件、沒有定序錯誤；讀長 20 kb、每 Mb 5 個 SNV",
+s.text(W / 2, H + 36, "固定參數：3 個 clone、1000 個 SNV、purity 1.0、40×、無拷貝數事件、無定序錯誤；讀長 20 kb、每 Mb 5 個 SNV；3 個 seed 取多數",
        "s", "middle", "ink2")  # "s": the longer line does not fit at "b"
 
 # ---------------- right top: by true shape ----------------
@@ -94,38 +97,36 @@ s.rect(600, 0, 600, 258, "panel", r=14)
 s.text(630, 38, "依真值樹形", "b", "start", "ink2")
 branch_tree(640, 115, gap=56)
 s.text(822, 122, "分支樹", "b", "start", "ink")
-change(966, 124, "3", "10", 25)
+change(966, 124, "1", "7", 25)
 chain(640, 212, ["normal", "c1", "c2", "c3"], gap=50)
 s.text(820, 219, "直線樹", "b", "start", "ink")
-change(966, 221, "16", "18", 25)
+change(966, 221, "17", "18", 25)
 
 # ---------------- right bottom: page-6 problem trees rescued ----------------
 s.rect(600, 278, 600, 272, "panel", r=14)
-s.text(630, 316, "第 6 頁的問題救回", "b", "start", "ink2")
+s.text(630, 316, "第 7 頁的問題救回", "b", "start", "ink2")
 RY = [372, 440, 508]
 R, G = 11, 34
 # row 1: siblings (branching tree)
 branch_tree(640, RY[0], r=R, gap=G, dy=20, sw=3)
-s.text(775, RY[0] - 4, "CCF 相近的兄弟 clone 群", "s", "start", "ink")
-s.text(775, RY[0] + 20, "被排成父子", "s", "start", "ink")
+s.text(775, RY[0] + 7, "兄弟被排成父子", "s", "start", "ink")
 # row 2: linear chain, last two close CCF
 pts = chain(640, RY[1], ["normal", "c1", "c2", "c3"], r=R, gap=G - 2, sw=3)
 (c2x, c2y), (c3x, _) = pts[2], pts[3]
 s.path(f"M{c2x},{c2y - 13} Q{(c2x + c3x) / 2},{c2y - 30} {c3x},{c2y - 13}", "mut", 2.5, dash=True)
-s.text(775, RY[1] + 7, "相鄰 clone CCF 相差 0.1 以下", "s", "start", "ink")
+s.text(775, RY[1] + 7, "父子 CCF 太接近", "s", "start", "ink")
 # row 3: tiny clone
 branch_tree(640, RY[2], r=R, gap=G, dy=20, r3=5, sw=3)
-s.text(775, RY[2] + 7, "很小的 clone", "s", "start", "ink")
-for y, (n, tot, col) in zip(RY, [("4", 10, "hp1"), ("0", 4, "mute"), ("3", 14, "hp1")]):
+s.text(775, RY[2] + 7, "少量突變的 subclone", "s", "start", "ink")
+for y, (n, tot, col) in zip(RY, [("4", 11, "hp1"), ("0", 4, "mute"), ("2", 15, "hp1")]):
     s.text(1090, y + 9, n, "big", "end", col)
     s.text(1096, y + 8, f"（共 {tot}）", "b", "start", "ink2")
 
-NOTES = ("這頁加上讀數配對，第 5 頁那 50 棵模擬樹、同樣固定參數，"
+NOTES = ("這頁加上讀數配對，第 6 頁那 50 棵模擬樹、同樣固定參數，"
          "多了讀長 20 kb、每 Mb 5 個 SNV，每棵樹大約 52 組配對。"
-         "左邊整棵樹全對：只給 HP 19 棵，加上配對 28 棵，沒有一棵變差，p 值 0.004。"
-         "右上：分支樹從 3 棵到 10 棵，直線樹 16 到 18。"
-         "右下是第 6 頁三種問題：兄弟像上下救回 4 棵，很小的 clone 3 棵，相鄰 clone 間的 CCF 數值相差 0.1 以下一棵都沒有，"
-         "因為配對只修樹形、不修分群。"
-         "分支樹還錯的裡面，10 棵分群就錯了，2 棵兩個兄弟之間一組配對都沒有。")
+         "左邊整棵樹全對，haploclone 跑三個 seed 取多數：只給 HP 18 棵，加上配對 25 棵，7 棵變對、沒有一棵變差，p 值 0.016。"
+         "右上：分支樹從 1 棵到 7 棵，直線樹 17 到 18。"
+         "右下是第 7 頁三種問題：兄弟被排成父子救回 4 棵，少量突變的 subclone 2 棵，父子 CCF 太接近一棵都沒有，"
+         "因為配對只修樹形、不修分群。")
 
 write_page("pairs-result", page("pairs-result", "讀數配對：重建結果", s, notes=NOTES))

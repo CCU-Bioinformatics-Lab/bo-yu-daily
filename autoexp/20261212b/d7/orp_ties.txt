@@ -1,0 +1,2 @@
+c20d5 true-branching trees, TRUE clusters, haploclone seeds 1/4/5 runs drawn [linear, branching]: {'no informative pair': [13, 2], 'has informative pair': [24, 36]}
+c100d5 true-branching trees, TRUE clusters, haploclone seeds 1/4/5 runs drawn [linear, branching]: {'no informative pair': [2, 1], 'has informative pair': [6, 66]}

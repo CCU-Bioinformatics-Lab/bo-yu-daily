@@ -1,0 +1,4 @@
+K=3 n=40 | k: hpp 28 M4 29 M9 29 (M9-hpp 3:2 p 1; M4-hpp 1:0) | o2o: hpp 26 M4 27 M9 26 (M9-hpp 2:2 p 1; M4-hpp 2:1) | exact: hpp 25 M4 25 M9 24 (M9-hpp 1:2 p 1; M4-hpp 1:1) | compat: hpp 28 M4 29 M9 29 (M9-hpp 3:2 p 1; M4-hpp 1:0) 
+K=4 n=40 | k: hpp 15 M4 14 M9 23 (M9-hpp 13:5 p 0.096; M4-hpp 0:1) | o2o: hpp 7 M4 10 M9 12 (M9-hpp 5:0 p 0.062; M4-hpp 3:0) | exact: hpp 5 M4 10 M9 12 (M9-hpp 7:0 p 0.016; M4-hpp 5:0) | compat: hpp 15 M4 13 M9 21 (M9-hpp 12:6 p 0.24; M4-hpp 0:2) 
+K=5 n=40 | k: hpp 4 M4 3 M9 14 (M9-hpp 11:1 p 0.0063; M4-hpp 0:1) | o2o: hpp 1 M4 2 M9 2 (M9-hpp 1:0 p 1; M4-hpp 1:0) | exact: hpp 1 M4 1 M9 1 (M9-hpp 1:1 p 1; M4-hpp 1:1) | compat: hpp 4 M4 3 M9 14 (M9-hpp 11:1 p 0.0063; M4-hpp 0:1) 
+K=all n=120 | k: hpp 47 M4 46 M9 66 (M9-hpp 27:8 p 0.0019; M4-hpp 1:2) | o2o: hpp 34 M4 39 M9 40 (M9-hpp 8:2 p 0.11; M4-hpp 6:1) | exact: hpp 31 M4 36 M9 37 (M9-hpp 9:3 p 0.15; M4-hpp 7:2) | compat: hpp 47 M4 45 M9 64 (M9-hpp 26:9 p 0.006; M4-hpp 1:3) 

@@ -1,0 +1,1 @@
+5-clone c20d5 (data_hp same as c100d25): all clone pairs identifiable (merge loss > log n): 20 /50; true-parameter per-SNV MAP one-to-one: 3 /50; median smallest clone SNVs 24

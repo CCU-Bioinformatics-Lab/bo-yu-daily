@@ -42,6 +42,7 @@ X0, X1 = 110, 700
 SX1, SX2 = 300, 520
 s.text(X0 - 14, 49, "HP1", "b", "end", "hp1")
 s.bar(X0, 42, X1 - X0, "hp1", 16)
+s.text(X1 + 20, 49, "模擬：read 長 20 kb、每 Mb 5 個 SNV", "b", "start", "ink2")  # user comment 2026-12-13
 s.text(SX1, 20, "SNV1", "b", "middle", "mut")
 s.text(SX2, 20, "SNV2", "b", "middle", "mut")
 for sx in (SX1, SX2):
@@ -135,7 +136,7 @@ for k, (x0, name) in enumerate([(15, "CONIPHER"), (615, "diplosim")]):
 
 TITLE = "讀數配對：一條 long read 跨過兩個 SNV"
 NOTES = ("上面是 HP1 上的兩個 SNV。每條黑線是一條 long read，同時蓋住兩個位置；實心紅點是 alt，帶這個突變，空心圈是 ref，沒帶；"
-         "所以一條 read 給出 11、10、01、00 其中一種。"
+         "所以一條 read 給出 11、10、01、00 其中一種。模擬設定是 read 長 20 kb、每 Mb 5 個 SNV。"
          "中間三格：兩個 SNV 都在 main，同一 clone，只有 11 和 00；"
          "SNV1 在 main、SNV2 在 subclone，祖先到後代，不會有 01；"
          "兩個 SNV 在兩個兄弟 subclone，不會有 11。"

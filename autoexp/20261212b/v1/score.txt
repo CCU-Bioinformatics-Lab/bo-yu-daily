@@ -1,0 +1,8 @@
+base       k lin 20 br 20 all 40 | o2o lin 18 br 15 all 33 | exact lin 18 br 7 all 25
+m1_oracle  k lin 23 br 25 all 48 | o2o lin 23 br 25 all 48 | exact lin 23 br 15 all 38
+v1_hpp     k lin 17 br 18 all 35 | o2o lin 15 br 14 all 29 | exact lin 15 br 6 all 21
+v1_orc     k lin 23 br 24 all 47 | o2o lin 23 br 24 all 47 | exact lin 22 br 15 all 37
+v1_hpp vs base: 2:6 p 0.29 up [36, 41] down [23, 30, 38, 7, 72, 75]
+v1_orc vs m1_oracle: 2:3 p 1 up [36, 41] down [11, 72, 75]
+v1_orc vs v1_hpp: 17:1 p 0.00014 up [4, 10, 23, 25, 28, 30, 38, 39, 7, 8, 12, 19, 32, 34, 35, 60, 71] down [11]
+true K after filter: {36: 2, 41: 2}
