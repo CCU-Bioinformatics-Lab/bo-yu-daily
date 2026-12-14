@@ -105,3 +105,12 @@
 - **意外**：丟掉壞 read（錯誤降到 1.4%）仍然大量多切。在新的「完整 read」產生方式下，VAF 計數與配對來自同一批 read（真實資料也是），舊方式兩者獨立抽。SC7 把 VAF 似然與配對似然相乘，若兩者來自同一批 read 就重複計算證據 → 過度自信 → 多切。
 - 嘗試 E3（診斷）：同樣獨立錯誤 0.014／0.003，ontlo（舊方式）vs ontfull（完整 read，壞 read 錯誤率設成和好 read 一樣）。預期：若重複計算是主因，ontfull 多切明顯多於 ontlo、全對明顯低。放棄條件：兩者多切差 < 5 → 多切來自壞 read 本身，回頭查 ontbadf 為何仍多切。
   - 指令：`job run e3_ontlo|e3_ontfull -- bash autoexp/20261214/e3/run.sh <setting>`。
+
+### 16:35 嘗試 A3：條件配對項（每條 read 只算一次）
+- 假設卡：SC7 把每個 SNV 的 VAF 與同讀數配對當成獨立證據相乘；真實資料（與完整 read 模擬）裡，跨兩個 SNV 的 read 同時出現在兩個 VAF 與一個配對裡 → 重複計算 → 過度自信 → 多切（意外 5）。A3：配對項改成「配對機率 ÷ 同一批 read 在兩個 SNV 上的邊際機率」，只留共現的額外資訊（`a3/sc7cond.py`，bootstrap 模擬仍用原生成式）。這也是主流做法「讀數層似然、每條 read 算一次」在配對層級的版本。
+- 預期：ontbad／ontbadf 的多切（26／20）大幅減少，全對回到 ≥ 25；舊產生方式 ont（VAF 與配對獨立抽樣）上會變差（丟掉了真的獨立資訊）→ 這個方向的對照證明機制。
+- 其他解釋：多切來自壞 read 造成的過度分散，不是重複計算（E3 分開）。
+- 放棄條件：ontbadf 上全對比 SC7 多不到 4。
+- 親代：SC7（ontbad 16、ontbadf 18、ont 25）。s3001（ontbadf）單棵：SC7 多切成 4 群 → A3 全對。
+- 分類：貢獻（long read 同讀數資訊的正確用法）。
+- 指令：`job run a3_<setting> -- bash autoexp/20261214/a3/run.sh <setting>`（ontbad、ontbadf、ont）。
