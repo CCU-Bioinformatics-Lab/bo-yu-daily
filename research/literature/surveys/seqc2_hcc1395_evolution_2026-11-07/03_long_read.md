@@ -133,7 +133,7 @@ Wakhan 目前 README 的輸出格式：`solution_<ploidy>_<purity>_<confidence>/
 | Genome Biol 2024 | — | 2.85（引用） | 320 LOH，1,490.4 Mb | 〔論文〕repo 既有文件 |
 | Chen 2026（LongPhase-TO） | 未給 | — | HCC1395、HCC1937 為 51–56%；HKU、NYGC 差 ≤ 2%（ASCAT 差到 6–7%） | 〔論文，WebFetch 摘要〕preprint；門檻由 SEQC2 HCC1395 區間選出，所以和 CytoScan 的一致不完全獨立 |
 | LongPhase-S（`hcc1395_old_tagging_purity.out`） | 0.992 | — | — | 〔實測〕repo `docs/data_input.md:36` |
-| 本 repo ASCAT，5 kHz | 0.97 | 3.06 | — | 〔實測〕`lab_report/2026-10-30_ascat_hcc1395_5khz`；2026-08 跑是 0.99／2.90 |
+| 本 repo ASCAT，5 kHz | 0.97 | 3.06 | — | 〔實測〕`lab_report/hcc1395/2026-10-30_ascat_hcc1395_5khz`；2026-08 跑是 0.99／2.90 |
 
 這些都支持「觀測特徵」，最多加上 clonal 片段的層級。
 
@@ -185,7 +185,7 @@ N3 層：若有輸入，它支持**演化路徑的局部時序**（gain 相對�
 | Tian 2024 | 含，methylation haplotype block（26,542、51,189） | 不是 SNV 的 HP | 〔論文〕DOI 10.1101/2024.09.27.614715 |
 
 本機非公開（只當既有參考，不是真值）〔實測〕：
-- `lab_report/2026-10-25_hcc1395_hp_split/tables/per_snv_hp.tsv`：SEQC2 SNV 的 HP 指派；同目錄 README：28,563 個指派到單一 HP，HP1:HP2＝14,443:14,120。HP 標籤只在 phase block 內有意義。
+- `lab_report/hp_snv_ratio/2026-10-25_hcc1395_hp_split/tables/per_snv_hp.tsv`：SEQC2 SNV 的 HP 指派；同目錄 README：28,563 個指派到單一 HP，HP1:HP2＝14,443:14,120。HP 標籤只在 phase block 內有意義。
 - `/big8_disk/vicky115/hapvaf*/HCC1395_{HKU,NYGC}_*.tsv`：`key, ps, hp1_alt, hp1_ref, hp2_alt, hp2_ref, un_alt, un_ref`。屬另一位成員；只看了欄位。
 - 這些屬 N3 的觀測特徵。HP 指派由同一批 read 計算，不能當 SNV→HP 真值。〔推論〕
 

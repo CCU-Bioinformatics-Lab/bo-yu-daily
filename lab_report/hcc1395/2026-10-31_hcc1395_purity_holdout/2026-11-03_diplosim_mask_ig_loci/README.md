@@ -34,7 +34,7 @@
 ```bash
 export DIPLOSIM_PPC_MIN_ALT=5 DIPLOSIM_PPC_MIN_VAF=0.10
 for p in t50_n00 t40_n10 t30_n20 t20_n30 t10_n40; do
-  python3 -I tools/diplosim_ppc_mask_real.py lab_report/2026-10-31_hcc1395_purity_holdout/2026-11-01_diplosim_detection_curve/$p lab_report/2026-10-31_hcc1395_purity_holdout/2026-11-03_diplosim_mask_ig_loci/$p
+  python3 -I tools/diplosim_ppc_mask_real.py lab_report/hcc1395/2026-10-31_hcc1395_purity_holdout/2026-11-01_diplosim_detection_curve/$p lab_report/hcc1395/2026-10-31_hcc1395_purity_holdout/2026-11-03_diplosim_mask_ig_loci/$p
 done
 python3 tools/plot_mask_ig_loh.py
 ```

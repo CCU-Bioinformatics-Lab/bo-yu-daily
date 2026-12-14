@@ -153,7 +153,7 @@ P7 的示意 read count 表：位置欄用「SNV1」等名稱，不寫座標；a
 | 代號 | 來源 |
 |---|---|
 | 程式 | `zaccaria-lab/TRACERx_simulation_tool` commit `8c8d173`，`/big8_disk/boyu114/phyclone_dataset/CONIPHER_rerun/tool_8c8d173/src/`（本地 submodule `facd2d7` 模擬函式相同） |
-| 重跑 | `lab_report/2026-10-22_pairtree_conipher_sim_rerun/README.md` |
+| 重跑 | `lab_report/simulator_choice/2026-10-22_pairtree_conipher_sim_rerun/README.md` |
 | 實際結果 | `/big8_disk/boyu114/phyclone_dataset/CONIPHER_rerun/No-Noise_sim/LTXSIM001/sim/`（2026-10-22 讀取） |
 | PhyClone 搜尋範圍 | PhyClone repo commit `2738324` 與論文補充文件；`lab_report/2026-10-21_phyclone_sim_rerun/` |
 
@@ -247,9 +247,9 @@ P7 的示意 read count 表：位置欄用「SNV1」等名稱，不寫座標；a
   | ② subclonal HP gain | 91% tumour（嚴格版 haplotype-specific subclonal gain） | 同上 |
   | ③ 突變遺失 | 47% tumour ≥ 1 個（區域間，嚴格下限） | 同上 |
   | ④ 低 CCF | 8.4% subclone CCF ≤ 0.15（單區域） | 同上 |
-  | ⑤ HP 拆分 | HCC1395 ONT 92.2%（≥ 3 alt read 的 SNV，≥ 90% tagged alt 在同一 HP）；HG008 平衡區 2,208：2,385 | `lab_report/2026-10-25_hcc1395_hp_split/`、`lab_report/2026-10-25_hg008_truth_tree_plausibility/` |
+  | ⑤ HP 拆分 | HCC1395 ONT 92.2%（≥ 3 alt read 的 SNV，≥ 90% tagged alt 在同一 HP）；HG008 平衡區 2,208：2,385 | `lab_report/hp_snv_ratio/2026-10-25_hcc1395_hp_split/`、`lab_report/hg008_tree/2026-10-25_hg008_truth_tree_plausibility/` |
   | ⑥ cnLOH | TRACERx 421 72% tumour ≥ 1 Mb；HCC1395 ONT 2:0 區 97.5% 位點 minor HP 比例 < 0.1 | 同上兩份 |
-  | ⑦ CN timing | HG008 gain 區 multiplicity 2：1＝76：65 | `lab_report/2026-10-25_hg008_truth_tree_plausibility/` |
+  | ⑦ CN timing | HG008 gain 區 multiplicity 2：1＝76：65 | `lab_report/hg008_tree/2026-10-25_hg008_truth_tree_plausibility/` |
 - 但書（只在講稿）：事件都存在，但突變遺失 20% 遠高於中位 0%、分岔樹屬少數，所以定位為壓力測試（`truth_evidence_2026-10-25/SUMMARY.md`）。
 - 規則檢查：`check_slides.py` 8 頁，新頁 0 錯誤。剩 3 個 T-13（「抽」）在 s1-counts、s1-output，是使用者線上版既有的彈珠比喻文字，這次沒動。排版沒有渲染器，依座標估算。
 - 標題串讀第 8 條：模擬真值樹的每個事件，都在真實資料中觀察到。
@@ -295,7 +295,7 @@ P7 的示意 read count 表：位置欄用「SNV1」等名稱，不寫座標；a
   下列：→ 生成 long read bulk 資料 ｜ read 示意（HP1／HP2 read，SNV 只在自己那條 HP 的 read 上）｜ 4 色圖例（F-4）
   ```
   truncal＝c1 色、{SC14,SC28}＝c3 色（C-17）。
-- 數字來源：truncal 2,208／2,385 是 GIAB V0.4 clonal SNV 在 1+1 區的 hap1／hap2（`lab_report/2026-10-25_hg008_truth_tree_plausibility/`）；{SC14,SC28} 24／27（另 42 判不出）是 bulk ONT 判讀（`lab_report/2026-10-27_hg008_clone_tree_hp/tables/branch_bulk_hp.tsv`）。模擬樹 HP 依 `longbulksim/specs/stress.yaml`。
+- 數字來源：truncal 2,208／2,385 是 GIAB V0.4 clonal SNV 在 1+1 區的 hap1／hap2（`lab_report/hg008_tree/2026-10-25_hg008_truth_tree_plausibility/`）；{SC14,SC28} 24／27（另 42 判不出）是 bulk ONT 判讀（`lab_report/2026-10-27_hg008_clone_tree_hp/tables/branch_bulk_hp.tsv`）。模擬樹 HP 依 `longbulksim/specs/stress.yaml`。
 - 拆分計畫（之後各一頁，同一版面；保留在計畫，未上頁面）：② HP gain＋⑦ gain 前後的 SNV（{2D6,2E6} ↔ c2）；⑥ cnLOH＋③ 突變遺失（SC6 ↔ c2／c4）；④ 低 CCF clone（{SC14,SC28} ↔ c3）。① purity HG008 不適用，需另找資料。舊總表的 TRACERx／HCC1395 數字可放講稿。
 - 規則檢查：`check_slides.py` 8 頁，新頁 0 錯誤；剩 3 個 T-13（s1-counts、s1-output 既有），結束碼 1。排版依座標估算（標題約 1,460 px 一行；樹區 376 px，卡內可用約 384 px）。
 - 標題串讀第 8 條：真實 clone 樹的 SNV 分在 HP1、HP2，模擬樹照著設計。

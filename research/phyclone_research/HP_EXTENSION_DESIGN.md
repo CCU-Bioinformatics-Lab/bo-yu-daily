@@ -241,7 +241,7 @@ log L_ij(rel) = Σ_{禁止格 k} log Bin(n_k | n_total, ε)  +  Σ_{允許格} 0
 
 ## 9. 實作狀態與第一輪結果（2026-10-25）
 
-實驗：[`lab_report/2026-10-25_hp_a1a2_vs_base/`](../../lab_report/2026-10-25_hp_a1a2_vs_base/README.md)。程式：`tools/phyclone_hp.py`（submodule 外的 wrapper）。
+實驗：[`lab_report/haploclone_reconstruction/2026-10-25_hp_a1a2_vs_base/`](../../lab_report/haploclone_reconstruction/2026-10-25_hp_a1a2_vs_base/README.md)。程式：`tools/phyclone_hp.py`（submodule 外的 wrapper）。
 
 | 問題 | base | A1 | A2 |
 |---|---|---|---|

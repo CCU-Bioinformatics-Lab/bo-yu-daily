@@ -22,7 +22,7 @@
 python3 -I tools/cn_state_ascat_vs_diplosim.py /tmp/<scratch>   # 約 1 分鐘
 ```
 
-- 真實：PPC 的 31,595 個 ClairS SNV 中通過 alt ≥ 3、VAF ≥ 0.08 的位點，CN 取自 `lab_report/2026-10-30_ascat_hcc1395_5khz/tables/snv_cn.tsv`。
+- 真實：PPC 的 31,595 個 ClairS SNV 中通過 alt ≥ 3、VAF ≥ 0.08 的位點，CN 取自 `lab_report/hcc1395/2026-10-30_ascat_hcc1395_5khz/tables/snv_cn.tsv`。
 - 模擬：diplosim 0.45，40 個 seed（35 個成功），n_clones 2–8，過同樣的門檻。CN 用 bulk 的 `CN_A`、`CN_B` 四捨五入。
 - multiplicity 粗估：round(VAF × total CN)，兩邊同一公式（purity 1）。
 

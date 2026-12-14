@@ -16,7 +16,7 @@ every column is a function of the pickle except chrom, which is one random value
 
 --check-author rebuilds tree.json and data.tsv from each author pickle and compares
 them with the author files (tree.json byte for byte; data.tsv on every column but chrom).
-First used in lab_report/2026-10-22_pairtree_conipher_sim_rerun/.
+First used in lab_report/simulator_choice/2026-10-22_pairtree_conipher_sim_rerun/.
 """
 import glob, json, pickle, re, shutil, sys
 from pathlib import Path

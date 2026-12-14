@@ -50,7 +50,7 @@ CHROMS = [f"chr{i}" for i in range(1, 23)] + ["chrX"]
 MIN_ALT = int(os.environ.get("DIPLOSIM_PPC_MIN_ALT", 3))
 MIN_VAF = float(os.environ.get("DIPLOSIM_PPC_MIN_VAF", 0.08))
 MIN_TAGGED_ALT, ASSIGN_FRAC = 3, 0.9
-COVERAGE = 53                 # median depth of t50_n00 (lab_report/2026-10-25_seqc2_hcc1395_measured_purity)
+COVERAGE = 53                 # median depth of t50_n00 (lab_report/hcc1395/2026-10-25_seqc2_hcc1395_measured_purity)
 PURITY = 1.0                  # t50_n00 is pure tumour by definition
 N_CLONES = (2, 8)             # drawn per seed; HCC1395 has no known tree
 

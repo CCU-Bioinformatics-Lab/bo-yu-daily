@@ -74,7 +74,7 @@
 
 README:48 說附的表是「randomly simulated」（見筆記 05），所以要先確認 benchmark 到底抽的是哪張表。
 
-- 2026-10-22 重跑時，用逐 byte 比對反推出 300 份 Zenodo 模擬的 `coverage`（`lab_report/2026-10-22_pairtree_conipher_sim_rerun/conipher_*_vs_zenodo.tsv` 的 `coverage_found`）。
+- 2026-10-22 重跑時，用逐 byte 比對反推出 300 份 Zenodo 模擬的 `coverage`（`lab_report/simulator_choice/2026-10-22_pairtree_conipher_sim_rerun/conipher_*_vs_zenodo.tsv` 的 `coverage_found`）。
 - 結果：300／300 都在真實表 `TRACERx_data.tsv` 的 Coverage 值集合裡（412 個相異值）。假表 `simulated_TRACERx_data.tsv` 的範圍只有 319–662，Noise 組有 51 份、No-Noise 組有 61 份落在這個範圍外。
 - 推論：作者產生 Zenodo 資料時，讀的是真實 TRACERx 摘要表（或它的母集合），不是 repo 當時附的假表。〔推論〕
 - 限制：只核對了 coverage 一欄；沒有核對 `n_positions` 等其他欄。

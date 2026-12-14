@@ -2,7 +2,7 @@
 
 The paper (Gillis et al. 2025, btaf344) did not publish its evaluation code. The two point metrics
 below reproduce every PhyClone / PhyClone-N row of Experiment_Performance_Metrics.xlsx from the
-released files (see lab_report/2026-10-27_v4_evaluator/README.md for the evidence):
+released files (see lab_report/haploclone_reconstruction/2026-10-27_v4_evaluator/README.md for the evidence):
 
   v_measure   sklearn-style V-measure (natural log, beta = 1) over the SNVs that are both in the
               predicted tree and in the truth tree. Truth label = truth node id; the truth "-1"

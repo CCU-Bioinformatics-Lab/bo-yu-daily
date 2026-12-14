@@ -11,10 +11,10 @@
 | `hg008_tree/` | HG008 參考樹與單細胞建樹（Q6） |
 | `hg008_data/` | HG008 原始定序資料本身的性質（深度、read 長度） |
 | `cooccurrence/` | 同一條 read 的共現（Q7） |
-| `2026-10-31_hcc1395_ppc_tuning/`、`2026-10-31_hcc1395_purity_holdout/` | 已結束的系列 |
-| `hcc1395_real_tables/` | HCC1395 t50 真實資料表 |
+| `hcc1395/` | HCC1395 細胞株：ASCAT、實測 purity、真實資料表、已結束的舊模擬器調參與 purity holdout 系列 |
+| `simulator_choice/` | 模擬器選擇的依據 |
 
-10-22 到 10-30 的早期實驗留在最上層。本檔列出每個實驗的一句結論和狀態。
+10-22 到 10-30 的早期實驗在 2026-12-14 搬進主題資料夾，最上層只放主題資料夾。本檔列出每個實驗的一句結論和狀態。
 
 > **2026-11-21：使用者解除 HCC1395 暫停**（`../diplosim/DECISIONS.md` 2026-11-21）。以下是 11-04 的原註：
 >
@@ -24,8 +24,8 @@
 
 **先看這幾份：**
 
-1. `2026-10-31_hcc1395_purity_holdout/2026-11-01_diplosim_purity_summary/`：diplosim 在 HCC1395 5 個 purity 上的驗證總結（10-31 到 11-01 的六步）。
-2. `2026-10-31_hcc1395_purity_holdout/2026-11-03_diplosim_mask_ig_loci/`、`2026-10-31_hcc1395_purity_holdout/2026-11-03_diplosim_vmr_t50_repeats/`：總結之後還沒解開的兩個差距，原因都在真實端。
+1. `hcc1395/2026-10-31_hcc1395_purity_holdout/2026-11-01_diplosim_purity_summary/`：diplosim 在 HCC1395 5 個 purity 上的驗證總結（10-31 到 11-01 的六步）。
+2. `hcc1395/2026-10-31_hcc1395_purity_holdout/2026-11-03_diplosim_mask_ig_loci/`、`hcc1395/2026-10-31_hcc1395_purity_holdout/2026-11-03_diplosim_vmr_t50_repeats/`：總結之後還沒解開的兩個差距，原因都在真實端。
 3. `../diplosim/DECISIONS.md`：每個實驗最後採用了什麼。
 
 **狀態：**
@@ -94,20 +94,20 @@
 
 | 目錄 | 結論 | 狀態 |
 |---|---|---|
-| `2026-10-31_hcc1395_purity_holdout/2026-11-03_diplosim_mask_ig_loci` | 低 purity 的 LOH 比例對不上，不是 diplosim 的問題：normal（B 細胞株）在抗體基因區少一條 allele；真實端排除 3 區後對上 | 現行 |
-| `2026-10-31_hcc1395_purity_holdout/2026-11-03_diplosim_vmr_t50_repeats` | t50 的 depth VMR 只高出模擬區間 0.07，原因是 reference 重複序列 | 現行 |
-| `2026-10-31_hcc1395_purity_holdout/2026-11-01_diplosim_purity_summary` | 六步後 13 項通過數從 8/6/5/3/1 升到 12/13/12/11/8（t50→t10）；低 purity 的差距多來自量測端 | 現行（總結） |
-| `2026-10-31_hcc1395_purity_holdout/2026-11-01_clairs_detection_curve` | ClairS 偵測曲線和 purity 有關，一條共用曲線不夠；曲線檔是 `tools/clairs_detection_curve_hcc1395.tsv` | 現行（偵測曲線的來源） |
-| `hcc1395_real_tables` | HCC1395 t50 逐 SNV 的 HP 計數與 ClairS 高信心位點（真實資料表） | 現行（資料） |
-| `2026-10-31_hcc1395_ppc_tuning/2026-10-31_ppc_distance_score` | PPC 改用距離評分；CN 相關 6 項 `--prop-pos-lost` 0.45 與 0.5 最接近 | 現行（評分方法） |
+| `hcc1395/2026-10-31_hcc1395_purity_holdout/2026-11-03_diplosim_mask_ig_loci` | 低 purity 的 LOH 比例對不上，不是 diplosim 的問題：normal（B 細胞株）在抗體基因區少一條 allele；真實端排除 3 區後對上 | 現行 |
+| `hcc1395/2026-10-31_hcc1395_purity_holdout/2026-11-03_diplosim_vmr_t50_repeats` | t50 的 depth VMR 只高出模擬區間 0.07，原因是 reference 重複序列 | 現行 |
+| `hcc1395/2026-10-31_hcc1395_purity_holdout/2026-11-01_diplosim_purity_summary` | 六步後 13 項通過數從 8/6/5/3/1 升到 12/13/12/11/8（t50→t10）；低 purity 的差距多來自量測端 | 現行（總結） |
+| `hcc1395/2026-10-31_hcc1395_purity_holdout/2026-11-01_clairs_detection_curve` | ClairS 偵測曲線和 purity 有關，一條共用曲線不夠；曲線檔是 `tools/clairs_detection_curve_hcc1395.tsv` | 現行（偵測曲線的來源） |
+| `hcc1395/real_tables` | HCC1395 t50 逐 SNV 的 HP 計數與 ClairS 高信心位點（真實資料表） | 現行（資料） |
+| `hcc1395/2026-10-31_hcc1395_ppc_tuning/2026-10-31_ppc_distance_score` | PPC 改用距離評分；CN 相關 6 項 `--prop-pos-lost` 0.45 與 0.5 最接近 | 現行（評分方法） |
 
 ## diplosim 調參：只用 t50_n00（10-31）
 
-結論都已寫進 `../diplosim/DECISIONS.md` 2026-10-31 列；逐參數的調參實驗已在 2026-12-14 刪除（見「已刪除的實驗」）。HCC1395 t50 真實資料表移到 `hcc1395_real_tables/`。
+結論都已寫進 `../diplosim/DECISIONS.md` 2026-10-31 列；逐參數的調參實驗已在 2026-12-14 刪除（見「已刪除的實驗」）。HCC1395 t50 真實資料表移到 `hcc1395/real_tables/`。
 
 | 目錄 | 結論 | 狀態 |
 |---|---|---|
-| `2026-10-31_hcc1395_ppc_tuning/2026-10-31_cn_state_ascat_vs_diplosim` | diplosim 只產生 5 種 CN 狀態，對不上 ASCAT（例如 (3,0)），促成「第二次 truncal CNA」 | 現行（證據） |
+| `hcc1395/2026-10-31_hcc1395_ppc_tuning/2026-10-31_cn_state_ascat_vs_diplosim` | diplosim 只產生 5 種 CN 狀態，對不上 ASCAT（例如 (3,0)），促成「第二次 truncal CNA」 | 現行（證據） |
 
 ## 真實資料量測
 
@@ -144,29 +144,27 @@
 | `hp_snv_ratio/2026-11-06_hg008_hap_snv_ratio/` | HG008 long read 組裝的 truncal SNV：原始 hap1:hap2 44:56，有 LOH 的影響；體染色體留著的片段 2.31 比 2.39 個／Mb（比值 0.97，CI 0.93–1.01）；chrX 比值 0.66（inactive X）、chr5 比值 1.32；不知親源，只有一個細胞株 | 現行 |
 | `hp_snv_ratio/2026-11-06_colo829_loss_events/` | 用 ONT 深度、雜合位點和同 read 定相驗證：61:39 主要來自 LOH（約 765 Mb 只剩一條，多為多份）；2:1 區分早晚後，1 份那條仍比對稱預測少約 10%（原因未定，不等於爸媽偏向）；三批 COLO829 的 chr1p 拷貝數不同。含 `HANDOFF.md` | 已結案（2026-11-06，不再追查） |
 | `hp_snv_ratio/2026-11-06_colo829_hap_snv_ratio/` | COLO829 long read 的 hap1:hap2 原始 61:39，主要因一條流失；扣掉無突變片段、只算體染色體後 9.24 比 9.31 個／Mb（比值 0.993；11-12 更正，原 9.34／9.31 含性染色體），不知親源，只有一個細胞株 | 現行 |
-| `2026-10-30_ascat_hcc1395_5khz` | HCC1395 ONT 5kHz 的 ASCAT：purity 0.97、ploidy 3.06；diplosim 的驗證目標，不當輸入 | 現行 |
-| `2026-10-25_seqc2_hcc1395_measured_purity` | `tX_nY` 是 tumor DNA 比例；實測細胞 purity 較低（例：t20 0.32） | 現行（`docs/tumor_sample.md` 引用） |
-| `2026-10-25_hcc1395_hp_split` | 92.2% 的 somatic SNV 的 alt read 集中在同一條 HP | 現行 |
-| `2026-10-25_hg008_truth_tree_plausibility` | HG008 有 haplotype-specific gain 與 CN timing 的真實實例 | 現行（證據） |
+| `hcc1395/2026-10-30_ascat_hcc1395_5khz` | HCC1395 ONT 5kHz 的 ASCAT：purity 0.97、ploidy 3.06；diplosim 的驗證目標，不當輸入 | 現行 |
+| `hcc1395/2026-10-25_seqc2_hcc1395_measured_purity` | `tX_nY` 是 tumor DNA 比例；實測細胞 purity 較低（例：t20 0.32） | 現行（`docs/tumor_sample.md` 引用） |
+| `hp_snv_ratio/2026-10-25_hcc1395_hp_split` | 92.2% 的 somatic SNV 的 alt read 集中在同一條 HP | 現行 |
+| `hg008_tree/2026-10-25_hg008_truth_tree_plausibility` | HG008 有 haplotype-specific gain 與 CN timing 的真實實例 | 現行（證據） |
 
 ## 樹重建方法（PhyClone／haploclone 的依據）
 
 | 目錄 | 結論 | 狀態 |
 |---|---|---|
-| `2026-10-24_hp_truth_tree_phyclone` | HP 設計真值樹的基線：加第二個 sample 後 4 個 clone 全對 | 現行（基線） |
-| `2026-10-25_hp_a1a2_vs_base` | A2（loss-aware emission）解決突變遺失 P3 | 現行（A1／A2 依據） |
-| `2026-10-25_typical_truth_tree` | 典型樹的參數都取自真實 cohort 中位數 | 現行 |
-| `2026-10-27_v4_evaluator` | 評估程式重現論文 2,832 列中的 2,830 列 | 現行（haploclone V4） |
+| `haploclone_reconstruction/2026-10-25_hp_a1a2_vs_base` | A2（loss-aware emission）解決突變遺失 P3 | 現行（A1／A2 依據） |
+| `haploclone_reconstruction/2026-10-27_v4_evaluator` | 評估程式重現論文 2,832 列中的 2,830 列 | 現行（haploclone V4） |
 
 ## 模擬器選擇
 
 | 目錄 | 結論 | 狀態 |
 |---|---|---|
-| `2026-10-22_pairtree_conipher_sim_rerun` | CONIPHER 的生成程式可逐 byte 重現 benchmark；Pairtree 沒存 seed | 現行（diplosim 以 CONIPHER 為起點的依據） |
+| `simulator_choice/2026-10-22_pairtree_conipher_sim_rerun` | CONIPHER 的生成程式可逐 byte 重現 benchmark；Pairtree 沒存 seed | 現行（diplosim 以 CONIPHER 為起點的依據） |
 
 ## 已刪除的實驗
 
-2026-12-14 刪除了舊模擬器時期已整理、被取代、只剩原始輸出或依賴已刪的 37 個實驗目錄：HCC1395 purity holdout 的 9 個逐步實驗（總結 `2026-11-01_diplosim_purity_summary` 保留）、HCC1395 PPC 調參的 25 個逐參數實驗（採用的參數在 `../diplosim/DECISIONS.md`）、`2026-10-26_c4_pair_score/` 整個資料夾。可用 `git show 6e812a7b:lab_report/<目錄>/README.md` 取回。
+2026-12-14 刪除了舊模擬器時期已整理、被取代、只剩原始輸出或依賴已刪的 37 個實驗目錄：HCC1395 purity holdout 的 9 個逐步實驗（總結 `2026-11-01_diplosim_purity_summary` 保留）、HCC1395 PPC 調參的 25 個逐參數實驗（採用的參數在 `../diplosim/DECISIONS.md`）、`2026-10-26_c4_pair_score/` 整個資料夾。另外刪除 `2026-10-24_hp_truth_tree_phyclone`（舊 PhyClone 多樣本基線，已被 haploclone 單樣本結果取代）與 `2026-10-25_typical_truth_tree`（舊模擬器的典型樹參數）。可用 `git show 6e812a7b:lab_report/<目錄>/README.md` 取回。
 
 2026-11-04 刪除了已排除路線（PCDH、FS-CRP 重跑、TRACERx／PCAWG 統計等）和舊模擬器的實驗。有進 git 的可用 `git show db9fa20:lab_report/<目錄>/README.md` 取回（2026-10-25 的 c4、random_tree 系列），其餘沒進 git，無法取回。
 

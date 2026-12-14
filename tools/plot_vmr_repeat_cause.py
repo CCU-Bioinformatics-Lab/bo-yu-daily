@@ -6,7 +6,7 @@ Panel 2 (schematic): depth along SNV sites, real (rare spikes) vs diplosim (no s
 Panel 3 (measured): VMR split into CN part / same-CN part / repeat sites, real vs diplosim, with a zoom
 on the 95% band.
 Usage: python3 tools/plot_vmr_repeat_cause.py   (matplotlib is not visible under -I)
-Writes lab_report/2026-10-31_hcc1395_purity_holdout/2026-11-03_diplosim_vmr_t50_repeats/vmr_cause.png
+Writes lab_report/hcc1395/2026-10-31_hcc1395_purity_holdout/2026-11-03_diplosim_vmr_t50_repeats/vmr_cause.png
 """
 import csv
 import random

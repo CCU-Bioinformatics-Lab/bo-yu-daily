@@ -29,8 +29,8 @@
 | LOH 且 ≥ 2 份（2+0、3+0…） | 0.031 | 0.535 | 0.266 | 0.277 |
 | 沒有 LOH 的 gain | 0.019 | 0.410 | 0.514 | 0.315 |
 
-- HG008：NIST CNV v0.6 PASS〔實測〕`lab_report/2026-10-25_hg008_truth_tree_plausibility/tables/cn_class_genome.tsv`。
-- HCC1395：ASCAT 5kHz 體染色體分段〔實測〕`lab_report/2026-10-30_ascat_hcc1395_5khz/tables/HCC1395_5khz.segments.txt`。
+- HG008：NIST CNV v0.6 PASS〔實測〕`lab_report/hg008_tree/2026-10-25_hg008_truth_tree_plausibility/tables/cn_class_genome.tsv`。
+- HCC1395：ASCAT 5kHz 體染色體分段〔實測〕`lab_report/hcc1395/2026-10-30_ascat_hcc1395_5khz/tables/HCC1395_5khz.segments.txt`。
 - COLO829：78% 有 sCNV〔論文〕P13；LOH 765 Mb（2 份 471、3–4 份 294）〔實測，ONT R10 批，不是 Sohn 那批〕`lab_report/hp_snv_ratio/2026-11-06_colo829_loss_events/README.md`；基因組 2,875 Mb；gain = 0.78 − LOH。
 - 模擬器參數：`prop_pos_lost` 0.458、`prop_pos_gained` 0.315、`loss_events` = loss_B:cnloh_B 2:3、`gain_events` 預設、truncal CNA、不開 WGD。CONIPHER 沒有「同位置第二次 CNA」，兩邊都不開，所以「LOH 後再 gain」用 cnLOH 代替。
 - 檢查：diplosim 100 次的狀態比例 gain 0.315、1+1 0.227、LOH ≥ 2 份 0.275、1+0 0.183〔實測〕，和目標一致。

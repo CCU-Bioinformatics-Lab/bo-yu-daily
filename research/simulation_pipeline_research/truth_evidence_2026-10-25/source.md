@@ -4,7 +4,7 @@
 
 - 各事件的來源寫在 `01`–`06`；文獻核對結果在 `05`、`06`。
 - 已下載的小檔：`/big8_disk/boyu114/benchmark_data/`（各子目錄有 README）。
-- 實驗：`lab_report/2026-10-25_hg008_truth_tree_plausibility/`、`2026-10-25_seqc2_hcc1395_measured_purity/`、`2026-10-25_typical_truth_tree/`。TRACERx、PCAWG 兩個實驗已刪除，取回方法見 `summary.md` §7。
+- 實驗：`lab_report/hg008_tree/2026-10-25_hg008_truth_tree_plausibility/`、`2026-10-25_seqc2_hcc1395_measured_purity/`、`2026-10-25_typical_truth_tree/`。TRACERx、PCAWG 兩個實驗已刪除，取回方法見 `summary.md` §7。
 
 ## 全文層引用的連結
 

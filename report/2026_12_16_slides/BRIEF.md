@@ -92,7 +92,7 @@ P8 gain-timing（左 CONIPHER、右 diplosim）
 
 使用者問：定序後看到的條數是固定的，怎麼說服觀眾有二次事件？建議（使用者同意）：
 1. 有些最後狀態一次事件做不出來：從 1+1 一次事件只到 2+1、1+2、2+2、1+0、2+0；3+0、3+1、1+3、3+3… 至少要兩次（或 WGD＋一次）。CONIPHER 每位置一次，做不出；diplosim 做得出（例：copy-neutral LOH 2+0 → gain 3+0）。
-   實際數字（ASCAT 5kHz，`lab_report/2026-10-30_ascat_hcc1395_5khz/tables/HCC1395_5khz.segments.txt`，體染色體依長度）：HCC1395 有 **31%** 基因組在「一次事件做不出」的狀態（含 WGD 可能），其中 3+0 佔 11.6%。標「實際結果」。major/minor 不分 HP，所以只算條數。
+   實際數字（ASCAT 5kHz，`lab_report/hcc1395/2026-10-30_ascat_hcc1395_5khz/tables/HCC1395_5khz.segments.txt`，體染色體依長度）：HCC1395 有 **31%** 基因組在「一次事件做不出」的狀態（含 WGD 可能），其中 3+0 佔 11.6%。標「實際結果」。major/minor 不分 HP，所以只算條數。
 2. 同一片段 SNV 的份數記錄先後：3+0 片段裡 SNV 可以是 1、2、3 份（多次 gain 之間發生）；只有一次事件的 2+0 只會有 1 或 2 份。PCAWG MutationTimeR（Gerstung 2020）用這個推時間。
 3. WGD 後再丟（原下排）保留。
 

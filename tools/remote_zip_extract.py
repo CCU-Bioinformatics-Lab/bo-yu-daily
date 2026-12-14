@@ -5,7 +5,7 @@ usage: python tools/remote_zip_extract.py URL OUT_DIR REGEX [REGEX ...]
 Members whose path matches any REGEX (re.search) are written under OUT_DIR with their zip paths.
 Members already on disk with the right size are skipped, so an interrupted run can be resumed.
 The server must answer Range requests with 206 (Zenodo does).
-First used in lab_report/2026-10-22_pairtree_conipher_sim_rerun/ for Zenodo 10048165 dataset1.zip.
+First used in lab_report/simulator_choice/2026-10-22_pairtree_conipher_sim_rerun/ for Zenodo 10048165 dataset1.zip.
 """
 import http.client, io, re, sys, time, urllib.request, zipfile
 from pathlib import Path

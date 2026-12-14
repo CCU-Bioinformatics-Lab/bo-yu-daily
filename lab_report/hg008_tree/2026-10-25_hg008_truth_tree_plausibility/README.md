@@ -36,7 +36,7 @@
 
 ```bash
 python3 -I tools/hg008_truth_tree_stats.py /big8_disk/boyu114/benchmark_data/GIAB/HG008 \
-  lab_report/2026-10-25_hg008_truth_tree_plausibility/tables
+  lab_report/hg008_tree/2026-10-25_hg008_truth_tree_plausibility/tables
 ```
 
 1. 把 CNV PASS 區段依 `(CN_HAP1, CN_HAP2)` 分類：balanced 1+1、LOH-deletion 1+0、cnLOH 2+0、hap-specific gain（例如 2+1）。

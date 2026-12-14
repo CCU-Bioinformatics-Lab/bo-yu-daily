@@ -60,7 +60,7 @@ S14 的順序規則：444／450 列只符合一個 error 目錄，另外 6 列�
 ```bash
 ~/venvs/phyclone/bin/python tools/eval_phyclone_dataset.py validate /big8_disk/boyu114/phyclone_dataset \
   research/phyclone_research/btaf344_supplementary_data/Experiment_Performance_Metrics.xlsx \
-  lab_report/2026-10-27_v4_evaluator/validation_paper_outputs.tsv     # 本機約 10–20 分鐘（沒有精確計時）
+  lab_report/haploclone_reconstruction/2026-10-27_v4_evaluator/validation_paper_outputs.tsv     # 本機約 10–20 分鐘（沒有精確計時）
 ~/venvs/phyclone/bin/python tools/eval_phyclone_dataset.py score TRIAL_DIR OUT_DIR   # 單一 trial
 ~/venvs/phyclone/bin/python -m unittest tools/test_eval_phyclone_dataset.py           # 3 個測試
 ```

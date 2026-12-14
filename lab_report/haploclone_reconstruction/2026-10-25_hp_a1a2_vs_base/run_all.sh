@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # base vs A1 vs A2 emission on the single-sample HP truth tree.
 # data seeds x methods x MCMC seeds, all in parallel; each run: run + map + topology-report, trace deleted.
-# usage: bash lab_report/2026-10-25_hp_a1a2_vs_base/run_all.sh "1 2 3" "1 2 3"
+# usage: bash lab_report/haploclone_reconstruction/2026-10-25_hp_a1a2_vs_base/run_all.sh "1 2 3" "1 2 3"
 set -u
-D=lab_report/2026-10-25_hp_a1a2_vs_base
+D=lab_report/haploclone_reconstruction/2026-10-25_hp_a1a2_vs_base
 DATA_SEEDS=${1:-"1 2 3"}
 MCMC_SEEDS=${2:-"1 2 3"}
 PY="$HOME/venvs/phyclone/bin/python"

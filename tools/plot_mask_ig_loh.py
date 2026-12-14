@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """LOH proxy (minor HP depth < 0.1) before / after masking the Ig loci, against the diplosim 95% band.
-Usage: python3 tools/plot_mask_ig_loh.py  (writes lab_report/2026-10-31_hcc1395_purity_holdout/2026-11-03_diplosim_mask_ig_loci/loh_mask.png)"""
+Usage: python3 tools/plot_mask_ig_loh.py  (writes lab_report/hcc1395/2026-10-31_hcc1395_purity_holdout/2026-11-03_diplosim_mask_ig_loci/loh_mask.png)"""
 import csv
 from pathlib import Path
 import matplotlib

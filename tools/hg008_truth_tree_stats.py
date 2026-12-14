@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 DATA = Path(sys.argv[1] if len(sys.argv) > 1 else "/big8_disk/boyu114/benchmark_data/GIAB/HG008")
-OUT = Path(sys.argv[2] if len(sys.argv) > 2 else "lab_report/2026-10-25_hg008_truth_tree_plausibility/tables")
+OUT = Path(sys.argv[2] if len(sys.argv) > 2 else "lab_report/hg008_tree/2026-10-25_hg008_truth_tree_plausibility/tables")
 CNV_BED = DATA / "stvar-CNV_V0.6/GRCh38/GRCh38_HG008-T-V0.6_somatic-CNV_PASS.draftbenchmark.calls.bed"
 CNV_BEDPE = DATA / "stvar-CNV_V0.6/GRCh38/GRCh38_HG008-T-V0.6_somatic-CNV_ALL.draftbenchmark.calls.bedpe"
 # tumorvariants.vcf.gz 把「沒有突變」也寫成 "."，無法分辨刪除；改用 tumor/normal 檔的 HG008-T 欄位。

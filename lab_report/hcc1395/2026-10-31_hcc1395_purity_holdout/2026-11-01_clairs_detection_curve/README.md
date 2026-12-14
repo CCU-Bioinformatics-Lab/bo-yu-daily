@@ -32,12 +32,12 @@
 - 每個 subsample：在它的 haplotag CRAM 上 pileup 這 31,595 個位點（每個約 3 分鐘）。「叫出」＝該位點在該 subsample 自己的 ClairS PASS ∩ HC 集合裡。
 
 ```bash
-D=lab_report/2026-10-31_hcc1395_purity_holdout/2026-11-01_clairs_detection_curve
+D=lab_report/hcc1395/2026-10-31_hcc1395_purity_holdout/2026-11-01_clairs_detection_curve
 for p in t40_n10 t30_n20 t20_n30 t10_n40; do
-  python3 -I tools/diplosim_ppc_hcc1395.py real $D/$p lab_report/2026-10-31_hcc1395_ppc_tuning/2026-10-31_diplosim_ppc_hcc1395_lost045/tables/clairs_hc_sites.tsv \
+  python3 -I tools/diplosim_ppc_hcc1395.py real $D/$p lab_report/hcc1395/2026-10-31_hcc1395_ppc_tuning/2026-10-31_diplosim_ppc_hcc1395_lost045/tables/clairs_hc_sites.tsv \
     /big8_disk/boyu114/hcc1395_hp_split/tagged_$p.cram
 done
-python3 tools/plot_clairs_detection_curve.py $D lab_report/2026-10-31_hcc1395_purity_holdout/2026-10-31_diplosim_purity_holdout
+python3 tools/plot_clairs_detection_curve.py $D lab_report/hcc1395/2026-10-31_hcc1395_purity_holdout/2026-10-31_diplosim_purity_holdout
 ```
 
 輸出：`detection_by_alt.tsv`、`detection_by_vaf.tsv`（每格的位點數、叫出數、比例）、`detection_curve.png`。

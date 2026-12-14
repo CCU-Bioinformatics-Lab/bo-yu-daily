@@ -59,7 +59,7 @@ subsample 檔案命名規則：`<subsample path>/<purity label>/<line>_<purity l
 - 純度種類：
   - ONT：`t00_n25`（0%）、`t10_n40`（20%）、`t20_n30`（40%）、`t30_n20`（60%）、`t40_n10`（80%）、`t50_n00`（100%）
   - ONT_Dorado：`t00_n25`（0%）、`t7_n29`（19.4%）、`t19_n29`（39.6%）、`t30_n20`（60%）、`t40_n10`（80%）、`t50_n00`（100%）
-- **實測細胞 purity**（2026-10-25，用 SEQC2 SNV 真值量測；細節見 `lab_report/2026-10-25_seqc2_hcc1395_measured_purity/`）：
+- **實測細胞 purity**（2026-10-25，用 SEQC2 SNV 真值量測；細節見 `lab_report/hcc1395/2026-10-25_seqc2_hcc1395_measured_purity/`）：
   - 括號中的百分比是 tumor DNA 比例，不是細胞 purity。HCC1395 的 ploidy 約 2.85，所以細胞 purity 較低。
   - 給 PhyClone 的 `tumour_content` 要用下表的實測值。
   - 這些值以 `t50_n00` 為 100% tumor。SEQC2 報告的 purity 約 99%，所以實際值可能再低約 1%。

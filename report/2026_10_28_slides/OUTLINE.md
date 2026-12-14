@@ -21,7 +21,7 @@ v4.1（PhyClone 測試工具版）備份為 `OUTLINE_v4.md`；製作前依 P-11 
 ## 為什麼換成 CONIPHER 生成器（和 v4 的差別）
 
 - v4 講 PhyClone repo 的測試工具。重跑發現它不是作者產生 benchmark 的程式。在 PhyClone repo（commit `2738324`）與論文補充文件內，沒找到作者的生成程式〔實測：`lab_report/2026-10-21_phyclone_sim_rerun/`〕。
-- CONIPHER benchmark 的生成器 `zaccaria-lab/TRACERx_simulation_tool` 完整公開。一般版本用記錄的種子重跑，150／150 份的 6 個輸出檔逐 byte 相同。但書：coverage 沒有記錄，是搜尋出來的值〔實測：`lab_report/2026-10-22_pairtree_conipher_sim_rerun/`〕。
+- CONIPHER benchmark 的生成器 `zaccaria-lab/TRACERx_simulation_tool` 完整公開。一般版本用記錄的種子重跑，150／150 份的 6 個輸出檔逐 byte 相同。但書：coverage 沒有記錄，是搜尋出來的值〔實測：`lab_report/simulator_choice/2026-10-22_pairtree_conipher_sim_rerun/`〕。
 - 它有 allele-specific copy number、SNV 與 CNA 的先後、purity 小於 1〔程式〕。座標與 REF／ALT 是隨機產生的，不對應參考序列（`conversion.py`，長度表是 hg18）。
 
 ## 全冊示意例子（E-1、E-2）
@@ -276,7 +276,7 @@ Noise 組（150 份）比一般版本多兩個步驟。使用者要求時再加�
   - 座標：`conversion.py` `assign_chr_pos_correct`。
 - 一般版本的產生方式：`make_tx_simulations` 預設一律開 mutation loss（≥0.1）與假 SNV（≥0.05），所以一般版本是關掉這兩項後產生的（推論）。重跑用 `_info.tsv` 記錄的參數直接呼叫 `tx_simulation`。
 - 實際結果的但書（不上頁面，T-12）：LTXSIM001 有 3 個 sample，頁面只取 R1。R1 只含 clone 1、15、16，不含全部 leaf；單一 sample 時程式才會放入全部 leaf。
-- 實測：`lab_report/2026-10-22_pairtree_conipher_sim_rerun/README.md`；一般版本 LTXSIM001：`/big8_disk/boyu114/phyclone_dataset/CONIPHER_rerun/No-Noise_sim/LTXSIM001/sim/`（2026-10-22 讀取：13 個 clone、972 個 SNV、truncal 枝 535、clonal WGD、prop_truncal 0.55、第一個 sample purity 0.42、第 1 列 chr11:79841933 alt 105／depth 691）。
+- 實測：`lab_report/simulator_choice/2026-10-22_pairtree_conipher_sim_rerun/README.md`；一般版本 LTXSIM001：`/big8_disk/boyu114/phyclone_dataset/CONIPHER_rerun/No-Noise_sim/LTXSIM001/sim/`（2026-10-22 讀取：13 個 clone、972 個 SNV、truncal 枝 535、clonal WGD、prop_truncal 0.55、第一個 sample purity 0.42、第 1 列 chr11:79841933 alt 105／depth 691）。
 
 ## 2026-10-22 使用者在編輯器與留言的後續改版（以線上版為準）
 

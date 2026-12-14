@@ -15,7 +15,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-OUT = Path(sys.argv[1] if len(sys.argv) > 1 else "lab_report/2026-10-25_seqc2_hcc1395_measured_purity")
+OUT = Path(sys.argv[1] if len(sys.argv) > 1 else "lab_report/hcc1395/2026-10-25_seqc2_hcc1395_measured_purity")
 REF = "/big8_disk/ref/GRCh38_no_alt_analysis_set.fasta"
 SEQC2 = Path("/big8_disk/boyu114/benchmark_data/SEQC2")
 SNV_VCF = SEQC2 / "release_v1.2.1/high-confidence_sSNV_in_HC_regions_v1.2.1.vcf.gz"

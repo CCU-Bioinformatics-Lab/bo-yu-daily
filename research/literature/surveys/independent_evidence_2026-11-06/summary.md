@@ -75,7 +75,7 @@
 ## 來源
 
 - `research/literature/surveys/sc_longread_datasets_2026-10-26/fulltext.md` §1、§4
-- `lab_report/2026-10-25_hg008_truth_tree_plausibility/`、`lab_report/hg008_tree/2026-11-07_hg008_sc_check/`
+- `lab_report/hg008_tree/2026-10-25_hg008_truth_tree_plausibility/`、`lab_report/hg008_tree/2026-11-07_hg008_sc_check/`
 - `research/hcc1395_golden_tree_research/`（`02_tree_reconstruction.md`、`03_validation_evidence.md`、`07_branching_topology_paper_check_20260825.md`、PDF）
 - HG008 組裝預印本：DOI 10.64898/2026.05.01.722316（WebFetch 摘錄）
 - NCBI FTP `HG008/NIST/HG008-T_clones/`：2026-11-06 看到 `20240718p14/`、`20240805p19/` 兩個目錄

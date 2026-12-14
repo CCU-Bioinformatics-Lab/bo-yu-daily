@@ -96,4 +96,4 @@
 ## 7. 檔案
 
 - 圖：`progress.png`、`pipeline.png`（`tools/plot_diplosim_purity_summary.py`）。
-- 各步驟：`lab_report/2026-10-31_hcc1395_purity_holdout/2026-10-31_diplosim_purity_holdout_v2/`、`2026-11-01_diplosim_split_alt_mistag/`、`2026-11-01_diplosim_phi_from_normal/`、`2026-11-01_diplosim_knob_ranges/`、`2026-11-01_clairs_detection_curve/`、`2026-11-01_diplosim_matched_normal/`、`2026-11-01_diplosim_purity_normal_share/`、`2026-11-01_diplosim_detection_curve/`。
+- 各步驟：`lab_report/hcc1395/2026-10-31_hcc1395_purity_holdout/2026-10-31_diplosim_purity_holdout_v2/`、`2026-11-01_diplosim_split_alt_mistag/`、`2026-11-01_diplosim_phi_from_normal/`、`2026-11-01_diplosim_knob_ranges/`、`2026-11-01_clairs_detection_curve/`、`2026-11-01_diplosim_matched_normal/`、`2026-11-01_diplosim_purity_normal_share/`、`2026-11-01_diplosim_detection_curve/`。

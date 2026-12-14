@@ -38,7 +38,7 @@
 - Zenodo 紀錄發布日是 2023-10-27，但 zip 裡檔案的日期是 **2022-06-16**。在那之前最後一個 commit 是 `0711a85`（2022-04-30）。〔實測〕
 - `0711a85` 到 `8c8d173`（2023-08-30）之間，`src/` 只多了一個沒被呼叫的函式 `simulate_evolution()`，模擬路徑相同。〔程式〕
 - `8c8d173` 到最新版之間，`src/` 和 `scripts/` 改了 5 個檔，其中 `src/simulate.py` 改 38 行。〔實測〕
-- 用 `8c8d173` 加上 `_info.tsv` 的種子，No-Noise 與 Noise 共 300 份的讀數都和 Zenodo 逐 byte 相同（見 `lab_report/2026-10-22_pairtree_conipher_sim_rerun/`）。〔實測〕
+- 用 `8c8d173` 加上 `_info.tsv` 的種子，No-Noise 與 Noise 共 300 份的讀數都和 Zenodo 逐 byte 相同（見 `lab_report/simulator_choice/2026-10-22_pairtree_conipher_sim_rerun/`）。〔實測〕
 - 要重現，切到 `8c8d173`，不要用最新版：
 
   ```bash

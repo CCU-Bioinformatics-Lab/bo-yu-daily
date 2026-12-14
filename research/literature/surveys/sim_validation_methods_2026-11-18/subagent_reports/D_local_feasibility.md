@@ -74,7 +74,7 @@
 | HG008 PacBio（p23） | `/bip8_disk/boyu114/hg008_haploclone_pacbio/input/` | 同上格式，4,995 SNV | 核對 1.00 | 中位 107 | 同上 | 同上（truncal 3,871、L111 137、none 798） |
 | HG008 ONT SNV 對 | `lab_report/cooccurrence/2026-11-15_hg008_snv_pairs/pairs.tsv`（4.4 MB） | 58,955 對 ≤ 100 kb；`hp1 hp2 layer1 layer2 reads AA AR RA RR other`，**含不同 HP 的 SNV 對** | 同上 | 每對 read 中位 30–32 | 同上 | 有 layer |
 | HG008 ONT SNV 對（C4 格式） | `/bip8_disk/boyu114/hg008_haploclone/c4/pairs.tsv` | 46,963 對**同 HP**；`hap n11 n10 n01 n00`（和 diplosim `_pairs.tsv` 同口徑） | — | — | 97% 來自沒有標籤的密集區（`lab_report/cooccurrence/2026-11-15_hg008_c4_rebuild/README.md:36`） | — |
-| HCC1395（**暫停**） | `lab_report/2026-10-31_hcc1395_ppc_tuning/2026-10-31_diplosim_ppc_hcc1395_lost045/tables/real_per_snv.tsv` | 31,595 SNV；`ref1 alt1 ref2 alt2 ref0 alt0` | ASCAT 0.97（`lab_report/INDEX.md:114`） | t50 | 全基因組，含 CNA（ploidy 3.06） | 沒有 |
+| HCC1395（**暫停**） | `lab_report/hcc1395/2026-10-31_hcc1395_ppc_tuning/2026-10-31_diplosim_ppc_hcc1395_lost045/tables/real_per_snv.tsv` | 31,595 SNV；`ref1 alt1 ref2 alt2 ref0 alt0` | ASCAT 0.97（`lab_report/INDEX.md:114`） | t50 | 全基因組，含 CNA（ploidy 3.06） | 沒有 |
 
 來源：`lab_report/hg008_tree/2026-11-13_hg008_bulk_rebuild/README.md:110-118, 149-153`；`build_input.py` 檔頭。
 

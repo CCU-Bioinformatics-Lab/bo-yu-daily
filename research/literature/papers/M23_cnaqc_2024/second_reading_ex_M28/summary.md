@@ -50,7 +50,7 @@
    - 第一步：在真值上數「相容集合大於 1 的樹中，有多少棵在相關兩群間有 subclonal CNA 且該處 SNV ≥ 10 個」，決定這條證據的涵蓋率。
 3. **真實資料先做峰值 QC 再估 ρ（問題 3）**
    - 做法：HCC1395 用 ASCAT CN＋purity，跑 CNAqc（R）或照公式自寫，只留通過的分段，再估 hVAF 的 ρ，和目前外給的 ρ 比。
-   - 需要：`lab_report/2026-10-30_ascat_hcc1395_5khz` 的 ASCAT 結果、HCC1395 SNV 計數；R 環境（未確認是否已裝 CNAqc）。
+   - 需要：`lab_report/hcc1395/2026-10-30_ascat_hcc1395_5khz` 的 ASCAT 結果、HCC1395 SNV 計數；R 環境（未確認是否已裝 CNAqc）。
    - 第一步：只算 1:1 與 2:0 分段的期望峰和實際峰差多少 purity 單位。
 
 ## 相關

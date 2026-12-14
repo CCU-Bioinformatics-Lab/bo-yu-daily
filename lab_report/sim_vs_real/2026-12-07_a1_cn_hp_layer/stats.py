@@ -24,7 +24,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 COLO = '/big8_disk/boyu114/benchmark_data/colo829_t2t_sohn2026/somatic_snvs.vcf.gz'
-HCC = ROOT / 'lab_report/2026-10-25_hcc1395_hp_split/tables/per_snv_hp.tsv'
+HCC = ROOT / 'lab_report/hp_snv_ratio/2026-10-25_hcc1395_hp_split/tables/per_snv_hp.tsv'
 HG = HERE / 'hg008_ont_hp_counts_allcn.tsv'
 MIN_ALT, AGREE = 3, 0.9
 

@@ -15,7 +15,7 @@ The PhyClone authors' conversion code is not public. Rules read off their files:
                                 attach to its nearest ancestor that has SNVs; node snvs = mutations per CLUSTER (noise rows excluded), plus
                                 an id -1 outlier node that holds the noise mutations (empty without noise)
 The row order is not reproduced (rule unknown), so row-level checks sort both sides first.
-First used in lab_report/2026-10-22_pairtree_conipher_sim_rerun/.
+First used in lab_report/simulator_choice/2026-10-22_pairtree_conipher_sim_rerun/.
 """
 import json, sys
 from pathlib import Path

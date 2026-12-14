@@ -29,14 +29,14 @@
 3. **評分與畫圖：** `ppc_distance_score.py`、`plot_purity_holdout_trend.py`。
 4. **只改真實端：** `diplosim_ppc_mask_real.py`。
 
-完整指令照抄最新一次實驗：`lab_report/2026-10-31_hcc1395_purity_holdout/2026-11-01_diplosim_detection_curve/README.md` 第 3 節（`KNOBS` 見 `2026-11-01_diplosim_matched_normal`）。t50 的真實端表在 `lab_report/2026-10-31_hcc1395_ppc_tuning/2026-10-31_diplosim_ppc_hcc1395_lost045/tables/`。
+完整指令照抄最新一次實驗：`lab_report/hcc1395/2026-10-31_hcc1395_purity_holdout/2026-11-01_diplosim_detection_curve/README.md` 第 3 節（`KNOBS` 見 `2026-11-01_diplosim_matched_normal`）。t50 的真實端表在 `lab_report/hcc1395/2026-10-31_hcc1395_ppc_tuning/2026-10-31_diplosim_ppc_hcc1395_lost045/tables/`。
 
 ## 資料檔
 
 | 檔案 | 內容 | 來源 |
 |---|---|---|
-| `diplosim_knob_ranges_hcc1395.tsv` | diplosim 旋鈕的抽樣範圍（flag、lo、hi、lin／log） | `lab_report/2026-10-31_hcc1395_purity_holdout/2026-11-01_diplosim_knob_ranges` |
-| `clairs_detection_curve_hcc1395.tsv` | ClairS 在 HCC1395 的偵測曲線 P(called \| alt reads) | `lab_report/2026-10-31_hcc1395_purity_holdout/2026-11-01_clairs_detection_curve` |
+| `diplosim_knob_ranges_hcc1395.tsv` | diplosim 旋鈕的抽樣範圍（flag、lo、hi、lin／log） | `lab_report/hcc1395/2026-10-31_hcc1395_purity_holdout/2026-11-01_diplosim_knob_ranges` |
+| `clairs_detection_curve_hcc1395.tsv` | ClairS 在 HCC1395 的偵測曲線 P(called \| alt reads) | `lab_report/hcc1395/2026-10-31_hcc1395_purity_holdout/2026-11-01_clairs_detection_curve` |
 
 ## 依主題
 

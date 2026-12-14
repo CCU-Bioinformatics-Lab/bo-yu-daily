@@ -4,8 +4,8 @@ User 2026-12-07: 先做 A1，三組用同一套 CN 參數，做好後直接視�
 CN 參數用原始論文的數字，沒有就看原始資料檔.
 Data: lab_report/sim_vs_real/2026-12-07_a1_cn_hp_layer/ (stats.py -> hist.tsv, stats_summary.tsv; README).
 CN genome fractions (README 「CN 參數」):
-  HG008   NIST CNV v0.6 PASS (lab_report/2026-10-25_hg008_truth_tree_plausibility/tables/cn_class_genome.tsv)
-  HCC1395 ASCAT 5kHz segments, autosomes (lab_report/2026-10-30_ascat_hcc1395_5khz/tables/HCC1395_5khz.segments.txt)
+  HG008   NIST CNV v0.6 PASS (lab_report/hg008_tree/2026-10-25_hg008_truth_tree_plausibility/tables/cn_class_genome.tsv)
+  HCC1395 ASCAT 5kHz segments, autosomes (lab_report/hcc1395/2026-10-30_ascat_hcc1395_5khz/tables/HCC1395_5khz.segments.txt)
   COLO829 Sohn 2026: 78% genome with sCNV (paper); LOH 765 Mb = 2 copies 471 + 3-4 copies 294 Mb
           (lab_report/hp_snv_ratio/2026-11-06_colo829_loss_events/README.md, ONT R10 batch), genome 2,875 Mb.
 Palette validated with the dataviz validator (sources: all-pairs pass with CVD warn 7.1 -> direct labels;

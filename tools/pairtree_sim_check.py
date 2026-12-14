@@ -11,7 +11,7 @@ Prints:
   3. identity: how many rerun pickles equal the author pickle of the same name
   4. rule checks per dataset, from pearsim 0b9b249 simulator.py (both sources)
   5. statistics, mean over datasets, with a two-sample KS p-value
-First used in lab_report/2026-10-22_pairtree_conipher_sim_rerun/.
+First used in lab_report/simulator_choice/2026-10-22_pairtree_conipher_sim_rerun/.
 """
 import pickle, re, sys
 from collections import Counter

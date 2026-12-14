@@ -65,7 +65,7 @@ CN ≥ 3 的估計略低約 0.01。可能原因是 ASCAT 的 CN 在部分位點�
 ## 做法
 
 ```bash
-python3 -I tools/seqc2_hcc1395_purity.py lab_report/2026-10-25_seqc2_hcc1395_measured_purity
+python3 -I tools/seqc2_hcc1395_purity.py lab_report/hcc1395/2026-10-25_seqc2_hcc1395_measured_purity
 ```
 
 1. 在每個 CRAM 上用 `bcftools mpileup -R`（`-q 20 -Q 7 -B`）計算 SEQC2 位點的 REF／ALT read 數。只算 SEQC2 指定的 ALT 鹼基。

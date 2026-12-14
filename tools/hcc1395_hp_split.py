@@ -25,7 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import seqc2_hcc1395_purity as P  # noqa: E402
 
 CRAM = sys.argv[1] if len(sys.argv) > 1 else "/big8_disk/boyu114/hcc1395_hp_split/tagged_t50_n00.cram"
-OUT = Path(sys.argv[2] if len(sys.argv) > 2 else "lab_report/2026-10-25_hcc1395_hp_split")
+OUT = Path(sys.argv[2] if len(sys.argv) > 2 else "lab_report/hp_snv_ratio/2026-10-25_hcc1395_hp_split")
 CHROMS = [f"chr{i}" for i in range(1, 23)] + ["chrX"]
 MIN_ALT = 3          # tagged alt reads needed to call an HP
 ASSIGN_FRAC = 0.9    # share of tagged alt reads on one HP

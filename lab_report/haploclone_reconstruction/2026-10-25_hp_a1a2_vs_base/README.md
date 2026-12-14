@@ -42,8 +42,8 @@
 - 每次 run：`-d binomial -b 100 -n 1000 --num-chains 4`，outlier 關閉，再跑 map 與 topology-report，最後刪除 trace。
 
 ```bash
-bash lab_report/2026-10-25_hp_a1a2_vs_base/run_all.sh "1 2 3" "1 2 3"     # 27 次 run，約 25 分鐘
-D=lab_report/2026-10-25_hp_a1a2_vs_base
+bash lab_report/haploclone_reconstruction/2026-10-25_hp_a1a2_vs_base/run_all.sh "1 2 3" "1 2 3"     # 27 次 run，約 25 分鐘
+D=lab_report/haploclone_reconstruction/2026-10-25_hp_a1a2_vs_base
 for ds in 1 2 3; do
   python3 tools/summarize_hp_truth_topologies.py $D/data_s$ds \
     $(for m in base a1 a2; do for s in 1 2 3; do echo $D/runs/data_s$ds/${m}_m$s; done; done) | sed "s/^/d$ds\t/"

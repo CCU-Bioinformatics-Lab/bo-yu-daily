@@ -79,7 +79,7 @@
 - tumor read：ONT（香港大學，SRR25005626）系列的 `t50_n00` subsample，約 50×，100% tumor。
 - phasing：SEQC2 HCC1395BL germline 真值中的 het SNP（1,816,766 個，Illumina），在 ONT normal `HCC1395BL.cram` 上 phase。
 - somatic SNV：SEQC2 v1.2.1 HighConf（37,330 個）。
-- CN：SEQC2 21 份 WGS ASCAT 的共識（同 `lab_report/2026-10-25_seqc2_hcc1395_measured_purity/`）。
+- CN：SEQC2 21 份 WGS ASCAT 的共識（同 `lab_report/hcc1395/2026-10-25_seqc2_hcc1395_measured_purity/`）。
 - 大型中間檔：`/big8_disk/boyu114/hcc1395_hp_split/`（tagged CRAM 82 GB）。
 
 ## 做法
@@ -87,7 +87,7 @@
 ```bash
 bash tools/hcc1395_hp_split_prepare.sh /big8_disk/boyu114/hcc1395_hp_split
 python3 -I tools/hcc1395_hp_split.py /big8_disk/boyu114/hcc1395_hp_split/tagged_t50_n00.cram \
-  lab_report/2026-10-25_hcc1395_hp_split
+  lab_report/hp_snv_ratio/2026-10-25_hcc1395_hp_split
 ```
 
 1. `longphase-s phase --ont`：只用 normal read 做 phasing，避免 tumor LOH 干擾。

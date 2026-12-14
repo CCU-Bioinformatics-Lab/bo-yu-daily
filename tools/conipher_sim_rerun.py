@@ -24,7 +24,7 @@ length of the recorded noise_clones list. Two inputs are not recorded, so they a
 Writes OUT_DIR/<name>/sim/ (the tool's own six files plus the png) and OUT_DIR/compare.tsv,
 which says per file whether the rerun is byte-identical to the Zenodo file.
 Needs ~/venvs/txsim (numpy 1.22.4, pandas 1.4.2, scipy 1.8.1, graphviz 0.20, ipython).
-First used in lab_report/2026-10-22_pairtree_conipher_sim_rerun/.
+First used in lab_report/simulator_choice/2026-10-22_pairtree_conipher_sim_rerun/.
 """
 import argparse, ast, contextlib, io, sys
 from pathlib import Path

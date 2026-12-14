@@ -15,7 +15,7 @@
 
 另外，三組資料轉成 PhyClone benchmark 的 `tree.json`、`data.tsv` 的轉換程式，在 PhyClone repo 裡都沒找到。Pairtree 與 CONIPHER 的轉換規則已從檔案反推出來。
 
-重跑結果（2026-10-22）見 [`../../../lab_report/2026-10-22_pairtree_conipher_sim_rerun/README.md`](../../../lab_report/2026-10-22_pairtree_conipher_sim_rerun/README.md)。
+重跑結果（2026-10-22）見 [`../../../lab_report/simulator_choice/2026-10-22_pairtree_conipher_sim_rerun/README.md`](../../../lab_report/simulator_choice/2026-10-22_pairtree_conipher_sim_rerun/README.md)。
 
 ## Pairtree
 
@@ -166,7 +166,7 @@ PhyClone benchmark：data_archive/<name>/{ground_truth, program_inputs, program_
 | `program_inputs/phyclone_outliers/data.tsv` | `<name>.tsv`（不是 `_TX.tsv`） | `major_cn`／`minor_cn` = round(max／min(CN_A, CN_B))；`tumour_content` = PURITY |
 | `program_inputs/conipher/<name>_TX.tsv` | `_TX.tsv` | 給 CONIPHER 用 |
 
-完整規則與驗證見 `../../../lab_report/2026-10-22_pairtree_conipher_sim_rerun/README.md` 的「PhyClone 轉換規則」。
+完整規則與驗證見 `../../../lab_report/simulator_choice/2026-10-22_pairtree_conipher_sim_rerun/README.md` 的「PhyClone 轉換規則」。
 
 轉換後要注意三點：
 
