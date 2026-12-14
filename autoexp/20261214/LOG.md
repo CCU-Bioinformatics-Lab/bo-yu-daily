@@ -59,3 +59,13 @@
 - SC7 34（hpp 26）、orc 43、orcfix 42；SC7 群數對 70、orc 96。
 - 對照 ONT 型（SC7 25、orc 40；群數對 60／93）：**ONT 錯誤讓上限只降 3 棵，SC7 卻降 9 棵**；多出的損失在群數（SC7 60 vs 70，orc 93 vs 96）。這是在現有資訊內、ONT 特有的差距 → 新的對症目標（假設 H4：SC7 的錯誤模型在 ONT 下讓群數選擇過度保守）。
 - E1 修正：oracle_arm.py 原本殘留讀 sc7_map 的程式，導致沒有 SC7 輸出的資料夾全部 orcFAIL（ont111、ont80 前段）；已拿掉（不影響已算出的 ont／pb 結果，那裡 SC7 都已存在），重跑 `job run e1_ont111b -- bash autoexp/20261214/e1/run.sh ont111`；ont80 等 SC7 跑完再補 orc。
+
+### 15:20 嘗試 A2：不對稱 VAF 錯誤模型（打 ONT 特有的群數差距）
+- 瓶頸證據：ONT 型讓上限只降 3 棵、SC7 降 9 棵，損失在群數。SC7 的 VAF 模型是對稱錯誤 p = c(1−E) + (1−c)E，E = 0.028；真實（與模擬）是不對稱：ALT→REF 0.026、REF→ALT 0.006。CCF 0.05 的 clone，模型預期 VAF 0.077，資料約 0.053 → 低 CCF clone 被模型當成錯誤底噪（少切 54 棵中 23 棵含 CCF < 0.1 的 clone）。PacBio 的 E = 0.006，底噪小，所以差距只在 ONT。
+- 做法：p = c(1−a) + (1−c)b；a = ALT→REF＋HP 錯標（ONT 0.028、PacBio 0.006，和 SC7 相同），b = REF→ALT（ONT 0.006、PacBio 0.0016）。HP 錯標帶進來的是另一條 HP 的 REF read，作用等同 ALT→REF，所以不加進 b。規則在看結果前定好；兩個數都能從生殖系雜合 SNP 量到（上一輪 G1：ONT 2.57%／0.78%）。SC7 本身不動（`a2/sc7asym_na.py` 在載入 sc7.py 前替換 pr）。
+- 預期：ONT 型群數對 60 → 接近 PacBio 的 70；少切中「含 CCF < 0.1 clone」的 23 棵救回一部分；全對 +4～8。PacBio 型幾乎不變（b 與 a 差距小）。
+- 其他解釋：b 降低也會讓 CCF 接近 0 的雜訊群更容易被接受 → 多切增加；需看多切數。
+- 放棄條件：ONT 型群數對增加 < 4，或全對 < +3。
+- 分類：一般改進（錯誤模型校準），但 b 的來源是 long read 平台特有的不對稱錯誤；在 REVIEW 分開報。
+- 親代：SC7（ONT 全對 25、群數對 60）。
+- 指令：`job run a2_ont -- bash autoexp/20261214/a2/run.sh tune ont`（PacBio 之後同指令 `tune pb`）。
