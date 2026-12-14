@@ -1,6 +1,6 @@
 # autoexp 20261214 總結
 
-期間：2026-12-14 13:52～2026-12-15 約 03:30（截止 09:00；branch `autoexp/20261214`，起點 tag `autoexp-start-20261214`）
+期間：2026-12-14 13:52～2026-12-15 06:55（截止 09:00；branch `autoexp/20261214`，起點 tag `autoexp-start-20261214`）
 
 ## 結果
 
@@ -88,15 +88,15 @@
 | PacBio 型（無位點變異，hold/hpb） | 18 | 33 | 32 | 15:1 | 65 → 53 |
 
 - **結論**：
-  - A7 對 SC7 的全對優勢在雜訊錯設與壞 read 比例變化下都成立。
+  - A7 對 SC7 的全對優勢在雜訊錯設與壞 read 比例變化下都成立：沒有任何設定輸 SC7（9:0～2:0）。
+  - 資料雜訊比 Rv 假設的小時（位點變異 2；PacBio 型），A7 輸給 A5、相容集合退步 → Rv 高估的代價是少切。
   - 讀長 15 kb 時增益減半、不顯著。
-  - 平台錯配時（ONT 的 Rv 用在 PacBio 型資料）相容集合退步。
 - **沒做的**：
   - 外部讀數模擬器加真實比對流程（挑戰 1）。
   - purity < 1 與拷貝數 ≠ 1+1（挑戰 3）：方法假設 1+1、purity 1。
   - K = 5–8 的偏移保留組（挑戰 4）。
   - 細胞株混合（挑戰 5）。
-- 真實 HG008 ONT lab 集端到端：REAL_RESULT
+- 真實 HG008 lab 集端到端：**沒跑完**。ONT（3,692 SNV、828 對；SC7、A5、A7 Rv 3.86／2）跑了約 9.5 小時、PacBio（3,639 SNV、628 對；SC7、A5、A7 Rv 58.14）跑了約 3.5 小時，截止前都還沒有輸出。工作仍在背景執行（job `real_ont`、`real_pb`）；結果會寫到 `/bip8_disk/boyu114/autoexp_20261214_data/real/{ont_lab,pb_lab}/*_map.tsv`，標籤在同一資料夾的 `in/labels.tsv`（看 truncal 是否成一群、L111／other_clade 落在哪）。重跑：`bash autoexp/20261214/real/run.sh`、`bash autoexp/20261214/real/run_pb.sh`。
 
 ## 誠信稽核
 - **重現**：乾淨 worktree（cfda7229）重跑 H3 的 6 棵 A7、2 棵 SC7，輸出逐位元相同（`review/AUDIT.md`）。
@@ -132,7 +132,7 @@
    - `sitedisp-20261214`（0368d4b：位點錯誤變異、深度變異）
    - `readseed-20261214`（06d05a7：`--read-seed`）
 5. **之前的結論要不要依「同一批 read」重驗**：上一輪 SC7 通過 PacBio 型保留組，是在舊產生方式下量的。
-6. **中間檔**：`/bip8_disk/boyu114/autoexp_20261214_data/`（DATA_SIZE），刪除指令被權限擋下。摘要和分數都在 `autoexp/20261214/`。
+6. **中間檔**：`/bip8_disk/boyu114/autoexp_20261214_data/`（約 14 GB），刪除指令被權限擋下。摘要和分數都在 `autoexp/20261214/`。
 
 ## 沒處理的意外
 - 無。10 條全部標「已處理」，見 SURPRISES.md。
@@ -170,7 +170,7 @@
 - **main_work**：`autoexp/20261214/` 全部（報告、腳本、摘要、分數）；`research/findings.md` 加了 12-15 更新。
 - **diplosim**：4 個 branch（見「需要使用者決定的事」第 4 點）。worktree 在 `/bip8_disk/boyu114/autoexp_20261214_data/src/`；另有稽核用的 worktree `/bip8_disk/boyu114/autoexp_20261214_data/audit/wt`。
 - **haploclone**：沒有改，只建了 main 的 worktree。
-- **資料**：`/bip8_disk/boyu114/autoexp_20261214_data/`（DATA_SIZE）。
+- **資料**：`/bip8_disk/boyu114/autoexp_20261214_data/`（約 14 GB）。
 - **不要這次的成果**：
   1. `git checkout main`，然後 `git branch -D autoexp/20261214`、`git tag -d autoexp-start-20261214`，再刪掉 `autoexp/20261214/` 與資料夾；
   2. diplosim 先 `git worktree remove`，再刪 4 個 branch；
@@ -189,5 +189,5 @@
   - 時間戳：有一段標題時間是估的。應該每次寫 LOG 都用 `$(date)`，而且 heredoc 要能代入時間又不吃掉反引號。
   - 保留組 seed：H2 沿用 H 的 seed，skill 應規定「新開的保留組一律換新 seed」。
   - 觀察指標的否決容忍：開場就該量雜訊（讀數重抽），不能只量切分雜訊。
-  - 刪除被權限擋下：中間檔留在資料夾裡（DATA_SIZE），收尾只能列出來給使用者。
+  - 刪除被權限擋下：中間檔留在資料夾裡（約 14 GB），收尾只能列出來給使用者。
   - 真實資料端到端太慢（> 6 小時）：應該開場就排進去，或先做子集。

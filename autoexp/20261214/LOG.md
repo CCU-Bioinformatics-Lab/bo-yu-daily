@@ -359,3 +359,9 @@
 - review r2（位點變異 2、A7 的 Rv 4.72 高估約 2.4 倍）：SC7 7、A5 11、A7 9；相容集合 SC7 27、A5 32、A7 25 → Rv 高估時 A7 輸 A5（與 Rv 敏感度一致）。
 - 完整審查表見 REVIEW「審查與補充實驗」。
 - 真實 HG008 PacBio lab 集（`real/build_any.py`、`real/build_pb.txt`）：3,639 SNV（truncal 3,379、other_clade 144、L111 114、L48 2）、配對 628 對；PacBio 參考 Rv = **58.14**（ONT 3.86）→ Rv 依平台差一個數量級（PacBio 的 E 只有 0.006，離群位點的超額變異相對 E² 很大）。SC7／A5／A7（Rv 58.14）開跑：`job run real_pb -- bash autoexp/20261214/real/run_pb.sh`。真實 ONT lab 集已跑 7.5 小時，還沒出結果。
+
+### 06:51 收尾
+- 真實 HG008 lab 集（ONT 約 9.5 小時、PacBio 約 3.5 小時）截止前沒有輸出 → REVIEW 記「沒跑完」，工作留在背景（`real_ont`、`real_pb`）。
+- 範圍內考慮過、但不再開的：外部讀數模擬器（需整條比對流程）、細胞株混合（需新資料工程）、purity／拷貝數（方法範圍外）、K 5–8 偏移保留組（混合 K 定義不同）、111 kb 端到端（太慢）——寫進 REVIEW。
+- 中間檔 `/bip8_disk/boyu114/autoexp_20261214_data/` 約 14 GB（刪除被權限擋下）；worktree：src/（diplosim ×5、haploclone main）、audit/wt。
+- REVIEW 寫完；findings 已更新；unattended 關閉；/loop 停止。
