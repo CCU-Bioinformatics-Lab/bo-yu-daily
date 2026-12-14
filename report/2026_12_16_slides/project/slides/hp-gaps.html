@@ -5,7 +5,7 @@
 
 <div style="position:absolute; left:128px; right:128px; bottom:64px; display:flex; flex-direction:row; justify-content:space-between">
 <p style="font-size:24px; color:#5A6A62">模擬器 diplosim 與 CONIPHER</p>
-<p style="font-size:24px; color:#5A6A62">7 / 17</p>
+<p style="font-size:24px; color:#5A6A62">7 / 18</p>
 </div>
 <p style="position:absolute; top:40px; right:128px; width:72px; font-size:56px; font-weight:700; line-height:1; text-align:right; color:#2C5F9E">①</p>
 <aside>給 HP 之後，50 棵裡還有 31 棵分不好，這頁看是哪些問題。第一種 10 棵：真值是分支樹，兩個兄弟 subclone 的 CCF 加起來不超過 1，被排成上下，變成一條直線。第二種 4 棵：直線樹，親代和子代的 CCF 差不到 0.1，兩群被併成一群。這兩種，下一個特徵讀數配對可以處理：兄弟 clone 之間不會有 11 的 read，上下就會有；祖先有、後代沒有的 10 read，直接證明是兩群。第三種 14 棵：有一個少量突變的 subclone，CCF 小於 0.05，或少於 30 個 SNV；在 40× 下哪個特徵都救不了，SNV 太少，配對更少，要更深定序或更多 SNV。剩下 3 棵是其他原因。所以讀數配對可能幫上忙的是 14 棵。</aside>

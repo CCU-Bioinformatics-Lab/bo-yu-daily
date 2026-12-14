@@ -1,0 +1,2 @@
+ClairS-TO: in-bed truth 8518, TP 7253 (recall 0.85), FP 15666 (FP/TP 2.160), outside-bed PASS 1987, medAF TP 0.55 FP 0.56, FP AF<0.2 915 (0.126 of TP), in-bed MultiHap-filtered 3239
+ClairS T/N: in-bed truth 8518, TP 7868 (recall 0.92), FP 2246 (FP/TP 0.285), outside-bed PASS 4053, medAF TP 0.56 FP 0.42, FP AF<0.2 358 (0.046 of TP), in-bed MultiHap-filtered 0

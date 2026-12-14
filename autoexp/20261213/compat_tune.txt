@@ -1,0 +1,6 @@
+tune/cal_tn: compatible 42/120
+tune/clean: compatible 39/120  vs first 19:22 p 0.755
+tune/m2_hp: compatible 39/120  vs first 9:12 p 0.664
+tune/m2_end: compatible 47/120  vs first 21:16 p 0.511
+tune/m2_lr: compatible 47/120  vs first 21:16 p 0.511
+tune/m2_dens: compatible 41/120  vs first 20:21 p 1

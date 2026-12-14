@@ -1,0 +1,6 @@
+cal_tn: exact 8/240 k 76 spur 0.57 [p1.0/K3 3 p1.0/K4 2 p1.0/K5 0 p0.7/K3 3 p0.7/K4 0 p0.7/K5 0]
+m2_hp: exact 8/240 k 71 spur 0.59  vs cal_tn 3:3 p 1  [p1.0/K3 4 p1.0/K4 2 p1.0/K5 0 p0.7/K3 2 p0.7/K4 0 p0.7/K5 0]
+m2_end: exact 17/240 k 77 spur 0.36  vs cal_tn 11:2 p 0.0225  [p1.0/K3 10 p1.0/K4 3 p1.0/K5 0 p0.7/K3 4 p0.7/K4 0 p0.7/K5 0]
+hold/cal_tn: compatible 68/240
+hold/m2_hp: compatible 58/240  vs first 21:31 p 0.212
+hold/m2_end: compatible 74/240  vs first 34:28 p 0.526

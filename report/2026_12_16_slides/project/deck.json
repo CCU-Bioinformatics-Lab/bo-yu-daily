@@ -39,6 +39,7 @@
     "read-pairs",
     "pairs-result",
     "limit-1p1",
+    "ccf-nested",
     "cn-result",
     "seg-result",
     "body-events",
@@ -71,6 +72,14 @@
     "s13": {
       "description": "⑤ 多拷貝區的配對",
       "start": "multicopy-pairs"
+    },
+    "s14": {
+      "description": "拷貝數區域：HP 與讀數配對重測",
+      "start": "cn-result"
+    },
+    "s15": {
+      "description": "拷貝數區域：分群考慮拷貝數狀態",
+      "start": "seg-result"
     },
     "s2": {
       "description": "模擬器特徵總覽",
@@ -105,14 +114,6 @@
     "s9": {
       "description": "拷貝數事件（背景）",
       "start": "body-events"
-    },
-    "s14": {
-      "description": "拷貝數區域：HP 與讀數配對重測",
-      "start": "cn-result"
-    },
-    "s15": {
-      "description": "拷貝數區域：分群考慮拷貝數狀態",
-      "start": "seg-result"
     }
   },
   "title": "模擬器 diplosim 與 CONIPHER"
