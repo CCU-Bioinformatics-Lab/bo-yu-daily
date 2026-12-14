@@ -134,3 +134,11 @@
 - A3b（一致的 bootstrap）：ontbadf 全對 18 → 26（12:4，p 0.077）、群數對 63 → 50、相容集合 58 → 48；ontbad 16 → 21、群數對 62 → 49。多切 4／少切 66。碰到放棄條件（群數對 < 55）→ **放棄**。失敗類型：機制錯（bootstrap 一致化只讓群數 +3；少切主要不是 bootstrap 造成的，K=5 群數對仍 13 → 2）。
 - **pbfull（PacBio 型、完整 read）**：SC7 全對 **23**（舊方式 pb 34）、群數對 66、多切 23／少切 31。→ 重複計算在 PacBio 也成立；上一輪 H3 保留組的 PacBio 通過（22 → 32）是在舊產生方式下量的，要在完整 read 下重新檢驗。（記進意外 6）
 - 內圈連續 3 個沒採用（A1、A2、A3b；A3 被觀察指標否決）→ 觸發外圈。
+
+### 15:38 外圈 1（進行中）
+- 觸發：內圈連續 3 個沒採用（A1、A2、A3b）。
+- 多樣性（不帶 context 子代理，只讀 LOG）：14 條、7 群，最大一群 3／14 = 21%（< 50%，可以選深入）。群：真參數上限診斷（D1 系列）、重複計算（E3、pbfull、A3）、群數準則（LR 門檻、A3b）、錯誤率參數（A2、evar）、真實讀錯結構（x_err、E2）、讀長／深度上限（E1）、保持大小的解碼（A1）。
+- 禁用清單（給方向子代理）：1. 每條 read 只算一次（讀數層似然、條件配對項）；2. 改群數準則（LR 門檻、BIC/ICL、bootstrap 虛無分布）；3. 改錯誤率參數。
+- 其他領域子代理（`outer_1/CROSS.md` 原文）：(1) 病毒準種的讀數層 Dirichlet 混合（PredictHaplo），每條 read 一個觀測、含壞 read 狀態；(2) 複合似然的調整 LR 檢定（Chandler & Bate 2007）或以 read 為單位的 block bootstrap：保留 VAF × 配對的檢定力，只校準檢定尺度。知識庫：`research/findings.md` 無此兩者。
+- 依 (2) 開嘗試 A4（主代理篩選，屬「群數準則」群，但組合沒試過）：SC7 原本的似然（不去重）＋一致的 bootstrap（同 A3b 的 simulate）。預期：多切 20 → < 8，群數對 ≥ 63，全對 > 18。其他解釋：一致 bootstrap 的 LR 分布若仍太窄，多切不變。放棄條件：ontbadf 全對 < 22。親代 SC7（ontbadf 18）、A3b（26）。
+  - 指令：`job run a4_<setting> -- bash autoexp/20261214/a4/run.sh <setting>`（ontbadf、ontbad）。
