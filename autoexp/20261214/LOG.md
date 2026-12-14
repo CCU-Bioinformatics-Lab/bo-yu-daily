@@ -142,3 +142,12 @@
 - 其他領域子代理（`outer_1/CROSS.md` 原文）：(1) 病毒準種的讀數層 Dirichlet 混合（PredictHaplo），每條 read 一個觀測、含壞 read 狀態；(2) 複合似然的調整 LR 檢定（Chandler & Bate 2007）或以 read 為單位的 block bootstrap：保留 VAF × 配對的檢定力，只校準檢定尺度。知識庫：`research/findings.md` 無此兩者。
 - 依 (2) 開嘗試 A4（主代理篩選，屬「群數準則」群，但組合沒試過）：SC7 原本的似然（不去重）＋一致的 bootstrap（同 A3b 的 simulate）。預期：多切 20 → < 8，群數對 ≥ 63，全對 > 18。其他解釋：一致 bootstrap 的 LR 分布若仍太窄，多切不變。放棄條件：ontbadf 全對 < 22。親代 SC7（ontbadf 18）、A3b（26）。
   - 指令：`job run a4_<setting> -- bash autoexp/20261214/a4/run.sh <setting>`（ontbadf、ontbad）。
+
+### 15:39 外圈 1 方向卡
+- 方向子代理（`outer_1/DIRECTION.md` 原文）選 **相鄰問題**：不再改似然，改解「群大小估計」與「依評分規則解碼」（連回意外 1、3）。候選：A 從配對型態頻譜估群大小＋保持大小解碼；B 最小貝氏風險解碼；C 配對當帶號約束圖做 correlation clustering（連回 2、4、6）。
+- 知識庫：`research/findings.md` 無（配對型態頻譜估群大小、MBR 解碼、帶號圖分群都沒做過）；上一輪 SC 系列用配對進指派（不同機制）。
+- 主代理篩選：三個都不在禁用清單；排序 A 探針 → B → C。
+- 探針 C（純計數，ontbadf）：120 棵中只有 14 對「CCF 差 < 0.1 的兄弟真 clone」，連接兩者的互斥配對中位數 2.5（≥ 3 的佔 50%）→ 碰到 C 的放棄條件（中位數 < 3）→ **C 不做**。另：CCF 相近的失敗多數不是兄弟對（14 對 vs 少切 28 棵），而是父子或跨分支。
+- 探針 A（拆解意外 3 的 +16）：真 K、真值起點 EM 擬合（擬合 c、w）、用擬合群大小做保持大小的指派（arm orcfitsz）：`job run probeA_ont -- bash autoexp/20261214/outer_1/run_a.sh ont 0.028 0.026`。若真 K＋擬合大小已 ≥ 50，瓶頸是 K → A 降級、改打 K；若接近 40 → 群大小估計是瓶頸 → 做 A。
+- 第二線同時開跑（SV 端到端，真實數量 26 與 10 倍 260）：`job run sv26|sv260 -- bash autoexp/20261214/sv/run.sh <N>`（每棵 s3001 例：26 個 SV → 6 個 SV–SNV 連結；260 → 42）。
+- 新機制試探計數：A1（14:20）、A3（15:1x）、x_err（探索線）、探針 C（15:39）。
