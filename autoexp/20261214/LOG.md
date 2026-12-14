@@ -275,3 +275,10 @@
 - diplosim `readseed-20261214`（06d05a7）`--read-seed`：同一棵樹、同一批 SNV，只重抽 read。ontsdf 120 棵 × 3 次 read（原本、rs1、rs2），SC7 與 A7g。
 - A7g − SC7：全對 +19／+18／+23（成對差 SD ≈ 2.8 → 約 7 SD，穩固）；相容集合 +12／+14／+9（SD ≈ 5.5 → 約 2 SD）；群數對 +8／+5／+2。K=5 三次都 A7g 較差（相容集合 −7／−3／−11）。
 - **相容集合的 read 雜訊 SD ≈ 4–5.5 棵 > PROTOCOL 的否決容忍 3 棵**（意外 8 的量化；第一保留組 A5 的 −12 約 2 SD，仍是真退步）。只量了 read 雜訊，換一批樹的雜訊另計。
+
+### 21:24 嘗試 R1（真實資料端到端）：HG008 ONT lab 集
+- 資料（`real/build.py`，`real/build_ont.txt`）：c4 data_hp 中有單細胞標籤（非 none）的 SNV 3,692 個（truncal 3,422、other_clade 148、L111 115、L48 5、L16 2），配對 828 對。
+- 參考樣本的 Rv：用有標籤的 truncal（自己 HP 深度 ≥ 8，3,355 個）以 A7 的動差公式算，E 0.028 → **Rv_ref 3.86**（含離群位點）。
+- 臂：SC7、A5、A7（Rv 3.86）、A7（Rv 2，保守）。E 0.028、eps 0.026（上一輪 G1）。
+- 預期：SC7 把 truncal 切成幾群（上一輪：主群 3299＋107）；A7 的 truncal 更完整、多切少。看 truncal 是否成一群、L111／other_clade 去哪。注意：lab 集只有有標籤的 SNV，不是盲測。
+- 指令：`job run real_ont -- bash autoexp/20261214/real/run.sh`。
