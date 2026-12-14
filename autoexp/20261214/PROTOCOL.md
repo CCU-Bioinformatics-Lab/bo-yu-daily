@@ -57,3 +57,13 @@
 
 ## 追加 2026-12-14 15:00：時間更正
 - 上一節標題「16:20」實際寫於約 14:58（用 `date` 更正）；內容不變。
+
+## 追加 2026-12-14 15:20：主評估設定改成「完整 read＋壞 read 混合」（看任何 A3b 結果前）
+- 理由：E3 顯示舊的 diplosim 產生方式（VAF 計數與配對分開抽樣）對所有「VAF × 配對」相乘的方法偏樂觀（同樣錯誤下 SC7 全對 32 vs 23，多切 4 vs 17）。真實資料的 VAF 與配對來自同一批 read。另外 x_err 顯示 ONT 讀錯集中在約 7% 的壞 read。
+- **主評估資料**：ontbad = diplosim badreads-20261214（9dd931a，md5 2d6b667b）`--read-patterns --bad-read-frac 0.07 --bad-read-alt-to-ref 0.20 --bad-read-ref-to-alt 0.05 --read-alt-to-ref 0.014 --read-ref-to-alt 0.003 --noise-profile ont --artifact-frac 0`，36 kb、5.3／Mb、40×、purity 1；調參組 seed 3001–3120（`e2/run.sh`）。
+- 方法可以選擇「丟掉壞 read」當前處理：ontbadf（`--drop-bad-reads`）就是 ontbad 去掉壞 read 後的同一批資料，所以「方法＋過濾」在 ontbadf 上評。
+- **基線**：SC7 在 ontbad 上全對 16（不過濾）。比較時用「SC7 不過濾」與「SC7＋過濾（18）」兩個參照；採用門檻相對「SC7＋過濾」（較強者），門檻、觀察指標、K 子集規則照原文（≥ 6 棵、p < 0.05、相容集合退步 ≤ 3）。過濾本身相對 SC7 不過濾的增益（+2）另報，算貢獻（read 層級品質）。
+- 雜訊：沿用全距 5（ont 舊設定量的；完整 read 設定下沒重量，標明）。
+- PacBio 型護欄：完整 read 方式的 PacBio 設定（好 read 0.004／0.0016、無壞 read）之後補做；在補做前，PacBio 護欄用舊設定 pb。
+- 保留組（seed 9001–9120）改用同樣的完整 read 壞 read 混合設定（主判），另跑 PacBio 型完整 read 設定。
+- 受保護：diplosim_bad 執行檔加入 protected.sha256。
