@@ -354,3 +354,8 @@
 - review bad15（60 棵）：SC7 3、A5 9、A7 11（A7 對 SC7 8:0）；相容集合 28 → 29。r20、r2 還在跑。
 - E2 碰到放棄條件（ontbadf 比 ontbad 只 +2 < 4）→ 補標：**過濾壞 read 不值得**（失敗類型：瓶頸判斷錯——過濾降錯誤率，但多切來自重複計算）。
 - A5 被否決的失敗類型：瓶頸判斷錯一半（多切修好、弱 clone 少切是資訊上限）。探針 C、區域校正：資訊上限／機制錯（見各段）。
+
+### 03:04 審查補充實驗完成；真實 PacBio lab 集
+- review r2（位點變異 2、A7 的 Rv 4.72 高估約 2.4 倍）：SC7 7、A5 11、A7 9；相容集合 SC7 27、A5 32、A7 25 → Rv 高估時 A7 輸 A5（與 Rv 敏感度一致）。
+- 完整審查表見 REVIEW「審查與補充實驗」。
+- 真實 HG008 PacBio lab 集（`real/build_any.py`、`real/build_pb.txt`）：3,639 SNV（truncal 3,379、other_clade 144、L111 114、L48 2）、配對 628 對；PacBio 參考 Rv = **58.14**（ONT 3.86）→ Rv 依平台差一個數量級（PacBio 的 E 只有 0.006，離群位點的超額變異相對 E² 很大）。SC7／A5／A7（Rv 58.14）開跑：`job run real_pb -- bash autoexp/20261214/real/run_pb.sh`。真實 ONT lab 集已跑 7.5 小時，還沒出結果。
