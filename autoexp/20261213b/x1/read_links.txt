@@ -1,0 +1,233 @@
+## ONT: 80377 reads spanning >=2 SNVs; read-hp vs benchmark phase agreement 3744/3748
+read hp (0 = untagged)	{1: 33000, 0: 10837, 2: 36540}
+reads by number of SNVs with ALT base (4 = >=4)	{0: 35221, 1: 25782, 2: 16343, 3: 1937, 4: 1094}
+# reads with ALT at >=2 SNVs: relation set per read (pairs of ALT SNVs on the read)
+alt2	same	12787
+alt2	unlabelled	3047
+alt2	nested	473
+alt2	sibling	36
+alt>=3	same	1664
+alt>=3	unlabelled	847
+alt>=3	same unlabelled	235
+alt>=3	nested same	119
+alt>=3	conflict nested	59
+alt>=3	nested unlabelled	47
+alt>=3	nested same sibling unlabelled	32
+alt>=3	nested same unlabelled	16
+alt>=3	nested	8
+alt>=3	sibling unlabelled	3
+alt>=3	nested sibling unlabelled	1
+# ALT-ALT SNV pairs on reads (read-pair incidences; far = >1 kb apart)
+alt2	nested	473	far	427
+alt2	same	12787	far	6290
+alt2	sibling	36	far	2
+alt2	unlabelled	3047	far	1733
+alt>=3	conflict	209	far	100
+alt>=3	nested	1568	far	505
+alt>=3	same	14739	far	8192
+alt>=3	sibling	66	far	34
+alt>=3	unlabelled	7445	far	2495
+# distinct tree labels among ALT SNVs of the read
+alt2	0 distinct labels	1882
+alt2	1 distinct labels	13952
+alt2	2 distinct labels	509
+alt>=3	0 distinct labels	675
+alt>=3	1 distinct labels	2071
+alt>=3	2 distinct labels	133
+alt>=3	3 distinct labels	71
+alt>=3	4 distinct labels	28
+alt>=3	5 distinct labels	6
+alt>=3	6 distinct labels	40
+alt>=3	7 distinct labels	7
+# top label combinations of ALT SNVs (reads)
+alt2	truncal	12611
+alt2	-	1882
+alt>=3	truncal	1587
+alt2	- | truncal	976
+alt>=3	-	675
+alt>=3	- | truncal	375
+alt2	2D6+2E6+SC14+SC24+SC28+SC6+SC9 | truncal	242
+alt2	- | SC14	111
+alt>=3	SC9	57
+alt>=3	- | SC14 | truncal	45
+alt2	2D6+2E6+SC14+SC24+SC28+SC6+SC9	45
+alt2	2D6+2E6+3E4+SC14+SC24+SC6+SC9 | truncal	44
+alt>=3	2E6+3E4+SC14+SC28+SC6+SC9 | 2E6+SC14+SC28+SC6+SC9 | 3E4+SC14+SC24+SC28+SC6+SC9 | SC14+SC24+SC28+SC6+SC9 | SC14+SC28+SC6+SC9 | SC14+SC6	39
+alt2	SC24 | SC9	34
+alt>=3	- | SC14 | SC24 | truncal	33
+alt2	3E4	32
+alt>=3	3E4+SC24+SC28+SC6+SC9 | 3E4+SC24+SC28+SC9 | 3E4+SC28	32
+alt2	- | SC28	30
+alt2	2E6	30
+alt2	- | 2D6+2E6+SC14+SC24+SC28+SC6+SC9	28
+alt>=3	2D6+2E6+SC14+SC24+SC28+SC6+SC9 | truncal	26
+alt>=3	- | SC24	26
+alt2	SC9 | truncal	26
+alt2	2E6+SC14+SC24+SC9 | SC14	25
+alt2	SC28+SC9	24
+# ALT-at-A + REF-at-B on the same hap (read-pair incidences | reads with >=1)
+unlabelled	5656	1885
+same label (inconsistent/noise)	1352	806
+nested: alt ancestor, ref descendant (consistent)	201	154
+nested: alt descendant, ref ancestor (inconsistent)	43	29
+sibling: alt one, ref other (consistent)	24	24
+conflict	5	3
+labelled SNV pairs with ordering reads	86	nested pairs	79	sibling pairs	4	sibling pairs seen both directions	0
+# adjacent same-hap SNVs <=1 kb apart: read states	{'AA': 13625, 'mixed': 2402, 'RR': 13289}
+# read-pair spans of same-hap SNV pairs by relation	{'same': 51983, 'unlabelled': 39019, 'nested': 4110, 'sibling': 197, 'conflict': 336}
+
+## PacBio: 106808 reads spanning >=2 SNVs; read-hp vs benchmark phase agreement 2467/2471
+read hp (0 = untagged)	{2: 45071, 0: 22490, 1: 39247}
+reads by number of SNVs with ALT base (4 = >=4)	{0: 46704, 1: 28823, 2: 26359, 3: 2916, 4: 2006}
+# reads with ALT at >=2 SNVs: relation set per read (pairs of ALT SNVs on the read)
+alt2	same	20779
+alt2	unlabelled	5020
+alt2	nested	495
+alt2	sibling	65
+alt>=3	same	2334
+alt>=3	unlabelled	1832
+alt>=3	same unlabelled	390
+alt>=3	nested same	127
+alt>=3	conflict nested	106
+alt>=3	nested unlabelled	45
+alt>=3	nested same sibling unlabelled	44
+alt>=3	nested same unlabelled	40
+alt>=3	nested	3
+alt>=3	sibling unlabelled	1
+# ALT-ALT SNV pairs on reads (read-pair incidences; far = >1 kb apart)
+alt2	nested	495	far	425
+alt2	same	20779	far	7197
+alt2	sibling	65	far	5
+alt2	unlabelled	5020	far	2019
+alt>=3	conflict	410	far	198
+alt>=3	nested	2538	far	748
+alt>=3	same	27826	far	13432
+alt>=3	sibling	89	far	45
+alt>=3	unlabelled	15375	far	4095
+# distinct tree labels among ALT SNVs of the read
+alt2	0 distinct labels	3541
+alt2	1 distinct labels	22258
+alt2	2 distinct labels	560
+alt>=3	0 distinct labels	1472
+alt>=3	1 distinct labels	3084
+alt>=3	2 distinct labels	133
+alt>=3	3 distinct labels	91
+alt>=3	4 distinct labels	39
+alt>=3	5 distinct labels	5
+alt>=3	6 distinct labels	98
+# top label combinations of ALT SNVs (reads)
+alt2	truncal	20431
+alt2	-	3541
+alt>=3	truncal	2220
+alt>=3	-	1472
+alt2	- | truncal	1283
+alt>=3	- | truncal	698
+alt2	2D6+2E6+SC14+SC24+SC28+SC6+SC9 | truncal	275
+alt2	- | SC14	164
+alt2	2D6+2E6+SC14+SC24+SC28+SC6+SC9	109
+alt>=3	2E6+3E4+SC14+SC28+SC6+SC9 | 2E6+SC14+SC28+SC6+SC9 | 3E4+SC14+SC24+SC28+SC6+SC9 | SC14+SC24+SC28+SC6+SC9 | SC14+SC28+SC6+SC9 | SC14+SC6	98
+alt>=3	SC9	82
+alt2	2D6+2E6+3E4+SC14+SC24+SC6+SC9 | truncal	66
+alt2	3E4	64
+alt2	2E6+3E4+SC14+SC24+SC28+SC6+SC9	63
+alt2	SC24 | SC9	60
+alt2	2E6	58
+alt2	3E4+SC6 | truncal	49
+alt>=3	- | SC14 | truncal	45
+alt>=3	- | SC14 | SC24 | truncal	44
+alt>=3	- | SC24	41
+alt>=3	3E4+SC24+SC28+SC6+SC9 | 3E4+SC24+SC28+SC9 | 3E4+SC28	41
+alt>=3	- | 2D6+2E6+SC14+SC24+SC28+SC6+SC9 | truncal	40
+alt>=3	3E4 | truncal	40
+alt>=3	2E6+3E4+SC14+SC24+SC28+SC6+SC9 | 2E6+3E4+SC14+SC28+SC6 | 3E4 | 3E4+SC14+SC6	36
+alt2	SC9 | truncal	35
+# ALT-at-A + REF-at-B on the same hap (read-pair incidences | reads with >=1)
+unlabelled	9990	3071
+same label (inconsistent/noise)	213	196
+nested: alt ancestor, ref descendant (consistent)	184	153
+sibling: alt one, ref other (consistent)	47	47
+nested: alt descendant, ref ancestor (inconsistent)	3	3
+labelled SNV pairs with ordering reads	30	nested pairs	29	sibling pairs	1	sibling pairs seen both directions	0
+# adjacent same-hap SNVs <=1 kb apart: read states	{'AA': 27534, 'RR': 23838, 'mixed': 5038}
+# read-pair spans of same-hap SNV pairs by relation	{'same': 81955, 'unlabelled': 58893, 'nested': 5569, 'sibling': 303, 'conflict': 560}
+
+## ONT_UL: 121665 reads spanning >=2 SNVs; read-hp vs benchmark phase agreement 7928/7932
+read hp (0 = untagged)	{2: 60639, 0: 5541, 1: 55485}
+reads by number of SNVs with ALT base (4 = >=4)	{0: 44148, 1: 45723, 2: 24865, 3: 4938, 4: 1991}
+# reads with ALT at >=2 SNVs: relation set per read (pairs of ALT SNVs on the read)
+alt2	same	18906
+alt2	unlabelled	4950
+alt2	nested	973
+alt2	sibling	36
+alt>=3	same	4264
+alt>=3	unlabelled	1139
+alt>=3	same unlabelled	935
+alt>=3	nested same	392
+alt>=3	nested unlabelled	79
+alt>=3	nested same unlabelled	35
+alt>=3	conflict nested	33
+alt>=3	nested same sibling unlabelled	15
+alt>=3	nested	15
+alt>=3	conflict nested same	15
+alt>=3	sibling unlabelled	3
+alt>=3	nested same sibling	2
+alt>=3	nested sibling	2
+# ALT-ALT SNV pairs on reads (read-pair incidences; far = >1 kb apart)
+alt2	nested	973	far	960
+alt2	same	18906	far	14567
+alt2	sibling	36	far	7
+alt2	unlabelled	4950	far	4097
+alt>=3	conflict	178	far	86
+alt>=3	nested	2473	far	1590
+alt>=3	same	27018	far	19851
+alt>=3	sibling	37	far	22
+alt>=3	unlabelled	11311	far	6686
+# distinct tree labels among ALT SNVs of the read
+alt2	0 distinct labels	2429
+alt2	1 distinct labels	21427
+alt2	2 distinct labels	1009
+alt>=3	0 distinct labels	805
+alt>=3	1 distinct labels	5533
+alt>=3	2 distinct labels	457
+alt>=3	3 distinct labels	61
+alt>=3	4 distinct labels	25
+alt>=3	5 distinct labels	3
+alt>=3	6 distinct labels	17
+alt>=3	7 distinct labels	28
+# top label combinations of ALT SNVs (reads)
+alt2	truncal	18781
+alt>=3	truncal	4219
+alt2	-	2429
+alt2	- | truncal	2320
+alt>=3	- | truncal	1197
+alt>=3	-	805
+alt2	2D6+2E6+SC14+SC24+SC28+SC6+SC9 | truncal	528
+alt>=3	2D6+2E6+SC14+SC24+SC28+SC6+SC9 | truncal	154
+alt2	3E4 | truncal	75
+alt2	- | SC14	73
+alt>=3	3E4 | truncal	54
+alt>=3	- | SC14 | truncal	48
+alt>=3	- | 2D6+2E6+SC14+SC24+SC28+SC6+SC9 | truncal	47
+alt2	- | 2D6+2E6+SC14+SC24+SC28+SC6+SC9	40
+alt2	SC6 | truncal	37
+alt2	SC14 | truncal	35
+alt>=3	SC9	35
+alt2	3E4	32
+alt>=3	- | SC24	32
+alt2	SC24 | SC9	29
+alt>=3	2E6+3E4+SC14+SC28+SC6+SC9 | 2E6+SC14+SC28+SC6+SC9 | 3E4+SC14+SC24+SC28+SC6+SC9 | SC14+SC24+SC28+SC6+SC9 | SC14+SC28+SC6+SC9 | SC14+SC6 | truncal	28
+alt2	- | 2E6	26
+alt2	2E6	24
+alt2	2E6 | truncal	23
+alt2	2D6+2E6+SC14+SC24+SC28+SC6+SC9	22
+# ALT-at-A + REF-at-B on the same hap (read-pair incidences | reads with >=1)
+unlabelled	8217	3547
+same label (inconsistent/noise)	3029	1993
+nested: alt ancestor, ref descendant (consistent)	828	586
+nested: alt descendant, ref ancestor (inconsistent)	158	132
+sibling: alt one, ref other (consistent)	74	60
+conflict	14	5
+labelled SNV pairs with ordering reads	342	nested pairs	320	sibling pairs	14	sibling pairs seen both directions	3
+# adjacent same-hap SNVs <=1 kb apart: read states	{'AA': 11417, 'mixed': 2308, 'RR': 10708}
+# read-pair spans of same-hap SNV pairs by relation	{'same': 87242, 'unlabelled': 51076, 'nested': 8371, 'sibling': 249, 'conflict': 358}
+

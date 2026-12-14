@@ -1,0 +1,10 @@
+== L36: trees 119/119
+  K=3 n=40 | exact base 26 sc 29 (6:3 p 0.51) | compat base 32 sc 36 (6:2 p 0.29) | k base 32 sc 36 (6:2 p 0.29) | o2o base 28 sc 30 (4:2 p 0.69)
+  K=4 n=39 | exact base 4 sc 6 (2:0 p 0.5) | compat base 8 sc 21 (13:0 p 0.00024) | k base 8 sc 21 (13:0 p 0.00024) | o2o base 5 sc 6 (1:0 p 1)
+  K=5 n=40 | exact base 0 sc 1 (1:0 p 1) | compat base 1 sc 7 (6:0 p 0.031) | k base 1 sc 7 (6:0 p 0.031) | o2o base 0 sc 1 (1:0 p 1)
+  K=all n=119 | exact base 30 sc 36 (9:3 p 0.15) | compat base 41 sc 64 (25:2 p 5.6e-06) | k base 41 sc 64 (25:2 p 5.6e-06) | o2o base 33 sc 37 (6:2 p 0.29)
+== L36e: trees 119/119
+  K=3 n=40 | exact base 26 sc 28 (4:2 p 0.69) | compat base 32 sc 35 (5:2 p 0.45) | k base 32 sc 35 (5:2 p 0.45) | o2o base 28 sc 28 (2:2 p 1)
+  K=4 n=39 | exact base 4 sc 6 (2:0 p 0.5) | compat base 8 sc 15 (7:0 p 0.016) | k base 8 sc 15 (7:0 p 0.016) | o2o base 5 sc 6 (1:0 p 1)
+  K=5 n=40 | exact base 0 sc 1 (1:0 p 1) | compat base 1 sc 8 (7:0 p 0.016) | k base 1 sc 8 (7:0 p 0.016) | o2o base 0 sc 2 (2:0 p 0.5)
+  K=all n=119 | exact base 30 sc 35 (7:2 p 0.18) | compat base 41 sc 58 (19:2 p 0.00022) | k base 41 sc 58 (19:2 p 0.00022) | o2o base 33 sc 36 (5:2 p 0.45)

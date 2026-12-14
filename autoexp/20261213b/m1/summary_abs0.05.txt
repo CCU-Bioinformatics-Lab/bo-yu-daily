@@ -1,0 +1,29 @@
+model abs0.05
+== arm true: trees 50; true shape reachable (o2o & in compatible set) 50/50; #compatible shapes Counter({2: 39, 1: 11}); true added outside 2SE set 0
+  branch rule: all 36/50  linear 11/25  branch 25/25  hard8 8/8
+  PNEW 0.4 meth       maj 41/50 (lin 21/25, br 20/25, hard8 8/8)  per-seed [39, 43, 40]  vs branch rule 10:5 p 0.3
+      logBF true-vs-best-wrong (tree x seed) all n=117 q10/25/50/75/90 [-0.2 0.0 0.2 1.0 4.3]  >0: 88  |.|<1: 87
+      hard8 n=24 [0.0 0.1 0.3 0.7 2.1]  >0: 23
+      seed-level right by (true shape, #shifted edges): branch/0: 20/33  branch/1: 32/33  branch/2: 8/9  linear/0: 18/29  linear/1: 33/34  linear/2: 11/12
+  PNEW 0.4 null_delta maj 37/50 (lin 17/25, br 20/25, hard8 8/8)  per-seed [38, 35, 39]  vs branch rule 6:5 p 1
+  PNEW 0.4 null_snv   maj 31/50 (lin 18/25, br 13/25, hard8 4/8)  per-seed [34, 28, 31]  vs branch rule 7:12 p 0.36
+  PNEW 1.0 meth       maj 42/50 (lin 23/25, br 19/25, hard8 4/8)  per-seed [42, 40, 40]  vs branch rule 12:6 p 0.24
+      logBF true-vs-best-wrong (tree x seed) all n=117 q10/25/50/75/90 [-0.2 0.1 0.8 3.9 9.2]  >0: 89  |.|<1: 56
+      hard8 n=24 [-0.5 -0.1 0.3 2.3 2.9]  >0: 14
+      seed-level right by (true shape, #shifted edges): branch/2: 56/75  linear/2: 66/75
+  PNEW 1.0 null_delta maj 45/50 (lin 24/25, br 21/25, hard8 5/8)  per-seed [39, 43, 40]  vs branch rule 13:4 p 0.049
+  PNEW 1.0 null_snv   maj 32/50 (lin 20/25, br 12/25, hard8 4/8)  per-seed [33, 30, 31]  vs branch rule 9:13 p 0.52
+  hard8 per tree (PNEW0.4 meth seeds ok, logBF; PNEW1.0): s5:111/010 s22:111/100 s26:111/111 s35:111/101 s36:111/001 s45:111/010 s63:111/101 s77:111/111
+== arm base: trees 50; true shape reachable (o2o & in compatible set) 33/50; #compatible shapes Counter({2: 32, 1: 18}); true added outside 2SE set 0
+  branch rule: all 22/50  linear 7/25  branch 15/25  hard8 8/8
+  PNEW 0.4 meth       maj 27/50 (lin 13/25, br 14/25, hard8 8/8)  per-seed [26, 29, 27]  vs branch rule 6:1 p 0.12
+      logBF true-vs-best-wrong (tree x seed) all n=78 q10/25/50/75/90 [-0.1 0.0 0.2 0.9 1.4]  >0: 61  |.|<1: 63
+      hard8 n=24 [0.0 0.1 0.2 0.7 1.3]  >0: 23
+  PNEW 0.4 null_delta maj 25/50 (lin 11/25, br 14/25, hard8 8/8)  per-seed [25, 25, 28]  vs branch rule 4:1 p 0.38
+  PNEW 0.4 null_snv   maj 21/50 (lin 12/25, br 9/25, hard8 4/8)  per-seed [21, 19, 22]  vs branch rule 5:6 p 1
+  PNEW 1.0 meth       maj 26/50 (lin 17/25, br 9/25, hard8 4/8)  per-seed [26, 25, 25]  vs branch rule 10:6 p 0.45
+      logBF true-vs-best-wrong (tree x seed) all n=78 q10/25/50/75/90 [-0.3 -0.0 0.4 2.0 4.3]  >0: 55  |.|<1: 47
+      hard8 n=24 [-0.9 -0.2 0.2 1.4 2.2]  >0: 14
+  PNEW 1.0 null_delta maj 28/50 (lin 17/25, br 11/25, hard8 5/8)  per-seed [23, 27, 25]  vs branch rule 10:4 p 0.18
+  PNEW 1.0 null_snv   maj 19/50 (lin 15/25, br 4/25, hard8 4/8)  per-seed [24, 20, 15]  vs branch rule 8:11 p 0.65
+  hard8 per tree (PNEW0.4 meth seeds ok, logBF; PNEW1.0): s5:111/010 s22:111/100 s26:111/111 s35:111/101 s36:111/001 s45:101/010 s63:111/101 s77:111/111

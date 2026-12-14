@@ -1,0 +1,5 @@
+child P_children=1 P=subclone 21
+child P_children=1 P=trunk 20
+child P_children=2 P=trunk 32
+sib P_children=2 P=subclone 14
+sib P_children=2 P=trunk 54

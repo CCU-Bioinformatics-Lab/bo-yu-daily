@@ -1,0 +1,15 @@
+== clean tune2 (n=120)
+K=3 | k base/sc6 34/36 (2:0 p 0.5) | o2o base/sc6 28/26 (2:4 p 0.69) | exact base/sc6 23/23 (6:6 p 1) | spur sc6 0 base 0.0
+K=4 | k base/sc6 17/24 (9:2 p 0.065) | o2o base/sc6 12/12 (1:1 p 1) | exact base/sc6 7/9 (3:1 p 0.62) | spur sc6 0 base 0.0
+K=5 | k base/sc6 3/7 (5:1 p 0.22) | o2o base/sc6 0/0 (0:0 p 1) | exact base/sc6 0/0 (0:0 p 1) | spur sc6 0 base 0.0
+K=all | k base/sc6 54/67 (16:3 p 0.0044) | o2o base/sc6 40/38 (3:5 p 0.73) | exact base/sc6 30/32 (9:7 p 0.8) | spur sc6 0 base 0.0
+== oracle (HP noise only) (n=120)
+K=3 | k base/sc6 33/36 (3:0 p 0.25) | o2o base/sc6 26/26 (2:2 p 1) | exact base/sc6 21/23 (6:4 p 0.75) | spur sc6 0 base 0.0
+K=4 | k base/sc6 16/23 (7:0 p 0.016) | o2o base/sc6 12/12 (0:0 p 1) | exact base/sc6 6/9 (4:1 p 0.38) | spur sc6 0 base 0.0
+K=5 | k base/sc6 5/9 (7:3 p 0.34) | o2o base/sc6 0/1 (1:0 p 1) | exact base/sc6 0/0 (0:0 p 1) | spur sc6 0 base 0.0
+K=all | k base/sc6 54/68 (17:3 p 0.0026) | o2o base/sc6 38/39 (3:2 p 1) | exact base/sc6 27/32 (10:5 p 0.3) | spur sc6 0 base 0.0
+== t78 (n=120)
+K=3 | k base/sc6 26/29 (7:4 p 0.55) | o2o base/sc6 22/21 (3:4 p 1) | exact base/sc6 18/19 (6:5 p 1) | spur sc6 8 base 10.0
+K=4 | k base/sc6 21/22 (10:9 p 1) | o2o base/sc6 8/10 (3:1 p 0.62) | exact base/sc6 5/8 (3:0 p 0.25) | spur sc6 5 base 15.0
+K=5 | k base/sc6 5/6 (5:4 p 1) | o2o base/sc6 0/0 (0:0 p 1) | exact base/sc6 0/0 (0:0 p 1) | spur sc6 2 base 8.3
+K=all | k base/sc6 52/57 (22:17 p 0.52) | o2o base/sc6 30/31 (6:5 p 1) | exact base/sc6 23/27 (9:5 p 0.42) | spur sc6 15 base 33.3

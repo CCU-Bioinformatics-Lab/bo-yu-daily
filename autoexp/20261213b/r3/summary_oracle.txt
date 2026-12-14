@@ -1,0 +1,5 @@
+== oracle (HP noise only) (n=120)
+K=3 | k base/sc7 33/36 (3:0 p 0.25) | o2o base/sc7 26/24 (2:4 p 0.69) | exact base/sc7 21/21 (6:6 p 1) | spur sc7 0 base 0.0
+K=4 | k base/sc7 16/22 (7:1 p 0.07) | o2o base/sc7 12/10 (0:2 p 0.5) | exact base/sc7 6/8 (4:2 p 0.69) | spur sc7 0 base 0.0
+K=5 | k base/sc7 5/9 (7:3 p 0.34) | o2o base/sc7 0/1 (1:0 p 1) | exact base/sc7 0/0 (0:0 p 1) | spur sc7 0 base 0.0
+K=all | k base/sc7 54/67 (17:4 p 0.0072) | o2o base/sc7 38/35 (3:6 p 0.51) | exact base/sc7 27/29 (10:8 p 0.81) | spur sc7 0 base 0.0

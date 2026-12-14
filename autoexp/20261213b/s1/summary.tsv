@@ -1,0 +1,55 @@
+config	group	pairs_kind	n_pairs	SNV-only linked	SNV+SV linked	new from SV	trees with new link	mean SV-SNV inf rows/pair
+20000_5	order-fail(8)	sibling	8	1	1	0	0/8	0.0
+20000_5	branching(25)	sibling	25	14	14	0	0/25	0.0
+20000_5	all(50)	nested	125	107	107	0	0/50	0.03
+20000_5	K-wrong(10)	closest-CCF	10	6	6	0	0/10	0.0
+20000_5	1to1-wrong(7)	closest-CCF	7	6	6	0	0/7	0.0
+20000_5	clust-fail(17)	all pairs	51	40	40	0	0/17	0.0
+20000_26	order-fail(8)	sibling	8	1	1	0	0/8	0.0
+20000_26	branching(25)	sibling	25	14	14	0	0/25	0.04
+20000_26	all(50)	nested	125	107	109	2	2/50 [16, 45]	0.37
+20000_26	K-wrong(10)	closest-CCF	10	6	6	0	0/10	0.1
+20000_26	1to1-wrong(7)	closest-CCF	7	6	6	0	0/7	0.29
+20000_26	clust-fail(17)	all pairs	51	40	40	0	0/17	0.29
+20000_260	order-fail(8)	sibling	8	1	4	3	3/8 [22, 26, 45]	0.75
+20000_260	branching(25)	sibling	25	14	17	3	3/25 [22, 26, 45]	0.88
+20000_260	all(50)	nested	125	107	114	7	7/50 [2, 14, 28, 30, 45, 60, 72]	4.1
+20000_260	K-wrong(10)	closest-CCF	10	6	7	1	1/10 [28]	1.0
+20000_260	1to1-wrong(7)	closest-CCF	7	6	6	0	0/7	1.57
+20000_260	clust-fail(17)	all pairs	51	40	42	2	2/17 [28, 60]	3.71
+36000_5	order-fail(8)	sibling	8	5	5	0	0/8	0.0
+36000_5	branching(25)	sibling	25	18	18	0	0/25	0.04
+36000_5	all(50)	nested	125	117	117	0	0/50	0.12
+36000_5	K-wrong(10)	closest-CCF	10	6	6	0	0/10	0.0
+36000_5	1to1-wrong(7)	closest-CCF	7	7	7	0	0/7	0.0
+36000_5	clust-fail(17)	all pairs	51	44	44	0	0/17	0.1
+36000_26	order-fail(8)	sibling	8	5	5	0	0/8	0.12
+36000_26	branching(25)	sibling	25	18	18	0	0/25	0.12
+36000_26	all(50)	nested	125	117	117	0	0/50	0.94
+36000_26	K-wrong(10)	closest-CCF	10	6	6	0	0/10	0.3
+36000_26	1to1-wrong(7)	closest-CCF	7	7	7	0	0/7	0.29
+36000_26	clust-fail(17)	all pairs	51	44	44	0	0/17	0.76
+36000_260	order-fail(8)	sibling	8	5	5	0	0/8	1.88
+36000_260	branching(25)	sibling	25	18	18	0	0/25	2.08
+36000_260	all(50)	nested	125	117	121	4	4/50 [11, 30, 42, 63]	7.77
+36000_260	K-wrong(10)	closest-CCF	10	6	6	0	0/10	2.4
+36000_260	1to1-wrong(7)	closest-CCF	7	7	7	0	0/7	1.86
+36000_260	clust-fail(17)	all pairs	51	44	45	1	1/17 [42]	6.08
+111000_5	order-fail(8)	sibling	8	5	5	0	0/8	0.12
+111000_5	branching(25)	sibling	25	20	20	0	0/25	0.16
+111000_5	all(50)	nested	125	123	123	0	0/50	0.39
+111000_5	K-wrong(10)	closest-CCF	10	8	8	0	0/10	0.1
+111000_5	1to1-wrong(7)	closest-CCF	7	7	7	0	0/7	0.14
+111000_5	clust-fail(17)	all pairs	51	47	47	0	0/17	0.35
+111000_26	order-fail(8)	sibling	8	5	5	0	0/8	0.75
+111000_26	branching(25)	sibling	25	20	20	0	0/25	0.76
+111000_26	all(50)	nested	125	123	123	0	0/50	2.5
+111000_26	K-wrong(10)	closest-CCF	10	8	8	0	0/10	0.6
+111000_26	1to1-wrong(7)	closest-CCF	7	7	7	0	0/7	1.29
+111000_26	clust-fail(17)	all pairs	51	47	47	0	0/17	2.45
+111000_260	order-fail(8)	sibling	8	5	6	1	1/8 [36]	5.0
+111000_260	branching(25)	sibling	25	20	21	1	1/25 [36]	5.72
+111000_260	all(50)	nested	125	123	123	0	0/50	24.44
+111000_260	K-wrong(10)	closest-CCF	10	8	8	0	0/10	6.8
+111000_260	1to1-wrong(7)	closest-CCF	7	7	7	0	0/7	6.57
+111000_260	clust-fail(17)	all pairs	51	47	47	0	0/17	20.24

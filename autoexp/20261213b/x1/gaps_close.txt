@@ -1,0 +1,8 @@
+bench gap 1: n=299 sameLabel 166/166 sameHap 198/198 TR/homo 119 lowmap/segdup 29 sameRefStrand 57/68 TCW 15/598 {'[T>A]': 195, '[C>A]': 176, '[C>T]': 70, '[T>C]': 69, '[T>G]': 68, '[C>G]': 20}
+bench gap 2-10: n=137 sameLabel 43/43 sameHap 79/79 TR/homo 91 lowmap/segdup 24 sameRefStrand 35/44 TCW 32/274 {'[C>T]': 85, '[T>A]': 62, '[T>C]': 52, '[T>G]': 30, '[C>A]': 28, '[C>G]': 17}
+bench gap 11-100: n=120 sameLabel 61/61 sameHap 89/90 TR/homo 54 lowmap/segdup 42 sameRefStrand 63/73 TCW 64/240 {'[C>T]': 95, '[C>G]': 46, '[T>C]': 33, '[C>A]': 30, '[T>G]': 21, '[T>A]': 15}
+bench gap 101-1000: n=140 sameLabel 111/114 sameHap 127/137 TR/homo 27 lowmap/segdup 14 sameRefStrand 100/115 TCW 151/280 {'[C>T]': 140, '[C>G]': 72, '[C>A]': 39, '[T>A]': 11, '[T>C]': 10, '[T>G]': 8}
+union gap 1: n=343 sameLabel 209/210 sameHap 198/198 TR/homo 123 lowmap/segdup 33 sameRefStrand 64/81 TCW 19/686 {'[T>A]': 215, '[C>A]': 210, '[C>T]': 89, '[T>C]': 77, '[T>G]': 73, '[C>G]': 22}
+union gap 2-10: n=155 sameLabel 60/61 sameHap 79/79 TR/homo 92 lowmap/segdup 28 sameRefStrand 41/53 TCW 40/310 {'[C>T]': 99, '[T>A]': 69, '[T>C]': 55, '[C>A]': 35, '[T>G]': 31, '[C>G]': 21}
+union gap 11-100: n=140 sameLabel 74/81 sameHap 89/90 TR/homo 57 lowmap/segdup 47 sameRefStrand 66/80 TCW 68/280 {'[C>T]': 111, '[C>G]': 51, '[T>C]': 43, '[C>A]': 34, '[T>G]': 23, '[T>A]': 18}
+union gap 101-1000: n=237 sameLabel 142/207 sameHap 127/137 TR/homo 42 lowmap/segdup 31 sameRefStrand 120/163 TCW 167/474 {'[C>T]': 211, '[C>G]': 90, '[C>A]': 79, '[T>C]': 48, '[T>A]': 26, '[T>G]': 20}

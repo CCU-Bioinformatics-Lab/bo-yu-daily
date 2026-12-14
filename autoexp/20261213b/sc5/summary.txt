@@ -1,0 +1,4 @@
+== oracle (HP noise only) (n=120)
+K=all | k base/sc5 54/59 (11:6 p 0.33) | o2o base/sc5 38/38 (2:2 p 1) | exact base/sc5 27/32 (10:5 p 0.3) | spur sc5 0 base 0.0
+== t78 (n=120)
+K=all | k base/sc5 52/58 (18:12 p 0.36) | o2o base/sc5 30/34 (7:3 p 0.34) | exact base/sc5 23/29 (11:5 p 0.21) | spur sc5 13 base 33.3

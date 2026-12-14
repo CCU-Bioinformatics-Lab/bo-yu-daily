@@ -1,0 +1,58 @@
+== clean (n=120)
+  k     base 54 sc4 73 | sc4 vs base 21:2 p 6.6e-05
+  o2o   base 40 sc4 44 | sc4 vs base 5:1 p 0.22
+  exact base 30 sc4 38 | sc4 vs base 11:3 p 0.057
+  K=3 exact base 23/40 sc4 26/40 | k base 34 sc4 38
+  K=4 exact base 7/40 sc4 11/40 | k base 17 sc4 26
+  K=5 exact base 0/40 sc4 1/40 | k base 3 sc4 9
+  over-split sc4 0 | under-split sc4 47
+== mistag (n=120)
+  k     base 54 sc4 53 sc7 67 | sc4 vs base 23:24 p 1 | sc7 vs base 17:4 p 0.0072 | sc7 vs sc4 32:18 p 0.065
+  o2o   base 38 sc4 27 sc7 35 | sc4 vs base 6:17 p 0.035 | sc7 vs base 3:6 p 0.51 | sc7 vs sc4 18:10 p 0.18
+  exact base 27 sc4 23 sc7 29 | sc4 vs base 10:14 p 0.54 | sc7 vs base 10:8 p 0.81 | sc7 vs sc4 15:9 p 0.31
+  K=3 exact base 21/40 sc4 16/40 sc7 21/40 | k base 33 sc4 22 sc7 36
+  K=4 exact base 6/40 sc4 6/40 sc7 8/40 | k base 16 sc4 17 sc7 22
+  K=5 exact base 0/40 sc4 1/40 sc7 0/40 | k base 5 sc4 14 sc7 9
+  over-split sc4 33 sc7 0 | under-split sc4 34 sc7 53
+== pb (n=120)
+  k     base 52 sc4 59 sc7 59 | sc4 vs base 41:34 p 0.49 | sc7 vs base 34:27 p 0.44 | sc7 vs sc4 25:25 p 1
+  o2o   base 34 sc4 9 sc7 21 | sc4 vs base 3:28 p 4.6e-06 | sc7 vs base 6:19 p 0.015 | sc7 vs sc4 17:5 p 0.017
+  exact base 26 sc4 7 sc7 17 | sc4 vs base 3:22 p 0.00016 | sc7 vs base 7:16 p 0.093 | sc7 vs sc4 14:4 p 0.031
+  K=3 exact base 20/40 sc4 5/40 sc7 11/40 | k base 35 sc4 13 sc7 17
+  K=4 exact base 6/40 sc4 2/40 sc7 6/40 | k base 15 sc4 21 sc7 22
+  K=5 exact base 0/40 sc4 0/40 sc7 0/40 | k base 2 sc4 25 sc7 20
+  over-split sc4 49 sc7 35 | under-split sc4 12 sc7 26
+== ont (n=120)
+  k     base 49 sc4 50 sc7 69 | sc4 vs base 24:23 p 1 | sc7 vs base 25:5 p 0.00032 | sc7 vs sc4 32:13 p 0.0066
+  o2o   base 30 sc4 21 sc7 35 | sc4 vs base 4:13 p 0.049 | sc7 vs base 9:4 p 0.27 | sc7 vs sc4 15:1 p 0.00052
+  exact base 19 sc4 17 sc7 26 | sc4 vs base 8:10 p 0.81 | sc7 vs base 12:5 p 0.14 | sc7 vs sc4 10:1 p 0.012
+  K=3 exact base 15/40 sc4 13/40 sc7 18/40 | k base 34 sc4 18 sc7 32
+  K=4 exact base 4/40 sc4 4/40 sc7 8/40 | k base 14 sc4 20 sc7 25
+  K=5 exact base 0/40 sc4 0/40 sc7 0/40 | k base 1 sc4 12 sc7 12
+  over-split sc4 27 sc7 6 | under-split sc4 43 sc7 45
+== pb_g (SC7g: E 0.006) (n=120)
+  k     base 52 sc7 70 | sc7 vs base 21:3 p 0.00028
+  o2o   base 34 sc7 43 | sc7 vs base 11:2 p 0.022
+  exact base 26 sc7 34 | sc7 vs base 13:5 p 0.096
+  K=3 exact base 20/40 sc7 23/40 | k base 35 sc7 36
+  K=4 exact base 6/40 sc7 11/40 | k base 15 sc7 26
+  K=5 exact base 0/40 sc7 0/40 | k base 2 sc7 8
+  over-split sc7 2 | under-split sc7 48
+== ont_g (SC7g: E 0.028) (n=120)
+  k     base 49 sc7 63 | sc7 vs base 21:7 p 0.013
+  o2o   base 30 sc7 31 | sc7 vs base 6:5 p 1
+  exact base 19 sc7 22 | sc7 vs base 10:7 p 0.63
+  K=3 exact base 15/40 sc7 17/40 | k base 34 sc7 32
+  K=4 exact base 4/40 sc7 5/40 | k base 14 sc7 22
+  K=5 exact base 0/40 sc7 0/40 | k base 1 sc7 9
+  over-split sc7 6 | under-split sc7 51
+base exact clean -> pb: 30 -> 26 (n=120, gain:loss 1:5 p 0.22)
+base exact clean -> ont: 30 -> 19 (n=120, gain:loss 0:11 p 0.00098)
+sc4 exact clean -> pb: 38 -> 7 (n=120, gain:loss 0:31 p 9.3e-10)
+sc4 exact clean -> ont: 38 -> 17 (n=120, gain:loss 0:21 p 9.5e-07)
+pb k: sc7 59 -> sc7g 70 (33:22 p 0.18)
+pb o2o: sc7 21 -> sc7g 43 (22:0 p 4.8e-07)
+pb exact: sc7 17 -> sc7g 34 (17:0 p 1.5e-05)
+ont k: sc7 69 -> sc7g 63 (5:11 p 0.21)
+ont o2o: sc7 35 -> sc7g 31 (1:5 p 0.22)
+ont exact: sc7 26 -> sc7g 22 (1:5 p 0.22)

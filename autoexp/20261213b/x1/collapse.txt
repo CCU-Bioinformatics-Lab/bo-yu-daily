@@ -1,0 +1,12 @@
+bench collapse<=0bp: events 9810/9810 SNVs_in_multiSNV_events 0 (0.000)  >=2@36kb 0.2386 >=3@36kb 0.0708 >=3@111kb 0.1593
+bench collapse<=10bp: events 9374/9810 SNVs_in_multiSNV_events 780 (0.080)  >=2@36kb 0.1764 >=3@36kb 0.0391 >=3@111kb 0.1137
+bench collapse<=1000bp: events 9114/9810 SNVs_in_multiSNV_events 1171 (0.119)  >=2@36kb 0.1409 >=3@36kb 0.0154 >=3@111kb 0.0846
+bench collapse<=2000bp: events 9053/9810 SNVs_in_multiSNV_events 1266 (0.129)  >=2@36kb 0.1293 >=3@36kb 0.0115 >=3@111kb 0.0796
+bench collapse<=10000bp: events 8720/9810 SNVs_in_multiSNV_events 1865 (0.190)  >=2@36kb 0.0719 >=3@36kb 0.0006 >=3@111kb 0.0465
+bench gaps<=1kb n=696 quartiles/p90 [  1.     2.    44.25 362.  ]
+union collapse<=0bp: events 13891/13891 SNVs_in_multiSNV_events 0 (0.000)  >=2@36kb 0.2745 >=3@36kb 0.0805 >=3@111kb 0.2230
+union collapse<=10bp: events 13393/13891 SNVs_in_multiSNV_events 903 (0.065)  >=2@36kb 0.2267 >=3@36kb 0.0514 >=3@111kb 0.1854
+union collapse<=1000bp: events 13016/13891 SNVs_in_multiSNV_events 1485 (0.107)  >=2@36kb 0.1911 >=3@36kb 0.0267 >=3@111kb 0.1548
+union collapse<=2000bp: events 12897/13891 SNVs_in_multiSNV_events 1683 (0.121)  >=2@36kb 0.1772 >=3@36kb 0.0199 >=3@111kb 0.1450
+union collapse<=10000bp: events 12253/13891 SNVs_in_multiSNV_events 2840 (0.204)  >=2@36kb 0.1017 >=3@36kb 0.0020 >=3@111kb 0.0935
+union gaps<=1kb n=875 quartiles/p90 [  1.    4.  122.  533.2]

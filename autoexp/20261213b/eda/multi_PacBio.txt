@@ -1,0 +1,10 @@
+PacBio	SNVs=9810	reads_covering>=1_SNV=780787
+SNVs_in_read_span	reads	share
+1	712336	0.9123
+2	57974	0.0743
+3	6249	0.0080
+4	1749	0.0022
+5	526	0.0007
+6+	1953	0.0025
+read_span_bp (reads covering>=1 SNV): median 17912 p90 24958 p99 30192 max 52570
+SNV-read incidences on reads with >=2 SNVs: 0.1797; >=3: 0.0462
