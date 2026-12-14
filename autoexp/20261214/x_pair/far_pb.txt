@@ -1,0 +1,2 @@
+<=50 bp: reads 4924; err/read 0.0018; 10+01 0.0008 (indep exp 0.0039); 00 0.0010 (indep exp 0.00004, ratio 24.2)
+>50 bp: reads 17373; err/read 0.0031; 10+01 0.0031 (indep exp 0.0022); 00 0.0000 (indep exp 0.00028, ratio 0.0)

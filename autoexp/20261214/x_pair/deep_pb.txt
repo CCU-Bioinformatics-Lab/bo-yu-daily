@@ -1,0 +1,46 @@
+## 1. real ONT pairs by layer combo (pairs with >=1 read)
+| layers | pairs | SNVs | reads |
+|---|---|---|---|
+| truncalxtruncal | 601 | 617 | 22297 |
+| nonexnone | 234 | 162 | 8518 |
+| nonextruncal | 79 | 124 | 2761 |
+| L111xtruncal | 15 | 21 | 547 |
+| other_cladexother_clade | 11 | 18 | 224 |
+| L111xL111 | 4 | 8 | 118 |
+| L48xtruncal | 3 | 5 | 48 |
+| nonexother_clade | 3 | 6 | 45 |
+| L111xnone | 2 | 4 | 46 |
+| other_cladextruncal | 1 | 2 | 16 |
+
+SNVs with HP by layer: {'truncal': 3410, 'none': 667, 'other_clade': 146, 'L111': 115, 'L16': 2, 'L48': 5}
+SNVs by # other SNVs within +-50 kb: {'0': 2342, '1-2': 1698, '3-9': 240, '10+': 65}
+SNVs with >=10 neighbours in 100 kb, by layer: {'truncal': 36, 'none': 28, 'L111': 1}
+
+labelled-only: SNVs 3678, pairs 635, pairs/SNV 0.173, SNVs in a pair 659 (0.179)
+sparse-only (<10 SNVs in +-50 kb): SNVs 4280, pairs 634, pairs/SNV 0.148, in a pair 0.199
+labelled pairs n_tot q10/25/50/75/90: [4, 12, 43, 56, 65]
+labelled pairs distance q10/25/50/75/90: [1, 171, 1855, 7524, 17250]
+labelled max distance 25956
+
+## 2. truncal own-HP ref fraction tail (truth labels / sim truth)
+| set | n | ref>=10% | >=20% | >=30% | >=50% |
+|---|---|---|---|---|---|
+| real ONT truncal | 3410 | 0.0103 | 0.0065 | 0.0038 | 0.0012 |
+| sim truncal | 60000 | 0.0640 | 0.0018 | 0.0001 | 0.0000 |
+| real ONT truncal dep>=15 | 3117 | 0.0087 | 0.0055 | 0.0038 | 0.0010 |
+| sim truncal dep>=15 | 53685 | 0.0629 | 0.0012 | 0.0000 | 0.0000 |
+dispersion (ref rate) real all (12.332238637379366, 0.005281125271114906)  real ref<30% (3.7446950831508747, 0.0026852049082447538)
+dispersion (ref rate) sim  all (1.0007930840044437, 0.029171090948793887)  sim ref<30% (0.9989247397424758, 0.029161179549584082)
+
+real truncal ref rate by local density:
+  dens 0-0: n=1872 ref rate=0.0060 disp=13.89
+  dens 1-2: n=1333 ref rate=0.0049 disp=10.17
+  dens 3-9: n=169 ref rate=0.0021 disp=2.58
+Traceback (most recent call last):
+  File "/bip8_disk/boyu114/main_work/autoexp/20261214/x_pair/deep.py", line 90, in <module>
+    if v: print(f'  dens {lo}-{hi}: n={len(v)} ref rate={sum(a for a,_ in v)/sum(n for _,n in v):.4f} disp={disp([(a/n,n) for a,n in v if n])[0]:.2f}')
+  File "/bip8_disk/boyu114/main_work/autoexp/20261214/x_pair/deep.py", line 83, in disp
+    return sum(((1 - x) * n - n * p) ** 2 / (n * p * (1 - p)) for x, n in v) / (len(v) - 1), 1 - p
+  File "/bip8_disk/boyu114/main_work/autoexp/20261214/x_pair/deep.py", line 83, in <genexpr>
+    return sum(((1 - x) * n - n * p) ** 2 / (n * p * (1 - p)) for x, n in v) / (len(v) - 1), 1 - p
+ZeroDivisionError: float division by zero
