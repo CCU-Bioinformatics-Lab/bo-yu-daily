@@ -67,3 +67,12 @@
 - PacBio 型護欄：完整 read 方式的 PacBio 設定（好 read 0.004／0.0016、無壞 read）之後補做；在補做前，PacBio 護欄用舊設定 pb。
 - 保留組（seed 9001–9120）改用同樣的完整 read 壞 read 混合設定（主判），另跑 PacBio 型完整 read 設定。
 - 受保護：diplosim_bad 執行檔加入 protected.sha256。
+
+## 追加 2026-12-14 16:26：保留組 H（只用一次；看任何保留組結果前寫定）
+- 資料：seed 9001–9120（9001–9040 K=3、9041–9080 K=4、9081–9120 K=5），完整 read 產生方式（diplosim badreads-20261214，同調參組）：
+  - hbad = ONT 壞 read 混合（同 ontbad）；hbadf = 同一批資料丟掉壞 read（同 ontbadf）；hpb = PacBio 型完整 read（同 pbfull）。
+  - 指令 `hold/run.sh <setting>`（由 e2/run.sh、e2/run_pb.sh 改 seed 與資料夾，其他不變）。
+- 受檢：A5（`a5/sc7cbsz.py`，A4 一致 bootstrap＋保持大小標籤），凍結 md5 寫進 protected.sha256。參照：SC7＋過濾（hbadf 上的 SC7）、SC7 不過濾（hbad）。另報 A4。
+- 判定（主判 hbadf）：A5 對「SC7＋過濾」全對多 ≥ 6 且 McNemar p < 0.05；相容集合退步 ≤ 3；K=3／4／5 任一子集全對減少 ≤ 2；PacBio 護欄 hpb 上 A5 全對不比 SC7 少 > 2。全部成立才採用。
+- 另報（描述，不判定）：A5 在 hbad（不過濾）；SC7 在 hpb 與舊產生方式的差異（重驗上一輪 H3 的 PacBio 結論）。
+- 只用這一次；不論結果都不再據此調整 A5。
