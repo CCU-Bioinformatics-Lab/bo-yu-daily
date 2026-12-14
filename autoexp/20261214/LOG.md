@@ -329,3 +329,8 @@
   5. 真實資料：HG008 ONT lab 集端到端在跑（real_ont）；細胞株混合不做（需要新的資料工程）。
   - 附帶統計：A7 對 A5 在 H2＋H3 合併（同為描述，非判定）：9:4 ＋ 7:2 = 16:6。
 - 指令：`job run review -- bash autoexp/20261214/review/run.sh`（60 棵 × 5 設定 × SC7／A5／A7）。
+
+### 00:41 誠信稽核（`review/AUDIT.md` 子代理原文）
+- 乾淨 worktree（cfda7229）重跑 H3 的 6 棵 A7、2 棵 SC7：逐位元相同；protected.sha256 17 個全 OK；計分路徑無特判、無寫死值；所有報告的保留組都是 120／120；LOG 的保留組數字全部對得上。
+- 設計上的打折：保留組開了 3 份（H 否決 A5 後，H2 加了在調參組上看過的新雜訊條件）；H2 沿用 H 的 seed 且 Rv 為 oracle；H2、H3 沒有 PacBio 護欄；H3 的 Rv 4.72 仍來自同一模擬器（用真值 truncal 標籤量）。
+- 外部來源：Chandler & Bate 2007 只當靈感（A4 是一致參數 bootstrap，不是調整式）；Banfield & Raftery 1993 → A8 未採用；beta-binomial 為標準模型。
