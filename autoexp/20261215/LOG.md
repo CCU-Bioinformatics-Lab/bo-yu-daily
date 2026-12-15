@@ -297,3 +297,6 @@
 - **誠信稽核—重現**：乾淨 worktree（commit 1f9f96c9，`/bip8_disk/boyu114/autoexp_20261215_data/audit/wt`）重跑 H2 的 6 棵 M2b，6／6 的 map.tsv、map.nwk **逐位元相同**（`jobs/audit.log`）。注意：m2b.py 以絕對路徑 import main_work 的 m1／m2（未改動）。
 - 03:41 REVIEW 草稿完成；剩餘 > 20% 時間，續做：m2_len2（M2 讀長，等 rv_* 結束、P 16）、abl_fresh（新 60 棵真實型雜訊 5701–5760：A7、M2、M2b、m2bv、m2b0 消融重做）。負載控制：一次只跑一組。
 - 04:12 挑戰 3 完整（`review/ch3.txt`）：3% 5 → 10（5:0，48 棵）、0.3% 10 → 13（3:0，60）、錯誤 0.5 9 → 13（4:0，54）。REVIEW 已更新。
+
+### 04:43 意外 4 補測完成（`c2/m2_length.txt`，30 棵）
+- M2 下 VAF-only → 有配對：36 kb 6 → 7、108 kb 5 → 7；有配對 36 kb → 108 kb：7 → 7（1:1）。→ 校準後讀長從 36 kb 拉到 108 kb 仍沒有額外增益（30 棵，精度 ±3）。意外 4 → 已處理。

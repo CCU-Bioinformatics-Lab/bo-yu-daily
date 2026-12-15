@@ -1,0 +1,6 @@
+== M2 L36000 VAF-only -> pairs
+  K=all n=30 | exact 6->7 (2:1 p 1) | k 12->12 (3:3 p 1) | o2o 7->8 (1:0 p 1)
+== M2 L108000 VAF-only -> pairs
+  K=all n=30 | exact 5->7 (2:0 p 0.5) | k 9->12 (5:2 p 0.45) | o2o 5->7 (2:0 p 0.5)
+== M2 pairs 36k -> 108k
+  K=all n=30 | exact 7->7 (1:1 p 1) | k 12->12 (4:4 p 1) | o2o 8->7 (0:1 p 1)
