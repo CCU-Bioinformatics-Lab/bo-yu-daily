@@ -1,0 +1,4 @@
+HP+pairs seed 1 exact 28/50; wrong 22 = clustering 15 (right with true clusters) + shape 7
+oracle (true clusters) exact 41/50
+shape failures: siblings drawn as parent-child 5 [9, 26, 41, 42, 77]; other 2 [20, 24]
+clustering [4, 10, 25, 28, 39, 5, 8, 12, 19, 32, 34, 35, 45, 60, 71]
