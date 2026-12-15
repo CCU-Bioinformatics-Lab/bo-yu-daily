@@ -260,3 +260,4 @@
   - 2 對齊操作點：A7 α 0.005（B 199）跑 C5 三組（60 棵）＋ tune_so（120 棵）。
   - 5 真實資料：M2b 跑 HG008 ONT（抽樣 lab 集）——參數要用真實 truncal 量（待做）。
 - 第一次排程 review 因 `--read-length` 重複參數（clap 會拒絕）被我 kill，改用 RL／DEN 環境變數後重排為 review2。
+- 01:23 挑戰 5：真實 HG008 的 M2b 參數（同一份 lab 集的有標籤 truncal，`real/est_mix_real.txt`）π 0.0045、RATE 0.507、R0 0.73；M2（Rv 3.86）與 M2b 跑 ont_sub700（job real_m2，`real/run_m2.sh`）。注意：參考樣本就是被分析的樣本（只有這一份有標籤）。
