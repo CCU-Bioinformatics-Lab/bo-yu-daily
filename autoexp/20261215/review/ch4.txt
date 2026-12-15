@@ -1,0 +1,4 @@
+== rv_l15 M2 VAF-only -> pairs
+  K=all n=29 | exact 8->9 (3:2 p 1) | k 13->13 (2:2 p 1) | o2o 11->10 (2:3 p 1)
+== rv_d1 M2 VAF-only -> pairs
+  K=all n=37 | exact 6->14 (8:0 p 0.0078) | k 15->16 (4:3 p 1) | o2o 11->16 (5:0 p 0.062)
