@@ -1,0 +1,73 @@
+platform	mode	metric	quantity	estimate	lo95	hi95	boot_p_le0
+ONT	clean	all	group_T	sites=586;sites_with_delta=244;alt_reads=14009;rs_reads=748;hapVAF=0.9493;Delta=0.0075;sd=0.1269;alt_minus_otherhap=0.0033(n=404)			
+ONT	clean	all	group_A	sites=119;sites_with_delta=84;alt_reads=2396;rs_reads=229;hapVAF=0.9128;Delta=-0.0228;sd=0.1141;alt_minus_otherhap=-0.0015(n=116)			
+ONT	clean	all	group_B	sites=4;sites_with_delta=2;alt_reads=124;rs_reads=4;hapVAF=0.9688;Delta=-0.0921;sd=0.0089;alt_minus_otherhap=0.0243(n=4)			
+ONT	clean	all	group_D	sites=14;sites_with_delta=14;alt_reads=94;rs_reads=218;hapVAF=0.3013;Delta=0.0630;sd=0.0775;alt_minus_otherhap=0.0477(n=14)			
+ONT	clean	all	group_E	sites=54;sites_with_delta=54;alt_reads=156;rs_reads=1164;hapVAF=0.1182;Delta=0.0725;sd=0.1068;alt_minus_otherhap=0.0633(n=54)			
+ONT	clean	all	group_C	sites=10;sites_with_delta=10;alt_reads=34;rs_reads=207;hapVAF=0.1411;Delta=-0.0922;sd=0.1394;alt_minus_otherhap=-0.0802(n=10)			
+ONT	clean	all	a	0.9128	0.8824	0.9339	0.000
+ONT	clean	all	d	0.3013	0.2253	0.3818	0.000
+ONT	clean	all	e	0.1182	0.0985	0.1394	0.000
+ONT	clean	all	DA	-0.0228	-0.0470	0.0009	0.969
+ONT	clean	all	DD	0.0630	0.0259	0.1019	0.001
+ONT	clean	all	DE	0.0725	0.0440	0.0992	0.000
+ONT	clean	all	DEmDD	0.0096	-0.0388	0.0552	0.342
+ONT	clean	all	pred_s	0.0499	0.0203	0.0817	0.001
+ONT	clean	all	exc_s	0.0226	-0.0189	0.0628	0.143
+ONT	clean	all	c_s	0.0328	-0.0269	0.0930	0.143
+ONT	clean	all	m2_s	0.0501	-0.0080	0.1097	0.043
+ONT	clean	all	pred_f	0.0499	0.0203	0.0817	0.001
+ONT	clean	all	exc_f	0.0226	-0.0189	0.0628	0.143
+ONT	clean	all	c_f	0.0328	-0.0269	0.0930	0.143
+ONT	clean	all	m0_f	0.0455	0.0175	0.0760	0.000
+ONT	clean	all	exc_s_per_SNV_SD(E)	0.212	-0.177	0.588	
+ONT	clean	all	exc_f_per_SNV_SD(E)	0.212	-0.177	0.588	
+ONT	clean	all	DEmDD_per_SNV_SD(E)	0.089	-0.363	0.517	
+ONT	clean	solo	group_T	sites=586;sites_with_delta=244;alt_reads=14009;rs_reads=748;hapVAF=0.9493;Delta=-0.0060;sd=0.1432;alt_minus_otherhap=0.0037(n=404)			
+ONT	clean	solo	group_A	sites=119;sites_with_delta=84;alt_reads=2396;rs_reads=229;hapVAF=0.9128;Delta=0.0015;sd=0.1170;alt_minus_otherhap=-0.0035(n=116)			
+ONT	clean	solo	group_B	sites=4;sites_with_delta=2;alt_reads=124;rs_reads=4;hapVAF=0.9688;Delta=-0.0619;sd=0.1486;alt_minus_otherhap=0.0162(n=4)			
+ONT	clean	solo	group_D	sites=14;sites_with_delta=14;alt_reads=94;rs_reads=218;hapVAF=0.3013;Delta=0.0528;sd=0.0878;alt_minus_otherhap=0.0187(n=14)			
+ONT	clean	solo	group_E	sites=54;sites_with_delta=53;alt_reads=156;rs_reads=1164;hapVAF=0.1182;Delta=0.0758;sd=0.1564;alt_minus_otherhap=0.0691(n=53)			
+ONT	clean	solo	group_C	sites=10;sites_with_delta=10;alt_reads=34;rs_reads=207;hapVAF=0.1411;Delta=-0.1369;sd=0.1553;alt_minus_otherhap=-0.1052(n=10)			
+ONT	clean	solo	a	0.9128	0.8835	0.9345	0.000
+ONT	clean	solo	d	0.3013	0.2264	0.3864	0.000
+ONT	clean	solo	e	0.1182	0.0985	0.1394	0.000
+ONT	clean	solo	DA	0.0015	-0.0227	0.0270	0.458
+ONT	clean	solo	DD	0.0528	0.0105	0.1002	0.004
+ONT	clean	solo	DE	0.0758	0.0347	0.1180	0.000
+ONT	clean	solo	DEmDD	0.0230	-0.0403	0.0823	0.224
+ONT	clean	solo	pred_s	0.0419	0.0079	0.0817	0.004
+ONT	clean	solo	exc_s	0.0339	-0.0246	0.0883	0.121
+ONT	clean	solo	c_s	0.0492	-0.0382	0.1322	0.121
+ONT	clean	solo	m2_s	0.0335	-0.0319	0.1094	0.171
+ONT	clean	solo	pred_f	0.0419	0.0079	0.0817	0.004
+ONT	clean	solo	exc_f	0.0339	-0.0246	0.0883	0.121
+ONT	clean	solo	c_f	0.0492	-0.0382	0.1322	0.121
+ONT	clean	solo	m0_f	0.0166	-0.0134	0.0464	0.142
+ONT	clean	solo	exc_s_per_SNV_SD(E)	0.217	-0.157	0.565	
+ONT	clean	solo	exc_f_per_SNV_SD(E)	0.217	-0.157	0.565	
+ONT	clean	solo	DEmDD_per_SNV_SD(E)	0.147	-0.258	0.526	
+ONT	clean	win2kb	group_T	sites=586;sites_with_delta=239;alt_reads=14009;rs_reads=748;hapVAF=0.9493;Delta=0.0147;sd=0.1596;alt_minus_otherhap=0.0040(n=404)			
+ONT	clean	win2kb	group_A	sites=119;sites_with_delta=84;alt_reads=2396;rs_reads=229;hapVAF=0.9128;Delta=-0.0158;sd=0.1424;alt_minus_otherhap=0.0045(n=116)			
+ONT	clean	win2kb	group_B	sites=4;sites_with_delta=2;alt_reads=124;rs_reads=4;hapVAF=0.9688;Delta=-0.0290;sd=0.0190;alt_minus_otherhap=-0.0038(n=4)			
+ONT	clean	win2kb	group_D	sites=14;sites_with_delta=14;alt_reads=94;rs_reads=218;hapVAF=0.3013;Delta=0.0766;sd=0.0962;alt_minus_otherhap=0.0151(n=14)			
+ONT	clean	win2kb	group_E	sites=54;sites_with_delta=54;alt_reads=156;rs_reads=1164;hapVAF=0.1182;Delta=0.0718;sd=0.1158;alt_minus_otherhap=0.0743(n=54)			
+ONT	clean	win2kb	group_C	sites=10;sites_with_delta=10;alt_reads=34;rs_reads=207;hapVAF=0.1411;Delta=-0.0860;sd=0.1725;alt_minus_otherhap=-0.0564(n=10)			
+ONT	clean	win2kb	a	0.9128	0.8838	0.9350	0.000
+ONT	clean	win2kb	d	0.3013	0.2241	0.3857	0.000
+ONT	clean	win2kb	e	0.1182	0.0977	0.1389	0.000
+ONT	clean	win2kb	DA	-0.0158	-0.0470	0.0159	0.837
+ONT	clean	win2kb	DD	0.0766	0.0314	0.1273	0.001
+ONT	clean	win2kb	DE	0.0718	0.0421	0.1032	0.000
+ONT	clean	win2kb	DEmDD	-0.0047	-0.0633	0.0519	0.556
+ONT	clean	win2kb	pred_s	0.0607	0.0258	0.0988	0.001
+ONT	clean	win2kb	exc_s	0.0112	-0.0369	0.0587	0.315
+ONT	clean	win2kb	c_s	0.0162	-0.0535	0.0909	0.315
+ONT	clean	win2kb	m2_s	0.0702	-0.0057	0.1463	0.034
+ONT	clean	win2kb	pred_f	0.0607	0.0258	0.0988	0.001
+ONT	clean	win2kb	exc_f	0.0112	-0.0369	0.0587	0.315
+ONT	clean	win2kb	c_f	0.0162	-0.0535	0.0909	0.315
+ONT	clean	win2kb	m0_f	0.0429	0.0052	0.0825	0.013
+ONT	clean	win2kb	exc_s_per_SNV_SD(E)	0.096	-0.318	0.507	
+ONT	clean	win2kb	exc_f_per_SNV_SD(E)	0.096	-0.318	0.507	
+ONT	clean	win2kb	DEmDD_per_SNV_SD(E)	-0.041	-0.546	0.448	
