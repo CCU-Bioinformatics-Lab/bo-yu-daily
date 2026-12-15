@@ -111,3 +111,12 @@
 ### 18:04 大膽點子（背景）：真實 HG008 ONT 端到端（上一輪 9.5 小時沒跑完）
 - 輸入：上一輪 lab 集（3,692 SNV：truncal 3,422、other_clade 148、L111 115、L48 5、L16 2；`autoexp/20261214/real/build.py`），truncal 隨機抽 700（seed 1）→ 970 SNV、52 對（`real/subsample.py`，`real/build_sub700.txt`）。A7 Rv 3.86、E 0.028、eps 0.026。job real_ont（`real/run.sh`，上限 4 小時）。
 - 預期：truncal 成一群；L111（CCF 約 0.3）與 other_clade 各成一群或合併；L48、L16 太小不可見。限制：抽樣只減少主幹證據。
+
+### 18:25 真實 HG008 端到端結果（`real/run.sh`；log 在資料夾）
+- A7 K=4：群 2（CCF 0.98）= truncal 547 + **L111 99 + other_clade 114**；群 0（1.0）= truncal 149 + L111 16 + other_clade 31；群 1（0.31）= L48 4、L16 2、other 3、truncal 2；群 3（0.66）2 個 truncal。
+- 解讀：bulk 裡 L111（111／119 顆細胞，約 0.93）與 other_clade 和主幹 CCF 太近 → 併入主幹；同時把主幹在 1.0／0.98 切開（和模擬的「合併＋邊界放錯」同型）。L48／L16 太少。→ 真實資料也是 CCF 太近的資訊上限型失敗；方法沒有給出 8 株的支系。
+
+### 18:25 C4 結果（`c4/c60.txt`、`c4/c80.txt`）→ 意外 5
+- 同 30 棵：A7 全對 40× 7、60× 5（有配對；VAF-only 6）、80× 5（VAF-only 5）。群數對 14／15／15。少切 15 → 11，多切 1 → 4。
+- 深度加倍沒有讓全對變多。若成立，A7 在 80× 的錯就不是「資料不夠」——和 oracle_f 的「資訊上限」解讀衝突，可能是模型錯設（雜訊模型、K 檢定）在深度高時成為瓶頸。
+- 驗證：全調參組 120 棵跑 80×（`base/run80.sh`，job tune80），之後在 80× 上跑 oracle_f（真值是否被偏好）。
