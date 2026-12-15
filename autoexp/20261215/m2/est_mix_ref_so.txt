@@ -1,0 +1,1 @@
+sites 4382 PI 0.0084 RATE 0.442 inlier mean 0.0159 R0 1.80

@@ -59,7 +59,7 @@ SNV 集合 = NIST benchmark 9,810 ＋ 8 株標籤集，共 13,891（subclonal 4,
 - **新機制試探：** 每 3 小時至少 1 個。
 
 ## 資源
-- 同時程序上限 50（112 核）；`*_NUM_THREADS=1`。
+- 同時程序上限 50（112 核）；`*_NUM_THREADS=1`。20:55 起改 90（多個 120 棵集合並行的校準實驗；LOG 20:55）。
 - 每棵樹：模擬 < 1 秒；A7 約 1–3 分鐘；120 棵在 40 平行下約 10 分鐘。
 - 磁碟上限 30 GB；資料 `/bip8_disk/boyu114/autoexp_20261215_data/`（磁碟 90% 滿，1.3 TB 空）。
 - bin：diplosim `readseed-20261214` 06d05a7（含 badreads、sitedisp；`bin/diplosim_rs` md5 dd29c3e7）。上一輪資料夾已被移除，重建。

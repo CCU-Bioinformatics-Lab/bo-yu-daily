@@ -196,3 +196,12 @@
 - 解讀：真實位點錯誤不是 Gamma 形——多數位點低、另有約 1% 的離群位點（> 0.3，可能是標籤或 LOH 錯誤、比對假象）。Gamma 用動差配會高估中段尾巴（0.1–0.3）→ M2 的零分布在真實資料上偏寬（偏保守，檢定力損失會比模擬更大）。diplosim 的 Gamma 位點錯誤也比真實的中段尾巴重（模擬比真實更容易出假群）。
 - 意義：M2 和 diplosim 用同一個 Gamma（循環）；真實的形狀是「低錯誤＋少數離群」的混合。下一步候選：M2b = 零分布用「混合」位點錯誤（π 離群 + 低變異），π 與離群率從有標籤的參考樣本量；diplosim 加混合型位點錯誤（新 branch、預設關）。
 - 試探結果：成功（真實 vs 模擬的新差異，和現有分數無關）。新機制試探：4（X3 20:50）。
+
+### 20:49 真實型位點錯誤（X3 續）：diplosim 新 branch 與新評估集
+- **更正 X3 的解讀**：調參組用的 Gamma R=6（只丟壞 read 的好 read 錯誤 0.014）在模擬中錯誤 > 0.3 的位點只 0.14%（`x3/sim_site_err.txt`），真實 ONT 1.3% → 模擬的離群位點比真實**少**約 10 倍；中段（> 0.1）兩者相近。真實資料的假切風險可能比調參組更大。
+- diplosim `siteout-20261215`（2e7920c，worktree `src/diplosim_rs`，`bin/diplosim_so` md5 b8fae486）：`--site-error-outlier-frac P --site-error-outlier-rate 0.4`（stream 20，預設關；預設輸出和 readseed 逐位元相同、56 測試通過）。校準：R 2 ＋ 離群 1.3% → > 0.2 1.6%、> 0.3 0.86%（真實 1.8%、1.3%），最接近。
+- 新評估集 tune_so（seed 3001–3120，同樹，位點雜訊換成 R 2＋離群 1.3%；`base/run_so.sh`，job tune_so：A7、M2）。註：run_so.sh 第 2 行註解被字串替換弄亂（「instead of」後應為 --site-error-disp 6），不影響執行。
+- **嘗試 M2b**（`m2/m2b.py`；親代 M2）：零分布用混合位點錯誤（離群 π → alt→ref RATE；其餘 Gamma(R0)）。參數由**參考樣本**的有標籤 truncal 量（`m2/est_mix.py`，10 棵 ref_so seed 8001–8010）：π 0.0084、RATE 0.442、R0 1.8（`m2/est_mix_ref_so.txt`）。job m2b_so（`m2/run_b.sh`）。
+  - 預期：tune_so 上 A7 假切更多（離群多）；M2b 假切少於 A7、檢定力損失小於 M2（M2 的 Gamma Rv 4.72 在中段太寬）。全對 M2b ≥ M2 ≥ A7。
+  - 放棄：M2b 全對 ≤ M2。
+- 資源：同時程序暫時超過 50（m2_depth 40＋tune_so 40＋m2b 16）；112 核、負載可承受，README 上限改 90（理由：校準實驗需要同時跑多個 120 棵集合）。
