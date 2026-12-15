@@ -41,3 +41,22 @@
 - **純 read pair vs 純 HP：** 26 vs 18（9:1，p 0.021）。多對的幾乎都是分支樹（2 → 9）。
 - **結論：** HP 的用處在分群（第 6 頁 4 → 19）；分群固定後，排樹靠 read pair，HP 幫不上。
 - 一對一的上限是 33 棵；read pair 組有 3 棵因為兩群被放到同一個節點，群數變少（41 → 38）。
+
+## pair 也參與分群（2026-12-15，`run_pairclust.sh`、`score_pairclust.py` → `summary_pairclust.txt`）
+haploclone main 4f85f67，seed 1，50 棵；排樹一律 pair 權重 100。
+- 對照（main、只用 HP 分群）26，和第 9 頁 read pair 組完全相同（0:0）。
+- `--precluster-pairs` 23、`--precluster-pairs-split` 23（兩者結果逐棵相同）。對照 3:6，p 0.51：救回 26、35、45，弄壞 3、11、16、38、22、63（多為 SNV 分錯群）。
+- 分群錯的 18 棵：只有 s41 因拆群把群數修對（但樹形又排錯，兄弟被排成父子），沒有一棵變成全對；12 棵「兩群合併」都沒有被拆開。
+- 結論：在 5 SNV/Mb、20 kb 這組設定下，pair 參與分群沒有幫助，同 autoexp 20261212 P2 與 12-12g 的結論。
+
+### 為什麼弄壞（`why_pairclust.py` → `why_pairclust.txt`）
+- 每棵樹只有 8～13% 的 SNV 有任何 pair（中位數 0 對）。
+- 真正被分群改壞的只有 s3、s16、s38（親子、CCF 接近）：各搬動 98／34／98 個 SNV，其中只有 6／1／12 個有 pair；搬動主要來自 EM 用 own-HP VAF 重新估群中心，不是 pair 提供的資訊。
+- 其餘 3 棵弄壞（s11、s22、s63）與 3 棵救回（s26、s35、s45）都只搬動 ≤4 個 SNV，屬於排樹的隨機起伏。
+- 合併的群看不出來：s24（CCF 0.94／0.92 親子）兩群之間只有 1 對 pair，且沒有不一致的讀數；親子 CCF 接近時，不一致讀數只來自兩者 CCF 差的那一小部分細胞。
+
+### 改法：錨定的 pair 修正（`run_anchored.sh`，haploclone `exp/precluster-pairs-anchored`，`--precluster-pairs-anchored`）
+- 各群 rate 由 HP 分群的分配算一次後固定，沒有 pair 的 SNV 不搬動。
+- 結果 26 棵全對，與不用 pair 分群相同（對照 1:1，救回 s35、弄壞 s22）；比原本的 pair 修正 23 棵多 3 棵（5:2，p 0.45）。
+- s3、s16、s38 只搬動 5／1／7 個 SNV（原本 98／34／98），三棵都回到全對。
+- 分群錯的 18 棵仍然沒有一棵救回：改法只止住傷害，pair 太稀，不足以改善分群。
