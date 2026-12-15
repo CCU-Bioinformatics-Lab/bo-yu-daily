@@ -2,7 +2,8 @@
 
 Numbers only from lab_report/haploclone_reconstruction/2026-12-12c_feature_eval_hp/ (README 「給 HP 仍分不好的 31 棵」,
 hp_failures.txt): 31 of 50 wrong with HP; siblings look nested 10, close parent-child CCF (gap < 0.1) 4,
-tiny clone (CCF < 0.05 or < 30 SNV) 14, other 3.
+tiny clone (CCF < 0.05 or < 30 SNV) 14, other 3. 2026-12-15 (HP arm = HP clustering + tree from HP, page 6 = 18 right):
+32 wrong; siblings 11, close CCF 4, tiny 14, other 3 (lab_report/haploclone_reconstruction/2026-12-15_pairs_only/hp_failures_fhp.txt).
 CCF labels (user comment 2026-12-13): true CCFs of seed 12 (siblings 0.42 + 0.33) and seed 24 (parent 0.94, child 0.92),
 from feature_eval_20261212_data/hp/s{12,24}/in/truth_tree.tsv.
 Each row: true tree -> reconstructed tree, count, arrow to the feature (② read pairs, or grey deeper sequencing).
@@ -81,7 +82,7 @@ def badge2(x, y):
 
 
 # ---- header ----
-s.text(20, 34, "給 HP 仍分不好：31 棵（共 50）", "h", "start", "ink")
+s.text(20, 34, "給 HP 仍分不好：32 棵（共 50）", "h", "start", "ink")
 s.text(298, 76, "真值", "b", "middle", "ink2")
 s.text(676, 76, "重建", "b", "middle", "ink2")
 # legend for the read glyph (alt / ref)
@@ -98,7 +99,7 @@ for i in range(3):
 
 # Row labels (column 1) and counts
 # Short labels (user comment 2026-12-13: 精簡文字)
-LABELS = [("兄弟被排成父子", "10 棵"), ("父子 CCF 太接近", "4 棵"), ("少量突變的 subclone", "14 棵")]
+LABELS = [("兄弟被排成父子", "11 棵"), ("父子 CCF 太接近", "4 棵"), ("少量突變的 subclone", "14 棵")]
 for (y0, cy), (lab, n) in zip(rows, LABELS):
     if lab.endswith(" subclone"):  # two lines so it does not run into the tree
         s.text(24, cy - 30, lab[:-9], "h", "start", "ink")
@@ -160,15 +161,15 @@ s.text(FX + 6, cy + 28, "更多 SNV", "h", "start", "mute")
 # ---- bottom ----
 YB = ROW_Y0 + 3 * ROW_H + 2 * ROW_GAP
 s.text(20, YB + 36, "其他 3 棵", "b", "start", "mute")
-s.text(W - 10, YB + 36, "14 棵：② 讀數配對可能幫上忙", "b", "end", "hp1")
+s.text(W - 10, YB + 36, "15 棵：② 讀數配對可能幫上忙", "b", "end", "hp1")
 
-NOTES = ("給 HP 之後，50 棵裡還有 31 棵分不好，這頁看是哪些問題。"
-         "第一種 10 棵：真值是分支樹，兩個兄弟 subclone 的 CCF 加起來不超過 1，被排成上下，變成一條直線。"
+NOTES = ("給 HP 之後，50 棵裡還有 32 棵分不好，這頁看是哪些問題。"
+         "第一種 11 棵：真值是分支樹，兩個兄弟 subclone 的 CCF 加起來不超過 1，被排成上下，變成一條直線。"
          "第二種 4 棵：直線樹，親代和子代的 CCF 差不到 0.1，兩群被併成一群。"
          "這兩種，下一個特徵讀數配對可以處理：兄弟 clone 之間不會有 11 的 read，上下就會有；"
          "祖先有、後代沒有的 10 read，直接證明是兩群。"
          "第三種 14 棵：有一個少量突變的 subclone，CCF 小於 0.05，或少於 30 個 SNV；"
          "在 40× 下哪個特徵都救不了，SNV 太少，配對更少，要更深定序或更多 SNV。"
-         "剩下 3 棵是其他原因。所以讀數配對可能幫上忙的是 14 棵。")
+         "剩下 3 棵是其他原因。所以讀數配對可能幫上忙的是 15 棵。")
 
 write_page("hp-gaps", page("hp-gaps", "HP 分相：還沒解決的樹", s, notes=NOTES))

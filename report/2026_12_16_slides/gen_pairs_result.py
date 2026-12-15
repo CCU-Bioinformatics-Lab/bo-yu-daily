@@ -1,14 +1,13 @@
-"""Page 9 (pairs-result): read-pair reconstruction result (BRIEF 第 8 頁, user 2026-12-12「開始檢查讀數配對」). Pure picture.
+"""Page 9 (pairs-result): read pairs under ONE clustering (user 2026-12-15: 「hp, read_pair, hp+read_pair 都在統一分群下的統計量，
+還有 read_pair 和 hp+read_pair 各自重建回甚麼類別的樹」; sketch approved 2026-12-15). Pure picture.
 
-Numbers only from lab_report/haploclone_reconstruction/2026-12-12d_feature_eval_pairs/ (README, summary.txt):
-same 50 trees as page 6. 2026-12-15 (user: 統一第 6、9 頁, all seed 1): numbers below are haploclone seed 1 again.
-Superseded 2026-12-13 version (user: 改成 25): 3-seed majority for both arms (HP seeds 2, 3 rerun in
-feature_eval_20261212_data/hp_seeds_20261213; HP+pairs majority from autoexp/20261212b m1/score.txt): exact hp 18 -> hpp 25 (7:0, p 0.016);
-linear 17 -> 18, branching 1 -> 7; HP-majority problem trees (same rule as hp_failures.py): siblings 4 of 11, close CCF 0 of 4, tiny 2 of 15.
-Seed-1 numbers used now: exact hp 19 -> hpp 28 of 50 (9:0, p 0.0039); linear 16 -> 18 of 25; branching 3 -> 10 of 25;
-page-6 problem trees rescued: siblings look nested 4 of 10, close parent-child CCF 0 of 4, tiny clone 3 of 14;
-pairs per tree median 52; one-to-one clustering 33 -> 33; branching still wrong 15 = 10 clustering wrong + 5 shape (2 with 0 sibling pairs).
-Layout copies gen_hp_result.py (page 5); problem-row icons copy gen_hp_gaps.py (page 6), drawn smaller.
+Numbers only from lab_report/haploclone_reconstruction/2026-12-15_pairs_only/ (summary_p9.txt; run_fixed.sh, score_p9.py):
+same 50 trees as page 6, haploclone seed 1, every arm given the same HP pre-clustering (-c). Tree evidence:
+HP = haplotype counts (hp_counts.py), read pair = --pairs --pair-weight 100, HP + read pair = haplotype counts + --pairs (weight 1).
+exact 18 / 26 / 26; siblings drawn as parent-child 13 / 6 / 7; parent-child drawn as siblings 2 / 0 / 0;
+clustering wrong (merged or misassigned) 17 / 18 / 17. Paired: read pair vs HP 9:1 p 0.021; HP + read pair vs HP 8:0 p 0.0078;
+HP + read pair vs read pair 1:1. Earlier versions (HP clustering + total-VAF tree 19 -> + pairs 28; 3-seed majority 18 -> 25)
+are superseded.
 """
 import math
 
@@ -68,66 +67,62 @@ def change(x, y, old, new, total, new_col="hp1"):
     s.text(x + 62 + nw, y, f"（共 {total}）", "b", "start", "ink2")
 
 
-# ---------------- left: bar chart (as page 5) ----------------
+# ---------------- left: bar chart ----------------
 s.rect(0, 0, 570, H, "panel", r=14)
-X0, Y0, YT = 120, 440, 90          # axis origin, top of axis (= 50 trees)
+X0, Y0, YT = 100, 440, 90          # axis origin, top of axis (= 50 trees)
 sc = (Y0 - YT) / 50
 s.text(40, 52, "整棵樹全對（棵，直線 25＋分支 25）", "b", "start", "ink")
 for v in range(0, 51, 10):
     yy = Y0 - v * sc
-    s.line(X0, yy, 540, yy, "line", 1.5)
+    s.line(X0, yy, 545, yy, "line", 1.5)
     s.text(X0 - 14, yy + 7, str(v), "n", "end", "mute")
 s.line(X0, YT, X0, Y0, "ink2", 2.5)
-s.line(X0, Y0, 540, Y0, "ink2", 2.5)
-bars = [("給 HP", 19, "hp1l", "ink2"), ("給 HP＋讀數配對", 28, "hp1", "hp1")]
-BWID = 90
+s.line(X0, Y0, 545, Y0, "ink2", 2.5)
+bars = [("HP", 18, "hp1l", "ink2"), ("read pair", 26, "hp1", "hp1"), ("HP＋read pair", 26, "hp1", "hp1")]
+BWID = 80
 for i, (lab, v, fill, tc) in enumerate(bars):
-    cx = X0 + 115 + i * 200
-    if i == 1:
-        s.rect(cx - BWID / 2 - 14, YT - 6, BWID + 28, Y0 - YT + 6, "hl", r=8)
+    cx = X0 + 80 + i * 145
     s.rect(cx - BWID / 2, Y0 - v * sc, BWID, v * sc, fill, r=3)
     s.text(cx, Y0 - v * sc - 12, str(v), "big", "middle", tc)
-    s.text(cx, Y0 + 34, lab, "b", "middle", tc)
+    s.text(cx, Y0 + 34, lab, "s", "middle", tc)
 tw = slidekit.lib.width("模擬結果，50 棵", slidekit.SIZES["s"]) + 24
 tag(s, 285 - tw / 2, 522, "模擬結果，50 棵", "real")
-s.text(W / 2, H + 36, "固定參數：3 個 clone、1000 個 SNV、purity 1.0、40×、無拷貝數事件、無定序錯誤；讀長 20 kb、每 Mb 5 個 SNV",
-       "s", "middle", "ink2")  # "s": the longer line does not fit at "b"
+s.text(W / 2, H + 36, "三組用同一份 HP 預先分群，只換排樹的資訊；3 個 clone、1000 個 SNV、purity 1.0、40×、無定序錯誤；讀長 20 kb、每 Mb 5 個 SNV",
+       "s", "middle", "ink2")
 
-# ---------------- right top: by true shape ----------------
-s.rect(600, 0, 600, 258, "panel", r=14)
-s.text(630, 38, "依真值樹形", "b", "start", "ink2")
-branch_tree(640, 115, gap=56)
-s.text(822, 122, "分支樹", "b", "start", "ink")
-change(966, 124, "3", "10", 25)
-chain(640, 212, ["normal", "c1", "c2", "c3"], gap=50)
-s.text(820, 219, "直線樹", "b", "start", "ink")
-change(966, 221, "16", "18", 25)
+# ---------------- right: what each arm rebuilds ----------------
+s.rect(600, 0, 600, H, "panel", r=14)
+s.text(630, 44, "重建成什麼樹（棵）", "b", "start", "ink")
+CX = [905, 1005, 1118]
+for x, lab in zip(CX, ["HP", "read pair", "HP＋read pair"]):
+    s.text(x, 96, lab, "s", "middle", "ink2")
+s.line(625, 114, 1180, 114, "line", 1.5)
+RY = [170, 270, 370, 470]
+R, G = 10, 26
+rows = [("整棵全對", None, [18, 26, 26]), ("兄弟被排成父子", "sib", [13, 6, 7]),
+        ("父子被排成兄弟", "pc", [2, 0, 0]), ("分群錯", "merge", [17, 18, 17])]
+for y, (lab, icon, vals) in zip(RY, rows):
+    if icon == "sib":      # true branching drawn as a chain
+        chain(640, y, ["normal", "c1", "c2", "c3"], r=R, gap=G, sw=3)
+    elif icon == "pc":     # true chain drawn as branching
+        branch_tree(640, y, r=R, gap=G + 4, dy=16, sw=3)
+    elif icon == "merge":
+        node(640, y, R, "normal"); edge((640, y), (672, y), R, 13, sw=3); half(672, y, 13, "c2", "c3")
+    tx = 640 if icon is None else 735
+    s.text(tx, y + 7, lab, "b", "start", "ink")
+    if icon == "merge":
+        s.text(tx, y + 34, "三組共用同一份分群", "s", "start", "mute")
+    for x, v in zip(CX, vals):
+        s.text(x, y + 10, str(v), "big", "middle", "hp1" if (icon is None and v == max(vals)) else "ink2")
+    if y != RY[-1]:
+        s.line(625, y + 50, 1180, y + 50, "line", 1)
 
-# ---------------- right bottom: page-6 problem trees rescued ----------------
-s.rect(600, 278, 600, 272, "panel", r=14)
-s.text(630, 316, "第 7 頁的問題救回", "b", "start", "ink2")
-RY = [372, 440, 508]
-R, G = 11, 34
-# row 1: siblings (branching tree)
-branch_tree(640, RY[0], r=R, gap=G, dy=20, sw=3)
-s.text(775, RY[0] + 7, "兄弟被排成父子", "s", "start", "ink")
-# row 2: linear chain, last two close CCF
-pts = chain(640, RY[1], ["normal", "c1", "c2", "c3"], r=R, gap=G - 2, sw=3)
-(c2x, c2y), (c3x, _) = pts[2], pts[3]
-s.path(f"M{c2x},{c2y - 13} Q{(c2x + c3x) / 2},{c2y - 30} {c3x},{c2y - 13}", "mut", 2.5, dash=True)
-s.text(775, RY[1] + 7, "父子 CCF 太接近", "s", "start", "ink")
-# row 3: tiny clone
-branch_tree(640, RY[2], r=R, gap=G, dy=20, r3=5, sw=3)
-s.text(775, RY[2] + 7, "少量突變的 subclone", "s", "start", "ink")
-for y, (n, tot, col) in zip(RY, [("4", 10, "hp1"), ("0", 4, "mute"), ("3", 14, "hp1")]):
-    s.text(1090, y + 9, n, "big", "end", col)
-    s.text(1096, y + 8, f"（共 {tot}）", "b", "start", "ink2")
-
-NOTES = ("這頁加上讀數配對，第 6 頁那 50 棵模擬樹、同樣固定參數，"
-         "多了讀長 20 kb、每 Mb 5 個 SNV，每棵樹大約 52 組配對。"
-         "左邊整棵樹全對：只給 HP 19 棵，加上配對 28 棵，9 棵變對、沒有一棵變差，p 值 0.004。"
-         "右上：分支樹從 3 棵到 10 棵，直線樹 16 到 18。"
-         "右下是第 7 頁三種問題：兄弟被排成父子救回 4 棵，少量突變的 subclone 3 棵，父子 CCF 太接近一棵都沒有，"
-         "因為配對只修樹形、不修分群。")
+NOTES = ("這頁加上讀數配對。同樣是第 6 頁那 50 棵模擬樹、同樣固定參數，多了讀長 20 kb、每 Mb 5 個 SNV，每棵樹大約 52 組配對。"
+         "三組都先用同一份 HP 預先分群，分群完全相同，只換排樹用的資訊：HP 是用每個 SNV 那條 HP 上的讀數排樹，"
+         "read pair 是幾乎只靠同一條 read 上兩個 SNV 的組合排樹，HP 加 read pair 是兩者一起。"
+         "左邊整棵樹全對：HP 18 棵，read pair 26 棵，HP 加 read pair 也是 26 棵。read pair 比 HP 多對 9 棵、少對 1 棵，p 值 0.02；"
+         "HP 加 read pair 和只用 read pair 一樣，表示排樹時 HP 沒有額外貢獻，HP 的用處在分群。"
+         "右邊看每組重建成什麼樹：只用 HP，有 13 棵兄弟被排成父子；加了 read pair 降到 6、7 棵，父子被排成兄弟的 2 棵也沒了。"
+         "分群錯的 17 棵三組都一樣，因為分群是共用的，排樹用什麼都救不回來。")
 
 write_page("pairs-result", page("pairs-result", "讀數配對：重建結果", s, notes=NOTES))

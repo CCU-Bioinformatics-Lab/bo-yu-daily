@@ -1,7 +1,10 @@
 """Page 5 (hp-result): HP phasing reconstruction result (BRIEF 第 5 頁, user 2026-12-12). Pure picture.
 
 Numbers only from lab_report/haploclone_reconstruction/2026-12-12c_feature_eval_hp/ (README, summary.txt, failtypes.txt):
-balanced set (25 linear + 25 branching): exact 4 / 19 of 50 (nohp / hp); nohp failures: K fewer 38 of 46; hp linear 16 of 25, branching 3 of 25;
+balanced set (25 linear + 25 branching): exact 4 / 19 of 50 (nohp / hp).
+2026-12-15 (user: 「第六頁的 hp 改成 18 棵」): HP arm = HP pre-clustering + tree from HP (haplotype counts), as page 9:
+exact 18 (linear 16, branching 2), branching wrong 23 = 13 shape (siblings drawn as parent-child) + 10 clustering;
+source lab_report/haploclone_reconstruction/2026-12-15_pairs_only/summary_p9.txt. Old numbers: nohp failures: K fewer 38 of 46; hp linear 16 of 25, branching 3 of 25;
 hp tree shape: branching 2 of 18 correct, linear 21 of 32 correct.
 Left: bar chart. Right top: nohp failure type (3 clones -> 2, merged node = half-and-half circle, ICONS.md).
 Right bottom: hp by true shape (branching vs linear tree) -> ② read pairs.
@@ -61,7 +64,7 @@ for v in range(0, 51, 10):
 s.line(X0, YT, X0, Y0, "ink2", 2.5)
 s.line(X0, Y0, 540, Y0, "ink2", 2.5)
 # user 2026-12-12: A1 removed (later experiments all use pre-clustering)
-bars = [("不給 HP", 4, "panel3", "ink2"), ("給 HP", 19, "hp1", "hp1")]  # balanced set 25 linear + 25 branching (user 2026-12-12)
+bars = [("不給 HP", 4, "panel3", "ink2"), ("給 HP", 18, "hp1", "hp1")]  # balanced set 25 linear + 25 branching (user 2026-12-12)
 BWID = 90
 for i, (lab, v, fill, tc) in enumerate(bars):
     cx = X0 + 115 + i * 200
@@ -91,7 +94,7 @@ s.text(630, 316, "給 HP：依真值樹形", "b", "start", "ink2")
 # branching (true shape), wrong in most trees
 branch_tree(640, 395, gap=56)
 s.text(822, 402, "分支樹", "b", "start", "ink")
-s.text(950, 402, "3（共 25）", "h", "middle", "mut")
+s.text(950, 402, "2（共 25）", "h", "middle", "mut")
 # linear (true shape), mostly right
 linear_tree(640, 498, gap=50)
 s.text(820, 505, "直線樹", "b", "start", "ink")
@@ -99,10 +102,11 @@ s.text(950, 505, "16（共 25）", "h", "middle", "stok")
 # (② read-pairs pointer removed, user comment 2026-12-12)
 
 NOTES = ("這頁是 HP 分相的重建結果，是模擬資料。diplosim 參數固定：3 個 clone、1000 個 SNV、purity 1、深度 40×、讀數沒有加定序錯誤，"
-         "樹形平衡：直線樹 25 棵、分支樹 25 棵，CCF 不設限。每棵都丟給 haploclone 重建。左邊看整棵樹全對：不給 HP 只有 4 棵，給 HP 有 19 棵，"
-         "所以 HP 有用，留下來。要注意，給 HP 這組也包含 haploclone 的預先分群，沒有 HP 就做不了預先分群，所以這兩個效果分不開。"
+         "樹形平衡：直線樹 25 棵、分支樹 25 棵，CCF 不設限。每棵都丟給 haploclone 重建。左邊看整棵樹全對：不給 HP 只有 4 棵，給 HP 有 18 棵，"
+         "所以 HP 有用，留下來。給 HP 這組先用 HP 做 haploclone 的預先分群，再用每個 SNV 那條 HP 上的讀數排樹；"
+         "沒有 HP 就做不了預先分群，所以分群和排樹兩個效果分不開。"
          "右上是不給 HP 依真值樹形分開看：分支樹 25 棵對 3 棵，直線樹 25 棵只對 1 棵；做錯的多半是把兩個 clone 併成一個，三群變兩群。"
-         "右下是給 HP 之後還錯在哪：直線樹 25 棵對了 16 棵，但分支樹 25 棵只對 3 棵，和不給 HP 一樣；"
-         "其中 12 棵分群已經對了，只是兩個 subclone 被排成上下。兄弟還是上下分不出來。")
+         "右下是給 HP 之後還錯在哪：直線樹 25 棵對了 16 棵，但分支樹 25 棵只對 2 棵，比不給 HP 還少一棵；"
+         "錯的 23 棵裡有 13 棵分群已經對了，只是兩個 subclone 被排成上下。兄弟還是上下分不出來。")
 
 write_page("hp-result", page("hp-result", "HP 分相：重建結果", s, notes=NOTES))

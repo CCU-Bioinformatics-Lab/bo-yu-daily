@@ -1,0 +1,4 @@
+HP+read pair (fixed HP clustering) exact 26/50; wrong 24 = clustering 15 + shape 9
+true clusters exact 40/50
+shape: siblings drawn as parent-child 8 [5, 9, 22, 26, 36, 41, 42, 77]; other 1 [24]
+clustering [4, 10, 20, 25, 28, 39, 8, 12, 19, 32, 34, 35, 45, 60, 71]

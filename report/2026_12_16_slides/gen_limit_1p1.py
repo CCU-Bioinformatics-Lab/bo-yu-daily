@@ -3,6 +3,9 @@
 
 Numbers only from lab_report/haploclone_reconstruction/2026-12-12g_1plus1_failures/README.md and autoexp/20261212b
 (LOG M1, M2b, outer 3 C; m2/oracle_assign.txt; outer_3/postshape.txt):
+- 2026-12-15 later (page 9 redefined: HP + read pair = HP clustering fixed, tree from HP counts + pairs): 26 of 50 right;
+  24 wrong = 15 clustering (right with true clusters, 40 of 50) + 9 shape (8 siblings drawn as parent-child, 1 other: s24);
+  source lab_report/haploclone_reconstruction/2026-12-15_pairs_only/limit_fixed.txt. Before that (total-VAF tree):
 - HP + pairs, haploclone seed 1 (2026-12-15, user: unify pages 6-10 on seed 1; was 3-seed majority 25 = 13 + 12):
   28 of 50 right; 15 wrong because of clustering (right once given true clusters); 7 still wrong with true clusters
   (5 siblings drawn as parent-child, 2 other: s20, s24). Source lab_report/haploclone_reconstruction/2026-12-15_pairs_only/limit_seed1.txt.
@@ -79,12 +82,12 @@ tw = slidekit.lib.width("實際結果", slidekit.SIZES["s"]) + 24
 tag(s, W - tw, H + 36, "實際結果", "real")
 
 NOTES = ("這頁回答：最簡單的 1+1、只有 SNV，同樣那 50 棵，剩下的錯是誰的問題。"
-         "給 HP 加讀數配對是 28 棵全對；錯的 22 棵，15 棵是分群、7 棵是樹形。"
+         "給 HP 加讀數配對（同第 9 頁，同一份 HP 分群）是 26 棵全對；錯的 24 棵，15 棵是分群、9 棵是樹形。"
          "左邊是分群。一棵實際的樹有 CCF 0.89 和 0.82 兩個 clone；兩個 clone 的 CCF 太接近，每個 SNV 的讀數分不出它屬於哪一群，最後被合併成一群，CCF 大約 0.83。"
          "就算把真的 CCF 和比例都告訴它，逐個 SNV 去分，0.89 那群 101 個 SNV 也只分到 5 個。"
          "分群錯的 15 棵，給正確分群就全部救回，所以這部分是每個 SNV 讀數不夠，不是樹的問題。"
          "右邊是樹形。另一棵樹，兩個兄弟 CCF 0.32 和 0.05，加起來不到 1，排成分支或直線都符合；"
-         "兄弟之間沒有讀數配對時，兩種樹的機率大約各半。給正確分群仍錯 7 棵，其中 5 棵是兄弟被排成父子。"
+         "兄弟之間沒有讀數配對時，兩種樹的機率大約各半。給正確分群仍錯 9 棵，其中 8 棵是兄弟被排成父子。"
          "固定參數：3 個 clone、1000 個 SNV、purity 1.0、40×、無拷貝數事件、無定序錯誤；讀長 20 kb、每 Mb 5 個 SNV。")
 
 write_page("limit-1p1", page("limit-1p1", "1+1 只有 SNV：分群和樹形都到資料上限", s, notes=NOTES))
