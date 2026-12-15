@@ -163,6 +163,16 @@
      - 模擬器要不要加入成簇（新 branch，預設關）；
      - 方法能不能利用這些密集區段（正好是第 2 項最能發揮的地方）。
    - 這輪只憑預估擋掉，沒有實際試探。
+4. **更多 pair 標記：somatic indel、MNV、SV 斷點也當成 pair 的標記**（使用者 2026-12-15，對準「CCF 接近的父子 clone 被合併」）
+   - 分開 CCF 接近的父子 clone，資訊在「有父突變、沒有子突變」的細胞（比例＝CCF 差），只有同一條 read 跨過父、子兩個標記才量得到。
+   - 標記越密，pair 越多；不加深度、只多用 read 上已有的變異。
+   - 要做：diplosim 輸出 indel／MNV／SV 斷點和 SNV 的共現（新 branch，預設關）；HG008 先統計這些標記每 Mb 有多少、能讓 pair 多幾成。
+   - 證據：每 Mb 25 個標記、100 kb 時 pair 讓合併 11 → 3（lab_report/haploclone_reconstruction/2026-12-15_pairs_only/summary_dense.txt）；每 Mb 5 個時無效。
+5. **子 clone 獨有的甲基化變化**（使用者 2026-12-15）
+   - 已排除的是「繼承的平移」：HG008 E 支的平移沿支系繼承，分不開 VAF 接近的父子 clone（autoexp 20261212）。
+   - 沒測的是：子 clone 若自己新增甲基化變化，帶子 SNV 的 read 和帶父 SNV 的 read 就不同，單一 SNV 的 read 也能分。
+   - 要做：先在真實資料檢驗子 clone 是否有獨有的平移（HG008 只有一條清楚支系，可能要找別的資料，例如實驗室 5 株 ONT 細胞株）；成立才在 diplosim 加逐 clone 甲基化（預設關）。
+- 這兩項的評估單位：第 2 類（CCF 太接近）的設計樹（lab_report/haploclone_reconstruction/2026-12-15_ccf_gap_limit/，CCF 差 0.02–0.30），看合併率曲線往左移多少。
 
 ## 方向分布（`review/DIRECTIONS.md`，不帶 context 子代理只讀 LOG）
 - **嘗試分群**：37 項，11 群。最大一群是「位點過度分散建模」，8／37 ≈ 22%；其次為：

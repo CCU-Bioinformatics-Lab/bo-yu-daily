@@ -35,6 +35,7 @@
     "conipher-vs-diplosim",
     "hp-cluster",
     "hp-merged",
+    "ccf-gap",
     "hp-result",
     "hp-gaps",
     "read-pairs",
@@ -129,6 +130,10 @@
     "s18": {
       "description": "① HP 分相：分群還分不開的 9 棵",
       "start": "hp-merged"
+    },
+    "s19": {
+      "description": "① HP 分相：CCF 差太小就分不開",
+      "start": "ccf-gap"
     }
   },
   "title": "模擬器 diplosim 與 CONIPHER"

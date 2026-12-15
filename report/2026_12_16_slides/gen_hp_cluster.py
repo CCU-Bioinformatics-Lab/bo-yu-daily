@@ -127,7 +127,7 @@ def strip(x0, idx):
         s.circle(X(v), SY0 + 4 + j * (SY1 - SY0 - 8), 6, COL[c], "on", 1.2, op=.9)
 
 
-for k, (x0, name) in enumerate([(0, "PyClone（總讀數）"), (615, "haploclone（HP 分群）")]):
+for k, (x0, name) in enumerate([(0, "PyClone-VI（總讀數）"), (615, "haploclone（HP 分群）")]):
     s.rect(x0, 0, PW, SY1 + 128, "panel", r=14)
     s.text(x0 + PW / 2, 46, name, "big", "middle", "ink")
     s.line(x0 + 20, 338, x0 + PW - 20, 338, "line", 2)
@@ -153,13 +153,13 @@ s.text(W / 2, H - 10, f"點圖：第 {SEED} 棵樹（CCF {cc}），每列 60 個
 sdl = "／".join(f"{SD[c][0]:.2f}" for c in ORDERED)
 sdr = "／".join(f"{SD[c][1]:.2f}" for c in ORDERED)
 TITLE = "HP 分相：怎麼分群"
-NOTES = ("左邊是 PyClone 和 PhyClone 的做法：在每個 SNV 位置，把兩條親代染色體的 read 全部放在一起算，"
+NOTES = ("左邊是 PyClone-VI 的做法（PhyClone 建議用它先分群）：在每個 SNV 位置，把兩條親代染色體的 read 全部放在一起算，"
          "上面例子 16 條 read 裡 4 條帶突變，4 除以 16，大約是 CCF 的一半；每個 SNV 都算出這個值，再照這個值分群。"
          "右邊是 haploclone：先用 germline 分相把 read 分成 HP1 和 HP2，這個 SNV 在 HP1 上，"
          "就只用 HP1 的 read，也就是 HP1-1 除以 HP1-1 加 HP1-0，4 除以 8，大約就是 CCF；"
          "HP2 那邊永遠是 ref，不帶資訊，所以丟掉。接著對這個值做二項式混合模型分群，用 bootstrap 檢定決定幾群，"
          "分好的群在建樹時固定不動。"
-         "最下面是同一批 50 棵樹（第 7 頁那 50 棵）分群後群數對的棵數：左邊實際跑 PyClone-VI（總讀數，預設 beta-binomial）27 棵，"
+         "最下面是同一批 50 棵樹（第 8 頁那 50 棵）分群後群數對的棵數：左邊實際跑 PyClone-VI（總讀數，預設 beta-binomial）27 棵，"
          "右邊 haploclone 的 HP 預先分群 41 棵；PyClone-VI 改用 binomial 是 38 棵，讓它吃同 HP 讀數是 38 到 39 棵，"
          "所以差別來自 HP 資訊，不是分群程式。"
          f"下排是第 {SEED} 棵模擬樹的實際數字，三個 clone 的 CCF 是 {cc}，每群畫 20 個 SNV，顏色是真正屬於哪個 clone。"
