@@ -1,0 +1,18 @@
+HP            linear right 16 | siblings drawn as parent-child 0 | parent-child drawn as siblings 2 | shape other 0 | clusters merged 4 | SNVs misassigned 3
+HP            branch right 2 | siblings drawn as parent-child 13 | parent-child drawn as siblings 0 | shape other 0 | clusters merged 5 | SNVs misassigned 5
+HP            all    right 18 | siblings drawn as parent-child 13 | parent-child drawn as siblings 2 | shape other 0 | clusters merged 9 | SNVs misassigned 8
+read pair     linear right 17 | siblings drawn as parent-child 0 | parent-child drawn as siblings 0 | shape other 0 | clusters merged 7 | SNVs misassigned 1
+read pair     branch right 9 | siblings drawn as parent-child 6 | parent-child drawn as siblings 0 | shape other 0 | clusters merged 5 | SNVs misassigned 5
+read pair     all    right 26 | siblings drawn as parent-child 6 | parent-child drawn as siblings 0 | shape other 0 | clusters merged 12 | SNVs misassigned 6
+HP+read pair  linear right 18 | siblings drawn as parent-child 0 | parent-child drawn as siblings 0 | shape other 0 | clusters merged 4 | SNVs misassigned 3
+HP+read pair  branch right 8 | siblings drawn as parent-child 7 | parent-child drawn as siblings 0 | shape other 0 | clusters merged 5 | SNVs misassigned 5
+HP+read pair  all    right 26 | siblings drawn as parent-child 7 | parent-child drawn as siblings 0 | shape other 0 | clusters merged 9 | SNVs misassigned 8
+--- page-7 problem trees right (category from hp_failures.txt)
+siblings look nested     n 10 HP 1 | read pair 4 | HP+read pair 4
+close CCF parent-child   n  4 HP 0 | read pair 0 | HP+read pair 0
+tiny clone               n 14 HP 0 | read pair 2 | HP+read pair 2
+other                    n  3 HP 0 | read pair 2 | HP+read pair 2
+--- paired exact
+read pair vs HP: 9:1 p 0.021  [16, 38, 6, 7, 18, 22, 47, 51, 72] / [1]
+HP+read pair vs HP: 8:0 p 0.0078  [16, 38, 6, 7, 18, 47, 51, 72] / []
+HP+read pair vs read pair: 1:1 p 1  [1] / [22]
