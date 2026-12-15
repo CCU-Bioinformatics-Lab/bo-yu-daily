@@ -22,3 +22,22 @@
 
 ## 檔案
 - 沒用到的：`vaf_only.py`。它是中途寫的「總 VAF 預先分群」輔助腳本，使用者改選 HP 分群後就沒用。
+
+## 補充：同一分群下，純 HP 建樹 vs 純 read pair 建樹（`summary_fixed.txt`）〔實測〕
+**使用者 2026-12-15：** 「純 hp 重建和 read pair 重建的差異，同統一分群下」。
+
+**設定：**
+- 三組都用 `-c` 固定同一份 HP 預先分群（`hp/s*/run_hp.precluster.tsv`），只換排樹用的證據；haploclone seed 1。
+- A1 模式不接受分群檔，所以「純 HP」改用 `hp_counts.py`：每個 SNV 的 ref/alt 換成它那條 HP 上的計數，拷貝數設 1+0，預期 VAF = CCF（HP 的解析度）。HP 為 NA 的 SNV 保留總計數與 1+1。
+- 重跑：`bash run_fixed.sh`；`python3 score_fixed.py > summary_fixed.txt`。
+
+| 整棵樹全對（同一分群） | 總 VAF 建樹 | 純 HP 建樹 | 純 read pair 建樹（權重 100） |
+|---|---|---|---|
+| 直線樹 25 棵 | 16 | 16 | 17 |
+| 分支樹 25 棵 | 3 | 2 | 9 |
+| 合計 50 棵 | 19 | 18 | **26** |
+
+- **純 HP vs 總 VAF：** 18 vs 19（1:2），沒有差別。HP 讓 CCF 更準，但分群已經固定，加總規則本來就排不出兄弟還是上下。
+- **純 read pair vs 純 HP：** 26 vs 18（9:1，p 0.021）。多對的幾乎都是分支樹（2 → 9）。
+- **結論：** HP 的用處在分群（第 6 頁 4 → 19）；分群固定後，排樹靠 read pair，HP 幫不上。
+- 一對一的上限是 33 棵；read pair 組有 3 棵因為兩群被放到同一個節點，群數變少（41 → 38）。

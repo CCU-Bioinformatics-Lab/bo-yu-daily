@@ -1,0 +1,6 @@
+fvaf   k lin 21 br 20 all 41 o2o lin 18 br 15 all 33 exact lin 16 br 3 all 19
+fhp    k lin 21 br 20 all 41 o2o lin 18 br 15 all 33 exact lin 16 br 2 all 18
+fpair  k lin 18 br 20 all 38 o2o lin 17 br 15 all 32 exact lin 17 br 9 all 26
+exact fhp vs fvaf: 1:2 p 1  fhp-only [75]  fvaf-only [22, 47]
+exact fpair vs fvaf: 8:1 p 0.039  fpair-only [16, 38, 6, 7, 18, 51, 72, 75]  fvaf-only [1]
+exact fpair vs fhp: 9:1 p 0.021  fpair-only [16, 38, 6, 7, 18, 22, 47, 51, 72]  fhp-only [1]
