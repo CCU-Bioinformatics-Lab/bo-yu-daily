@@ -18,3 +18,8 @@
 - 主流做法：5 個獨立提案，4／5 群內單向不一致配對分裂＋逐 read 錯誤率（`iid/REPORT.md`）。
 - diplosim readseed-20261214 重建（上一輪資料夾已不在），worktree `/bip8_disk/boyu114/autoexp_20261215_data/src/diplosim_rs`。
 - 基線 job：`job run base_tune -- bash autoexp/20261215/base/run.sh tune 3001`。
+
+### 15:54 探索線 X1：subclonal alt-alt 夥伴的差異（意外 1）
+- 原因：private SNV 在 bulk 幾乎不存在（84% VAF < 0.02）， → 。不是 read 結構差異。
+- 新訊號：HG008 bulk 可見 subclonal 很少（shared 類約 1,200 個中 VAF 0.05–0.4 約幾百），模擬 50% subclonal 且都在 0.1–0.4。這是「模擬的 subclonal 密度」和真實的差距；配對方法在真實 HG008 上的訊號上限會比模擬低。外圈時考慮：subclonal SNV 比例當評估條件（參數，不是固定值）。
+- 第二線步驟 1 交給 subagent（indel 在 read 上的錯誤率，）。
