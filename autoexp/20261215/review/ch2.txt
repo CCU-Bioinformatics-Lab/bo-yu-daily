@@ -1,0 +1,12 @@
+clade 0    a7c     n 20 K>=2 13 detected  5
+clade 0    a7a005  n 20 K>=2 10 detected  3
+clade 0    m2      n 20 K>=2  0 detected  0
+clade 0    m2b     n  0 K>=2  0 detected  0
+clade 0.93 a7c     n 20 K>=2 20 detected 20
+clade 0.93 a7a005  n 16 K>=2 16 detected 16
+clade 0.93 m2      n 20 K>=2 13 detected 13
+clade 0.93 m2b     n  0 K>=2  0 detected  0
+clade 0.85 a7c     n 20 K>=2 20 detected 20
+clade 0.85 a7a005  n 16 K>=2 16 detected 16
+clade 0.85 m2      n 20 K>=2 20 detected 20
+clade 0.85 m2b     n  0 K>=2  0 detected  0
