@@ -1,0 +1,6 @@
+tune_v exact 20 k 47 o2o 31
+tune exact 26 k 64 o2o 31
+tune60_v exact 23 k 53 o2o 36
+tune60 exact 28 k 63 o2o 34
+tune80_v exact 22 k 54 o2o 37
+tune80 exact 37 k 67 o2o 44
