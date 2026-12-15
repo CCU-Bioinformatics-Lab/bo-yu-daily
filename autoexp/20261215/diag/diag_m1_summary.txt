@@ -1,0 +1,8 @@
+summary {'k_right': 67, 'under': 47, 'over': 6}
+merged pairs by relation {'siblings': 21, 'parent-child': 65, 'ancestor': 4, 'other': 29}
+  CCF gap 0-0.05: 36 (parent-child 21, small<=50 13)
+  CCF gap 0.05-0.1: 38 (parent-child 21, small<=50 27)
+  CCF gap 0.1-0.15: 23 (parent-child 11, small<=50 14)
+  CCF gap 0.15-0.2: 14 (parent-child 8, small<=50 13)
+  CCF gap 0.2-0.3: 7 (parent-child 4, small<=50 5)
+  CCF gap 0.3-1.1: 1 (parent-child 0, small<=50 1)
