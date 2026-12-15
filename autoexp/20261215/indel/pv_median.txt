@@ -1,0 +1,99 @@
+platform mode class n median_a>r% median_r>a% p75_a>r% p75_r>a%
+ONT strict SNV other 1005 4.3 0.0 17.4 0.0
+ONT strict SNV truncal 4183 0.0 0.0 4.2 0.0
+ONT strict indel 1 hp10+ 1412 55.6 22.2 70.6 33.3
+ONT strict indel 1 hp4-6 77 3.6 4.5 11.1 9.1
+ONT strict indel 1 hp7-9 253 10.8 5.6 20.0 10.3
+ONT strict indel 1 nonrep 147 4.2 4.0 16.7 8.1
+ONT strict indel 2-4 TR 64 15.3 3.8 30.0 10.0
+ONT strict indel 2-4 hp10+ 7 30.8 0.0 46.7 0.0
+ONT strict indel 2-4 hp4-6 9 3.0 0.0 29.4 0.0
+ONT strict indel 2-4 hp7-9 1 0.0 0.0 0.0 0.0
+ONT strict indel 2-4 nonrep 93 0.0 0.0 30.8 2.6
+ONT strict indel 5-20 TR 5 8.0 0.0 46.2 0.0
+ONT strict indel 5-20 nonrep 107 0.0 0.0 4.5 0.0
+ONT strict indel >20 nonrep 35 0.0 0.0 7.1 0.0
+ONT strict indel all 2210 41.4 14.8 64.0 27.8
+ONT tol SNV other 1005 4.3 0.0 17.4 0.0
+ONT tol SNV truncal 4183 0.0 0.0 4.2 0.0
+ONT tol indel 1 hp10+ 1686 53.8 27.6 66.7 37.9
+ONT tol indel 1 hp4-6 77 4.0 4.8 11.8 10.5
+ONT tol indel 1 hp7-9 255 11.4 6.2 21.7 11.1
+ONT tol indel 1 nonrep 159 7.1 4.3 32.3 12.5
+ONT tol indel 2-4 TR 79 26.3 7.1 40.0 13.5
+ONT tol indel 2-4 hp10+ 15 40.6 33.3 65.4 46.2
+ONT tol indel 2-4 hp4-6 11 12.9 5.7 45.2 8.3
+ONT tol indel 2-4 hp7-9 1 0.0 8.7 0.0 8.7
+ONT tol indel 2-4 nonrep 135 11.8 3.6 52.4 16.1
+ONT tol indel 5-20 TR 16 60.0 0.0 80.0 27.6
+ONT tol indel 5-20 hp10+ 2 62.8 12.7 61.9 11.1
+ONT tol indel 5-20 nonrep 155 15.0 0.0 54.5 0.0
+ONT tol indel >20 TR 2 23.9 0.0 20.0 0.0
+ONT tol indel >20 nonrep 50 10.6 0.0 51.5 0.0
+ONT tol indel all 2643 44.1 20.0 62.5 33.3
+ONT_UL strict SNV other 1093 5.3 0.0 17.2 0.0
+ONT_UL strict SNV truncal 4570 2.8 0.0 5.9 0.0
+ONT_UL strict indel 1 hp10+ 1475 56.2 21.4 71.4 32.0
+ONT_UL strict indel 1 hp4-6 76 6.0 6.2 12.5 10.5
+ONT_UL strict indel 1 hp7-9 273 15.4 6.9 23.3 12.0
+ONT_UL strict indel 1 nonrep 158 4.3 4.1 18.2 10.0
+ONT_UL strict indel 2-4 TR 70 18.5 6.5 35.0 11.5
+ONT_UL strict indel 2-4 hp10+ 7 30.0 6.7 36.4 7.1
+ONT_UL strict indel 2-4 hp4-6 10 5.2 0.0 13.3 0.0
+ONT_UL strict indel 2-4 hp7-9 1 0.0 0.0 0.0 0.0
+ONT_UL strict indel 2-4 nonrep 97 0.0 0.0 33.3 0.0
+ONT_UL strict indel 5-20 TR 6 8.6 0.0 10.0 0.0
+ONT_UL strict indel 5-20 nonrep 105 0.0 0.0 5.9 0.0
+ONT_UL strict indel >20 nonrep 28 0.0 0.0 0.0 0.0
+ONT_UL strict indel all 2306 41.7 15.0 64.7 26.9
+ONT_UL tol SNV other 1093 5.3 0.0 17.2 0.0
+ONT_UL tol SNV truncal 4570 2.8 0.0 5.9 0.0
+ONT_UL tol indel 1 hp10+ 1791 53.8 27.3 66.7 37.5
+ONT_UL tol indel 1 hp4-6 78 7.4 7.2 14.3 12.9
+ONT_UL tol indel 1 hp7-9 275 15.6 8.0 23.5 13.3
+ONT_UL tol indel 1 nonrep 176 7.7 5.9 26.1 13.3
+ONT_UL tol indel 2-4 TR 87 29.4 10.0 45.0 17.2
+ONT_UL tol indel 2-4 hp10+ 14 38.8 30.1 58.3 37.5
+ONT_UL tol indel 2-4 hp4-6 11 9.1 3.7 28.6 8.3
+ONT_UL tol indel 2-4 hp7-9 1 3.3 0.0 3.3 0.0
+ONT_UL tol indel 2-4 nonrep 145 16.7 5.0 52.2 16.7
+ONT_UL tol indel 5-20 TR 15 59.1 0.0 67.7 11.1
+ONT_UL tol indel 5-20 hp10+ 2 55.6 8.9 50.0 6.7
+ONT_UL tol indel 5-20 nonrep 156 19.1 0.0 61.9 3.0
+ONT_UL tol indel >20 TR 2 22.3 0.0 16.0 0.0
+ONT_UL tol indel >20 nonrep 47 8.3 0.0 40.0 0.0
+ONT_UL tol indel all 2800 45.5 20.0 62.5 33.3
+PacBio strict SNV other 1049 0.0 0.0 8.0 0.0
+PacBio strict SNV truncal 4044 0.0 0.0 0.0 0.0
+PacBio strict indel 1 hp10+ 1634 18.8 13.6 29.6 21.6
+PacBio strict indel 1 hp4-6 75 1.9 1.5 5.6 3.9
+PacBio strict indel 1 hp7-9 247 7.4 3.7 11.8 6.8
+PacBio strict indel 1 nonrep 149 0.0 0.0 10.7 2.9
+PacBio strict indel 2-4 TR 69 3.8 0.0 13.0 4.7
+PacBio strict indel 2-4 hp10+ 12 1.0 4.4 7.7 7.7
+PacBio strict indel 2-4 hp4-6 10 7.8 0.0 21.2 0.0
+PacBio strict indel 2-4 hp7-9 1 0.0 0.0 0.0 0.0
+PacBio strict indel 2-4 nonrep 123 0.0 0.0 8.0 0.0
+PacBio strict indel 5-20 TR 8 0.0 0.0 7.1 0.0
+PacBio strict indel 5-20 hp10+ 2 1.4 0.0 0.0 0.0
+PacBio strict indel 5-20 nonrep 126 0.0 0.0 2.5 0.0
+PacBio strict indel >20 TR 2 15.2 0.0 15.0 0.0
+PacBio strict indel >20 nonrep 38 0.0 0.0 0.0 0.0
+PacBio strict indel all 2496 13.7 9.1 25.0 18.0
+PacBio tol SNV other 1049 0.0 0.0 8.0 0.0
+PacBio tol SNV truncal 4044 0.0 0.0 0.0 0.0
+PacBio tol indel 1 hp10+ 1653 17.1 14.3 26.8 22.7
+PacBio tol indel 1 hp4-6 76 1.9 1.7 5.5 4.3
+PacBio tol indel 1 hp7-9 247 7.1 3.7 11.1 7.0
+PacBio tol indel 1 nonrep 156 1.7 0.0 12.1 2.9
+PacBio tol indel 2-4 TR 74 8.5 2.2 22.0 6.8
+PacBio tol indel 2-4 hp10+ 14 6.4 20.0 13.0 29.4
+PacBio tol indel 2-4 hp4-6 11 5.9 0.0 22.4 1.9
+PacBio tol indel 2-4 hp7-9 1 0.0 0.0 0.0 0.0
+PacBio tol indel 2-4 nonrep 132 2.6 0.0 10.9 3.6
+PacBio tol indel 5-20 TR 15 29.6 0.0 40.0 3.0
+PacBio tol indel 5-20 hp10+ 2 7.3 0.0 3.3 0.0
+PacBio tol indel 5-20 nonrep 148 1.8 0.0 20.0 0.0
+PacBio tol indel >20 TR 2 7.3 0.0 7.3 0.0
+PacBio tol indel >20 nonrep 46 2.3 0.0 20.8 0.0
+PacBio tol indel all 2577 13.3 9.5 23.7 19.0

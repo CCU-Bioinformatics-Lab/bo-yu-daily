@@ -1,0 +1,124 @@
+scanned records: 14388; by class: SNV=9416, indel 1 hp10+=3289, indel 1 hp4-6=126, indel 1 hp7-9=430, indel 1 nonrep=308, indel 2-4 TR=144, indel 2-4 hp10+=25, indel 2-4 hp4-6=19, indel 2-4 hp7-9=1, indel 2-4 nonrep=240, indel 5-20 TR=32, indel 5-20 hp10+=5, indel 5-20 hp4-6=1, indel 5-20 hp7-9=1, indel 5-20 nonrep=266, indel >20 TR=4, indel >20 nonrep=81
+
+===== ONT =====
+HP check (SNV, tcn2): alt share on carrying hap  94.1%, on other hap   0.8%
+class                         nvar | strict:  a>r%  r>a% nocall% | tol:  a>r%  r>a% | pair(b) strict/tol ref|anchor-alt %  (n)
+SNV                           6184 | strict:   5.9   0.8     2.8 | tol:   5.9   0.8 | 
+SNV truncal-label             4930 | strict:   3.6   0.5     2.3 | tol:   3.6   0.5 |   3.1/  3.1 (20943)
+del 1                         1117 | strict:  32.4  26.1    28.2 | tol:  39.0  30.0 | 
+del 2-4                        170 | strict:  12.4   7.3    25.3 | tol:  24.4  15.6 | 
+del 5-20                       151 | strict:   7.7   2.7    26.7 | tol:  27.7   4.6 | 
+del >20                         49 | strict:  15.7   1.8    27.6 | tol:  25.5   6.9 | 
+indel 1 hp10+                 1915 | strict:  54.7  24.3    25.3 | tol:  52.9  28.6 |  52.9/ 52.1 (3639)
+indel 1 hp4-6                   88 | strict:  15.0   6.4     5.0 | tol:  16.1   8.1 |  18.1/ 18.4 (294)
+indel 1 hp7-9                  281 | strict:  15.4   6.7     5.4 | tol:  16.2   7.8 |  15.5/ 16.6 (500)
+indel 1 nonrep                 184 | strict:  15.7   9.6     9.5 | tol:  20.6  11.0 |   7.6/  7.9 (573)
+indel 2-4 TR                    89 | strict:  23.0  10.8    18.7 | tol:  30.3  14.8 |  27.2/ 32.4 (176)
+indel 2-4 hp10+                 15 | strict:  44.6  17.6    48.6 | tol:  46.7  27.5 |  69.2/ 55.2 (67)
+indel 2-4 hp4-6                 12 | strict:  30.5   7.9    16.2 | tol:  32.0  12.4 |  30.0/ 29.0 (31)
+indel 2-4 hp7-9                  1 | strict:   0.0   0.0    13.2 | tol:   0.0   8.7 | 
+indel 2-4 nonrep               163 | strict:  18.2   5.8    24.9 | tol:  27.1  12.9 |  14.5/ 19.0 (415)
+indel 5-20 TR                   17 | strict:  19.5  11.6    49.5 | tol:  55.9  11.5 |   0.0/ 33.3 (3)
+indel 5-20 hp10+                 2 | strict:  10.0   6.2    78.9 | tol:  62.7  12.5 | 
+indel 5-20 nonrep              175 | strict:  12.1   3.6    26.9 | tol:  31.1   5.2 |   8.2/ 21.7 (345)
+indel >20 TR                     2 | strict: 100.0   0.0    43.4 | tol:  22.9   0.0 |    - / 20.0 (5)
+indel >20 nonrep                56 | strict:  20.3   1.6    29.0 | tol:  30.8   6.2 |  28.6/ 31.6 (98)
+indel all                     3000 | strict:  39.4  17.8    22.1 | tol:  42.5  21.7 | 
+ins 1                         1351 | strict:  51.6  15.8    15.3 | tol:  50.0  19.4 | 
+ins 2-4                        110 | strict:  35.5   9.2    21.3 | tol:  37.0  12.2 | 
+ins 5-20                        43 | strict:  35.0  11.1    40.4 | tol:  54.4  11.3 | 
+ins >20                          9 | strict:  85.3   0.0    40.7 | tol:  63.9   0.5 | 
+[strict] per-variant screen (n>=10 each hap, a>r<=10%, r>a<=3%): truncal SNV pass  72.8% of 4930; indels by class:
+   indel 1 hp10+ 2/1915; indel 1 hp4-6 21/88; indel 1 hp7-9 43/281; indel 1 nonrep 37/184; indel 2-4 TR 15/89; indel 2-4 hp10+ 0/15; indel 2-4 hp4-6 5/12; indel 2-4 hp7-9 1/1; indel 2-4 nonrep 56/163; indel 5-20 TR 2/17; indel 5-20 hp10+ 0/2; indel 5-20 nonrep 86/175; indel >20 TR 0/2; indel >20 nonrep 26/56
+[strict] SNV 3.37/Mb; all clean-record indels 1.78/Mb; SNV-only pairs covered 3189, alt-alt 2170
+[strict]   class rule (pooled a>r<5%, r>a<1%): 1 indels = 0.00/Mb (+0% markers); pairs covered x1.00, alt-alt pairs x1.00
+[strict]   nonrep/TR-free indels in nogermline50: 433 indels = 0.16/Mb (+5% markers); pairs covered x1.08, alt-alt pairs x1.08
+[strict]   per-variant screen pass (tcn2 only): 294 indels = 0.11/Mb (+3% markers); pairs covered x1.06, alt-alt pairs x1.05
+[tol] per-variant screen (n>=10 each hap, a>r<=10%, r>a<=3%): truncal SNV pass  72.8% of 4930; indels by class:
+   indel 1 hp10+ 3/1915; indel 1 hp4-6 18/88; indel 1 hp7-9 34/281; indel 1 nonrep 32/184; indel 2-4 TR 8/89; indel 2-4 hp10+ 0/15; indel 2-4 hp4-6 0/12; indel 2-4 hp7-9 0/1; indel 2-4 nonrep 34/163; indel 5-20 TR 2/17; indel 5-20 hp10+ 0/2; indel 5-20 nonrep 68/175; indel >20 TR 0/2; indel >20 nonrep 25/56
+[tol] SNV 3.37/Mb; all clean-record indels 1.78/Mb; SNV-only pairs covered 3189, alt-alt 2170
+[tol]   class rule (pooled a>r<5%, r>a<1%): 0 indels = 0.00/Mb (+0% markers); pairs covered x1.00, alt-alt pairs x1.00
+[tol]   nonrep/TR-free indels in nogermline50: 433 indels = 0.16/Mb (+5% markers); pairs covered x1.08, alt-alt pairs x1.08
+[tol]   per-variant screen pass (tcn2 only): 224 indels = 0.08/Mb (+2% markers); pairs covered x1.05, alt-alt pairs x1.03
+
+===== PacBio =====
+HP check (SNV, tcn2): alt share on carrying hap  97.1%, on other hap   0.3%
+class                         nvar | strict:  a>r%  r>a% nocall% | tol:  a>r%  r>a% | pair(b) strict/tol ref|anchor-alt %  (n)
+SNV                           5789 | strict:   2.9   0.3     0.5 | tol:   2.9   0.3 | 
+SNV truncal-label             4614 | strict:   1.1   0.0     0.3 | tol:   1.1   0.0 |   0.2/  0.2 (33708)
+del 1                         1066 | strict:  12.1  18.8    10.2 | tol:  11.5  20.1 | 
+del 2-4                        163 | strict:   7.1   4.7    16.2 | tol:  10.1  11.7 | 
+del 5-20                       143 | strict:   5.1   2.1    16.8 | tol:  12.5   4.2 | 
+del >20                         46 | strict:  10.2   1.7    19.1 | tol:  17.7   5.4 | 
+indel 1 hp10+                 1828 | strict:  21.5  16.6     9.2 | tol:  19.5  17.9 |  22.0/ 20.1 (4031)
+indel 1 hp4-6                   86 | strict:  11.1   3.3     2.4 | tol:  10.8   4.2 |  18.5/ 18.4 (418)
+indel 1 hp7-9                  267 | strict:   9.1   4.6     2.6 | tol:   8.7   4.7 |  13.1/ 12.9 (536)
+indel 1 nonrep                 172 | strict:  10.8   5.7     6.1 | tol:  11.1   6.9 |   4.2/  4.1 (942)
+indel 2-4 TR                    86 | strict:  11.6   7.9    12.7 | tol:  15.5  13.0 |   8.6/ 12.9 (317)
+indel 2-4 hp10+                 15 | strict:  17.6  14.7    31.8 | tol:  17.6  24.2 |  52.4/ 42.1 (107)
+indel 2-4 hp4-6                 11 | strict:  19.1  10.6    18.1 | tol:  27.9  14.2 |   0.0/  0.0 (22)
+indel 2-4 hp7-9                  1 | strict:   0.0   0.0     4.2 | tol:   0.0   0.0 | 
+indel 2-4 nonrep               155 | strict:   9.0   3.0    16.4 | tol:  11.2   9.9 |   6.6/  9.0 (454)
+indel 5-20 TR                   17 | strict:   5.9  12.6    39.7 | tol:  34.8  10.4 | 
+indel 5-20 hp10+                 2 | strict:   1.7   0.0    41.1 | tol:   7.0   0.0 | 
+indel 5-20 nonrep              166 | strict:   9.4   2.6    17.9 | tol:  16.1   5.2 |   1.2/  2.8 (503)
+indel >20 TR                     2 | strict:  15.2   0.0    40.8 | tol:   7.3   0.0 | 
+indel >20 nonrep                53 | strict:  13.4   1.5    20.1 | tol:  21.4   4.9 |   0.0/  1.4 (138)
+indel all                     2861 | strict:  17.2  12.4     9.7 | tol:  17.0  14.0 | 
+ins 1                         1287 | strict:  23.6   9.9     6.0 | tol:  22.1  10.8 | 
+ins 2-4                        105 | strict:  16.0   6.7    15.8 | tol:  18.9  11.9 | 
+ins 5-20                        42 | strict:  25.1   9.5    31.8 | tol:  34.4  11.3 | 
+ins >20                          9 | strict:  46.7   0.0    31.9 | tol:  37.5   0.3 | 
+[strict] per-variant screen (n>=10 each hap, a>r<=10%, r>a<=3%): truncal SNV pass  87.0% of 4614; indels by class:
+   indel 1 hp10+ 24/1828; indel 1 hp4-6 44/86; indel 1 hp7-9 67/267; indel 1 nonrep 95/172; indel 2-4 TR 36/86; indel 2-4 hp10+ 3/15; indel 2-4 hp4-6 4/11; indel 2-4 hp7-9 1/1; indel 2-4 nonrep 85/155; indel 5-20 TR 5/17; indel 5-20 hp10+ 2/2; indel 5-20 nonrep 99/166; indel >20 TR 0/2; indel >20 nonrep 30/53
+[strict] SNV 3.37/Mb; all clean-record indels 1.78/Mb; SNV-only pairs covered 2127, alt-alt 1682
+[strict]   class rule (pooled a>r<5%, r>a<1%): 6 indels = 0.00/Mb (+0% markers); pairs covered x1.00, alt-alt pairs x1.00
+[strict]   nonrep/TR-free indels in nogermline50: 433 indels = 0.16/Mb (+5% markers); pairs covered x1.07, alt-alt pairs x1.07
+[strict]   per-variant screen pass (tcn2 only): 495 indels = 0.18/Mb (+5% markers); pairs covered x1.08, alt-alt pairs x1.07
+[tol] per-variant screen (n>=10 each hap, a>r<=10%, r>a<=3%): truncal SNV pass  87.0% of 4614; indels by class:
+   indel 1 hp10+ 24/1828; indel 1 hp4-6 44/86; indel 1 hp7-9 67/267; indel 1 nonrep 95/172; indel 2-4 TR 26/86; indel 2-4 hp10+ 1/15; indel 2-4 hp4-6 3/11; indel 2-4 hp7-9 1/1; indel 2-4 nonrep 74/155; indel 5-20 TR 2/17; indel 5-20 hp10+ 1/2; indel 5-20 nonrep 93/166; indel >20 TR 2/2; indel >20 nonrep 30/53
+[tol] SNV 3.37/Mb; all clean-record indels 1.78/Mb; SNV-only pairs covered 2127, alt-alt 1682
+[tol]   class rule (pooled a>r<5%, r>a<1%): 1 indels = 0.00/Mb (+0% markers); pairs covered x1.00, alt-alt pairs x1.00
+[tol]   nonrep/TR-free indels in nogermline50: 433 indels = 0.16/Mb (+5% markers); pairs covered x1.07, alt-alt pairs x1.07
+[tol]   per-variant screen pass (tcn2 only): 463 indels = 0.17/Mb (+5% markers); pairs covered x1.07, alt-alt pairs x1.06
+
+===== ONT_UL =====
+HP check (SNV, tcn2): alt share on carrying hap  93.1%, on other hap   1.0%
+class                         nvar | strict:  a>r%  r>a% nocall% | tol:  a>r%  r>a% | pair(b) strict/tol ref|anchor-alt %  (n)
+SNV                           6343 | strict:   6.9   1.0     3.7 | tol:   6.9   1.0 | 
+SNV truncal-label             5066 | strict:   4.7   0.8     3.2 | tol:   4.7   0.8 |   4.3/  4.3 (36406)
+del 1                         1137 | strict:  33.6  25.4    27.9 | tol:  40.3  29.3 | 
+del 2-4                        176 | strict:  12.5   7.2    26.8 | tol:  25.0  16.6 | 
+del 5-20                       154 | strict:   7.4   2.5    29.3 | tol:  29.9   4.2 | 
+del >20                         48 | strict:  17.5   3.4    31.4 | tol:  25.9   8.3 | 
+indel 1 hp10+                 1944 | strict:  55.3  24.3    25.8 | tol:  53.7  28.4 |  54.1/ 52.5 (10427)
+indel 1 hp4-6                   90 | strict:  15.3   7.0     4.5 | tol:  16.6   8.8 |  16.9/ 17.0 (483)
+indel 1 hp7-9                  289 | strict:  17.3   8.5     5.8 | tol:  18.3   9.7 |  16.1/ 17.1 (1618)
+indel 1 nonrep                 188 | strict:  17.0   8.9     9.4 | tol:  21.3  11.1 |  13.3/ 17.5 (1284)
+indel 2-4 TR                    90 | strict:  23.5  11.7    20.8 | tol:  31.8  16.2 |  19.2/ 27.6 (551)
+indel 2-4 hp10+                 16 | strict:  42.1  16.4    47.3 | tol:  46.5  31.3 |  42.6/ 44.5 (119)
+indel 2-4 hp4-6                 13 | strict:  35.3   9.0    18.2 | tol:  35.2  12.6 |  42.6/ 41.1 (73)
+indel 2-4 hp7-9                  1 | strict:   0.0   0.0     2.3 | tol:   3.3   0.0 | 
+indel 2-4 nonrep               167 | strict:  18.5   5.4    26.0 | tol:  28.2  13.6 |  14.7/ 24.3 (974)
+indel 5-20 TR                   17 | strict:  21.6   9.1    53.0 | tol:  59.1   8.5 |  27.8/ 66.7 (69)
+indel 5-20 hp10+                 2 | strict:  20.0   0.0    72.4 | tol:  54.2   8.8 |   0.0/ 50.0 (2)
+indel 5-20 nonrep              178 | strict:  12.4   3.4    29.7 | tol:  34.7   5.0 |  11.7/ 31.2 (872)
+indel >20 TR                     2 | strict: 100.0   0.0    57.4 | tol:  23.3   0.0 | 100.0/ 29.0 (31)
+indel >20 nonrep                55 | strict:  20.3   3.2    32.7 | tol:  29.5   7.6 |  31.4/ 36.4 (283)
+indel all                     3052 | strict:  40.2  17.9    22.7 | tol:  43.5  21.9 | 
+ins 1                         1374 | strict:  52.0  16.4    16.2 | tol:  50.3  20.0 | 
+ins 2-4                        111 | strict:  36.7   9.6    22.0 | tol:  39.1  13.2 | 
+ins 5-20                        43 | strict:  40.6   9.4    42.7 | tol:  61.8   9.7 | 
+ins >20                          9 | strict:  75.0   0.8    49.1 | tol:  52.0   0.6 | 
+[strict] per-variant screen (n>=10 each hap, a>r<=10%, r>a<=3%): truncal SNV pass  70.0% of 5066; indels by class:
+   indel 1 hp10+ 1/1944; indel 1 hp4-6 9/90; indel 1 hp7-9 22/289; indel 1 nonrep 43/188; indel 2-4 TR 8/90; indel 2-4 hp10+ 1/16; indel 2-4 hp4-6 4/13; indel 2-4 hp7-9 1/1; indel 2-4 nonrep 56/167; indel 5-20 TR 3/17; indel 5-20 hp10+ 0/2; indel 5-20 nonrep 81/178; indel >20 TR 0/2; indel >20 nonrep 23/55
+[strict] SNV 3.37/Mb; all clean-record indels 1.78/Mb; SNV-only pairs covered 13945, alt-alt 7566
+[strict]   class rule (pooled a>r<5%, r>a<1%): 1 indels = 0.00/Mb (+0% markers); pairs covered x1.00, alt-alt pairs x1.00
+[strict]   nonrep/TR-free indels in nogermline50: 433 indels = 0.16/Mb (+5% markers); pairs covered x1.08, alt-alt pairs x1.08
+[strict]   per-variant screen pass (tcn2 only): 252 indels = 0.09/Mb (+3% markers); pairs covered x1.06, alt-alt pairs x1.05
+[tol] per-variant screen (n>=10 each hap, a>r<=10%, r>a<=3%): truncal SNV pass  70.0% of 5066; indels by class:
+   indel 1 hp10+ 0/1944; indel 1 hp4-6 9/90; indel 1 hp7-9 15/289; indel 1 nonrep 30/188; indel 2-4 TR 2/90; indel 2-4 hp10+ 0/16; indel 2-4 hp4-6 2/13; indel 2-4 hp7-9 1/1; indel 2-4 nonrep 31/167; indel 5-20 TR 0/17; indel 5-20 hp10+ 0/2; indel 5-20 nonrep 46/178; indel >20 TR 0/2; indel >20 nonrep 22/55
+[tol] SNV 3.37/Mb; all clean-record indels 1.78/Mb; SNV-only pairs covered 13945, alt-alt 7566
+[tol]   class rule (pooled a>r<5%, r>a<1%): 1 indels = 0.00/Mb (+0% markers); pairs covered x1.00, alt-alt pairs x1.00
+[tol]   nonrep/TR-free indels in nogermline50: 433 indels = 0.16/Mb (+5% markers); pairs covered x1.08, alt-alt pairs x1.08
+[tol]   per-variant screen pass (tcn2 only): 158 indels = 0.06/Mb (+2% markers); pairs covered x1.04, alt-alt pairs x1.03

@@ -20,6 +20,12 @@
 - 基線 job：`job run base_tune -- bash autoexp/20261215/base/run.sh tune 3001`。
 
 ### 15:54 探索線 X1：subclonal alt-alt 夥伴的差異（意外 1）
-- 原因：private SNV 在 bulk 幾乎不存在（84% VAF < 0.02）， → 。不是 read 結構差異。
+- 原因：private SNV 在 bulk 幾乎不存在（84% VAF < 0.02），`eda/sub_vaf.py` → `eda/sub_vaf.txt`。不是 read 結構差異。
 - 新訊號：HG008 bulk 可見 subclonal 很少（shared 類約 1,200 個中 VAF 0.05–0.4 約幾百），模擬 50% subclonal 且都在 0.1–0.4。這是「模擬的 subclonal 密度」和真實的差距；配對方法在真實 HG008 上的訊號上限會比模擬低。外圈時考慮：subclonal SNV 比例當評估條件（參數，不是固定值）。
-- 第二線步驟 1 交給 subagent（indel 在 read 上的錯誤率，）。
+- 第二線步驟 1 交給 subagent（indel 在 read 上的錯誤率，`indel/`）。
+
+### 16:05 第二線步驟 1 結果：indel／MNV 標記在 HG008 幾乎不可用（`indel/REPORT.md`）
+- 4,972 個可掃的 indel 中 3,289 個是 ≥10 的同聚物 1 bp，ONT alt→ref 約 55%；乾淨的（非重複、遠離生殖系變異）只有 0.16／Mb（SNV 3.37／Mb，+5%），同 read 配對 ×1.07。MNV 0 個可用（全部多等位或和生殖系重疊）。
+- 對照：密集標記要每 Mb 25 個才有效（`lab_report/.../2026-12-15_pairs_only/summary_dense.txt`），每 Mb 5 個無效 → 配對多 7% 遠不夠。
+- **決定：第二線在 HG008 真實密度下停止**。失敗類型：資訊上限（真實標記密度）。**未端到端**：沒有在 diplosim 加 indel 標記實跑；理由是真實密度只讓配對多 7%，在已量的密度–效果曲線上落在「無效」區。補跑：diplosim 加 `--snvs-per-mb 5.7`（×1.07）比 5.3 的 A7 全對。
+- SV 已在上一輪量過（+2）。第二線改成：**其他提高跨父子 read 的來源**——讀長（ONT-UL 108 kb，SNV 有夥伴 92% vs 49%）。上一輪 111 kb 只量了上限 37 → 40（未端到端）；這次在 CCF 差設計樹上看合併曲線，等基線完成後排。
