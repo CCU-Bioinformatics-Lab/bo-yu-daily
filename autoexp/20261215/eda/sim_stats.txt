@@ -1,0 +1,12 @@
+## diplosim (7 trees pooled)
+reads covering >=1 SNV: 252320
+  covered SNVs per read: 1:229324 (0.909) 2:21431 (0.085) >=3:1565 (0.006)
+  alt SNVs per read:     0:158590 (0.629) 1:90261 (0.358) 2:3402 (0.013) >=3:67 (0.000)
+reads covering >=1 subclonal SNV: 130099
+  covered sub SNVs:      1:124162 (0.954) 2:5698 (0.044) >=3:239 (0.002)
+  alt sub SNVs:          0:102602 (0.789) 1:26940 (0.207) 2:547 (0.004) >=3:10 (0.000)
+distinct SNV pairs covered: 1312 {'sub-trunc': 646, 'sub-sub': 308, 'trunc-trunc': 358}
+distinct pairs alt-alt:     615 {'sub-trunc': 288, 'trunc-trunc': 193, 'sub-sub': 134}
+distinct pairs discordant (same HP): 416 {'sub-trunc': 290, 'sub-sub': 75, 'trunc-trunc': 51}
+SNVs with >=1 covered partner: 2153/6883 (0.313); subclonal 1022/3384 (0.302)
+SNVs with >=1 alt-alt partner: 1107/6883 (0.161); subclonal 499/3384 (0.147)

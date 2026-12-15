@@ -1,0 +1,42 @@
+## ONT
+reads covering >=1 SNV (A/R state): 543848; qlen median 35935 p10 19005 p90 53616
+  covered SNVs per read: 1:467747 (0.860) 2:62648 (0.115) >=3:13453 (0.025)
+  alt SNVs per read:     0:310302 (0.571) 1:214172 (0.394) 2:16343 (0.030) >=3:3031 (0.006)
+reads covering >=1 subclonal SNV: 204791
+  covered sub SNVs:      1:190505 (0.930) 2:12540 (0.061) >=3:1746 (0.009)
+  alt sub SNVs:          0:180919 (0.883) 1:22116 (0.108) 2:1325 (0.006) >=3:431 (0.002)
+  reads with >=2 alt SNVs incl. >=1 subclonal alt: 2713
+distinct SNV pairs covered by >=1 read: 6589  {'sub-trunc': 2013, 'trunc-trunc': 3610, 'sub-sub': 966}
+distinct pairs with >=1 alt-alt read:   2766  {'trunc-trunc': 2222, 'sub-trunc': 242, 'sub-sub': 302}
+distinct pairs with >=1 discordant read (HP known): 4208  {'sub-trunc': 1669, 'trunc-trunc': 2160, 'sub-sub': 379}
+SNVs with >=1 covered partner: 6756/13891 (0.486); subclonal 2274/4796 (0.474)
+SNVs with >=1 alt-alt partner: 3010/13891 (0.217); subclonal 405/4796 (0.084)
+
+## PacBio
+reads covering >=1 SNV (A/R state): 1086073; qlen median 17913 p10 13071 p90 24932
+  covered SNVs per read: 1:981034 (0.903) 2:89458 (0.082) >=3:15581 (0.014)
+  alt SNVs per read:     0:619158 (0.570) 1:435634 (0.401) 2:26359 (0.024) >=3:4922 (0.005)
+reads covering >=1 subclonal SNV: 397213
+  covered sub SNVs:      1:377275 (0.950) 2:18001 (0.045) >=3:1937 (0.005)
+  alt sub SNVs:          0:352518 (0.887) 1:41955 (0.106) 2:2149 (0.005) >=3:591 (0.001)
+  reads with >=2 alt SNVs incl. >=1 subclonal alt: 3813
+distinct SNV pairs covered by >=1 read: 4186  {'sub-trunc': 977, 'trunc-trunc': 2572, 'sub-sub': 637}
+distinct pairs with >=1 alt-alt read:   2162  {'trunc-trunc': 1804, 'sub-trunc': 110, 'sub-sub': 248}
+distinct pairs with >=1 discordant read (HP known): 1883  {'sub-trunc': 768, 'trunc-trunc': 1006, 'sub-sub': 109}
+SNVs with >=1 covered partner: 4558/13891 (0.328); subclonal 1440/4796 (0.300)
+SNVs with >=1 alt-alt partner: 2182/13891 (0.157); subclonal 263/4796 (0.055)
+
+## ONT_UL
+reads covering >=1 SNV (A/R state): 368802; qlen median 108165 p10 28731 p90 254262
+  covered SNVs per read: 1:253647 (0.688) 2:73131 (0.198) >=3:42024 (0.114)
+  alt SNVs per read:     0:188582 (0.511) 1:148426 (0.402) 2:24865 (0.067) >=3:6929 (0.019)
+reads covering >=1 subclonal SNV: 157587
+  covered sub SNVs:      1:131247 (0.833) 2:20279 (0.129) >=3:6061 (0.038)
+  alt sub SNVs:          0:138070 (0.876) 1:17145 (0.109) 2:1808 (0.011) >=3:564 (0.004)
+  reads with >=2 alt SNVs incl. >=1 subclonal alt: 4580
+distinct SNV pairs covered by >=1 read: 29864  {'sub-trunc': 11907, 'trunc-trunc': 13547, 'sub-sub': 4410}
+distinct pairs with >=1 alt-alt read:   9044  {'trunc-trunc': 7336, 'sub-trunc': 974, 'sub-sub': 734}
+distinct pairs with >=1 discordant read (HP known): 19430  {'sub-trunc': 9888, 'trunc-trunc': 7936, 'sub-sub': 1606}
+SNVs with >=1 covered partner: 12777/13891 (0.920); subclonal 4415/4796 (0.921)
+SNVs with >=1 alt-alt partner: 7683/13891 (0.553); subclonal 1087/4796 (0.227)
+
