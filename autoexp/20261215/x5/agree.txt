@@ -1,0 +1,8 @@
+tune_so a7c vs m2b: agree    n  58 exact(m2b) 14 (0.24)
+tune_so a7c vs m2b: disagree n  62 exact(m2b) 14 (0.23)
+hold2 a7c vs m2b: agree    n  60 exact(m2b) 13 (0.22)
+hold2 a7c vs m2b: disagree n  58 exact(m2b) 9 (0.16)
+tune a7c vs m2: agree    n  84 exact(m2) 24 (0.29)
+tune a7c vs m2: disagree n  36 exact(m2) 5 (0.14)
+hold a7c vs m2: agree    n  94 exact(m2) 33 (0.35)
+hold a7c vs m2: disagree n  26 exact(m2) 4 (0.15)
