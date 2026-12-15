@@ -105,7 +105,7 @@
 2. **相容集合當否決指標的問題**：A7 靠假群湊對群數，會讓「修掉假群」的方法在相容集合退步。要不要改成「群數對且無多餘群」之類的指標？
 3. **M2b 移植進 haploclone**：新 branch、預設關。另外 Rv、π、RATE、R0 的真實校準只能用有標籤的參考樣本。
 4. **diplosim `siteout-20261215` 要不要合併**：2e7920c，預設關、預設輸出逐位元不變、56 測試通過。worktree 在 `/bip8_disk/boyu114/autoexp_20261215_data/src/diplosim_rs`。
-5. **中間檔**：`/bip8_disk/boyu114/autoexp_20261215_data/`（約 6.3 GB；刪除指令被權限擋下）。
+5. **中間檔**：`/bip8_disk/boyu114/autoexp_20261215_data/`（收尾時 6.7 GB；刪除指令被權限擋下，未刪）。
 6. 上一輪 REVIEW 的未決事項仍在（主指標衝突、A7 移植、Rv 校準、diplosim 四個 branch）。
 
 ## 沒處理的意外
@@ -142,10 +142,10 @@
   - 外圈 3：加「零分布的位點錯誤分布」
 
 ## 這次新增的產物與回溯
-- **main_work**：`autoexp/20261215/` 全部（約 2.7 MB）。
+- **main_work**：`autoexp/20261215/` 全部（2.8 MB）；`research/findings.md` 加 12-16 更新。
 - **diplosim**：branch `siteout-20261215`（2e7920c）。worktree `/bip8_disk/boyu114/autoexp_20261215_data/src/diplosim_rs`，原本在 readseed-20261214，之後切到新 branch。
 - **main_work 稽核 worktree**：`/bip8_disk/boyu114/autoexp_20261215_data/audit/wt`。
-- **資料**：`/bip8_disk/boyu114/autoexp_20261215_data/`（約 6.3 GB）。
+- **資料**：`/bip8_disk/boyu114/autoexp_20261215_data/`（收尾 6.7 GB；main_work 內 `autoexp/20261215/` 2.8 MB）。
 - **不要這次的成果**：
   1. `git checkout main`，然後 `git branch -D autoexp/20261215`、`git tag -d autoexp-start-20261215`；
   2. `git worktree remove /bip8_disk/boyu114/autoexp_20261215_data/audit/wt`；
