@@ -1,0 +1,28 @@
+== s4 (linear)  truth: 4 (parent root, CCF 1.000, 500 SNV), 5 (parent 4, CCF 0.470, 91 SNV), 3 (parent 5, CCF 0.379, 409 SNV)
+   HP clusters: cl0: 4:500 | cl1: 3:409 5:91
+   merged 5 (CCF 0.470) + 3 (CCF 0.379): gap 0.091, relation parent-child, own-HP depth 20.1, per-SNV SD 0.110, d = 0.83; observed mean VAF 0.452 / 0.374; SNVs 91 / 409
+== s8 (branching)  truth: 4 (parent root, CCF 1.000, 500 SNV), 3 (parent 4, CCF 0.479, 1 SNV), 5 (parent 4, CCF 0.431, 499 SNV)
+   HP clusters: cl0: 4:500 | cl1: 3:1 5:499
+   merged 3 (CCF 0.479) + 5 (CCF 0.431): gap 0.048, relation siblings, own-HP depth 19.9, per-SNV SD 0.112, d = 0.43; observed mean VAF 0.400 / 0.438; SNVs 1 / 499
+== s24 (linear)  truth: 4 (parent root, CCF 1.000, 500 SNV), 5 (parent 4, CCF 0.944, 412 SNV), 3 (parent 5, CCF 0.920, 88 SNV)
+   HP clusters: cl0: 3:25 4:500 5:146 | cl1: 3:63 5:266
+   merged 5 (CCF 0.944) + 3 (CCF 0.920): gap 0.024, relation parent-child, own-HP depth 20.2, per-SNV SD 0.056, d = 0.42; observed mean VAF 0.946 / 0.932; SNVs 412 / 88
+   merged 4 (CCF 1.000) + 5 (CCF 0.944): gap 0.056, relation parent-child, own-HP depth 20.0, per-SNV SD 0.037, d = 1.52; observed mean VAF 1.000 / 0.946; SNVs 500 / 412
+== s25 (linear)  truth: 4 (parent root, CCF 1.000, 500 SNV), 5 (parent 4, CCF 0.458, 37 SNV), 2 (parent 5, CCF 0.309, 463 SNV)
+   HP clusters: cl0: 4:500 | cl1: 2:463 5:37
+   merged 5 (CCF 0.458) + 2 (CCF 0.309): gap 0.149, relation parent-child, own-HP depth 20.0, per-SNV SD 0.109, d = 1.37; observed mean VAF 0.444 / 0.310; SNVs 37 / 463
+== s28 (linear)  truth: 4 (parent root, CCF 1.000, 500 SNV), 5 (parent 4, CCF 0.573, 484 SNV), 1 (parent 5, CCF 0.493, 16 SNV)
+   HP clusters: cl0: 4:500 | cl1: 1:16 5:484
+   merged 5 (CCF 0.573) + 1 (CCF 0.493): gap 0.080, relation parent-child, own-HP depth 20.2, per-SNV SD 0.111, d = 0.72; observed mean VAF 0.559 / 0.513; SNVs 484 / 16
+== s34 (branching)  truth: 4 (parent root, CCF 1.000, 500 SNV), 5 (parent 4, CCF 0.313, 481 SNV), 1 (parent 4, CCF 0.190, 19 SNV)
+   HP clusters: cl0: 4:500 | cl1: 1:19 5:481
+   merged 5 (CCF 0.313) + 1 (CCF 0.190): gap 0.124, relation siblings, own-HP depth 20.3, per-SNV SD 0.096, d = 1.28; observed mean VAF 0.313 / 0.202; SNVs 481 / 19
+== s41 (branching)  truth: 4 (parent root, CCF 1.000, 500 SNV), 5 (parent 4, CCF 0.349, 406 SNV), 1 (parent 4, CCF 0.000, 94 SNV)
+   HP clusters: cl0: 4:500 | cl1: 1:94 5:406
+   merged 5 (CCF 0.349) + 1 (CCF 0.000): gap 0.348, relation siblings, own-HP depth 19.5, per-SNV SD 0.086, d = 4.06; observed mean VAF 0.341 / 0.038; SNVs 406 / 94
+== s42 (branching)  truth: 4 (parent root, CCF 1.000, 500 SNV), 5 (parent 4, CCF 0.062, 306 SNV), 1 (parent 4, CCF 0.010, 194 SNV)
+   HP clusters: cl0: 4:500 | cl1: 1:194 5:306
+   merged 5 (CCF 0.062) + 1 (CCF 0.010): gap 0.053, relation siblings, own-HP depth 20.8, per-SNV SD 0.041, d = 1.29; observed mean VAF 0.084 / 0.053; SNVs 306 / 194
+== s60 (branching)  truth: 4 (parent root, CCF 1.000, 500 SNV), 1 (parent 4, CCF 0.356, 483 SNV), 5 (parent 4, CCF 0.248, 17 SNV)
+   HP clusters: cl0: 4:500 | cl1: 1:483 5:17
+   merged 1 (CCF 0.356) + 5 (CCF 0.248): gap 0.108, relation siblings, own-HP depth 20.2, per-SNV SD 0.102, d = 1.05; observed mean VAF 0.356 / 0.194; SNVs 483 / 17

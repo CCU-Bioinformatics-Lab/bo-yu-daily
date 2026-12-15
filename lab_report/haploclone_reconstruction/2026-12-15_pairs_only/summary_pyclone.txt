@@ -1,0 +1,10 @@
+haploclone HP                     clone count right 41/50 | one-to-one 33/50 | merged  9 | split  0 | SNVs in their clone's cluster 94.4% | K counts {2: 9, 3: 41}
+PyClone-VI total, beta-binomial   clone count right 27/50 | one-to-one 19/50 | merged 23 | split  0 | SNVs in their clone's cluster 85.8% | K counts {1: 1, 2: 22, 3: 27}
+PyClone-VI total, binomial        clone count right 38/50 | one-to-one 25/50 | merged 10 | split  2 | SNVs in their clone's cluster 86.3% | K counts {1: 1, 2: 9, 3: 38, 4: 2}
+PyClone-VI own-HP, beta-binomial  clone count right 38/50 | one-to-one 34/50 | merged 12 | split  0 | SNVs in their clone's cluster 95.0% | K counts {2: 12, 3: 38}
+PyClone-VI own-HP, binomial       clone count right 39/50 | one-to-one 29/50 | merged  4 | split  7 | SNVs in their clone's cluster 93.4% | K counts {2: 4, 3: 39, 4: 7}
+--- paired one-to-one vs haploclone HP
+PyClone-VI total, beta-binomial: 1:15 p 0.00052 [41] / [1, 2, 3, 13, 14, 17, 21, 23, 27, 29, 37, 5, 6, 26, 63]
+PyClone-VI total, binomial: 2:10 p 0.039 [41, 42] / [1, 2, 13, 14, 21, 27, 29, 33, 6, 63]
+PyClone-VI own-HP, beta-binomial: 1:0 p 1 [41] / []
+PyClone-VI own-HP, binomial: 1:5 p 0.22 [41] / [11, 15, 45, 72, 77]

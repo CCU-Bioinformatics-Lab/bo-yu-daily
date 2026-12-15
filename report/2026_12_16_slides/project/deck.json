@@ -30,14 +30,16 @@
   "lists": "css",
   "order": [
     "arch",
-    "two-data",
     "validation-flow",
     "features",
     "conipher-vs-diplosim",
+    "hp-cluster",
+    "hp-merged",
     "hp-result",
     "hp-gaps",
     "read-pairs",
     "pairs-result",
+    "pair-cluster",
     "limit-1p1",
     "ccf-nested",
     "cn-result",
@@ -54,8 +56,9 @@
       "start": "arch"
     },
     "s1": {
+      "before": null,
       "description": "模擬器輸出",
-      "start": "two-data"
+      "start": "validation-flow"
     },
     "s10": {
       "description": "事件放進演化樹（背景）",
@@ -114,6 +117,18 @@
     "s9": {
       "description": "拷貝數事件（背景）",
       "start": "body-events"
+    },
+    "s16": {
+      "description": "② 讀數配對：加入分群",
+      "start": "pair-cluster"
+    },
+    "s17": {
+      "description": "① HP 分相：怎麼分群",
+      "start": "hp-cluster"
+    },
+    "s18": {
+      "description": "① HP 分相：分群還分不開的 9 棵",
+      "start": "hp-merged"
     }
   },
   "title": "模擬器 diplosim 與 CONIPHER"

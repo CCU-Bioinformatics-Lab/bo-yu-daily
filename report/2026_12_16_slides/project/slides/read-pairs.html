@@ -5,7 +5,7 @@
 
 <div style="position:absolute; left:128px; right:128px; bottom:64px; display:flex; flex-direction:row; justify-content:space-between">
 <p style="font-size:24px; color:#5A6A62">模擬器 diplosim 與 CONIPHER</p>
-<p style="font-size:24px; color:#5A6A62">8 / 18</p>
+<p style="font-size:24px; color:#5A6A62">9 / 20</p>
 </div>
 <p style="position:absolute; top:40px; right:128px; width:72px; font-size:56px; font-weight:700; line-height:1; text-align:right; color:#2C5F9E">②</p>
 <aside>上面是 HP1 上的兩個 SNV。每條黑線是一條 long read，同時蓋住兩個位置；實心紅點是 alt，帶這個突變，空心圈是 ref，沒帶；所以一條 read 給出 11、10、01、00 其中一種。模擬設定是 read 長 20 kb、每 Mb 5 個 SNV。中間三格：兩個 SNV 都在 main，同一 clone，只有 11 和 00；SNV1 在 main、SNV2 在 subclone，祖先到後代，不會有 01；兩個 SNV 在兩個兄弟 subclone，不會有 11。下面左邊 CONIPHER 每個 SNV 各自一個長條，read 只蓋住自己的位點，沒有一條穿過兩個 SNV；右邊 diplosim 照真值樹產生跨過兩個 SNV 的 read，就有這些樣式。</aside>

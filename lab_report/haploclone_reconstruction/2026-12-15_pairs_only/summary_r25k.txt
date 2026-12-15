@@ -1,0 +1,30 @@
+SNVs with >=1 pair: mean 11.7% (range 9.6-15.1)
+mpair HP clustering only         clone count right 36 | right 27 | siblings drawn as parent-child 4 | parent-child drawn as siblings 0 | shape other 0 | clusters merged 14 | clusters split 0 | SNVs misassigned 5
+ppc   + pairs refine             clone count right 37 | right 25 | siblings drawn as parent-child 4 | parent-child drawn as siblings 0 | shape other 0 | clusters merged 13 | clusters split 0 | SNVs misassigned 8
+pps   + pairs refine and split   clone count right 38 | right 25 | siblings drawn as parent-child 5 | parent-child drawn as siblings 0 | shape other 0 | clusters merged 12 | clusters split 0 | SNVs misassigned 8
+pan   + pairs refine, anchored   clone count right 38 | right 29 | siblings drawn as parent-child 4 | parent-child drawn as siblings 0 | shape other 0 | clusters merged 12 | clusters split 0 | SNVs misassigned 5
+--- paired exact
+ppc vs mpair: 1:3 p 0.62  [29] / [3, 16, 38]
+pps vs mpair: 1:3 p 0.62  [29] / [3, 16, 38]
+pan vs mpair: 2:0 p 0.5  [29, 5] / []
+pps vs ppc: 0:0 p 1  [] / []
+--- trees whose clustering was wrong with HP only: outcome per arm
+1 mpair clusters merged (k 2/3) | ppc clusters merged (k 2/3) | pps clusters merged (k 2/3) | pan clusters merged (k 2/3)
+4 mpair clusters merged (k 2/3) | ppc clusters merged (k 2/3) | pps clusters merged (k 2/3) | pan clusters merged (k 2/3)
+10 mpair clusters merged (k 2/3) | ppc clusters merged (k 2/3) | pps clusters merged (k 2/3) | pan clusters merged (k 2/3)
+20 mpair clusters merged (k 2/3) | ppc clusters merged (k 2/3) | pps clusters merged (k 2/3) | pan clusters merged (k 2/3)
+24 mpair clusters merged (k 2/3) | ppc clusters merged (k 2/3) | pps clusters merged (k 2/3) | pan clusters merged (k 2/3)
+25 mpair clusters merged (k 2/3) | ppc clusters merged (k 2/3) | pps clusters merged (k 2/3) | pan clusters merged (k 2/3)
+28 mpair clusters merged (k 2/3) | ppc clusters merged (k 2/3) | pps clusters merged (k 2/3) | pan clusters merged (k 2/3)
+29 mpair clusters merged (k 2/3) | ppc right (k 3/3) | pps right (k 3/3) | pan right (k 3/3)
+39 mpair clusters merged (k 2/3) | ppc clusters merged (k 2/3) | pps clusters merged (k 2/3) | pan SNVs misassigned (k 3/3)
+8 mpair clusters merged (k 2/3) | ppc clusters merged (k 2/3) | pps clusters merged (k 2/3) | pan clusters merged (k 2/3)
+9 mpair SNVs misassigned (k 3/3) | ppc SNVs misassigned (k 3/3) | pps SNVs misassigned (k 3/3) | pan siblings drawn as parent-child (k 3/3)
+12 mpair SNVs misassigned (k 3/3) | ppc SNVs misassigned (k 3/3) | pps SNVs misassigned (k 3/3) | pan SNVs misassigned (k 3/3)
+19 mpair SNVs misassigned (k 3/3) | ppc SNVs misassigned (k 3/3) | pps SNVs misassigned (k 3/3) | pan SNVs misassigned (k 3/3)
+32 mpair SNVs misassigned (k 3/3) | ppc SNVs misassigned (k 3/3) | pps SNVs misassigned (k 3/3) | pan SNVs misassigned (k 3/3)
+34 mpair clusters merged (k 2/3) | ppc clusters merged (k 2/3) | pps clusters merged (k 2/3) | pan clusters merged (k 2/3)
+41 mpair clusters merged (k 2/3) | ppc clusters merged (k 2/3) | pps siblings drawn as parent-child (k 3/3) | pan clusters merged (k 2/3)
+42 mpair clusters merged (k 2/3) | ppc clusters merged (k 2/3) | pps clusters merged (k 2/3) | pan clusters merged (k 2/3)
+60 mpair clusters merged (k 2/3) | ppc clusters merged (k 2/3) | pps clusters merged (k 2/3) | pan clusters merged (k 2/3)
+71 mpair SNVs misassigned (k 3/3) | ppc SNVs misassigned (k 3/3) | pps SNVs misassigned (k 3/3) | pan SNVs misassigned (k 3/3)

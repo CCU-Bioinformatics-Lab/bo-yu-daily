@@ -60,3 +60,40 @@ haploclone main 4f85f67，seed 1，50 棵；排樹一律 pair 權重 100。
 - 結果 26 棵全對，與不用 pair 分群相同（對照 1:1，救回 s35、弄壞 s22）；比原本的 pair 修正 23 棵多 3 棵（5:2，p 0.45）。
 - s3、s16、s38 只搬動 5／1／7 個 SNV（原本 98／34／98），三棵都回到全對。
 - 分群錯的 18 棵仍然沒有一棵救回：改法只止住傷害，pair 太稀，不足以改善分群。
+
+## 密集設定：pair 參與分群（`run_dense.sh`、`score_dense.py` → `summary_dense.txt`）
+同 50 棵樹（真值樹相同），讀長 100 kb、每 Mb 25 個 SNV；haploclone_anchored（727e8a5），seed 1，排樹 pair 權重 100。
+- 至少有 1 對 pair 的 SNV：90.0%（稀疏設定 9.3%）。
+- 全對：只用 HP 分群 30；pair 修正 35（5:0，p 0.062）；修正＋拆群 36（8:2，p 0.11）；錨定修正 34（4:0，p 0.12）。
+- 兩群合併：HP 11 → 拆群 3（群數對 39 → 44），但拆開的 8 棵只有 4 棵（25、34、60 等）變全對，其餘仍有 SNV 分錯。
+- 原本的 pair 修正在密集時不再弄壞樹（0 棵），錨定版反而少救 s19。
+- 結論：pair 夠密時，pair 參與分群有幫助（方向一致，但 50 棵下單一比較未達 p < 0.05）；稀疏時沒幫助。
+
+## 25 kb、每 Mb 5 個（`run_25kb.sh`、`score_dense.py r25k` → `summary_r25k.txt`）
+pair（一條 read 穿過兩個 somatic 位點，四種讀數 = HP1-1-1／HP1-1-0／HP1-0-1／HP1-0-0）。
+- 至少有 1 對 pair 的 SNV：11.7%（20 kb 9.3%、100 kb＋每 Mb 25 個 90%）。
+- 全對：只用 HP 分群 27；pair 修正 25；修正＋拆群 25；錨定修正 29（2:0，p 0.5）。
+- 和 20 kb 一樣：原本的 pair 修正弄壞 s3、s16、s38；錨定版不弄壞，但幾乎沒救回。合併的群 14 → 12。
+
+## 一條 read 跨 ≥3 個 somatic 位點：先數有多少（`multisite_count.py` → `multisite_count.txt`）
+同 HP、讀長 L 內能同時放下 ≥3 個 SNV 的 SNV 比例（上限；真實 read 還要剛好蓋到）：
+- 20 kb、每 Mb 5 個：0.40%（有同 HP 鄰居 9.8%）；25 kb、每 Mb 5 個：0.60%（12.3%）；100 kb、每 Mb 25 個：62.9%（91.1%）。
+- 真實密度下每棵樹約 4–6 個 SNV，而且它們本來就在 pair 裡 → 不可能改變分群或樹形，沒有實作模擬器的逐條 read 輸出。
+
+## PyClone-VI vs haploclone HP 分群（`run_pyclone.sh`、`score_pyclone.py` → `summary_pyclone.txt`）
+同 50 棵（20 kb、每 Mb 5 個），只看分群。PyClone-VI（autoexp 20261211 的 venv，`-c 10 -r 10 --seed 1`）。
+| | 群數對 | 一對一 | 兩群合併 | 多切 | SNV 分對 |
+|---|---|---|---|---|---|
+| haploclone HP 預先分群 | 41 | 33 | 9 | 0 | 94.4% |
+| PyClone-VI 總讀數 beta-binomial | 27 | 19 | 23 | 0 | 85.8% |
+| PyClone-VI 總讀數 binomial | 38 | 25 | 10 | 2 | 86.3% |
+| PyClone-VI 同 HP 讀數 beta-binomial | 38 | 34 | 12 | 0 | 95.0% |
+| PyClone-VI 同 HP 讀數 binomial | 39 | 29 | 4 | 7 | 93.4% |
+- 一對一 vs haploclone HP：總讀數 1:15（p 0.0005）、1:10（p 0.04）；同 HP beta-binomial 1:0（只多 s41）；同 HP binomial 1:5。
+- HP 合併的 9 棵：同 HP binomial 有 4 棵切成 3 群，但只有 s41 切對，其餘第三群切錯。→ 換成 PyClone-VI 的模型沒有改善空間；差別來自 HP 資訊，不是分群程式。
+
+## HP 分群合併的 9 棵（`hp_merged9.py` → `hp_merged9.txt`）
+d = 兩群 CCF 差 ÷ 每個 SNV 同 HP VAF 的標準差（同 HP 深度約 20）。
+1. **觀測不到（模擬出的 clone 幾乎沒有讀數）3 棵**：s41（CCF 0.0004，94 個 SNV 中 93 個 alt＝0、只有 1 個能分相）、s42（CCF 0.010，194 個中 157 個 alt＝0；另一群 0.062）、s8（一個 clone 只有 1 個 SNV）。真實資料裡這些 SNV 不會被 call 到。
+2. **CCF 太接近（d < 1）3 棵**：s24（0.944／0.920，d 0.42；主幹也被部分併入）、s4（0.470／0.379，d 0.83）、s28（0.573／0.493，d 0.72，且小群只有 16 個 SNV）。
+3. **小 clone、差距中等（SNV 17–37 個，d 1.0–1.4）3 棵**：s25（0.458／0.309，37 個）、s34（0.313／0.190，19 個）、s60（0.356／0.248，17 個）。群平均的標準誤約 0.02，差 0.11–0.15 約 5 倍標準誤，原理上看得到 → 群數檢定（bootstrap）可能太保守，是 haploclone 可改進的地方。
