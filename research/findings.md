@@ -2,6 +2,8 @@
 
 每個研究問題一段：目前結論、文獻證據（`research/`）、實驗證據（`lab_report/`）、狀態。數字取自連到的 README，細節以那裡為準。新增實驗或調查時，在對應問題加一個連結；結論改變時改這裡。建立：2026-11-24。
 
+**autoexp 實驗：** 每次的紀錄、branch、main_work 外的資料位置見 [`../lab_report/autoexp/README.md`](../lab_report/autoexp/README.md)；各問題下的「autoexp」段落是結論。
+
 ## Q1 somatic SNV 在 HP1／HP2 各半嗎？
 
 - **結論：** 扣掉 LOH 等流失片段後接近各半：COLO829 體染色體 9.24 比 9.31 個／Mb（比值 0.993），HG008 比值 0.97（CI 0.93–1.01）。chrX 例外（HG008 0.66，inactive X）。兩者都不知親源，各只有一株細胞株。〔實測〕

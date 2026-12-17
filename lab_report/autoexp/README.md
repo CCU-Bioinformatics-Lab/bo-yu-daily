@@ -1,0 +1,64 @@
+# autoexp 自主實驗總索引
+
+每次 autoexp 的**紀錄**、**程式碼 branch**、**main_work 外的資料夾**都從這裡找。結論以各次 `REVIEW.md` 為準，依研究問題的整理在 [`research/findings.md`](../../research/findings.md)。
+
+建立於 2026-12-17。資料夾是否存在與大小是 2026-12-17 實測（`du -sh`）。
+
+## 怎麼找
+
+| 要找 | 位置 |
+|---|---|
+| 結論、採用／不採用、待決定的事 | `autoexp/<日期>/REVIEW.md`（白話現況看 `STATUS.md`） |
+| 每個嘗試的假設、結果、**重跑指令** | `autoexp/<日期>/LOG.md`（搜尋子資料夾名或 `job run`） |
+| 評估規則、保留組、門檻 | `autoexp/<日期>/PROTOCOL.md` |
+| 分數摘要、腳本 | `autoexp/<日期>/` 下各子資料夾（`score/`、`*.txt`） |
+| 模擬資料、逐 seed 輸出、log、diplosim／haploclone worktree | 下面「main_work 外的資料」 |
+| 正式整理過的報告 | 下表「lab_report 報告」欄 |
+
+`autoexp/<日期>/` 指 `main_work/autoexp/<日期>/`。20261208–20261213b 已在 main；20261214、20261215 只在各自的 branch（`git checkout autoexp/<日期>`，或 `git show autoexp/<日期>:autoexp/<日期>/REVIEW.md`）。每次的起點都有 tag `autoexp-start-<日期>`。
+
+## 每次的題目與結論
+
+| 日期 | 題目 | 一句結論 | lab_report 報告 | 程式碼 branch（diplosim／haploclone） |
+|---|---|---|---|---|
+| 20261208 | HP 預先分群＋haploclone `-c` | 3 clone 完整重建和 A1 打平（9 vs 9／20）、快約 100 倍；5 clone 群數只對 3／20 | — | — |
+| 20261208b | 預先分群選群數、ρ、共現；diplosim 逼真度 | 5 clone 保留組群對關係錯誤 36 → 15 對；有 CNA 時 3 clone 0–1 → 15–17／20 | — | `clone-alpha`、`precluster-boot` |
+| 20261209 | subclonal 拷貝數、位點過度離散 ρ、TRACERx 樹深 | 拷貝數取整選 ceil；外部固定 ρ＋閘門救回 3 clone；真實 ρ 定不出單一值 | — | `site-overdispersion` |
+| 20261210 | diplosim 跨癌種逼真度（樹＋bulk） | 樹的差距多來自各資料的觀測方式；新 opt-in 旗標讓保留株主幹 hVAF KS 0.219 → 約 0.06–0.09 | [`sim_vs_real/2026-12-10_autoexp_multi_cancer_realism/`](../sim_vs_real/2026-12-10_autoexp_multi_cancer_realism/README.md) | `realism-20261210` |
+| 20261210b | 雜訊逐項消融、`--noise-profile ont` | 只有攜帶 HP 上的 ref 讀數與 ρ 改變建樹；HP 讓高 CCF 子克隆 1 → 18／60 | [`sim_vs_real/2026-12-10b_noise_ablation/`](../sim_vs_real/2026-12-10b_noise_ablation/README.md) | `noise-profile-20261210`、`gain-timing-20261210` |
+| 20261211 | 拷貝數 × 純度下的 long read 特徵 | 1+1／增加流失／LOH 下 HP 多分對 8–30% 的樹；全基因組加倍全部失敗 | [`haploclone_reconstruction/2026-12-11_cn_purity_longread/`](../haploclone_reconstruction/2026-12-11_cn_purity_longread/README.md) | `cn-pairs-20261211` |
+| 20261211b | subclone 拷貝數、設計樹、共現 | subclone CN 下 HP 仍有用；HP ≈ 多 25–50% 深度；主幹加倍靠多重性模型 | [`haploclone_reconstruction/2026-12-11b_subclonal_cn_design_cooc/`](../haploclone_reconstruction/2026-12-11b_subclonal_cn_design_cooc/README.md) | `design-tree-20261211b`、`pairs-realism-20261211b` |
+| 20261211c | 哪些 long read 特徵勝過加深 | 同讀數配對讓群已知時樹形 26 → 48／80；300× 不行；分群是資訊極限 | [`haploclone_reconstruction/2026-12-12_longread_features_vs_depth/`](../haploclone_reconstruction/2026-12-12_longread_features_vs_depth/README.md) | `precluster-segstate-20261211c`、`sv-20261211c`、`sv-cn-20261211c` |
+| 20261212 | 單樣本分群還能改善多少 | VAF 資訊極限；signature 0；讀數甲基化是支系標記但增益不顯著；φ 錨定誤差 0.03 就反轉 | [`haploclone_reconstruction/2026-12-12b_clustering_information/`](../haploclone_reconstruction/2026-12-12b_clustering_information/README.md) | — |
+| 20261212b | 1+1 固定參數下失敗的樹 | 分群錯 13＋排樹錯 12／50；高密度 M4／M9 群數對 47 → 66／120（已併入 haploclone main） | [`haploclone_reconstruction/2026-12-12g_1plus1_failures/`](../haploclone_reconstruction/2026-12-12g_1plus1_failures/README.md) | `precluster-pairs-20261212b` |
+| 20261213 | 1+1＋真實假 SNV；HP 過濾 vs read 層過濾 | 假 SNV 讓全對 18 → 7／120；HP 過濾無用（8 vs 8／240）；read 末端過濾 8 → 17／240 | 只有 [`REVIEW.md`](../../autoexp/20261213/REVIEW.md) | `artifact-from-20261213` |
+| 20261213b | 多 SNV read、甲基化、SV、配對可辨識性 | 配對讓可辨識樹 46 → 64–79／120；SC7 PacBio 型保留組 22 → 32 | 只有 [`REVIEW.md`](../../autoexp/20261213b/REVIEW.md) | `read-error-20261214`、`sv-link-20261213b`、`cis-shared-reads-20261213b` |
+| 20261214 | 接近真實的 ONT 錯誤下超過 SC7 | 舊模擬偏樂觀（同 read 算兩次）；A7 第三保留組 10 → 25／120 | 只有 REVIEW（branch `autoexp/20261214`） | `badreads-20261214`、`sitedisp-20261214`、`readseed-20261214` |
+| 20261215 | HG008 讀數統計；A7 群數檢定；位點錯誤 | A7 假群 13／20 → 0；校準後配對 19 → 37／120；真實位點錯誤＝約 1% 離群，M2b 13 → 22、17 → 25 | 只有 REVIEW（branch `autoexp/20261215`） | `siteout-20261215` |
+
+## main_work 外的資料
+
+都在 `/bip8_disk/boyu114/`。內容是模擬資料、逐 seed 的建樹輸出、log、凍結的執行檔（`bin/`）與 git worktree（`src/`）。摘要與分數已在 `autoexp/<日期>/`；這裡的檔案只在要重看逐 seed 結果或重跑時才需要。子資料夾的用途在該次 `LOG.md` 搜尋子資料夾名。
+
+| 日期 | 資料夾 | 大小 | 主要子資料夾 |
+|---|---|---|---|
+| 20261208 | `autoexp_20261208_holdout/`；另有 `main_work/autoexp/20261208/run_*`（5.4 G，被 `.gitignore` 忽略） | 154 M | `work*`（3／5 clone 保留組、depth 120／240）、`vaf_p*`（純度 0.97／1.0 VAF 比較） |
+| 20261208b | `autoexp_20261208b_data/` | 662 M | `work5_hold`（5 clone 保留組 seed 401–440）、`alpha`、`topo`、`cn`、`subcn*`、`depth`、`pairs`、`noisy*`、`hg008_real`、`hcc1395_real`、`vaf_p*`、`bin` |
+| 20261209 | `autoexp_20261209_data/` | 461 M | `calib_*`（ρ／leak 校準）、`siterho_*`、`hprho_*`、`leak_*`、`noise_r*`、`subcn_*`（floor／ceil／round）、HG008／HCC1395 生殖系雜合位點表（`*_het*.tsv`）、`bin` |
+| 20261210 | `autoexp_20261210_data/` | 2.0 G | `real`（6 株真實 bulk 表）、`sim`、`simbulk`、`simbulk2`、`simcn`、`hc_check`、`bin` |
+| 20261210b | `autoexp_20261210b_data/` | 133 M | `simbulk`、`real`、`real_split`、`abl`、`bold_*`（大膽試探）、`tree`、`context.tsv`、`bin` |
+| 20261211 | `autoexp_20261211_data/` | 1.1 G | `grid`、`grid2`、`gridF`（拷貝數 × 純度格點）、`explore_1`、`copyprobe`、`eda`、`venv_pyclone`（PyClone-VI 環境 492 M）、`bin` |
+| 20261211b | `autoexp_20261211b_data/` | 1.6 G | `grid`、`design`（設計樹）、`t3`–`t17`（試探）、`explore_1`、`explore_2`（HCC1937 去重表）、`cooc`、`bin` |
+| 20261211c | `autoexp_20261211c_data/` | 已刪 | 使用者 2026-12-12 手動刪除（REVIEW 有記） |
+| 20261212 | `autoexp_20261212_data/` | 已刪 | 使用者 2026-12-12 手動刪除（REVIEW 有記） |
+| 20261212b | `autoexp_20261212b_data/` | 已刪 | 2026-12-17 已不存在 |
+| 20261213 | `autoexp_20261213_data/` | 12 G | `tune`（9.0 G，調參組）、`hold`（2.4 G，保留組）、`src`（diplosim `artifact-from-20261213` worktree）、`calib`、`pilot`、`explore`、`verify_*`、`bin` |
+| 20261213b | `autoexp_20261213b_data/` | 已刪 | 2026-12-17 已不存在（原約 16 G） |
+| 20261214 | `autoexp_20261214_data/` | 已刪 | 2026-12-17 已不存在（原約 14 G） |
+| 20261215 | `autoexp_20261215_data/` | 6.7 G | `sets`（6.1 G：tune／hold／hold2／h3 等各組模擬與 A7／M2／M2b 輸出）、`audit`（乾淨 worktree 重現）、`eda`（HG008 逐 read 掃描）、`indel`、`meth`、`real`（HG008 抽樣）、`src`（diplosim `siteout-20261215` worktree）、`tmp_cal`、`tmp_cmp`、`scratch`、`bin` |
+
+已刪資料的那幾次，數字仍可從 `autoexp/<日期>/` 的摘要讀到；要重跑照 `LOG.md` 的重跑指令（模擬由 seed 決定，可重產）。
+
+## 維護
+
+autoexp 收尾時（skill 收尾步驟）在上面兩張表各加一列，並在 `research/findings.md` 對應問題加一段連回這次的 REVIEW；刪除或搬走 main_work 外的資料時，改「大小」欄。
