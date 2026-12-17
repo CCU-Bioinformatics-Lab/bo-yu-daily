@@ -1,0 +1,24 @@
+now (zero-truncated)         K right 39 | under 11 | over  0 | one-to-one 33 | SNVs right (mean) 95.9%
+min-alt 2 (truncated at 2)   K right 42 | under  8 | over  0 | one-to-one 33 | SNVs right (mean) 96.0%
+min-alt 2 vs now, K right: 3:0 p 0.25 [7, 38, 39] / []
+min-alt 2 vs now, one-to-one: 2:2 p 1 [9, 23] / [12, 75]
+--- per tree where an arm is not one-to-one: seed truthK | now K o2o acc | m2 K o2o acc
+s4	3 | 2 0 0.91 | 2 0 0.91
+s7	3 | 2 0 0.95 | 3 0 0.95
+s9	3 | 3 0 0.98 | 3 1 0.99
+s10	3 | 3 0 0.88 | 3 0 0.88
+s12	3 | 3 1 0.82 | 3 0 0.84
+s19	3 | 2 0 0.93 | 2 0 0.93
+s20	3 | 3 0 0.79 | 3 0 0.79
+s23	3 | 3 0 0.95 | 3 1 0.95
+s24	3 | 2 0 0.77 | 2 0 0.77
+s25	3 | 2 0 0.96 | 2 0 0.96
+s28	3 | 2 0 0.98 | 2 0 0.98
+s30	3 | 2 0 0.99 | 2 0 0.99
+s32	3 | 3 0 0.97 | 3 0 0.97
+s34	3 | 2 0 0.98 | 2 0 0.98
+s38	3 | 2 0 0.92 | 3 0 0.92
+s39	3 | 2 0 0.88 | 3 0 0.88
+s60	3 | 2 0 0.98 | 2 0 0.98
+s71	3 | 3 0 0.95 | 3 0 0.96
+s75	3 | 3 1 0.97 | 3 0 0.96

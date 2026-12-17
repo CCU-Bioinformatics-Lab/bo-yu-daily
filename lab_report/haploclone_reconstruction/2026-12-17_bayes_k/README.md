@@ -38,3 +38,12 @@
 
 ## 下一步（待使用者決定）
 haploclone 預先分群的似然改成截斷二項（只看得到 alt ≥ 2），預期救回低頻 clone。
+
+## 截斷修正（只分群，不建樹；`minalt.sh`、`score_cluster.py` → `summary_cluster.txt`）〔實測〕
+haploclone branch `precluster-minalt-20261217`（worktree `/bip8_disk/boyu114/feature_eval_20261212_data/src_minalt`）新增 `--precluster-min-alt <m>`：只用自己 HP 上 alt ≥ m 的 SNV 擬合，似然在 m 截斷（預設 1＝原本的零截斷；5 棵逐位元相同、cargo test 全過）。輸入同 alt ≥ 2 過濾。
+| 分群 | 群數對 | 少切 | 多切 | 一對一 | SNV 分對（平均） |
+|---|---|---|---|---|---|
+| 現行（零截斷） | 39 | 11 | 0 | 33 | 95.9% |
+| 截斷在 2 | 42 | 8 | 0 | 33 | 96.0% |
+- 群數對 3:0（第 7、38、39 棵，p 0.25）；回到不過濾時的水準（41）和上限（42）。
+- 一對一不變（2:2）：救回群數的 3 棵，第三群找到了，但 SNV 分配仍錯（多數決對應不成一對一）。
