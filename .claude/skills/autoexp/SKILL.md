@@ -139,7 +139,12 @@ README.md（範圍）、PROTOCOL.md（評估規則）、LOG.md（時間序紀錄
 以及這次哪些規則真的派上用場、哪些沒用到（下一版 skill 據此刪減）。
 方向分布交給不帶 context 的 subagent：只讀 LOG 的嘗試與方向卡，依機制（不是依名稱）把嘗試分群。
 收尾前再掃一次這輪的資料夾，刪掉還留著的中間檔（`du -sh`、`git status --ignored` 檢查），REVIEW 記下最後的大小。
-另列這次新增的資料夾與檔案，以及回溯方式（例如 `git checkout <主線>` 後刪掉列出的資料夾）。更新專案的進度檔，commit，`echo 0 > autoexp/.unattended_until`（恢復需要確認的模式），停止 /loop。不要 push、不要合併回主線，留給使用者。
+另列這次新增的資料夾與檔案，以及回溯方式（例如 `git checkout <主線>` 後刪掉列出的資料夾）。
+**歸檔到專案的實驗紀錄與知識庫**（本專案：`lab_report/autoexp/README.md` 與 `research/findings.md`），讓之後只靠索引就找得到資料與成果：
+- 實驗索引加一列：日期、題目、一句結論（附數字與分母）、紀錄位置（`autoexp/<日期>/REVIEW.md`，branch `autoexp/<日期>`、tag `autoexp-start-<日期>`）、正式報告（有的話）、這次開的程式碼 branch
+- 專案資料夾外的資料（模擬資料、逐 seed 輸出、worktree）列出絕對路徑、`du -sh` 大小、主要子資料夾各做什麼；沒刪成的中間檔也照實寫大小
+- 知識庫在對應研究問題下加一段：結論、標〔實測〕、連回 REVIEW；推翻舊結論時改寫舊段落並註明
+更新專案的進度檔，commit，`echo 0 > autoexp/.unattended_until`（恢復需要確認的模式），停止 /loop。不要 push、不要合併回主線，留給使用者。
 
 ## `job` 指令
 ```

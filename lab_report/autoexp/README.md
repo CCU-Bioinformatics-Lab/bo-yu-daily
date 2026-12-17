@@ -2,7 +2,7 @@
 
 每次 autoexp 的**紀錄**、**程式碼 branch**、**main_work 外的資料夾**都從這裡找。結論以各次 `REVIEW.md` 為準，依研究問題的整理在 [`research/findings.md`](../../research/findings.md)。
 
-建立於 2026-12-17。資料夾是否存在與大小是 2026-12-17 實測（`du -sh`）。
+建立於 2026-12-17。main_work 外的 autoexp 資料已在 2026-12-17 全部刪除（使用者要求；摘要與分數都在 `autoexp/<日期>/`），下表保留原本的路徑、大小與內容，方便對照 LOG。
 
 ## 怎麼找
 
@@ -38,11 +38,11 @@
 
 ## main_work 外的資料
 
-都在 `/bip8_disk/boyu114/`。內容是模擬資料、逐 seed 的建樹輸出、log、凍結的執行檔（`bin/`）與 git worktree（`src/`）。摘要與分數已在 `autoexp/<日期>/`；這裡的檔案只在要重看逐 seed 結果或重跑時才需要。子資料夾的用途在該次 `LOG.md` 搜尋子資料夾名。
+都在 `/bip8_disk/boyu114/`。內容是模擬資料、逐 seed 的建樹輸出、log、凍結的執行檔（`bin/`）與 git worktree（`src/`）。**2026-12-17 全部刪除**；要重看逐 seed 結果就照 `LOG.md` 的重跑指令重產（模擬由 seed 決定）。worktree 移除時 branch 都保留。子資料夾的用途在該次 `LOG.md` 搜尋子資料夾名。
 
-| 日期 | 資料夾 | 大小 | 主要子資料夾 |
+| 日期 | 資料夾 | 大小（刪除前） | 主要子資料夾（刪除前） |
 |---|---|---|---|
-| 20261208 | `autoexp_20261208_holdout/`；另有 `main_work/autoexp/20261208/run_*`（5.4 G，被 `.gitignore` 忽略） | 154 M | `work*`（3／5 clone 保留組、depth 120／240）、`vaf_p*`（純度 0.97／1.0 VAF 比較） |
+| 20261208 | `autoexp_20261208_holdout/`；另有 `main_work/autoexp/20261208/run_*` 被 `.gitignore` 忽略的中間檔（約 5.3 G，同日刪除；已 commit 的 80 M 保留） | 154 M | `work*`（3／5 clone 保留組、depth 120／240）、`vaf_p*`（純度 0.97／1.0 VAF 比較） |
 | 20261208b | `autoexp_20261208b_data/` | 662 M | `work5_hold`（5 clone 保留組 seed 401–440）、`alpha`、`topo`、`cn`、`subcn*`、`depth`、`pairs`、`noisy*`、`hg008_real`、`hcc1395_real`、`vaf_p*`、`bin` |
 | 20261209 | `autoexp_20261209_data/` | 461 M | `calib_*`（ρ／leak 校準）、`siterho_*`、`hprho_*`、`leak_*`、`noise_r*`、`subcn_*`（floor／ceil／round）、HG008／HCC1395 生殖系雜合位點表（`*_het*.tsv`）、`bin` |
 | 20261210 | `autoexp_20261210_data/` | 2.0 G | `real`（6 株真實 bulk 表）、`sim`、`simbulk`、`simbulk2`、`simcn`、`hc_check`、`bin` |
@@ -57,7 +57,7 @@
 | 20261214 | `autoexp_20261214_data/` | 已刪 | 2026-12-17 已不存在（原約 14 G） |
 | 20261215 | `autoexp_20261215_data/` | 6.7 G | `sets`（6.1 G：tune／hold／hold2／h3 等各組模擬與 A7／M2／M2b 輸出）、`audit`（乾淨 worktree 重現）、`eda`（HG008 逐 read 掃描）、`indel`、`meth`、`real`（HG008 抽樣）、`src`（diplosim `siteout-20261215` worktree）、`tmp_cal`、`tmp_cmp`、`scratch`、`bin` |
 
-已刪資料的那幾次，數字仍可從 `autoexp/<日期>/` 的摘要讀到；要重跑照 `LOG.md` 的重跑指令（模擬由 seed 決定，可重產）。
+數字仍可從 `autoexp/<日期>/` 的摘要讀到；要重跑照 `LOG.md` 的重跑指令（模擬由 seed 決定，可重產）。
 
 ## 維護
 
