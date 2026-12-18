@@ -1,9 +1,9 @@
 """Probe on REAL HG008 (ONT): can a 'bad' truncal site (own-haplotype alt->ref > .3; expected fraction 1.0) be recognised from marks other than its own alt fraction?
 Truth: truncal label from clones/cells, total copy 2, benchmark haplotype. AUC of each mark, bad (> .3) vs good (<= .1), depth >= 10. Also: is the site bad in PacBio too?
-usage: python3 marks.py <snv_table> <reads_dir>"""
+usage: python3 marks.py <snv_table> <reads_dir> <fasta>"""
 import sys, collections, pysam, numpy as np
 from scipy.stats import mannwhitneyu
-tab, rd = sys.argv[1:]; T = {}
+tab, rd = sys.argv[1:3]; T = {}
 for l in open(tab):
     f = l.rstrip('\n').split('\t')
     if f[0] == 'chrom': H = f; continue

@@ -1,0 +1,10 @@
+ONT    all total copy 2       sites  4473 | >.1 0.0635 >.2 0.0177 >.3 0.0132 (59) mean of those 0.52 | rest: mean 0.0252 extra-variance 0.74
+ONT    2+0 (other hap < .1)   sites   116 | >.1 0.3879 >.2 0.3707 >.3 0.3621 (42) mean of those 0.52 | rest: mean 0.0185 extra-variance 1.57
+ONT    1+1 (.35-.65)          sites  4222 | >.1 0.0552 >.2 0.0083 >.3 0.0040 (17) mean of those 0.51 | rest: mean 0.0255 extra-variance 0.72
+   >.3: chr16:76317307(0.39,n23,rep1) chr20:30345165(0.62,n39,rep0) chr15:26397724(0.38,n24,rep0) chr14:21987954(0.40,n20,rep1) chr14:38714731(0.57,n47,rep0) chr14:79772092(0.50,n18,rep0) chr8:137295736(0.68,n22,rep1) chr1:194321457(0.40,n15,rep1) chr13:76602009(0.43,n30,rep1) chr11:96427712(0.68,n25,rep1) chr3:95864382(0.38,n21,rep0) chrX:77194377(0.36,n25,rep0) chrX:146376411(0.71,n14,rep1) chrX:153892218(0.44,n18,rep1) chr2:71171101(0.38,n32,rep1) chr2:125361656(0.50,n14,rep0) chr2:164055913(0.85,n13,rep0)
+ONT    between                sites   135 | >.1 0.0444 >.2 0.0074 >.3 0.0000 (0) mean of those 0.00 | rest: mean 0.0227 extra-variance 0.66
+PacBio all total copy 2       sites  4217 | >.1 0.0147 >.2 0.0116 >.3 0.0097 (41) mean of those 0.50 | rest: mean 0.0026 extra-variance 22.78
+PacBio 2+0 (other hap < .1)   sites    99 | >.1 0.3838 >.2 0.3838 >.3 0.3838 (38) mean of those 0.51 | rest: mean 0.0010 extra-variance 0.00
+PacBio 1+1 (.35-.65)          sites  3992 | >.1 0.0060 >.2 0.0028 >.3 0.0008 (3) mean of those 0.39 | rest: mean 0.0027 extra-variance 23.58
+   >.3: chr2:153338110(0.38,n29,rep0) chr20:30345165(0.37,n100,rep0) chrX:139985331(0.41,n17,rep0)
+PacBio between                sites   126 | >.1 0.0000 >.2 0.0000 >.3 0.0000 (0) mean of those 0.00 | rest: mean 0.0025 extra-variance 3.20

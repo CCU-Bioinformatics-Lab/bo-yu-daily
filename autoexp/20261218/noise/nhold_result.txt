@@ -1,0 +1,10 @@
+missing /bip8_disk/boyu114/autoexp_20261218_data/sets/nhold/s24015/in/truth.tsv
+nhold m6a05  n 119 right 82 under 34 over 3 | by K 1:16/19 2:26/26 3:21/26 4:15/27 5:4/21
+nhold m2b    n 119 right 70 under 46 over 3 | by K 1:17/19 2:25/26 3:19/26 4:7/27 5:2/21
+nhold hpr2   n 119 right 31 under 10 over 78 | by K 1:0/19 2:0/26 3:2/26 4:16/27 5:13/21
+nhold hpr1   n 119 right 28 under 11 over 80 | by K 1:0/19 2:0/26 3:3/26 4:10/27 5:15/21
+nhold sc4    n 119 right 17 under 0 over 102 | by K 1:0/19 2:0/26 3:0/26 4:6/27 5:11/21
+m6a05 vs m2b: 15:3 p 0.00754
+m6a05 vs hpr2: 69:18 p 3.32e-08
+m6a05 vs hpr1: 70:16 p 3.21e-09
+m6a05 vs sc4: 79:14 p 3.62e-12
