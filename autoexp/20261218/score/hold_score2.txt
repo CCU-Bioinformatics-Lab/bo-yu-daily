@@ -1,0 +1,18 @@
+hold  hpr2     n 120 | strict 77 | range 110 | separable trees right 70/79 | under 40 over 3 | strict by K 1:20/20 2:22/25 3:24/27 4:9/26 5:2/22
+      separable but wrong: [('22029', 'K', '2', 'got', 3), ('22034', 'K', '2', 'got', 3), ('22036', 'K', '2', 'got', 3), ('22059', 'K', '3', 'got', 2), ('22073', 'K', '4', 'got', 3), ('22091', 'K', '4', 'got', 3), ('22095', 'K', '4', 'got', 3), ('22099', 'K', '5', 'got', 4), ('22106', 'K', '4', 'got', 3)]
+hold  hpr1     n 120 | strict 81 | range 115 | separable trees right 74/79 | under 36 over 3 | strict by K 1:20/20 2:23/25 3:25/27 4:12/26 5:1/22
+      strict vs hpr2 7:3 p 0.34
+      range vs hpr2 6:1 p 0.12
+      separable but wrong: [('22029', 'K', '2', 'got', 3), ('22034', 'K', '2', 'got', 3), ('22074', 'K', '4', 'got', 5), ('22095', 'K', '4', 'got', 3), ('22099', 'K', '5', 'got', 4)]
+hold  sc4np    n 120 | strict 78 | range 115 | separable trees right 75/79 | under 40 over 2 | strict by K 1:20/20 2:24/25 3:22/27 4:12/26 5:0/22
+      strict vs hpr2 7:6 p 1
+      range vs hpr2 7:2 p 0.18
+      separable but wrong: [('22029', 'K', '2', 'got', 3), ('22074', 'K', '4', 'got', 5), ('22095', 'K', '4', 'got', 3), ('22099', 'K', '5', 'got', 4)]
+hold  sc4      n 120 | strict 83 | range 119 | separable trees right 78/79 | under 36 over 1 | strict by K 1:20/20 2:25/25 3:21/27 4:14/26 5:3/22
+      strict vs hpr2 12:6 p 0.24
+      range vs hpr2 10:1 p 0.012
+      separable but wrong: [('22090', 'K', '3', 'got', 5)]
+hold  m1a05    n 120 | strict 84 | range 119 | separable trees right 78/79 | under 35 over 1 | strict by K 1:20/20 2:25/25 3:22/27 4:14/26 5:3/22
+      strict vs hpr2 12:5 p 0.14
+      range vs hpr2 10:1 p 0.012
+      separable but wrong: [('22090', 'K', '3', 'got', 5)]
