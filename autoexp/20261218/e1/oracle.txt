@@ -1,0 +1,9 @@
+s4 truth [1.0, 0.47, 0.379] | LR from truth start 0.4 | LR by SC4 search 0.0 | observed NP stat -4.7 p 0.133 | best possible power a=.05 0.98 a=.20 1.00
+s10 truth [1.0, 0.893, 0.823] | LR from truth start 1.4 | LR by SC4 search 2.9 | observed NP stat -3.4 p 0.165 | best possible power a=.05 0.94 a=.20 0.98
+s19 truth [1.0, 0.198, 0.083] | LR from truth start 105.5 | LR by SC4 search 105.5 | observed NP stat 99.9 p 0.000 | best possible power a=.05 1.00 a=.20 1.00
+s24 truth [1.0, 0.944, 0.92] | LR from truth start 0.1 | LR by SC4 search 0.1 | observed NP stat -6.3 p 0.647 | best possible power a=.05 0.69 a=.20 0.89
+s25 truth [1.0, 0.458, 0.309] | LR from truth start 31.3 | LR by SC4 search 29.8 | observed NP stat 30.4 p 0.000 | best possible power a=.05 0.90 a=.20 0.96
+s28 truth [1.0, 0.573, 0.493] | LR from truth start -0.0 | LR by SC4 search -0.0 | observed NP stat -7.8 p 0.598 | best possible power a=.05 0.83 a=.20 0.95
+s30 truth [1.0, 0.216, 0.019] | LR from truth start 34.8 | LR by SC4 search 34.9 | observed NP stat 33.5 p 0.000 | best possible power a=.05 1.00 a=.20 1.00
+s34 truth [1.0, 0.313, 0.19] | LR from truth start 53.9 | LR by SC4 search 53.9 | observed NP stat 53.7 p 0.000 | best possible power a=.05 0.64 a=.20 0.79
+s60 truth [1.0, 0.356, 0.248] | LR from truth start 150.7 | LR by SC4 search 150.7 | observed NP stat 148.8 p 0.000 | best possible power a=.05 0.67 a=.20 0.78

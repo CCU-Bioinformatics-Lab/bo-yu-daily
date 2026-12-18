@@ -1,0 +1,15 @@
+SC4 raw: n 50 | truth K {3: 48, 2: 2} | K right 45 | under 4 | over 1
+  s4 truth 3 SC4 2 pair rule 2 {'4': 500, '3': 409, '5': 91}
+  s10 truth 3 SC4 2 pair rule 3 {'1': 399, '4': 500, '5': 101}
+  s24 truth 3 SC4 2 pair rule 2 {'5': 412, '3': 88, '4': 500}
+  s28 truth 3 SC4 2 pair rule 2 {'5': 484, '4': 500, '1': 16}
+  s30 truth 3 SC4 3 pair rule 2 {'5': 372, '4': 500, '1': 44}
+  s41 truth 2 SC4 3 pair rule 2 {'4': 500, '5': 404, '1': 1}
+SC4 alt2: n 50 | truth K {3: 45, 2: 5} | K right 43 | under 7 | over 0
+  s4 truth 3 SC4 2 pair rule 2 {'4': 500, '3': 407, '5': 91}
+  s10 truth 3 SC4 2 pair rule 3 {'1': 399, '4': 500, '5': 101}
+  s24 truth 3 SC4 2 pair rule 2 {'5': 412, '3': 88, '4': 500}
+  s28 truth 3 SC4 2 pair rule 2 {'5': 484, '4': 500, '1': 16}
+  s30 truth 3 SC4 2 pair rule 2 {'5': 353, '4': 500, '1': 5}
+  s38 truth 3 SC4 2 pair rule 3 {'4': 500, '5': 200, '1': 59}
+  s39 truth 3 SC4 2 pair rule 3 {'1': 235, '5': 98, '4': 500}

@@ -1,0 +1,32 @@
+s4: 4 ccf 1.000 SNV 500 phased 500 after alt>=2 500 / 5 ccf 0.470 SNV 91 phased 91 after alt>=2 91 / 3 ccf 0.379 SNV 409 phased 409 after alt>=2 407 | own-HP depth 20.2
+s24: 4 ccf 1.000 SNV 500 phased 500 after alt>=2 500 / 5 ccf 0.944 SNV 412 phased 412 after alt>=2 412 / 3 ccf 0.920 SNV 88 phased 88 after alt>=2 88 | own-HP depth 20.0
+s28: 4 ccf 1.000 SNV 500 phased 500 after alt>=2 500 / 5 ccf 0.573 SNV 484 phased 484 after alt>=2 484 / 1 ccf 0.493 SNV 16 phased 16 after alt>=2 16 | own-HP depth 20.1
+s30: 4 ccf 1.000 SNV 500 phased 500 after alt>=2 500 / 5 ccf 0.216 SNV 373 phased 372 after alt>=2 353 / 1 ccf 0.019 SNV 127 phased 44 after alt>=2 5 | own-HP depth 19.9
+   cross pairs raw 0 (both 0, hi-only 0, lo-only 0) | after filter 0 pairs, hi-only 0 | expected hi-only share 0.14
+   cross pairs raw 1 (both 2, hi-only 0, lo-only 0) | after filter 1 pairs, hi-only 0 | expected hi-only share 0.19
+   cross pairs raw 1 (both 17, hi-only 0, lo-only 0) | after filter 1 pairs, hi-only 0 | expected hi-only share 0.02
+   cross pairs raw 3 (both 1, hi-only 4, lo-only 0) | after filter 0 pairs, hi-only 0 | expected hi-only share 0.91
+   s4 depth x1 (40x): median LR 2.6, threshold 6.4, power 0.22
+   s4 depth x2 (80x): median LR 11.8, threshold 4.2, power 0.82
+   s4 depth x3 (120x): median LR 24.2, threshold 5.3, power 1.00
+   s4 depth x5 (200x): median LR 67.0, threshold 4.1, power 1.00
+   s4 depth x8 (320x): median LR 138.6, threshold 3.3, power 1.00
+   s4 depth x15 (600x): median LR 414.1, threshold 4.3, power 1.00
+   s24 depth x1 (40x): median LR 0.3, threshold 3.0, power 0.02
+   s24 depth x2 (80x): median LR 0.9, threshold 4.5, power 0.07
+   s24 depth x3 (120x): median LR 1.6, threshold 1.4, power 0.52
+   s24 depth x5 (200x): median LR 5.3, threshold 3.1, power 0.73
+   s24 depth x8 (320x): median LR 12.4, threshold 4.5, power 0.87
+   s24 depth x15 (600x): median LR 42.2, threshold 3.4, power 1.00
+   s28 depth x1 (40x): median LR 0.2, threshold 4.9, power 0.05
+   s28 depth x2 (80x): median LR 1.1, threshold 6.2, power 0.08
+   s28 depth x3 (120x): median LR 0.9, threshold 3.9, power 0.12
+   s28 depth x5 (200x): median LR 3.5, threshold 3.1, power 0.57
+   s28 depth x8 (320x): median LR 9.5, threshold 5.0, power 0.83
+   s28 depth x15 (600x): median LR 39.5, threshold 4.1, power 1.00
+   s30 depth x1 (40x): median LR 84.5, threshold 4.5, power 1.00
+   s30 depth x2 (80x): median LR 303.7, threshold 4.4, power 1.00
+   s30 depth x3 (120x): median LR 531.8, threshold 3.0, power 1.00
+   s30 depth x5 (200x): median LR 1111.9, threshold 4.0, power 1.00
+   s30 depth x8 (320x): median LR 1939.9, threshold 3.2, power 1.00
+   s30 depth x15 (600x): median LR 3928.3, threshold 5.1, power 1.00

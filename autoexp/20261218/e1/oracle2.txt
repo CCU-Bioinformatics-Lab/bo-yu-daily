@@ -1,0 +1,9 @@
+s4 truth [1.0, 0.47, 0.379] | LR truth start 0.7 | LR global 0.8 at [1.0, 0.391, 0.271] w [0.5, 0.47, 0.03] | observed NP p 0.168 | best possible power, actual pairs: a=.05 0.94 a=.20 0.99
+s10 truth [1.0, 0.893, 0.823] | LR truth start 1.4 | LR global 2.8 at [1.0, 0.842, 0.758] w [0.52, 0.4, 0.08] | observed NP p 0.263 | best possible power, actual pairs: a=.05 0.93 a=.20 0.98
+s19 truth [1.0, 0.198, 0.083] | LR truth start 105.5 | LR global 105.5 at [1.0, 0.2, 0.082] w [0.51, 0.42, 0.06] | observed NP p 0.000 | best possible power, actual pairs: a=.05 1.00 a=.20 1.00
+s24 truth [1.0, 0.944, 0.92] | LR truth start 0.1 | LR global 0.1 at [1.0, 0.939, 0.939] w [0.55, 0.25, 0.2] | observed NP p 1.000 | best possible power, actual pairs: a=.05 0.08 a=.20 0.23
+s25 truth [1.0, 0.458, 0.309] | LR truth start 31.4 | LR global 31.3 at [1.0, 0.409, 0.305] w [0.5, 0.07, 0.43] | observed NP p 0.000 | best possible power, actual pairs: a=.05 0.99 a=.20 0.99
+s28 truth [1.0, 0.573, 0.493] | LR truth start -0.0 | LR global -0.0 at [1.0, 0.558, 0.38] w [0.5, 0.5, 0.0] | observed NP p 0.565 | best possible power, actual pairs: a=.05 0.84 a=.20 0.96
+s30 truth [1.0, 0.216, 0.019] | LR truth start 34.9 | LR global 34.9 at [1.0, 0.21, 0.017] w [0.55, 0.41, 0.05] | observed NP p 0.000 | best possible power, actual pairs: a=.05 1.00 a=.20 1.00
+s34 truth [1.0, 0.313, 0.19] | LR truth start 53.9 | LR global 53.9 at [1.0, 0.316, 0.203] w [0.5, 0.47, 0.03] | observed NP p 0.000 | best possible power, actual pairs: a=.05 1.00 a=.20 1.00
+s60 truth [1.0, 0.356, 0.248] | LR truth start 150.7 | LR global 150.7 at [1.0, 0.352, 0.355] w [0.5, 0.48, 0.02] | observed NP p 0.000 | best possible power, actual pairs: a=.05 1.00 a=.20 1.00
