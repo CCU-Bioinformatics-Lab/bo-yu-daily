@@ -29,3 +29,9 @@
 
 ## EDA
 - 樹為單位；重抽的 5 份屬同一棵樹。配對表沒列的 SNV 對 = 沒有共同 read。
+
+## 追加 2026-12-18 17:00：保留組 hold 的受檢做法（看任何 hold 結果前寫定）
+- 受檢：**M1**＝SC4 的合併模型（VAF＋read 配對同一個似然），檢定水準 5%（SC4 原值），99 份 bootstrap＋gamma 尾巴（`m1/kpath.py`、`m1/decide.py 0.05`）。水準 5%／1%／0.2% 在 fix＋r1–r4 上幾乎相同（215／215／216 of 220），所以不另選門檻。
+- 基線：hpr2（開場時最好的兩步做法）。判定（1 次）：分得開的樹 strict 比 hpr2 多且 McNemar p < 0.05；多切（K > K_any）不超過 hpr2＋2；主幹 only 與 K=2 的 strict 不退步超過 2 → 採用。
+- 只描述：hpr1、sc4 原版、always3；strict、range。
+- 開場雜訊：五份的 strict 全距 hpr2 4、hpr1 4、sc4 5。
