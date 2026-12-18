@@ -23,3 +23,9 @@
 ### 16:10 假設卡 A-cn（拷貝數片段比例）
 - 依據：TRACERx 99% 腫瘤有 subclonal SCNA（`research/literature/surveys/`）；但平台間比例誤差 SD 0.03–0.12（`lab_report/haploclone_reconstruction/2026-12-12b_clustering_information/`）。
 - 預期（解析估計）：一個片段、誤差 0.03 時，第 28 棵（差 0.08）約 0.85、第 24 棵（差 0.024）約 0.2。放棄條件：在真實誤差下第 28 棵型檢定力 < 0.5。
+
+### 16:10 A-sc 試探（`a_sc/sc.py`；10 棵、偵測率 0.87、假陽性 0.001；探索）
+- 119 顆細胞（HG008 的真實數量）：第 4、24、28 棵都得到 3 群（原本 2）；9／10 對，第 39 棵錯（得 2）。40 顆：第 24、28 棵仍 2。
+- v1（只在群內拆、不合併）把第 10、5 棵拆成 5 群：bulk 分錯群的 SNV 被當成新 clone → v2 加「細胞型態相同就合併」。
+- 偵測率 0.87 來自 `lab_report/hg008_tree/2026-11-22_hg008_sc_independent_tree/README.md`；假陽性率是假設值，待查。雙細胞（doublet）沒模擬。
+- 下一步：查第 39 棵為何錯；五份資料與 tune 全跑；加 doublet 與較低偵測率。
