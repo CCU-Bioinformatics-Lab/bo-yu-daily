@@ -2,11 +2,12 @@
 Simulation: M cells drawn from the true clone proportions; each true SNV seen in a cell with prob s (PASS-call sensitivity), false call prob f.
 Test per bulk cluster with >= 5 SNVs: model J=1 (cell has all or none of the cluster) vs J=2 (SNVs split in two groups u/v, cell state none/u only/both
 or none/u/v), EM from 12 starts; LR vs 60 draws of the J=1 fit with the same s, f; add one clone if p <= 0.01 (one split per cluster).
-usage: python3 sc.py <set> <seed> <M> <s> <f>  -> seed K_true K_any K_sep hpr1 bulk+sc"""
+usage: python3 sc.py <set> <seed> <M> <s> <f> [doublet frac]  -> seed K_true K_any K_sep hpr1 bulk+sc"""
 import sys, csv, collections
 import numpy as np
 X = '/bip8_disk/boyu114/autoexp_20261218_data/sets/'; st, sd = sys.argv[1:3]; M, s, f = int(sys.argv[3]), float(sys.argv[4]), float(sys.argv[5])
 W = f'{X}{st}/s{sd}'; T = lambda p: list(csv.DictReader(open(p), delimiter='\t')); rng = np.random.default_rng(int(sd) + 1000 * M)
+DB = float(sys.argv[6]) if len(sys.argv) > 6 else 0.0  # doublet fraction
 tc = {r['mutation_id']: r['clone'] for r in T(W + '/in/truth.tsv')}; tt = T(W + '/in/truth_tree.tsv'); pa = {r['clone']: r['parent'] for r in tt}; ccf = {r['clone']: float(r['true_ccf']) for r in tt}
 cl = {r['mutation_id']: r['cluster_id'] for r in T(W + '/work/run_hpr1.precluster.tsv')}; ids = list(cl); ks = list(ccf)
 prop = np.array([max(0, ccf[k] - sum(ccf[x] for x in ks if pa[x] == k)) for k in ks]); prop /= prop.sum(); cell = rng.choice(len(ks), M, p=prop)
@@ -15,7 +16,7 @@ def has(c, m):
         if c == m: return True
         c = pa[c]
     return False
-H = np.array([[has(a, b) for b in ks] for a in ks]); G = H[cell][:, [ks.index(tc[m]) for m in ids]]
+H = np.array([[has(a, b) for b in ks] for a in ks]); H2 = H[cell] | (H[rng.choice(len(ks), M, p=prop)] & (rng.random(M) < DB)[:, None]); G = H2[:, [ks.index(tc[m]) for m in ids]]
 Y = (rng.random(G.shape) < np.where(G, s, f)).astype(float); lab = np.array([cl[m] for m in ids])
 L1, L0 = np.log([[1 - s, s], [1 - f, f]]), None
 D1 = np.log(s / f); D0 = np.log((1 - s) / (1 - f))
