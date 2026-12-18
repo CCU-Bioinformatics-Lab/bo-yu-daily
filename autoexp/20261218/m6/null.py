@@ -6,7 +6,7 @@ W = sys.argv[1]; out = []
 for tag in ('M5', 'M6', 'nopair'):
     os.environ['M6_OFF'] = '1' if tag == 'M5' else '0'
     if 'm' not in globals(): sys.path.insert(0, 'autoexp/20261218/m6'); import m6 as m
-    A = m.A; ids, a, n, pairs = A.load(W); P = np.array(pairs, float).reshape(-1, 6); P = P[P[:, 2:].sum(1) > 0] if tag != 'nopair' else P[:0]
+    A = m.A; ids, a, n, pairs = A.load(W); P = np.array(pairs, float).reshape(-1, 6); P = P[P[:, 2:].sum(1) > 0] if tag != 'nopair' else np.hstack([P[:1, :2], np.zeros((1, 4))])
     st = A.Struct(len(a), P[:, 0].astype(int), P[:, 1].astype(int)); d = A.Data(a, n, P[:, 2:], st); rng = np.random.default_rng(1)
     f = m.em(d, [-1], m.EA, c=[1.0], w=[1.0]); f2 = A.fit_next(d, f, m.EA, rng); T = 2 * (A.fit_next(d, f2, m.EA, rng).F - f2.F); nul = []
     for _ in range(24):
