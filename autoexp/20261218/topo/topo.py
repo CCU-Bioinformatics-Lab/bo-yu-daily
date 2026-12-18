@@ -1,8 +1,8 @@
 """Topology from B1: at the chosen K take the tree shape with the highest posterior (evidence x prior share, two seeds averaged), clusters = its best CCFs;
-right = K right and parents identical to the true tree after sorting by CCF (invisible clones collapsed). Control: always a chain. usage: python3 topo.py <set> [-v]"""
+right = K right and parents identical to the true tree after sorting by CCF (invisible clones collapsed). Control: always a chain. env KF = which K file to take K from (default b1). usage: python3 topo.py <set> [-v]"""
 import sys,os,csv,collections,numpy as np
 sys.path.insert(0,'/bip8_disk/boyu114/main_work/autoexp/20261218/b1');from load import *
-st=sys.argv[1];O=f'/bip8_disk/boyu114/autoexp_20261218_data/b1_out/{st}/';T=collections.defaultdict(lambda:[0]*5);bad=[]
+st=sys.argv[1];KF=os.environ.get('KF','b1');O=f'/bip8_disk/boyu114/autoexp_20261218_data/b1_out/{st}/';T=collections.defaultdict(lambda:[0]*5);bad=[]
 def canon(f,par):
     o=sorted(range(len(f)),key=lambda i:(-f[i],i!=0));q={x:i for i,x in enumerate(o)};return tuple(-1 if par[x]<0 else q[par[x]] for x in o)
 def trueT(tr,keep):
@@ -16,8 +16,8 @@ cal=[]
 for F in sorted(os.listdir(O+'r0'),key=lambda x:int(x[:-4]) if x.endswith('.out') else 0):
     if not F.endswith('.out'):continue
     s=int(F[:-4])
-    if not os.path.exists(f'{O}r1/{F}') or not os.path.exists(f'{B}{st}/s{s}/k_b1.txt'):continue
-    k=int(open(f'{B}{st}/s{s}/k_b1.txt').read());R=[]
+    if not os.path.exists(f'{O}r1/{F}') or not os.path.exists(f'{B}{st}/s{s}/k_{KF}.txt'):continue
+    k=int(open(f'{B}{st}/s{s}/k_{KF}.txt').read());R=[]
     for r in('r0','r1'):
         for i,l in enumerate(open(f'{O}{r}/{F}')):
             x=l.split()

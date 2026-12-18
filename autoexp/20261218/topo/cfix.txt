@@ -1,0 +1,22 @@
+cfix K: trees, K right, K+topology right, chain control, K right with K>=3
+  2 1 1 1 1 0
+  3 49 41 36 19 41
+  all 50 42 37 20 41
+  tree posterior 0-0.6: right 2/4
+  tree posterior 0.6-0.8: right 3/5
+  tree posterior 0.8-0.95: right 4/5
+  tree posterior 0.95-1.01: right 28/28
+cfix K: trees, K right, K+topology right, chain control, K right with K>=3
+  2 1 1 1 1 0
+  3 49 42 36 19 42
+  all 50 43 37 20 42
+  tree posterior 0-0.6: right 2/4
+  tree posterior 0.6-0.8: right 2/4
+  tree posterior 0.8-0.95: right 5/7
+  tree posterior 0.95-1.01: right 28/28
+   5 3 est (-1, 0, 1) true (-1, 0, 0) post 0.90 ccf [1.0, 0.3247, 0.05] est ccf [1.0, 0.328, 0.212]
+   9 3 est (-1, 0, 1) true (-1, 0, 0) post 0.74 ccf [1.0, 0.5586, 0.2333] est ccf [1.0, 0.518, 0.231]
+   11 3 est (-1, 0, 0) true (-1, 0, 1) post 0.51 ccf [1.0, 0.4166, 0.0834] est ccf [1.0, 0.416, 0.083]
+   36 3 est (-1, 0, 1) true (-1, 0, 0) post 0.50 ccf [1.0, 0.6089, 0.0023] est ccf [1.0, 0.616, 0.004]
+   63 3 est (-1, 0, 1) true (-1, 0, 0) post 0.86 ccf [1.0, 0.7529, 0.0204] est ccf [1.0, 0.754, 0.017]
+   77 3 est (-1, 0, 1) true (-1, 0, 0) post 0.66 ccf [1.0, 0.6045, 0.194] est ccf [1.0, 0.606, 0.172]
