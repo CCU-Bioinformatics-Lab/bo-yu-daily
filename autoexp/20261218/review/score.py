@@ -1,6 +1,7 @@
 """usage: python3 score.py <set...>  right/under/over at 1% (and 5%) per true K, all trees, no oracle filter"""
 import glob,csv,collections,sys
 D='/bip8_disk/boyu114/autoexp_20261218_data/sets/'
+BAD=('x','0','artifact','artefact','ART','NA','')
 def K(f,al):
   k=1
   for l in open(f):
@@ -13,8 +14,9 @@ for S in sys.argv[1:]:
   for W in glob.glob(D+S+'/s*'):
     tot+=1
     try:
+      open(W+'/work/pruned.ok').close()
       tc={r['mutation_id']:r['clone'] for r in csv.DictReader(open(W+'/in/truth.tsv'),delimiter='\t')}
-      n=collections.Counter(tc[r['mutation_id']] for r in csv.DictReader(open(W+'/work/a1.tsv'),delimiter='\t') if r['mutation_id'] in tc)
+      n=collections.Counter(tc[r['mutation_id']] for r in csv.DictReader(open(W+'/work/a1.tsv'),delimiter='\t') if tc.get(r['mutation_id'],'x') not in BAD)
       t=(sum(v>=5 for v in n.values()),len(n));o[t[0]].append((W.split('/s')[-1],t,K(W+'/kpath6c.tsv',.01),K(W+'/kpath6c.tsv',.05)))
     except FileNotFoundError: pass
   for k in sorted(o):
