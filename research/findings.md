@@ -110,4 +110,5 @@
 - **文獻：** [long-read 建樹補搜](literature/surveys/longread_tree_search_2026-10-19/summary.md)、[B04 肺癌 long read 定相](literature/papers/B04_lung_longread_phasing_2022/summary.md)
 - **實驗：** [HG008 SNV 對](../lab_report/cooccurrence/2026-11-15_hg008_snv_pairs/README.md)、[共現上限](../lab_report/cooccurrence/2026-11-16_cooccurrence_oracle/README.md)、[3 群群層級](../lab_report/cooccurrence/2026-11-17_clone3_group_level/README.md)
 - **12-12 更新（真實 ONT 4 株）：** 有 ≥ 8 條 read 跨過且合法的 SNV 配對，H2009 92.8%、H1437 83.4%、HCC1954 43.1%、HCC1937 33.1% 的真值 SNV 有；違反樹 < 0.1%；覆蓋主要看突變密度，不看拷貝數。〔實測〕[報告](../lab_report/cooccurrence/2026-12-12_real_ont_pair_coverage/README.md)
+- **12-17 更新（模擬，3 clone、5 SNV/Mb、20 kb、40×、purity 1、無讀錯；只看群數）：** 群內出現「只帶其中一個 SNV」的 read，且不能用 SNV 分錯群解釋，就多算一群。探索 50 棵 42 → 46（4:0），規則凍結後新的 50 棵 36 → 43（7:0，p 0.016），沒有新增多切。救不了 CCF 很接近、群內又沒有這種 read 的樹；有讀錯時要先加錯誤模型。〔實測〕[報告](../lab_report/haploclone_reconstruction/2026-12-17_bayes_k/README.md)
 - **狀態：** 暫停。diplosim 的共現程式 2026-11-18 暫時移除（`diplosim/DECISIONS.md`）。
