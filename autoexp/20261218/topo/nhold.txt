@@ -25,3 +25,9 @@ nhold K: trees, K right, K+topology right, chain control, K right with K>=3
    24117 5 est (-1, 0, 1, 2, 2) true (-1, 0, 1, 1, 0) post 0.41 ccf [1.0, 0.6906, 0.4009, 0.113, 0.1056] est ccf [1.0, 0.724, 0.567, 0.427, 0.124]
    24118 4 est (-1, 0, 1, 0) true (-1, 0, 0, 1) post 0.79 ccf [1.0, 0.4688, 0.1462, 0.1098] est ccf [1.0, 0.486, 0.165, 0.089]
    24119 5 est (-1, 0, 1, 1, 2) true (-1, 0, 1, 2, 1) post 0.64 ccf [1.0, 0.7968, 0.5068, 0.2159, 0.2036] est ccf [1.0, 0.854, 0.49, 0.292, 0.198]
+joint confidence = P(K) x P(tree | K), ALL trees: count+topology right / trees; K right not required
+  0-0.5: 3/33  mean confidence 0.36  wrong: 
+  0.5-0.7: 8/17  mean confidence 0.61  wrong: 
+  0.7-0.8: 11/19  mean confidence 0.75  wrong: [(24046, 3, 2), (24062, 3, 2), (24071, 4, 3), (24075, 4, 4), (24081, 4, 3), (24083, 4, 3), (24092, 4, 2), (24115, 5, 5)]
+  0.8-0.9: 20/24  mean confidence 0.85  wrong: [(24047, 3, 2), (24051, 3, 2), (24058, 3, 2), (24089, 4, 2)]
+  0.9-1.01: 26/26  mean confidence 0.96  wrong: []
