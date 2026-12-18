@@ -4,8 +4,8 @@ import csv, glob, numpy as np
 from scipy.optimize import minimize
 from scipy.special import gammaln as g, betaln
 r, n = [], []
-for W in glob.glob('/bip8_disk/boyu114/autoexp_20261218_data/sets/cref/s*'):
-    for q in csv.DictReader(open(W + '/in/data_hp.tsv'), delimiter='\t'):
+for W in glob.glob('/bip8_disk/boyu114/autoexp_20261218_data/sets/cref/s*/in/pairs.tsv'):
+    for q in csv.DictReader(open(W.replace('pairs.tsv', 'data_hp.tsv')), delimiter='\t'):
         h = q['snv_hp'].lower()
         if h in ('hp1', 'hp2'): a, b = int(q['alt_' + h]), int(q['ref_' + h]); r.append(b); n.append(a + b)
 r, n = np.array(r, float), np.array(n, float); lc = g(n + 1) - g(r + 1) - g(n - r + 1)

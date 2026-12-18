@@ -12,7 +12,7 @@ sim(){ S=$1; s=$2; W=$X/sets/$S/s$s; mkdir -p $W/work; [ -s $W/in/pairs.tsv ] &&
     --site-error-disp 0.9 --site-error-outlier-frac 0.0045 --site-error-outlier-rate 0.48 --depth-disp 0.2 --out $W/work/sim > $W/work/sim.log 2>&1 && python3 -I $R/tools/diplosim_to_haploclone.py $W/work/sim $W/in > /dev/null || echo "SIMFAIL $S $s"; }
 export -f sim; H=$R/autoexp/20261218/real11
 for S in "$@"; do
-  case $S in cfix) L=$FIX;; cref) L=$(seq 23101 23130);; ctune) L=$(seq 21001 21120);; chold) L=$(seq 25001 25120);; esac
+  case $S in cfix) L=$FIX;; cref) L=$(seq 23101 23132);; ctune) L=$(seq 21001 21120);; chold) L=$(seq 25001 25120);; esac
   printf '%s\n' $L | xargs -P 30 -I{} bash -c "sim $S {}"
   if [ $S = cref ]; then python3 $H/cal.py > $H/cal.txt; cat $H/cal.txt; continue; fi
   export M6_PAR="$(awk '{print $4,$6,$8,$10}' $H/cal.txt)"; echo "par $M6_PAR"
