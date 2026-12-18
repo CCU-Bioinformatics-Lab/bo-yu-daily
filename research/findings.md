@@ -2,6 +2,8 @@
 
 每個研究問題一段：目前結論、文獻證據（`research/`）、實驗證據（`lab_report/`）、狀態。數字取自連到的 README，細節以那裡為準。新增實驗或調查時，在對應問題加一個連結；結論改變時改這裡。建立：2026-11-24。
 
+**autoexp 實驗：** 每次的紀錄、branch、main_work 外的資料位置見 [`../lab_report/autoexp/README.md`](../lab_report/autoexp/README.md)；各問題下的「autoexp」段落是結論。
+
 ## Q1 somatic SNV 在 HP1／HP2 各半嗎？
 
 - **結論：** 扣掉 LOH 等流失片段後接近各半：COLO829 體染色體 9.24 比 9.31 個／Mb（比值 0.993），HG008 比值 0.97（CI 0.93–1.01）。chrX 例外（HG008 0.66，inactive X）。兩者都不知親源，各只有一株細胞株。〔實測〕
@@ -81,7 +83,19 @@
   - **方法 SC7**（新寫的似然法：配對進群數選擇、逐 SNV 指派與列舉樹；讀錯率取生殖系 SNP 可量的總錯誤）：第三保留組（真實錯誤）PacBio 型全對 22 → 32／120（10:0，p 0.002，獨立驗證）；ONT 型 22 → 26（未過），群數對 35 → 65。無錯版（SC4）在乾淨模擬上群數 41 → 64，但 0.2% HP 錯標就讓它多切 → 錯誤率校準是必要條件。〔實測〕
   - **真實資料**：HG008 ONT 自己 HP 上 ALT→REF 讀錯約 2.6%（生殖系雜合 SNP 不用標籤量得到；PacBio 0.38%；集中在 BQ < 20 與同聚物），diplosim 原本沒有這種錯誤（branch `read-error-20261214` 已補）。L111 在 bulk 的 CCF 約 0.97（不是 0.93）；遮掉 BQ < 20 或用 PacBio 後錯誤 < 1%，但 L111 仍分不出——每個 SNV 自己 HP 深度約 20，是逐 SNV 資訊上限。〔實測〕
   - 〔實測〕[紀錄](../autoexp/20261213b/REVIEW.md)
-- **狀態：** 進行中。加倍情境 haploclone 已有選用的 `--precluster-segstate`（branch，預設關）。12-14：SC7（Python，`autoexp/20261213b/r3/sc7.py`）在 PacBio 型錯誤下通過保留組；是否移植進 haploclone、是否以相容集合為主指標，待使用者決定。
+- **12-15 更新（autoexp 20261214，1+1 只有 SNV，接近真實的 ONT 錯誤）：**
+  - **舊模擬偏樂觀**：真實資料的 VAF 與同讀數配對來自同一批 read，舊 diplosim 分開抽樣；改成同一批 read 後，同錯誤率下 SC7 全對 32 → 23、多切 4 → 17（PacBio 型 34 → 23）。原因是 VAF × 配對把同一條 read 算兩次。上一輪 SC7 的 PacBio 保留組通過是在舊產生方式下量的。〔實測〕
+  - **真實 ONT 讀錯結構**（HG008 生殖系雜合位點）：約 7% 的 read（平均 BQ < 20）錯誤率 14–26%，其餘 1.4%／0.3%；同一 read 兩點同時錯是獨立的 3–4 倍。truncal VAF 分散度 2.75 倍（PacBio 7–12 倍），主要是少數離群位點；生殖系位點更分散（約 6 倍超額變異），不能拿來量 somatic 的位點變異。diplosim 已補（預設關 branch：badreads、sitedisp、readseed）。〔實測〕
+  - **方法 A7**（SC7＋一致 bootstrap＋保持大小標籤＋位點錯誤變異的 beta-binomial VAF，Rv 用有標籤的參考樣本每平台量一次）：第三保留組（新樹、Rv 4.72 參考校準）全對 SC7 10 → 25／120（16:1，p 0.0003），相容集合 44 → 48；第二保留組 9 → 24。代價：5 clone 樹少切（群數對 19 → 9，40× 資訊上限；80× 時兩指標都贏）；Rv 高估 ≥ 2 倍會崩；HG008 的 Rv：ONT 3.86、PacBio 58。只有「一致 bootstrap」算 long read 的貢獻（增益中約 4–14 棵），其他兩項屬一般改進。〔實測〕
+  - **沒有幫助**：SV（真實數量 +2）、111 kb（上限 37 → 40）、逐 SNV 甲基化（校準後上限 −1）、過濾壞 read、改群數準則或解碼（只在多切／少切之間移動）。〔實測〕
+  - 〔實測〕[紀錄](../autoexp/20261214/REVIEW.md)
+- **12-16 更新（autoexp 20261215，1+1 只有 SNV，接近真實的 ONT 錯誤）：**
+  - **A7 的校準問題**：位點錯誤較大的突變在配對裡像子 clone，A7 的 bootstrap 沒模擬配對的位點錯誤 → 只有主幹的樹 13／20 被假切（M2 校準後 0／20）；收緊 α 到 0.005 仍 10／20。A7「群數對」的樹有一部分靠假群湊數。〔實測〕
+  - **校準後同讀數配對有用**：M2 下 VAF-only → 有配對，保留組全對 19 → 37／120（19:1）、調參組 21 → 29；80× 時 +19；15 kb 讀長幾乎無增益。只用 VAF 時全對不隨深度變好（位點錯誤封頂）。〔實測〕
+  - **真實位點錯誤 = 低變異＋約 1% 離群**（HG008 ONT truncal），比原模擬的 Gamma 多約 10 倍離群；diplosim `siteout-20261215`（預設關）。此雜訊下 M2b（離群混合零分布）保留組全對 A7 13 → 22（9:0）、第 3 份新樹 17 → 25（9:1）→ 採用；刪減版（只有配對位點元件）未通過（只在真實型雜訊；Gamma 型下被相容集合否決）。屬一般改進（校準）。〔實測〕
+  - **沒用／資訊上限**：HG008 乾淨 indel 標記只 +5%；子支系獨有甲基化測不到；108 kb；5 clone 樹被合併的 clone 之間中位 2 條資訊 read；HG008 型主幹偏重 2／30；真實 HG008 上 M2b 與 A7 同樹（0.93 clade 未分出）。〔實測〕
+  - 〔實測〕[紀錄](../autoexp/20261215/REVIEW.md)
+- **狀態：** 進行中。加倍情境 haploclone 已有選用的 `--precluster-segstate`（branch，預設關）。12-14：SC7 在 PacBio 型錯誤下通過保留組（舊產生方式）。12-15：A7（`autoexp/20261214/a7/sc7od.py`）在接近真實的雜訊下通過第三保留組；是否移植進 haploclone、主指標衝突怎麼判、Rv 如何校準，待使用者決定。12-16：A7 的零分布有假切問題，校準版 M2b（`autoexp/20261215/m2/m2b.py`）在真實型位點雜訊下通過保留組；主評估雜訊用哪種、M2b 移植，待使用者決定。
 
 ## Q6 HG008 單細胞能獨立建出和 8 株一樣的樹嗎？
 
@@ -96,4 +110,5 @@
 - **文獻：** [long-read 建樹補搜](literature/surveys/longread_tree_search_2026-10-19/summary.md)、[B04 肺癌 long read 定相](literature/papers/B04_lung_longread_phasing_2022/summary.md)
 - **實驗：** [HG008 SNV 對](../lab_report/cooccurrence/2026-11-15_hg008_snv_pairs/README.md)、[共現上限](../lab_report/cooccurrence/2026-11-16_cooccurrence_oracle/README.md)、[3 群群層級](../lab_report/cooccurrence/2026-11-17_clone3_group_level/README.md)
 - **12-12 更新（真實 ONT 4 株）：** 有 ≥ 8 條 read 跨過且合法的 SNV 配對，H2009 92.8%、H1437 83.4%、HCC1954 43.1%、HCC1937 33.1% 的真值 SNV 有；違反樹 < 0.1%；覆蓋主要看突變密度，不看拷貝數。〔實測〕[報告](../lab_report/cooccurrence/2026-12-12_real_ont_pair_coverage/README.md)
+- **12-17 更新（模擬，3 clone、5 SNV/Mb、20 kb、40×、purity 1、無讀錯；只看群數）：** 群內出現「只帶其中一個 SNV」的 read，且不能用 SNV 分錯群解釋，就多算一群。探索 50 棵 42 → 46（4:0），規則凍結後新的 50 棵 36 → 43（7:0，p 0.016），沒有新增多切。救不了 CCF 很接近、群內又沒有這種 read 的樹；有讀錯時要先加錯誤模型。〔實測〕[報告](../lab_report/haploclone_reconstruction/2026-12-17_bayes_k/README.md)
 - **狀態：** 暫停。diplosim 的共現程式 2026-11-18 暫時移除（`diplosim/DECISIONS.md`）。

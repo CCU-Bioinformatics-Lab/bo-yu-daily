@@ -18,7 +18,7 @@
 | `diplosim_estimate_knobs.py` | 不跑模擬，直接從真實資料估 diplosim 旋鈕 | 11-01 系列 |
 | `hcc1395_hp_split_prepare.sh` → `hcc1395_hp_split.py` | 真實 HCC1395 的 phasing、haplotag，再量 somatic SNV 的 HP 訊號 | PPC 真實端 |
 | `seqc2_hcc1395_purity.py` | 用 SEQC2 真值量 HCC1395 subsample 的實測 purity | 5 支腳本 |
-| `check_slides.py` | 檢查投影片是否符合 `report/report_rule.md` 的規則 | 每次做投影片（`CLAUDE.md` 交付 5） |
+| `check_slides.py` | 檢查投影片是否符合 `report/report_rule.md` 的規則 | 每次做投影片 |
 
 ## diplosim 驗證主流程
 

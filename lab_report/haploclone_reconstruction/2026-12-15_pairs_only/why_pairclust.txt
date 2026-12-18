@@ -1,0 +1,75 @@
+######## broken by pair clustering
+== s3  truth: clone 4 (parent root, CCF 1.00, 500 SNV), clone 5 (parent 4, CCF 0.54, 280 SNV), clone 3 (parent 5, CCF 0.36, 220 SNV)
+   SNVs with >=1 pair: 82/1000; median pairs per SNV 0
+   pairs between true clones (all / with a discordant read): 3-3 2/0, 3-4 9/6, 3-5 7/5, 4-4 8/0, 4-5 15/13, 5-5 3/0
+   HP clustering: cl 0: c4:500 | cl 1: c3:83 c5:246 | cl 2: c3:137 c5:34
+   pair refined : cl 0: c4:500 | cl 1: c3:151 c5:272 | cl 2: c3:69 c5:8
+   SNVs in majority-correct cluster: HP 883 -> pair 841; moved 98 (to right 28, to wrong 70)
+== s11  truth: clone 4 (parent root, CCF 1.00, 500 SNV), clone 5 (parent 4, CCF 0.42, 28 SNV), clone 3 (parent 5, CCF 0.08, 472 SNV)
+   SNVs with >=1 pair: 98/1000; median pairs per SNV 0
+   pairs between true clones (all / with a discordant read): 3-3 5/0, 3-4 28/27, 3-5 1/1, 4-4 11/0, 4-5 3/2, 5-5 1/0
+   HP clustering: cl 0: c4:500 | cl 1: c3:1 c5:22 | cl 2: c3:471 c5:6
+   pair refined : cl 0: c4:500 | cl 1: c5:23 | cl 2: c3:472 c5:5
+   SNVs in majority-correct cluster: HP 993 -> pair 995; moved 4 (to right 3, to wrong 1)
+== s16  truth: clone 4 (parent root, CCF 1.00, 500 SNV), clone 5 (parent 4, CCF 0.37, 429 SNV), clone 3 (parent 5, CCF 0.14, 71 SNV)
+   SNVs with >=1 pair: 79/1000; median pairs per SNV 0
+   pairs between true clones (all / with a discordant read): 3-3 1/0, 3-4 2/2, 3-5 1/1, 4-4 9/0, 4-5 17/16, 5-5 11/0
+   HP clustering: cl 0: c4:500 | cl 1: c3:21 c5:411 | cl 2: c3:50 c5:18
+   pair refined : cl 0: c4:500 | cl 1: c3:41 c5:425 | cl 2: c3:30 c5:4
+   SNVs in majority-correct cluster: HP 961 -> pair 955; moved 34 (to right 14, to wrong 20)
+== s38  truth: clone 4 (parent root, CCF 1.00, 500 SNV), clone 5 (parent 4, CCF 0.18, 243 SNV), clone 1 (parent 5, CCF 0.05, 257 SNV)
+   SNVs with >=1 pair: 101/1000; median pairs per SNV 0
+   pairs between true clones (all / with a discordant read): 1-1 5/0, 1-4 11/11, 1-5 10/4, 4-4 10/0, 4-5 11/11, 5-5 8/0
+   HP clustering: cl 0: c4:500 | cl 1: c1:39 c5:175 | cl 2: c1:218 c5:68
+   pair refined : cl 0: c4:500 | cl 1: c1:1 c5:117 | cl 2: c1:256 c5:126
+   SNVs in majority-correct cluster: HP 893 -> pair 873; moved 98 (to right 39, to wrong 59)
+== s22  truth: clone 4 (parent root, CCF 1.00, 500 SNV), clone 5 (parent 4, CCF 0.08, 306 SNV), clone 1 (parent 4, CCF 0.57, 194 SNV)
+   SNVs with >=1 pair: 97/1000; median pairs per SNV 0
+   pairs between true clones (all / with a discordant read): 1-1 2/0, 1-4 12/9, 1-5 3/2, 4-4 13/0, 4-5 17/16, 5-5 5/0
+   HP clustering: cl 0: c4:500 | cl 1: c1:193 c5:3 | cl 2: c1:1 c5:303
+   pair refined : cl 0: c1:2 c4:500 | cl 1: c1:192 c5:2 | cl 2: c5:304
+   SNVs in majority-correct cluster: HP 996 -> pair 996; moved 4 (to right 2, to wrong 2)
+== s63  truth: clone 4 (parent root, CCF 1.00, 500 SNV), clone 5 (parent 4, CCF 0.02, 143 SNV), clone 2 (parent 4, CCF 0.75, 357 SNV)
+   SNVs with >=1 pair: 131/1000; median pairs per SNV 0
+   pairs between true clones (all / with a discordant read): 2-2 5/0, 2-4 27/23, 2-5 7/6, 4-4 21/0, 4-5 9/9, 5-5 2/0
+   HP clustering: cl 0: c2:6 c4:500 | cl 1: c2:351 | cl 2: c5:143
+   pair refined : cl 0: c2:8 c4:500 | cl 1: c2:349 | cl 2: c5:143
+   SNVs in majority-correct cluster: HP 994 -> pair 992; moved 2 (to right 0, to wrong 2)
+######## fixed by pair clustering
+== s26  truth: clone 4 (parent root, CCF 1.00, 500 SNV), clone 5 (parent 4, CCF 0.72, 140 SNV), clone 3 (parent 4, CCF 0.08, 360 SNV)
+   SNVs with >=1 pair: 76/1000; median pairs per SNV 0
+   pairs between true clones (all / with a discordant read): 3-3 7/0, 3-4 12/12, 3-5 3/3, 4-4 12/0, 4-5 3/3, 5-5 3/0
+   HP clustering: cl 0: c4:500 | cl 1: c5:140 | cl 2: c3:360
+   pair refined : cl 0: c4:500 c5:1 | cl 1: c5:139 | cl 2: c3:360
+   SNVs in majority-correct cluster: HP 1000 -> pair 999; moved 1 (to right 0, to wrong 1)
+== s35  truth: clone 4 (parent root, CCF 1.00, 500 SNV), clone 2 (parent 4, CCF 0.32, 285 SNV), clone 5 (parent 4, CCF 0.63, 215 SNV)
+   SNVs with >=1 pair: 107/1000; median pairs per SNV 0
+   pairs between true clones (all / with a discordant read): 2-2 3/0, 2-4 13/10, 2-5 7/6, 4-4 13/0, 4-5 20/18, 5-5 2/0
+   HP clustering: cl 0: c4:500 | cl 1: c2:22 c5:191 | cl 2: c2:263 c5:24
+   pair refined : cl 0: c4:500 | cl 1: c2:21 c5:193 | cl 2: c2:264 c5:22
+   SNVs in majority-correct cluster: HP 954 -> pair 957; moved 3 (to right 3, to wrong 0)
+== s45  truth: clone 4 (parent root, CCF 1.00, 500 SNV), clone 5 (parent 4, CCF 0.04, 154 SNV), clone 2 (parent 4, CCF 0.53, 346 SNV)
+   SNVs with >=1 pair: 87/1000; median pairs per SNV 0
+   pairs between true clones (all / with a discordant read): 2-2 3/0, 2-4 16/13, 2-5 4/4, 4-4 14/0, 4-5 5/5, 5-5 2/0
+   HP clustering: cl 0: c4:500 | cl 1: c2:342 | cl 2: c2:4 c5:154
+   pair refined : cl 0: c4:500 | cl 1: c2:341 | cl 2: c2:5 c5:154
+   SNVs in majority-correct cluster: HP 996 -> pair 995; moved 1 (to right 0, to wrong 1)
+######## clusters merged, examples
+== s24  truth: clone 4 (parent root, CCF 1.00, 500 SNV), clone 5 (parent 4, CCF 0.94, 412 SNV), clone 3 (parent 5, CCF 0.92, 88 SNV)
+   SNVs with >=1 pair: 101/1000; median pairs per SNV 0
+   pairs between true clones (all / with a discordant read): 3-4 3/0, 3-5 1/0, 4-4 12/0, 4-5 25/12, 5-5 11/0
+   HP clustering: cl 0: c3:25 c4:500 c5:146 | cl 1: c3:63 c5:266
+   pair refined : cl 0: c3:25 c4:500 c5:143 | cl 1: c3:63 c5:269
+   SNVs in majority-correct cluster: HP 766 -> pair 769; moved 5 (to right 4, to wrong 1)
+== s1  truth: clone 4 (parent root, CCF 1.00, 500 SNV), clone 5 (parent 4, CCF 0.95, 91 SNV), clone 1 (parent 5, CCF 0.17, 409 SNV)
+   SNVs with >=1 pair: 99/1000; median pairs per SNV 0
+   pairs between true clones (all / with a discordant read): 1-1 11/0, 1-4 21/20, 1-5 3/3, 4-4 14/0, 4-5 3/1, 5-5 1/0
+   HP clustering: cl 0: c4:500 c5:34 | cl 1: c5:57 | cl 2: c1:409
+   pair refined : cl 0: c4:500 c5:35 | cl 1: c5:56 | cl 2: c1:409
+   SNVs in majority-correct cluster: HP 966 -> pair 965; moved 1 (to right 0, to wrong 1)
+== s41  truth: clone 4 (parent root, CCF 1.00, 500 SNV), clone 5 (parent 4, CCF 0.35, 406 SNV), clone 1 (parent 4, CCF 0.00, 94 SNV)
+   SNVs with >=1 pair: 91/1000; median pairs per SNV 0
+   pairs between true clones (all / with a discordant read): 1-4 5/4, 1-5 7/6, 4-4 10/0, 4-5 20/19, 5-5 6/0
+   HP clustering: cl 0: c4:500 | cl 1: c1:94 c5:406
+   pair refined : cl 0: c4:500 | cl 1: c1:94 c5:406
+   SNVs in majority-correct cluster: HP 906 -> pair 906; moved 0 (to right 0, to wrong 0)

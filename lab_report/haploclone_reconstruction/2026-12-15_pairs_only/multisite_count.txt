@@ -1,0 +1,3 @@
+20 kb, 5/Mb    trees 50  SNVs with a same-HP neighbour within L: 9.8%  in a >=3-SNV window: 0.40%
+25 kb, 5/Mb    trees 50  SNVs with a same-HP neighbour within L: 12.3%  in a >=3-SNV window: 0.60%
+100 kb, 25/Mb  trees 50  SNVs with a same-HP neighbour within L: 91.1%  in a >=3-SNV window: 62.93%

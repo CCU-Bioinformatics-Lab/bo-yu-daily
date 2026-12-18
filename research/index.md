@@ -20,6 +20,8 @@
 
 **autoexp 候選方向（2026-12-09）：** M13–M43 依未解問題彙整在 [`literature/surveys/phyclone_connected_2026-12-09/summary.md`](literature/surveys/phyclone_connected_2026-12-09/summary.md)。
 
+**autoexp 每次的紀錄與資料位置：** 14 次的題目、結論、branch、main_work 外的資料夾，見 [`../lab_report/autoexp/README.md`](../lab_report/autoexp/README.md)。
+
 **文獻空缺：** 在本目錄收錄的論文中，沒找到用 long-read 特徵重建完整 SNV／CN clone tree，再以完整 single-cell 真值樹量化評估的研究。這是本 repo 的空缺。最接近的是 B04，它的 scDNA 只做局部驗證，且與 long-read topology 篩選不在同一病人。〔repo〕B04 `summary.md`
 
 | ID | 路徑 | 一句話 | 關鍵字 |

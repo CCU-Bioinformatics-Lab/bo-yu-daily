@@ -1,0 +1,4 @@
+s25: K=2 fit rates [1.0, 0.321] ll -1784.9 | K=3 from truth rates [1.0, 0.384, 0.305] weights [0.5, 0.101, 0.399] ll -1783.8 | 2*gain 2.3
+     K=3 from haploclone alpha 0.20 start: rates [1.0, 0.34, 0.26] ll -1783.6
+s34: K=2 fit rates [1.0, 0.31] ll -1773.4 | K=3 from truth rates [1.0, 0.317, 0.241] weights [0.5, 0.457, 0.043] ll -1773.1 | 2*gain 0.6
+s60: K=2 fit rates [1.0, 0.352] ll -1775.4 | K=3 from truth rates [1.0, 0.354, 0.194] weights [0.5, 0.495, 0.005] ll -1775.3 | 2*gain 0.3

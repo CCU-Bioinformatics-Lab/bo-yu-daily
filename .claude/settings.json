@@ -1,5 +1,14 @@
 {
   "enabledPlugins": {
     "pstack@cursor-plugins": true
+  },
+  "permissions": {
+    "ask": [
+      "Bash(git push *)"
+    ],
+    "deny": [
+      "Edit(/.claude/skills/autoexp/**)",
+      "Bash(git commit *--no-verify*)"
+    ]
   }
 }

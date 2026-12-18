@@ -1,0 +1,3 @@
+HP clustering (min-alt 2)    K right 42 | under  8 | over  0  (n 50)
++ pair rule (frozen)         K right 46 | under  4 | over  0  (n 50)
+rule vs HP: 4:0 p 0.125  fixed ['19', '25', '34', '60'] / broken []

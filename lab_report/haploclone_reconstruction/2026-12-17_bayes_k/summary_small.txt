@@ -1,0 +1,12 @@
+# 原本 50 棵（small_k.sh）
+trees 50 | small-clone test added a cluster: 0
+HP clustering (min-alt 2)    K right 42 | under  8 | over  0  (n 50)
++ pair + small clone         K right 46 | under  4 | over  0  (n 50)
+rule vs HP: 4:0 p 0.125  fixed ['19', '25', '34', '60'] / broken []
+largest LR (seed K_HP K_small K_comb LR q95):
+4 2 2 2 3.01 5.34
+25 2 2 3 2.82 4.90
+13 3 3 3 2.74 4.43
+37 3 3 3 2.74 4.06
+20 3 3 3 2.51 3.89
+5 2 2 2 2.20 4.94

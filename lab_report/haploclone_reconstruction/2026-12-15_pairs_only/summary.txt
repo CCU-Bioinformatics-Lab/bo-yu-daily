@@ -1,0 +1,7 @@
+nohp  k lin 5 br 7 all 12 o2o lin 5 br 7 all 12 exact lin 1 br 3 all 4
+hp    k lin 21 br 20 all 41 o2o lin 18 br 15 all 33 exact lin 16 br 3 all 19
+hpp   k lin 20 br 20 all 40 o2o lin 18 br 15 all 33 exact lin 18 br 10 all 28
+hppw  k lin 18 br 20 all 38 o2o lin 17 br 15 all 32 exact lin 17 br 9 all 26
+exact hppw vs hp: 8:1 p 0.039  hppw-only [16, 38, 6, 7, 18, 51, 72, 75]  hp-only [1]
+exact hppw vs hpp: 0:2 p 0.5  hppw-only []  hpp-only [1, 36]
+exact hpp vs hp: 9:0 p 0.0039  hpp-only [16, 38, 6, 7, 18, 36, 51, 72, 75]  hp-only []

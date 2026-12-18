@@ -1,6 +1,6 @@
 # 報告與投影片規則（2026-11-24 精簡版）
 
-本檔只寫跨簡報的原則。某頁某元素的修正記在該簡報 `BRIEF.md`。報告內容與順序以 `CLAUDE.md`「交付」為準。
+本檔只寫跨簡報的原則。某頁某元素的修正記在該簡報 `BRIEF.md`。報告內容與順序以使用者大綱與最新會議為準（C-1）。
 
 ## 1. 流程
 
@@ -11,7 +11,7 @@
 2. 【必要】草圖：`BRIEF.md` 畫 ASCII 草圖，使用者同意才畫。
 3. 製作：原始檔放 `report/<開會日期>_slides/`，成品是 Slides artifact。每頁開一個新 subagent 製作；main agent 統一檢查各頁邏輯順序與 W-2 標題故事。
 4. 檢查：`check_slides.py --titles` 結束碼 0；第 3 節的【必要】項逐條填進 `BRIEF.md`。
-5. 發佈前 commit 本地，線上版存 `live_backup/`。
+5. 發佈前把線上版存到 `live_backup/`；commit 等使用者要求。
 
 ## 2. 規則怎麼長
 

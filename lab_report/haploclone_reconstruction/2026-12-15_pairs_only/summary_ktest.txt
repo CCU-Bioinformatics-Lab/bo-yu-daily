@@ -1,0 +1,32 @@
+k0         clone count right 41 | one-to-one 33 | merged  9 | split  0 | exact tree 26
+a10        clone count right 41 | one-to-one 31 | merged  7 | split  2 | exact tree 26
+a20        clone count right 37 | one-to-one 28 | merged  7 | split  6 | exact tree 25
+b200       clone count right 41 | one-to-one 33 | merged  9 | split  0 | exact tree 26
+a10b200    clone count right 42 | one-to-one 32 | merged  7 | split  1 | exact tree 26
+bic        clone count right 35 | one-to-one 33 | merged 15 | split  0 | exact tree 26
+binom      clone count right 41 | one-to-one 33 | merged  9 | split  0 | exact tree 26
+binom_a10  clone count right 41 | one-to-one 31 | merged  7 | split  2 | exact tree 26
+--- paired vs k0 (one-to-one / exact)
+a10 o2o: 0:2 p 0.5 [] / [35, 45]
+a10 exact: 0:0 p 1 [] / []
+a20 o2o: 0:5 p 0.062 [] / [17, 37, 35, 45, 77]
+a20 exact: 0:1 p 1 [] / [37]
+b200 o2o: 0:0 p 1 [] / []
+b200 exact: 0:0 p 1 [] / []
+a10b200 o2o: 0:1 p 1 [] / [35]
+a10b200 exact: 0:0 p 1 [] / []
+bic o2o: 0:0 p 1 [] / []
+bic exact: 0:0 p 1 [] / []
+binom o2o: 0:0 p 1 [] / []
+binom exact: 0:0 p 1 [] / []
+binom_a10 o2o: 0:2 p 0.5 [] / [35, 45]
+binom_a10 exact: 0:0 p 1 [] / []
+--- category-3 trees (25, 34, 60) and split trees
+k0 {25: 'merged', 34: 'merged', 60: 'merged'} split: []
+a10 {25: 'mis', 34: 'merged', 60: 'merged'} split: [35, 45]
+a20 {25: 'mis', 34: 'merged', 60: 'merged'} split: [17, 37, 9, 35, 45, 77]
+b200 {25: 'merged', 34: 'merged', 60: 'merged'} split: []
+a10b200 {25: 'mis', 34: 'merged', 60: 'merged'} split: [35]
+bic {25: 'merged', 34: 'merged', 60: 'merged'} split: []
+binom {25: 'merged', 34: 'merged', 60: 'merged'} split: []
+binom_a10 {25: 'mis', 34: 'merged', 60: 'merged'} split: [35, 45]

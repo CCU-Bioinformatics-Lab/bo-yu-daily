@@ -1,0 +1,7 @@
+#!/bin/bash
+# Block files that must not enter this public repo. Bypass only on the user's explicit request: git commit --no-verify
+bad=$(git diff --cached --name-only --diff-filter=ACR | grep -iE '\.(pdf|xlsx|pem|key)$|(^|/)\.env($|\.)|^research/literature/papers/.*(fulltext\.(md|txt)|paper\.xml)$|^\.data/_private/')
+key=$(git diff --cached -U0 --diff-filter=ACMR | grep -E '^\+' | grep -cE 'BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{50}|sk-ant-[A-Za-z0-9_-]{20}|AKIA[0-9A-Z]{16}')
+[ -n "$bad" ] && printf 'blocked: not allowed in a public repo:\n%s\n' "$bad" >&2
+[ "$key" -gt 0 ] && echo "blocked: staged changes contain what looks like a key ($key lines)" >&2
+[ -z "$bad" ] && [ "$key" -eq 0 ]

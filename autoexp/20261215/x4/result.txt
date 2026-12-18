@@ -1,0 +1,2 @@
+nsd40 exact 21 k 53 o2o 36
+nsd80 exact 28 k 58 o2o 48

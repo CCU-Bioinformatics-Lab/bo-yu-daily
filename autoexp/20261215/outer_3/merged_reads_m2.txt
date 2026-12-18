@@ -1,0 +1,6 @@
+disjoint K=3 merged pairs   4 | median SNV pairs 4 | median informative reads 29 | with >=3 reads 3
+disjoint K=4 merged pairs  13 | median SNV pairs 2 | median informative reads 4 | with >=3 reads 7
+disjoint K=5 merged pairs  37 | median SNV pairs 1 | median informative reads 2 | with >=3 reads 18
+nested   K=3 merged pairs   8 | median SNV pairs 6 | median informative reads 53 | with >=3 reads 7
+nested   K=4 merged pairs  27 | median SNV pairs 1 | median informative reads 6 | with >=3 reads 16
+nested   K=5 merged pairs  45 | median SNV pairs 1 | median informative reads 2 | with >=3 reads 21

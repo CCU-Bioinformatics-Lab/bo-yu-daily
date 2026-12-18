@@ -1,0 +1,76 @@
+platform	mode	metric	quantity	estimate	lo95	hi95	boot_p_le0
+PacBio	all	all	group_T	sites=563;sites_with_delta=53;alt_reads=25513;rs_reads=649;hapVAF=0.9752;Delta=0.0555;sd=0.0989;alt_minus_otherhap=0.0015(n=386)			
+PacBio	all	all	group_A	sites=345;sites_with_delta=155;alt_reads=14272;rs_reads=631;hapVAF=0.9577;Delta=-0.0065;sd=0.0895;alt_minus_otherhap=-0.0073(n=271)			
+PacBio	all	all	group_B	sites=15;sites_with_delta=15;alt_reads=641;rs_reads=47;hapVAF=0.9317;Delta=-0.0143;sd=0.0871;alt_minus_otherhap=-0.0002(n=15)			
+PacBio	all	all	group_D	sites=18;sites_with_delta=18;alt_reads=245;rs_reads=663;hapVAF=0.2698;Delta=0.0422;sd=0.0497;alt_minus_otherhap=0.0287(n=15)			
+PacBio	all	all	group_E	sites=108;sites_with_delta=107;alt_reads=519;rs_reads=4512;hapVAF=0.1032;Delta=0.0334;sd=0.0696;alt_minus_otherhap=0.0199(n=73)			
+PacBio	all	all	group_C	sites=20;sites_with_delta=20;alt_reads=149;rs_reads=873;hapVAF=0.1458;Delta=-0.0283;sd=0.1021;alt_minus_otherhap=-0.0089(n=15)			
+PacBio	all	all	group_F	sites=4;sites_with_delta=4;alt_reads=5;rs_reads=175;hapVAF=0.0278;Delta=0.0072;sd=0.1581;alt_minus_otherhap=0.0011(n=2)			
+PacBio	all	all	a	0.9577	0.9421	0.9703	0.000
+PacBio	all	all	d	0.2698	0.2188	0.3350	0.000
+PacBio	all	all	e	0.1032	0.0946	0.1115	0.000
+PacBio	all	all	DA	-0.0065	-0.0205	0.0079	0.810
+PacBio	all	all	DD	0.0422	0.0211	0.0663	0.000
+PacBio	all	all	DE	0.0334	0.0208	0.0470	0.000
+PacBio	all	all	DEmDD	-0.0087	-0.0361	0.0160	0.759
+PacBio	all	all	pred_s	0.0343	0.0177	0.0531	0.000
+PacBio	all	all	exc_s	-0.0009	-0.0239	0.0209	0.524
+PacBio	all	all	c_s	-0.0013	-0.0338	0.0312	0.524
+PacBio	all	all	m2_s	0.0427	0.0102	0.0782	0.005
+PacBio	all	all	pred_f	0.0343	0.0177	0.0531	0.000
+PacBio	all	all	exc_f	-0.0009	-0.0239	0.0209	0.524
+PacBio	all	all	c_f	-0.0013	-0.0338	0.0312	0.524
+PacBio	all	all	m0_f	0.0187	0.0030	0.0355	0.007
+PacBio	all	all	exc_s_per_SNV_SD(E)	-0.013	-0.343	0.300	
+PacBio	all	all	exc_f_per_SNV_SD(E)	-0.013	-0.343	0.300	
+PacBio	all	all	DEmDD_per_SNV_SD(E)	-0.125	-0.519	0.230	
+PacBio	all	solo	group_T	sites=563;sites_with_delta=53;alt_reads=25513;rs_reads=649;hapVAF=0.9752;Delta=0.0480;sd=0.1011;alt_minus_otherhap=0.0067(n=386)			
+PacBio	all	solo	group_A	sites=345;sites_with_delta=155;alt_reads=14272;rs_reads=631;hapVAF=0.9577;Delta=0.0091;sd=0.1089;alt_minus_otherhap=-0.0007(n=271)			
+PacBio	all	solo	group_B	sites=15;sites_with_delta=15;alt_reads=641;rs_reads=47;hapVAF=0.9317;Delta=0.0192;sd=0.1279;alt_minus_otherhap=0.0125(n=15)			
+PacBio	all	solo	group_D	sites=18;sites_with_delta=18;alt_reads=245;rs_reads=663;hapVAF=0.2698;Delta=0.0066;sd=0.0583;alt_minus_otherhap=-0.0076(n=15)			
+PacBio	all	solo	group_E	sites=108;sites_with_delta=107;alt_reads=519;rs_reads=4512;hapVAF=0.1032;Delta=0.0201;sd=0.0812;alt_minus_otherhap=0.0238(n=73)			
+PacBio	all	solo	group_C	sites=20;sites_with_delta=20;alt_reads=149;rs_reads=873;hapVAF=0.1458;Delta=-0.0545;sd=0.1452;alt_minus_otherhap=-0.0450(n=15)			
+PacBio	all	solo	group_F	sites=4;sites_with_delta=4;alt_reads=5;rs_reads=175;hapVAF=0.0278;Delta=-0.0377;sd=0.1681;alt_minus_otherhap=-0.0817(n=2)			
+PacBio	all	solo	a	0.9577	0.9431	0.9704	0.000
+PacBio	all	solo	d	0.2698	0.2152	0.3316	0.000
+PacBio	all	solo	e	0.1032	0.0942	0.1119	0.000
+PacBio	all	solo	DA	0.0091	-0.0083	0.0257	0.155
+PacBio	all	solo	DD	0.0066	-0.0190	0.0336	0.316
+PacBio	all	solo	DE	0.0201	0.0047	0.0350	0.004
+PacBio	all	solo	DEmDD	0.0135	-0.0174	0.0429	0.196
+PacBio	all	solo	pred_s	0.0054	-0.0160	0.0267	0.316
+PacBio	all	solo	exc_s	0.0147	-0.0116	0.0404	0.133
+PacBio	all	solo	c_s	0.0214	-0.0166	0.0636	0.133
+PacBio	all	solo	m2_s	-0.0016	-0.0446	0.0386	0.525
+PacBio	all	solo	pred_f	0.0054	-0.0160	0.0267	0.316
+PacBio	all	solo	exc_f	0.0147	-0.0116	0.0404	0.133
+PacBio	all	solo	c_f	0.0214	-0.0166	0.0636	0.133
+PacBio	all	solo	m0_f	-0.0073	-0.0259	0.0113	0.767
+PacBio	all	solo	exc_s_per_SNV_SD(E)	0.181	-0.142	0.498	
+PacBio	all	solo	exc_f_per_SNV_SD(E)	0.181	-0.142	0.498	
+PacBio	all	solo	DEmDD_per_SNV_SD(E)	0.166	-0.214	0.529	
+PacBio	all	win2kb	group_T	sites=563;sites_with_delta=53;alt_reads=25513;rs_reads=649;hapVAF=0.9752;Delta=0.0569;sd=0.1232;alt_minus_otherhap=0.0025(n=386)			
+PacBio	all	win2kb	group_A	sites=345;sites_with_delta=155;alt_reads=14272;rs_reads=631;hapVAF=0.9577;Delta=-0.0048;sd=0.1188;alt_minus_otherhap=-0.0093(n=271)			
+PacBio	all	win2kb	group_B	sites=15;sites_with_delta=15;alt_reads=641;rs_reads=47;hapVAF=0.9317;Delta=-0.0397;sd=0.1171;alt_minus_otherhap=-0.0152(n=15)			
+PacBio	all	win2kb	group_D	sites=18;sites_with_delta=18;alt_reads=245;rs_reads=663;hapVAF=0.2698;Delta=0.0296;sd=0.0681;alt_minus_otherhap=-0.0007(n=15)			
+PacBio	all	win2kb	group_E	sites=108;sites_with_delta=107;alt_reads=519;rs_reads=4512;hapVAF=0.1032;Delta=0.0374;sd=0.0891;alt_minus_otherhap=0.0348(n=73)			
+PacBio	all	win2kb	group_C	sites=20;sites_with_delta=20;alt_reads=149;rs_reads=873;hapVAF=0.1458;Delta=-0.0258;sd=0.1321;alt_minus_otherhap=-0.0043(n=15)			
+PacBio	all	win2kb	group_F	sites=4;sites_with_delta=4;alt_reads=5;rs_reads=175;hapVAF=0.0278;Delta=0.0228;sd=0.2796;alt_minus_otherhap=-0.0203(n=2)			
+PacBio	all	win2kb	a	0.9577	0.9422	0.9703	0.000
+PacBio	all	win2kb	d	0.2698	0.2156	0.3388	0.000
+PacBio	all	win2kb	e	0.1032	0.0947	0.1121	0.000
+PacBio	all	win2kb	DA	-0.0048	-0.0246	0.0139	0.709
+PacBio	all	win2kb	DD	0.0296	-0.0023	0.0609	0.034
+PacBio	all	win2kb	DE	0.0374	0.0209	0.0549	0.000
+PacBio	all	win2kb	DEmDD	0.0078	-0.0272	0.0445	0.341
+PacBio	all	win2kb	pred_s	0.0241	-0.0019	0.0483	0.034
+PacBio	all	win2kb	exc_s	0.0133	-0.0165	0.0448	0.188
+PacBio	all	win2kb	c_s	0.0193	-0.0240	0.0685	0.188
+PacBio	all	win2kb	m2_s	0.0222	-0.0284	0.0674	0.177
+PacBio	all	win2kb	pred_f	0.0241	-0.0019	0.0483	0.034
+PacBio	all	win2kb	exc_f	0.0133	-0.0165	0.0448	0.188
+PacBio	all	win2kb	c_f	0.0193	-0.0240	0.0685	0.188
+PacBio	all	win2kb	m0_f	0.0134	-0.0084	0.0361	0.092
+PacBio	all	win2kb	exc_s_per_SNV_SD(E)	0.149	-0.185	0.503	
+PacBio	all	win2kb	exc_f_per_SNV_SD(E)	0.149	-0.185	0.503	
+PacBio	all	win2kb	DEmDD_per_SNV_SD(E)	0.087	-0.305	0.499	

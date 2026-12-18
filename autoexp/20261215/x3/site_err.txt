@@ -1,0 +1,20 @@
+ONT: truncal CN2 sites 4473, median depth 25, mean alt->ref 0.0358, R (moment) 7.19
+quantile  real    gamma-binomial
+0.5       0.000   0.000
+0.9       0.080   0.111
+0.95      0.117   0.214
+0.99      0.415   0.500
+0.999     0.693   0.957
+frac sites error > 0.1: real 0.0635  gamma 0.1073
+frac sites error > 0.2: real 0.0177  gamma 0.0532
+frac sites error > 0.3: real 0.0132  gamma 0.0295
+PacBio: truncal CN2 sites 4217, median depth 49, mean alt->ref 0.0106, R (moment) 60.86
+quantile  real    gamma-binomial
+0.5       0.000   0.000
+0.9       0.000   0.000
+0.95      0.020   0.018
+0.99      0.277   0.313
+0.999     0.591   1.000
+frac sites error > 0.1: real 0.0147  gamma 0.0238
+frac sites error > 0.2: real 0.0116  gamma 0.0149
+frac sites error > 0.3: real 0.0097  gamma 0.0104

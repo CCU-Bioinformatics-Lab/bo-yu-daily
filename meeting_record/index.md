@@ -80,5 +80,5 @@
 
 ## 規則對應
 
-- 10-21 的 L1–L7、10-28 的 M1–M3、11-04 的 N1–N5、11-11 的 O1–O6、11-18 的 P1–P7 已寫進 `CLAUDE.md`（「研究目標」與「研究與報告流程」）。
-- 有新會議時：原始紀錄存成 `YYYY_MM_DD_meeting_record.md`，整理成 `_summary.md`，在本檔一覽表最上面加一列、補關鍵字，再把新問題併入 `CLAUDE.md`。
+- 10-21 的 L1–L7、10-28 的 M1–M3、11-04 的 N1–N5、11-11 的 O1–O6、11-18 的 P1–P7 寫在舊版 `docs/claude_md_backup_2026-12-08.md`，只當背景參考。
+- 有新會議時：原始紀錄存成 `YYYY_MM_DD_meeting_record.md`，整理成 `_summary.md`，在本檔一覽表最上面加一列、補關鍵字，新問題留在 `_summary.md`，不寫進 `CLAUDE.md`。

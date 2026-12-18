@@ -17,6 +17,7 @@
 - 和原版的差異：
   - 2026-12-09：trace 放 `run_*/<子目錄>/`，專案 `.gitignore` 忽略 `autoexp/*/run_*/*/`（`score/` 例外），commit 前查大檔。
   - 2026-12-09：開場讀專案知識庫（`research/findings.md`、`research/index.md`），README 模板加「已知背景」；外圈篩選時每個候選查知識庫並寫進方向卡（提方向的 subagent 仍不看知識庫）。
+  - 2026-12-17：收尾加「歸檔」：實驗索引（本專案 `lab_report/autoexp/README.md`）加一列、列出專案外資料夾的路徑與大小、知識庫加一段；REVIEW 模板加對應兩行。
 
 ## 安裝
 

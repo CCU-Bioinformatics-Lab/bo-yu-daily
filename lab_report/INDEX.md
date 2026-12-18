@@ -13,6 +13,7 @@
 | `cooccurrence/` | 同一條 read 的共現（Q7） |
 | `hcc1395/` | HCC1395 細胞株：ASCAT、實測 purity、真實資料表、已結束的舊模擬器調參與 purity holdout 系列 |
 | `simulator_choice/` | 模擬器選擇的依據 |
+| `autoexp/` | 每次 autoexp 的紀錄、程式碼 branch、main_work 外資料夾的總索引 |
 
 10-22 到 10-30 的早期實驗在 2026-12-14 搬進主題資料夾，最上層只放主題資料夾。本檔列出每個實驗的一句結論和狀態。
 
@@ -60,6 +61,7 @@
 | `cooccurrence/2026-12-12_real_ont_pair_coverage/` | 真實 ONT 4 株：多少真值 SNV 有 long read 跨過的配對（≥ 8 read、≤ 30 kb）且合法，依拷貝數拆開 | 完成：H2009 92.8%、H1437 83.4%、HCC1954 43.1%、HCC1937 33.1% 有合法配對；違反樹 < 0.1%；主要看突變密度，不看拷貝數；benchmark 高信心區、chr1–22，不是全基因組 |
 | `cooccurrence/2026-11-18_trunk_anchor_em/` | 不給分群：共現錨點（帶別的 SNV alt、自己沒 alt 的 read ⇒ 不是主幹）＋計數 EM（主幹固定 CCF 1，BIC 選群數），貼近主幹的群找不找得回 | 完成：照事先判定通過（分開 67% 對無錨點 35%）。事後檢查：有這種群的樹 83% 多出 0.9–1.0 成分、沒有的樹 5%（無錨點 38%／1%）；但那個成分約 79% 是主幹 SNV，看得出「有這一群和 CCF」，分不出它的 SNV。差 0.05–0.1 那層錨點版較低（43% 對 52%）：多出的成分混了主幹 SNV，CCF 偏高（中位數 +0.046），超出容差；差 < 0.05 那層的 85% 有一部分是同一偏差碰巧落在容差內（§8）。**更正（§9）：固定 CCF 1 的主幹成分幾乎是空的，主幹峰整個移到 0.98–0.999，「分開 67%」大多是假象。** 沒有定序錯誤 |
 | `haploclone_reconstruction/2026-11-20_pure_tumor_baseline/` | 單純條件基準（11-18 待辦 2）：3 群、1,000 SNV、60×、purity 1.0，20 棵樹 × base／加 HP × 2 seed；判定只看 clone 數與樹形；附 diplosim、haploclone 步驟說明（§5） | 完成：clone 數一樣（以樹計）base 6／20、加 HP 13／20 棵（配對 7 比 0）；完整重建 7／40 → 18／40 次，幾乎全來自 clone 數，樹形判斷沒比「全猜直線」好。加 HP 多找回的多是 CCF 偏高（0.56–0.95）的子 clone。單一 sample 時分支樹也能排成直線，計數分不出（推論）；加 HP 偏好直線，來源未查 |
+| `sim_vs_real/2026-12-12_conipher_vs_diplosim_longread/` | CONIPHER 事後補 long read 層 vs diplosim，對 3 株真實 ONT（每組 36 格統計量，看真實值是否落在模擬 90% 區間） | 完成：補層 1／36（改用較公平的拆法 O2 仍是 1，探索）、diplosim 預設 3、加逼真度旗標 7。diplosim 較好，主要贏在讀數配對；但三組都低，離真實資料仍遠 |
 | `sim_vs_real/2026-12-10_autoexp_multi_cancer_realism/` | diplosim 跨癌種逼真度（autoexp 20261210）：樹和 5 個真實資料集（TRACERx、Morita、Miles、PCAWG、TCGA）配對比，bulk 和 6 株 ONT 細胞株比 | 完成：樹的差距大多來自各資料的觀測方式（調參集 0.218 → 約 0.14），生成器替代都較差；bulk 新 opt-in 旗標組合讓保留株主幹 hVAF KS 0.219 → 約 0.06–0.09；攜帶 HP 上 hVAF 0.7–0.9 的 ref 是真的未突變分子（HP1）；逼真雜訊下 haploclone 預先分群把主幹切開，給重建的建議見 README |
 | `sim_vs_real/2026-12-10b_noise_ablation/` | autoexp 20261210b：diplosim 雜訊逐項消融對 haploclone 的影響、`--noise-profile ont`、bulk 逼真度續（COLO829、Wakhan CN、增加前突變比例）、單樣本上偵測界與 HP | 完成：ref 讀數（純樣本）與 ρ（不純樣本）造成主幹切開／多切；HP 讓高 CCF 子克隆回收 1→18／60（無雜訊）、逼真雜訊下 8／60；加深要配合 `--precluster-rho`；下一輪改做拷貝數＋純度、雜訊縮成一個參數 |
 | `sim_vs_real/2026-11-19_hg008_vs_diplosim_hp_basic/` | 1+1 區 SNV：真實 HG008 ONT 對 diplosim（深度 54、purity 1.0），HP 分配與計數特徵 | 完成：HP1／HP2 各半一致；模擬比真實乾淨（read 全有 HP、深度 VMR 1 對 4.66），HP 資訊是上限 |
@@ -67,6 +69,10 @@
 | `sim_vs_real/2026-11-19_hg008_tree_count_check/` | 把 HG008 參考樹給 diplosim 的計數公式（O6 例外，只檢查計數層、不改模擬器），比 VAF | 完成：計數層大致重現（峰偏左 0.02、寬 15%）；差距主要來自樹生成，不是計數模型 |
 | `sim_vs_real/2026-11-23_hg008_params_diplosim/` | HG008 1+1 參數取整輸入 diplosim（4 群、4,000 SNV、truncal 0.98、深度 56、purity 1），200 次，比 bulk 計數和 HG008 嚴格 1+1 組（3,381 個，8 株都 1+1） | 完成：200 次都 4 群；5 項判定 1 項接近（VAF<0.2，唯一和 subclone 有關、檢驗力弱），4 項範圍外：VAF 中位數 0.481 對 0.500、峰寬 0.076 對 0.067、深度 VMR 1.59 對 1.00、KS 0.114 對 0.020。差距都在觀測層（同 11-19），diplosim 比真實乾淨。purity 改 0.96：VAF 中位數對上（剛好在 95 百分位邊界）、KS 0.114→0.055，峰寬與 VMR 不變。樹形：200 次只有 31% 直線；方案 C 10,000 次挑樹：直線＋SNV 遞減 537（5.4%），再加 CCF ±0.10 只有 22（0.22%）。最像的 seed 5825 跑 haploclone：base 2／4 群（clone 2 CCF 0.93 全併進 main），A1 3／4 群（clone 2 分出 40／71），和 HG008 真實的失敗型態相同 |
 | `cooccurrence/2026-11-18_trunk_adjacent_cooccur/` | 貼近主幹的群（1 − CCF < 0.1）：已知真值分群時，共現能不能把它和主幹分開（300 棵樹重產共現，每 Mb 5.3 個） | 完成但沒回答問題：48 群中只用計數 73%、加共現 81% 支持兩群，不在事先定的兩條判定內。檢定先給了分群，計數就夠；真正難的是找出哪些 SNV 屬於該群，這個檢定量不到。和主幹的 SNV 對中位數 10 對（小群 2 對） |
+| `haploclone_reconstruction/2026-12-17_bayes_k/` | 群數怎麼選（3 clone、40×、purity 1、無雜訊，同 50 棵）：貝氏動態門檻、alt ≥ 2 過濾、截斷似然、配對不一致規則、小 clone 檢定、真值參數上限 | 完成：群數對 截斷在 2 為 42／50；＋配對不一致規則 46（4:0），另外 50 棵新樹 36 → 43（7:0，p 0.016）。貝氏門檻多切 22 棵、小 clone 檢定 0 棵救回，都不採用。剩下的多是 CCF 太接近，VAF 分不開。只在無讀錯下成立 |
+| `haploclone_reconstruction/2026-12-15_pairs_only/` | HP 分群固定後，樹形只靠讀數配對；另有配對參與分群、密集設定、PyClone-VI 對照、放寬群數檢定 | 完成：同一分群下，純 read pair 26／50 全對，純 HP 18（9:1，p 0.021）。5 SNV/Mb、20 kb 下配對參與分群沒幫助；100 kb、25 SNV/Mb 時 30 → 36（8:2，p 0.11）。放寬 α 只多切 |
+| `haploclone_reconstruction/2026-12-15_ccf_gap_limit/` | 兩個 clone 的 CCF 差多少會被 HP 預先分群合併（每格 20 個 seed） | 完成：兩群各 250 個 SNV 時，差 ≤ 0.12 多數合併（15–20／20）、≥ 0.20 幾乎都分開；小 clone（25 個 SNV）差 0.30 才大多分開 |
+| `haploclone_reconstruction/2026-12-12e_pair_split/` | 群內有不一致 read 就把整群依 VAF 拆開（原型） | 完成，不採用：全對 28 → 21（0:7，p 0.016）；觸發的證據多來自分錯群的 SNV。12-17 的規則先排除這種 SNV，且只改群數 |
 | `haploclone_reconstruction/2026-12-11_cn_purity_longread/` | autoexp 20261211：拷貝數（無／增加流失／LOH／全基因組加倍）× 純度 0.3–0.9 下，HP 分相＋分相拷貝數 vs 只用總讀數（PyClone-VI）；同演算法對照、ρ 0.01、不完美定相 | 完成：1+1、增加流失、LOH 下 HP 多分對 8–30% 的樹（同演算法對照仍 +8–17%，子克隆純找到 18–26 vs 0–2 棵）；50% 讀數隨機未分相時優勢消失（成片段未分相大致保留；輸入端二項分配救回約一半）；全基因組加倍時所有做法都失敗（HP 預先分群全 1 群）；共現只多對 2–4 組群對 |
 | `haploclone_reconstruction/2026-12-11b_subclonal_cn_design_cooc/` | autoexp 20261211b：subclone 拷貝數（隨機＋設計樹 `--design`）、HP 值多少深度、拷貝數表示（ceil vs 片段狀態）、主幹加倍 40–200×、同讀數共現分群、真實 ONT 共現 | 完成：subclone 增加流失／LOH 下 HP 仍有用（嚴格一對一 14 vs 1、9 vs 0／160）；HP ≈ 多 25–50% 深度（100× 總讀數勝 40× HP）；片段狀態讓 subclone LOH 時 HP 有用，但不勝 haploclone 預設；主幹加倍到 200× 總讀數仍 1／180，改用 subclone 多重性限 1＋等位上限後 200× 一對一 44–47／60（有無 HP 皆可）；共現分群在嚴格標準下沒有可靠增益（只減少主幹切開）；HCC1937 CRAM 36.6% 重複讀數 |
 | `haploclone_reconstruction/2026-12-12g_1plus1_failures/` | autoexp 20261212b：1+1 固定參數下重建失敗的樹（責任拆分、小 clone 可辨識性、讀長／密度、配對指派與拆群、從頭重做的推論、5 clone） | 完成：分群錯 13＋排樹錯 12／50；真實密度從頭重做 94 vs 85／150（p 0.049，脆弱）；高密度 M4／M9 勝 haploclone（混合 K 群數對 47 → 66／120）；5 clone VAF 上限 3／50；真實密度三分之一樹形原理上分不出 |
@@ -178,8 +184,4 @@
 
 ## autoexp 自主實驗
 
-| 目錄 | 一句結論 | 狀態 |
-|---|---|---|
-| `../autoexp/20261208/`（branch `autoexp/20261208`） | HP 預先分群＋haploclone `-c`：3 clone 時完整重建和 A1 打平（9 vs 9／20）、clone 數 16 vs 13、約快 100 倍；樹形錯誤全在單一 sample 不可辨認的情況；5 clone 時 clone 數只對 3/20（A1 0/20） | 試跑完成，待使用者決定（REVIEW.md） |
-| `../autoexp/20261208b/`（branch `autoexp/20261208b`） | haploclone 預先分群：bootstrap 選群、零截斷 EM、看拷貝數、外部 ρ、群層級共現（pool）；5 clone 保留集群對關係錯誤 36 → 15 對、有 CNA 時 3 clone 0–1 → 15–17／20；diplosim 加回共現與 cis 聚集（預設關）；獨立驗證撤回 α 0.3、purity、HG008 兄弟 lineage | 完成，待使用者決定（REVIEW.md） |
-| `../autoexp/20261209/`（branch `autoexp/20261209`） | 拷貝數取整選 ceil（保留 detect 3c 0→15、5c 2→12）；subclonal CN 再改善需小數拷貝數；ρ：自己估不行，外部固定 ρ＋閘門（主幹被切開才給）救回 3 clone、5 clone 小代價，真實 ρ 定不出單一值（0.008–0.02）；diplosim 加 --site-rho／--hp-rho／--hp-ref-leak（預設關，重現主幹被切開，HG008 校準 0.027／0.020）；TRACERx 淺樹大致由近距 CCF 被併解釋；6 次獨立驗證 | 完成，待使用者決定（REVIEW.md） |
+全部 14 次（20261208–20261215）的題目、一句結論、報告、branch 與 main_work 外資料夾的位置，見 [`autoexp/README.md`](autoexp/README.md)。

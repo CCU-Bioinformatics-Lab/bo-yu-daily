@@ -1,0 +1,171 @@
+# file /bip8_disk/boyu114/autoexp_20261214_data/x_err/pacbio.reads.tsv.gz
+# primary reads covering >=1 het site in 1+1 windows: 254020
+
+## 3. read length (reads covering >=1 het site)
+set	n_reads	p10	median	p90	mean
+all primary	254020	12596	17019	23812	17673
+MAPQ>=20	252382	12595	17015	23812	17670
+het sites per read: p10 1 median 12 p90 37
+
+## 4. within-read HP switches (MAPQ>=20, >=6 informative sites, each side >=3 sites & >=80% agree)
+eligible reads	164927
+switch reads	180	fraction	0.0011
+switch reads whose breakpoint interval is shared by >=3 reads (likely VCF phasing switch, not read): 166
+breakpoint distance to nearest read end (bp): p10 1852 median 4735 p90 8090; fraction along alignment: median 0.51
+read length median: switch reads 17390 vs eligible 17165; MAPQ 60 share: 0.900 vs 0.998; mean BQ median 39.1 vs 39.1
+top shared intervals: [(('chrX', np.int64(103987529), np.int64(103987950)), 50), (('chr5', np.int64(21933668), np.int64(21935514)), 36), (('chr15', np.int64(28441298), np.int64(28445389)), 19), (('chr15', np.int64(28420182), np.int64(28420623)), 14), (('chr15', np.int64(28424789), np.int64(28426118)), 12)]
+length bin	eligible	switch	fraction
+0-10kb	586	1	0.0017
+10-30kb	163118	178	0.0011
+30-60kb	1223	1	0.0008
+60-1000000kb	0	0	0.0000
+
+######## main set (all phased reads): reads 181105, site observations 3542197
+swap error overall 0.0020; ALT->REF 0.0035 (n 1720829); REF->ALT 0.0005 (n 1821368)
+
+## 1a. pair correlation, same read same HP (all reads, any BQ); P(e2|e1) over ordered pairs; expected = sum of leave-read-out site-rate products within this subset
+distance	pairs	P(err)	P(e2|e1)	ratio	both_obs	both_exp_site	obs/exp
+<1kb	7018609	0.0019	0.0930	48.4	1254	536.3	2.34
+1-5kb	21109290	0.0018	0.0280	15.4	1072	446.9	2.40
+5-20kb	26456456	0.0020	0.0132	6.5	704	237.9	2.96
+>20kb	666755	0.0031	0.0068	2.2	14	2.6	5.46
+
+## 1a. pair correlation, same read same HP (both sites BQ>=20); P(e2|e1) over ordered pairs; expected = sum of leave-read-out site-rate products within this subset
+distance	pairs	P(err)	P(e2|e1)	ratio	both_obs	both_exp_site	obs/exp
+<1kb	6566789	0.0017	0.1039	62.5	1134	486.9	2.33
+1-5kb	19737917	0.0015	0.0311	20.1	951	381.3	2.49
+5-20kb	24617799	0.0018	0.0142	8.1	610	198.5	3.07
+>20kb	605830	0.0027	0.0025	0.9	4	1.6	2.43
+
+## 1a. pair correlation, same read same HP (drop worst 10% reads by mean BQ (<34.5), any BQ); P(e2|e1) over ordered pairs; expected = sum of leave-read-out site-rate products within this subset
+distance	pairs	P(err)	P(e2|e1)	ratio	both_obs	both_exp_site	obs/exp
+<1kb	6301880	0.0017	0.1002	58.5	1081	462.8	2.34
+1-5kb	18946829	0.0016	0.0314	19.3	965	410.8	2.35
+5-20kb	23570879	0.0018	0.0133	7.2	577	198.8	2.90
+>20kb	576499	0.0028	0.0056	2.0	9	1.5	5.95
+
+## 1b. errors per read: observed vs independent (Poisson-binomial with site rates, 5 sims) vs plain binomial(same mean)
+mean errors/read obs 0.039 sim 0.039; variance obs 0.071 sim 0.051 binom 0.040; var ratio obs/sim 1.40
+errors	obs_reads	sim_reads(mean)	binom_reads
+0	175567	174964.8	174218
+1	4685	5446.8	6681
+2	569	540.0	200
+3	154	109.4	5
+4	65	32.2	0
+5-9	61	11.8	1
+10-19	4	0.0	0
+>=20	0	0.0	0
+fraction of reads holding 50% of errors: obs 0.0112 sim 0.0144; 80%: obs 0.0228 sim 0.0260
+"bad reads" (z>4 vs own expectation and >=3 errors): 75 of 181105 (0.0004); they hold 0.065 of errors; sims give 0.00001
+bad vs other reads: median mean_BQ 37.8 vs 39.1; median de 0.0043 vs 0.0021; MAPQ<60 share 0.120 vs 0.001; median length 18194 vs 17104; ninf median 43 vs 16
+error rate by read mean_BQ decile-ish bins:
+bin	reads	site_obs	err_rate	ALT->REF	REF->ALT
+24.76-34.49	18061	368183	0.0041	0.0074	0.0009
+34.49-37.22	27186	566698	0.0028	0.0050	0.0007
+37.22-39.1	44942	924928	0.0018	0.0032	0.0005
+39.1-39.74	45557	901195	0.0014	0.0025	0.0004
+39.74-39.9	25628	463093	0.0013	0.0023	0.0005
+39.9-40	19731	318100	0.0011	0.0018	0.0004
+error rate by read de(divergence) decile-ish bins:
+bin	reads	site_obs	err_rate	ALT->REF	REF->ALT
+0-0.0007	16699	304792	0.0002	0.0026	0.0001
+0.0007-0.0013	27547	427135	0.0008	0.0024	0.0003
+0.0013-0.0021	43296	724643	0.0010	0.0017	0.0004
+0.0021-0.0034	47059	970708	0.0016	0.0022	0.0007
+0.0034-0.0054	28334	666777	0.0025	0.0036	0.0008
+0.0054-0.0438	18170	448142	0.0058	0.0085	0.0013
+error rate by read read_len decile-ish bins:
+bin	reads	site_obs	err_rate	ALT->REF	REF->ALT
+1088-1.266e+04	18104	254797	0.0020	0.0034	0.0006
+1.266e+04-1.446e+04	27161	432066	0.0019	0.0033	0.0005
+1.446e+04-1.71e+04	45285	805668	0.0019	0.0034	0.0005
+1.71e+04-2.045e+04	45261	926333	0.0019	0.0034	0.0006
+2.045e+04-2.394e+04	27176	631005	0.0020	0.0035	0.0005
+2.394e+04-5.147e+04	18118	492328	0.0023	0.0040	0.0006
+error rate by MAPQ:
+MAPQ 20-59	reads 275	err 0.0198
+MAPQ 60-60	reads 180830	err 0.0019
+
+## 2. error rate by distance from read end (bp along read as sequenced)
+bin	nearest_end_n	err	ALT->REF	REF->ALT	lowBQ<20_share	|	5prime_n	err5	|	3prime_n	err3
+0-500bp	197688	0.0021	0.0037	0.0006	0.033	|	98817	0.0020	|	98871	0.0023
+0.5-2kb	604179	0.0019	0.0032	0.0005	0.032	|	302084	0.0019	|	302099	0.0019
+2-10kb	2561110	0.0020	0.0035	0.0005	0.034	|	1620643	0.0021	|	1614392	0.0019
+>10kb	179220	0.0022	0.0039	0.0005	0.047	|	1520653	0.0019	|	1526835	0.0020
+
+## 5. extras
+sites with >=15 reads: 41386; site error rate p50 0.0000 p90 0.0000 p99 0.0341
+fraction of sites holding 50% of errors: obs 0.0030 vs binomial-same-rate 0.0704
+sites with error rate >=20%: 82 (0.0020); they hold 0.432 of errors
+sites with rate 0: obs 0.945 vs binomial 0.843
+strand: forward reads err 0.0020, reverse 0.0019
+error by base BQ: BQ 0-9: 0.0221 (n 15827); BQ 10-19: 0.0088 (n 105366); BQ 20-29: 0.0040 (n 169235); BQ 30-39: 0.0028 (n 314894); BQ 40-99: 0.0014 (n 2936875)
+MAPQ>=20 reads: ambiguous HP (<70% agree, >=4 sites) 420, <4 informative sites 70857, of 252382
+MAPQ>=20 site obs: deletion 0.0025, third base 0.0003
+MAPQ<20 reads: 1638 of 254020 (0.0064)
+
+######## main set (switch reads EXCLUDED): reads 181016, site observations 3537642
+swap error overall 0.0018; ALT->REF 0.0033 (n 1720004); REF->ALT 0.0005 (n 1817638)
+
+## 1a. pair correlation, same read same HP (all reads, any BQ); P(e2|e1) over ordered pairs; expected = sum of leave-read-out site-rate products within this subset
+distance	pairs	P(err)	P(e2|e1)	ratio	both_obs	both_exp_site	obs/exp
+<1kb	6982762	0.0018	0.0674	37.8	840	408.6	2.06
+1-5kb	21029611	0.0016	0.0108	6.6	370	238.8	1.55
+5-20kb	26389833	0.0016	0.0034	2.1	146	63.9	2.28
+>20kb	665784	0.0025	0.0024	1.0	4	1.5	2.61
+
+## 1a. pair correlation, same read same HP (both sites BQ>=20); P(e2|e1) over ordered pairs; expected = sum of leave-read-out site-rate products within this subset
+distance	pairs	P(err)	P(e2|e1)	ratio	both_obs	both_exp_site	obs/exp
+<1kb	6533270	0.0015	0.0744	48.8	741	366.6	2.02
+1-5kb	19663908	0.0014	0.0105	7.7	282	180.9	1.56
+5-20kb	24555905	0.0014	0.0030	2.2	101	38.2	2.64
+>20kb	604980	0.0021	0.0008	0.4	1	0.8	1.26
+
+## 1a. pair correlation, same read same HP (drop worst 10% reads by mean BQ (<34.5), any BQ); P(e2|e1) over ordered pairs; expected = sum of leave-read-out site-rate products within this subset
+distance	pairs	P(err)	P(e2|e1)	ratio	both_obs	both_exp_site	obs/exp
+<1kb	6267353	0.0016	0.0731	46.5	721	346.3	2.08
+1-5kb	18868451	0.0014	0.0110	7.7	298	207.7	1.43
+5-20kb	23505116	0.0014	0.0029	2.0	96	40.7	2.36
+>20kb	575644	0.0022	0.0032	1.5	4	0.8	5.00
+
+## 1b. errors per read: observed vs independent (Poisson-binomial with site rates, 5 sims) vs plain binomial(same mean)
+mean errors/read obs 0.036 sim 0.036; variance obs 0.050 sim 0.042 binom 0.036; var ratio obs/sim 1.17
+errors	obs_reads	sim_reads(mean)	binom_reads
+0	175567	175176.6	174839
+1	4685	5297.2	6002
+2	569	466.2	168
+3	134	66.4	7
+4	58	9.0	0
+5-9	3	0.6	0
+10-19	0	0.0	0
+>=20	0	0.0	0
+fraction of reads holding 50% of errors: obs 0.0122 sim 0.0145; 80%: obs 0.0230 sim 0.0253
+"bad reads" (z>4 vs own expectation and >=3 errors): 37 of 181016 (0.0002); they hold 0.021 of errors; sims give 0.00001
+bad vs other reads: median mean_BQ 36.5 vs 39.1; median de 0.0074 vs 0.0021; MAPQ<60 share 0.108 vs 0.001; median length 16653 vs 17105; ninf median 36 vs 16
+error rate by read mean_BQ decile-ish bins:
+bin	reads	site_obs	err_rate	ALT->REF	REF->ALT
+24.76-34.49	18053	367955	0.0039	0.0073	0.0008
+34.49-37.22	27166	565190	0.0025	0.0047	0.0005
+37.22-39.1	44927	924198	0.0017	0.0030	0.0005
+39.1-39.74	45536	900312	0.0013	0.0023	0.0003
+39.74-39.9	25615	462416	0.0012	0.0020	0.0004
+39.9-40	19719	317571	0.0009	0.0015	0.0003
+error rate by read de(divergence) decile-ish bins:
+bin	reads	site_obs	err_rate	ALT->REF	REF->ALT
+0-0.0007	16699	304792	0.0002	0.0026	0.0001
+0.0007-0.0013	27521	425832	0.0005	0.0014	0.0002
+0.0013-0.0021	43280	723597	0.0009	0.0015	0.0004
+0.0021-0.0034	47044	969951	0.0015	0.0021	0.0006
+0.0034-0.0054	28319	665951	0.0023	0.0034	0.0006
+0.0054-0.0438	18153	447519	0.0057	0.0082	0.0012
+error rate by read read_len decile-ish bins:
+bin	reads	site_obs	err_rate	ALT->REF	REF->ALT
+1088-1.266e+04	18092	254369	0.0017	0.0030	0.0005
+1.266e+04-1.446e+04	27151	431656	0.0018	0.0031	0.0005
+1.446e+04-1.71e+04	45263	804762	0.0018	0.0032	0.0004
+1.71e+04-2.045e+04	45237	925078	0.0018	0.0031	0.0005
+2.045e+04-2.394e+04	27164	630110	0.0019	0.0033	0.0004
+2.394e+04-5.147e+04	18109	491667	0.0021	0.0038	0.0005
+error rate by MAPQ:
+MAPQ 20-59	reads 269	err 0.0146
+MAPQ 60-60	reads 180747	err 0.0018
