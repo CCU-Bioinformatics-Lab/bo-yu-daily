@@ -1,0 +1,180 @@
+{
+  "v": 5,
+  "attachments": {},
+  "cover": "arch",
+  "createdOnFiles": {
+    "at": "2026-12-12T15:30:00+08:00",
+    "v": 1
+  },
+  "designSystems": [],
+  "faces": {
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"
+    },
+    "noto-sans-tc": {
+      "family": "Noto Sans TC",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap"
+    },
+    "noto-serif-tc": {
+      "family": "Noto Serif TC",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap"
+    }
+  },
+  "format": {
+    "shared": [
+      "project/deck.css"
+    ],
+    "v": 1
+  },
+  "lists": "css",
+  "order": [
+    "arch",
+    "validation-flow",
+    "features",
+    "flow-features",
+    "pairs-result",
+    "pair-cluster",
+    "joint-model",
+    "hp-cluster",
+    "hp-merged",
+    "read-pairs",
+    "pair-rescue",
+    "sim-richness",
+    "conipher-vs-diplosim",
+    "hp-result",
+    "hp-gaps",
+    "cn-result",
+    "seg-result",
+    "body-events",
+    "event-trees",
+    "second-event",
+    "mut-loss",
+    "multicopy-pairs"
+  ],
+  "sections": {
+    "s0": {
+      "description": "研究架構",
+      "start": "arch"
+    },
+    "s1": {
+      "before": null,
+      "description": "模擬器輸出",
+      "start": "validation-flow"
+    },
+    "s10": {
+      "description": "事件放進演化樹（背景）",
+      "start": "event-trees"
+    },
+    "s11": {
+      "description": "③ 第二次事件與 WGD 後丟失",
+      "start": "second-event"
+    },
+    "s12": {
+      "description": "④ 突變跟著拷貝一起消失",
+      "start": "mut-loss"
+    },
+    "s13": {
+      "description": "⑤ 多拷貝區的配對",
+      "start": "multicopy-pairs"
+    },
+    "s14": {
+      "description": "拷貝數區域：HP 與讀數配對重測",
+      "start": "cn-result"
+    },
+    "s15": {
+      "description": "拷貝數區域：分群考慮拷貝數狀態",
+      "start": "seg-result"
+    },
+    "s16": {
+      "before": "cn-result",
+      "description": "② 讀數配對：加入分群",
+      "seq": 7,
+      "start": null
+    },
+    "s17": {
+      "before": "cn-result",
+      "description": "① HP 分相：怎麼分群",
+      "seq": 0,
+      "start": null
+    },
+    "s18": {
+      "before": "cn-result",
+      "description": "① HP 分相：分群還分不開的 9 棵",
+      "seq": 1,
+      "start": null
+    },
+    "s19": {
+      "before": "cn-result",
+      "description": "① HP 分相：CCF 差太小就分不開",
+      "seq": 2,
+      "start": null
+    },
+    "s2": {
+      "before": "pair-rescue",
+      "description": "模擬器特徵總覽",
+      "seq": 1,
+      "start": null
+    },
+    "s20": {
+      "before": "pair-rescue",
+      "description": "模擬乾淨 vs 接近真實",
+      "seq": 0,
+      "start": null
+    },
+    "s21": {
+      "description": "② 讀數配對：分群救回 6 棵",
+      "start": "pair-rescue"
+    },
+    "s22": {
+      "description": "驗證流程：加上 HP 分相和讀數配對",
+      "start": "flow-features"
+    },
+    "s23": {
+      "before": null,
+      "description": "這星期：HP 和讀數配對一起分群",
+      "start": "hp-merged"
+    },
+    "s3": {
+      "before": "pair-rescue",
+      "description": "驗證流程",
+      "seq": 2,
+      "start": null
+    },
+    "s4": {
+      "before": "pair-rescue",
+      "description": "① HP 分相",
+      "seq": 3,
+      "start": null
+    },
+    "s5": {
+      "before": "cn-result",
+      "description": "① HP 分相：重建結果",
+      "seq": 3,
+      "start": null
+    },
+    "s6": {
+      "before": "cn-result",
+      "description": "① HP 分相：還沒解決的樹",
+      "seq": 4,
+      "start": null
+    },
+    "s7": {
+      "before": "cn-result",
+      "description": "② 讀數配對",
+      "seq": 5,
+      "start": null
+    },
+    "s8": {
+      "before": "cn-result",
+      "description": "② 讀數配對：重建結果",
+      "seq": 6,
+      "start": null
+    },
+    "s9": {
+      "description": "拷貝數事件（背景）",
+      "start": "body-events"
+    }
+  },
+  "title": "模擬器 diplosim 與 CONIPHER"
+}

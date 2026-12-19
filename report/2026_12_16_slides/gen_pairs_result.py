@@ -67,62 +67,43 @@ def change(x, y, old, new, total, new_col="hp1"):
     s.text(x + 62 + nw, y, f"（共 {total}）", "b", "start", "ink2")
 
 
-# ---------------- left: bar chart ----------------
-s.rect(0, 0, 570, H, "panel", r=14)
-X0, Y0, YT = 100, 440, 90          # axis origin, top of axis (= 50 trees)
+# ---------------- one bar chart (right table 重建成什麼樹 removed, user comment 2026-12-19) ----------------
+s.rect(0, 0, W, H, "panel", r=14)
+X0, X1, Y0, YT = 130, 1130, 440, 90          # axis origin, right end, top of axis (= 50 trees)
 sc = (Y0 - YT) / 50
-s.text(40, 52, "整棵樹全對（棵，直線 25＋分支 25）", "b", "start", "ink")
+s.text(60, 50, "整棵樹全對（棵，直線 25＋分支 25）", "h", "start", "ink")
 for v in range(0, 51, 10):
     yy = Y0 - v * sc
-    s.line(X0, yy, 545, yy, "line", 1.5)
+    s.line(X0, yy, X1, yy, "line", 1.5)
     s.text(X0 - 14, yy + 7, str(v), "n", "end", "mute")
 s.line(X0, YT, X0, Y0, "ink2", 2.5)
-s.line(X0, Y0, 545, Y0, "ink2", 2.5)
-bars = [("HP", 18, "hp1l", "ink2"), ("read pair", 26, "hp1", "hp1"), ("HP＋read pair", 26, "hp1", "hp1")]
-BWID = 80
+s.line(X0, Y0, X1, Y0, "ink2", 2.5)
+# two bars (user 2026-12-19: 「改成兩根」): HP clustering with HP tree step vs HP clustering with read-pair tree step (arms HP and read pair of summary_p9)
+bars = [("HP 分群", 18, "hp1l", "ink2"), ("HP 分群＋read_pair 排樹", 26, "hp1", "hp1")]
+BWID = 190
 for i, (lab, v, fill, tc) in enumerate(bars):
-    cx = X0 + 80 + i * 145
-    s.rect(cx - BWID / 2, Y0 - v * sc, BWID, v * sc, fill, r=3)
-    s.text(cx, Y0 - v * sc - 12, str(v), "big", "middle", tc)
-    s.text(cx, Y0 + 34, lab, "s", "middle", tc)
+    cx = X0 + 210 + i * 400
+    s.rect(cx - BWID / 2, Y0 - v * sc, BWID, v * sc, fill, r=4)
+    s.text(cx, Y0 - v * sc - 14, str(v), "big", "middle", tc)
+    s.text(cx, Y0 + 46, lab, "h", "middle", tc)
+# person with a speech bubble above the HP＋read pair bar (user comment 2026-12-19)
+BX, BY, BW, BH = 600, 100, 410, 92
+s.poly([(BX + BW - 4, BY + 40), (BX + BW + 34, BY + 58), (BX + BW - 4, BY + 68)], "on", "hp1", 2.5)
+s.rect(BX, BY, BW, BH, "on", "hp1", r=16, sw=2.5)
+s.line(BX + BW, BY + 43, BX + BW, BY + 66, "on", 5)      # open the bubble towards the tail
+s.text(BX + BW / 2, BY + 39, "還有 24 棵沒對，18 棵錯在分群", "b", "middle", "ink")
+s.text(BX + BW / 2, BY + 71, "read pair 也能幫忙分群嗎？", "b", "middle", "mut")
+s.person(1082, 108, 120, "panel3", "line2")
 tw = slidekit.lib.width("模擬結果，50 棵", slidekit.SIZES["s"]) + 24
-tag(s, 285 - tw / 2, 522, "模擬結果，50 棵", "real")
-s.text(W / 2, H + 36, "三組用同一份 HP 預先分群，只換排樹的資訊；3 個 clone、1000 個 SNV、purity 1.0、40×、無定序錯誤；讀長 20 kb、每 Mb 5 個 SNV",
+tag(s, 560, 50, "模擬結果，50 棵", "real")
+s.text(W / 2, H + 36, "兩組用同一份 HP 分群，只換排樹的資訊；3 個 clone、1000 個 SNV、purity 1.0、40×、無定序錯誤；讀長 20 kb、每 Mb 5 個 SNV",
        "s", "middle", "ink2")
 
-# ---------------- right: what each arm rebuilds ----------------
-s.rect(600, 0, 600, H, "panel", r=14)
-s.text(630, 44, "重建成什麼樹（棵）", "b", "start", "ink")
-CX = [905, 1005, 1118]
-for x, lab in zip(CX, ["HP", "read pair", "HP＋read pair"]):
-    s.text(x, 96, lab, "s", "middle", "ink2")
-s.line(625, 114, 1180, 114, "line", 1.5)
-RY = [170, 270, 370, 470]
-R, G = 10, 26
-rows = [("整棵全對", None, [18, 26, 26]), ("兄弟被排成父子", "sib", [13, 6, 7]),
-        ("父子被排成兄弟", "pc", [2, 0, 0]), ("分群錯", "merge", [17, 18, 17])]
-for y, (lab, icon, vals) in zip(RY, rows):
-    if icon == "sib":      # true branching drawn as a chain
-        chain(640, y, ["normal", "c1", "c2", "c3"], r=R, gap=G, sw=3)
-    elif icon == "pc":     # true chain drawn as branching
-        branch_tree(640, y, r=R, gap=G + 4, dy=16, sw=3)
-    elif icon == "merge":
-        node(640, y, R, "normal"); edge((640, y), (672, y), R, 13, sw=3); half(672, y, 13, "c2", "c3")
-    tx = 640 if icon is None else 735
-    s.text(tx, y + 7, lab, "b", "start", "ink")
-    if icon == "merge":
-        s.text(tx, y + 34, "三組共用同一份分群", "s", "start", "mute")
-    for x, v in zip(CX, vals):
-        s.text(x, y + 10, str(v), "big", "middle", "hp1" if (icon is None and v == max(vals)) else "ink2")
-    if y != RY[-1]:
-        s.line(625, y + 50, 1180, y + 50, "line", 1)
-
-NOTES = ("這頁加上讀數配對。同樣是第 10 頁那 50 棵模擬樹、同樣固定參數，多了讀長 20 kb、每 Mb 5 個 SNV，每棵樹大約 52 組配對。"
-         "三組都先用同一份 HP 預先分群，分群完全相同，只換排樹用的資訊：HP 是用每個 SNV 那條 HP 上的讀數排樹，"
-         "read pair 是幾乎只靠同一條 read 上兩個 SNV 的組合排樹，HP 加 read pair 是兩者一起。"
-         "左邊整棵樹全對：HP 18 棵，read pair 26 棵，HP 加 read pair 也是 26 棵。read pair 比 HP 多對 9 棵、少對 1 棵，p 值 0.02；"
-         "HP 加 read pair 和只用 read pair 一樣，表示排樹時 HP 沒有額外貢獻，HP 的用處在分群。"
-         "右邊看每組重建成什麼樹：只用 HP，有 13 棵兄弟被排成父子；加了 read pair 降到 6、7 棵，父子被排成兄弟的 2 棵也沒了。"
-         "分群錯的 17 棵三組都一樣，因為分群是共用的，排樹用什麼都救不回來。")
+NOTES = ("這頁是上星期的結果，看整棵演化樹有沒有重建對。一共 50 棵模擬樹，直線和分支各 25 棵；讀長 20 kb、每 Mb 5 個 SNV，沒有定序錯誤。"
+         "兩組的分群完全一樣，都用 HP 分群，只換排樹用的資訊。"
+         "左邊排樹也用 HP，整棵全對 18 棵；右邊排樹改用讀數配對，增加到 26 棵，多對 9 棵、少對 1 棵，p 值 0.02，所以讀數配對是有效果的。"
+         "主要差在兄弟：只用 HP 有 13 棵把兄弟排成父子，改用讀數配對降到 6 棵。"
+         "右邊還有 24 棵沒對，其中 18 棵是分群就錯了，排樹用什麼都救不回來。"
+         "所以這週的問題是：讀數配對能不能也幫忙分群？")
 
 write_page("pairs-result", page("pairs-result", "讀數配對：重建結果", s, notes=NOTES))

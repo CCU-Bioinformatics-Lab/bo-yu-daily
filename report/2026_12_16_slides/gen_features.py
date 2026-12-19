@@ -77,8 +77,5 @@ NOTES = ("這頁是總覽：模擬器用到的兩個 long read 特徵，後面�
          "這兩個特徵都已經加上 HP 資訊：HP1、HP2 是沒帶突變的 read，HP1-1、HP2-1 是帶突變的 read。"
          "接下來先講 HP 分相，再講讀數配對。")
 
-CAPTION = "都已加上 HP1、HP2、HP1-1、HP2-1 等 HP 資訊"
-html = page("features", TITLE, s, CAPTION, notes=NOTES)
-small, large = "font-size:30px; line-height:1.35; color:#46574F", "font-size:34px; font-weight:700; line-height:1.35; text-align:center; color:#1F2A37"
-assert html.count(small) == 1
-write_page("features", html.replace(small, large))
+# caption 都已加上 HP1… was removed by the user online (2026-12-19)
+write_page("features", page("features", TITLE, s, notes=NOTES))

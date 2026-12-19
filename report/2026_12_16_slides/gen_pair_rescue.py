@@ -28,7 +28,7 @@ def half(x, y, r, sw=3):
 
 # ---- bottom: the three unsolved trees ----
 PW, PG, Y0 = 384, 24, 0
-WHY = {28: "沒有 read 跨到兩群", 24: "突變幾乎都一起出現", 10: "能分辨的 read 太少"}   # user comment 2026-12-19
+WHY = {28: "沒有 read 跨到兩群", 24: "突變幾乎都一起出現", 10: "合法組合數量不足"}   # user comment 2026-12-19
 for i, t in enumerate(LEFT):
     x0 = i * (PW + PG)
     s.rect(x0, Y0, PW, H - Y0, "panel", r=14)
@@ -58,15 +58,25 @@ for i, t in enumerate(LEFT):
         else:
             tell = t == 10 and j == 4
             read(x0 + 44 + (j * 23) % 34, x0 + PW - 44 - (j * 17) % 34, y, [(a, True), (b, not tell)])
-    s.text(x0 + PW / 2, H - 36, WHY[t], "big", "middle", "mut")
+    s.text(x0 + PW / 2, H - 56, WHY[t], "big", "middle", "mut")
+    if t == 10:                                        # user 2026-12-19: 再具體一點; 5 runs: 95 spanning reads, 5 are "10" (76 "11", 14 "00")
+        s.text(x0 + PW / 2, H - 20, "read 只有一條「10」", "b", "middle", "ink2")
+    if t == 24:                                        # user comment 2026-12-19: 中間案例下面寫參考第八頁第一分類
+        s.text(x0 + PW / 2, H - 20, "參考第 10 頁第一分類：同一 clone", "b", "middle", "ink2")
 
-TITLE = "讀數配對：9棵救回 6 棵"
+TITLE = "讀數配對：9 棵救回 6 棵，剩 3 棵分不開"
 NOTES = (
-    "這頁接第 7 頁那 9 棵只用 HP 分不開的樹，把 HP 和讀數配對放進同一個分群模型再分一次。沒有讀錯，read 模擬 5 次，至少 3 次群數對就算救回。"
+    "這頁接第 9 頁那 9 棵只用 HP 分不開的樹，把 HP 和讀數配對放進同一個分群模型再分一次。沒有讀錯，read 模擬 5 次，至少 3 次群數對就算救回。"
     "圖上一個圓就是一群，這頁只看群數對不對，沒有看演化樹的形狀。9 棵救回 6 棵，"
     "圖上是沒救回的 3 棵，每格左邊是真正的三群，右邊是分群結果，紫色和黃色兩群的 CCF 很接近。read 是示意。"
     "左邊 0.57 和 0.49，小的那群只有 16 個 SNV，沒有任何一條 read 同時跨到兩群。"
-    "中間 0.94 和 0.92，跨到的 read 幾乎兩個突變都帶，看起來就像同一群。"
-    "右邊 0.89 和 0.82，只有很少的 read 帶一個、不帶另一個，碰到才分得開，5 次只對 2 次。"
+    "中間 0.94 和 0.92，跨到的 read 幾乎兩個突變都帶，看起來就像第 10 頁第一分類的同一 clone。"
+    "右邊 0.89 和 0.82，不是沒有合適的組合，第 10 頁說祖先到後代可以出現 10，這裡也有，只是太少：5 次模擬平均有 19 條 read 跨到兩群，只有 1 條是 10，有兩次一條都沒有，所以 5 次只對 2 次。"
 )
-write_page("pair-rescue", page("pair-rescue", TITLE, s, notes=NOTES))
+# title typed by the user online (2026-12-19), kept as is, line break included
+USER_TITLE = "讀數配對：9 棵救回 6 棵，有效解決小clone問題，和一半ccf相近的案例<br>剩 3 棵分不開"
+html = page("pair-rescue", TITLE, s, notes=NOTES)
+import slidekit
+old = ">" + slidekit.FEATURE_TITLE["pair-rescue"] + "</h2>"
+assert html.count(old) == 1
+write_page("pair-rescue", html.replace(old, ">" + USER_TITLE + "</h2>"))

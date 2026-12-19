@@ -11,6 +11,10 @@ refine + split vs HP 1:3. SNVs with >= 1 pair about 9 % (about 93 of 1000 per tr
 only 6 of them have a pair. Dense (100 kb reads, 25 SNV per Mb, 90 % of SNVs paired): exact 30 -> 36 (refine + split).
 2026-12-15: 4th column 錨定修正 (user: 「好，加錨定修正那欄」); then only HP vs anchored, right panel = one picture
 (SNVs ~400 kb apart on one HP, 20 kb reads rarely cover two) (user: 「刪掉中間兩欄，右邊的圖改成更簡單的示意圖」).
+
+2026-12-19 (user: 第 13 頁換成新數字): old result 41 vs 41 (anchored refine) replaced by lab_report/haploclone_reconstruction/
+2026-12-19_joint_same_reads: same 50 trees, no read errors, counts and pairs from the same reads, reads simulated 5 times.
+HP only 39 41 38 40 38; HP + read-pair joint model 44 48 45 47 46. Telling reads in the 9 trees of page 7: >= 1 read 26/30 right, none 0/15.
 """
 import slidekit
 from slidekit import S, page, write_page
@@ -26,67 +30,31 @@ def half(x, y, r, left, right, sw=2.5):
     s.circle(x, y, r, None, "ink2", sw)
 
 
-# ---------------- left: table (2 columns, user 2026-12-15: 「刪掉中間兩欄」) ----------------
-LW = 560
-s.rect(0, 0, LW, H, "panel", r=14)
-s.text(30, 44, "群數對（排樹前）", "b", "start", "ink")
-s.text(30, 70, "棵（共 50）", "s", "start", "mute")
-# two bars, 41 / 41 of 50 (user comment 2026-12-15: 統計數據只留下群數對)
-BASE, TOP = 450, 110                      # y of 0 and of 50 trees
-s.line(60, BASE, LW - 40, BASE, "line2", 2)
-s.line(60, TOP, LW - 40, TOP, "line", 1.2, dash=True)
-s.text(LW - 40, TOP - 8, "50", "s", "end", "mute")
-for x, v, col, lab, sub in ((180, 41, "unphased", "只用 HP", None), (390, 41, "hp1", "HP＋讀數配對", "（錨定修正）")):
-    hh = (BASE - TOP) * v / 50
-    s.rect(x - 60, BASE - hh, 120, hh, col, r=6)
-    s.text(x, BASE - hh - 14, str(v), "big", "middle", "ink")
-    s.text(x, BASE + 34, lab, "s", "middle", "ink" if sub is None else "hp1")
-    if sub:
-        s.text(x, BASE + 60, sub, "s", "middle", "hp1")
-
-# ---------------- right: why it does not help (one picture: SNVs far apart, a read rarely covers two) ----------------
-X, RW = 590, 610
-s.rect(X, 0, RW, H, "panel", r=14)
-s.text(X + 24, 44, "為什麼沒用：SNV 離太遠，配對太少", "b", "start", "ink")
-HY, HX0, HX1 = 150, X + 60, X + RW - 30
-s.text(HX0 - 12, HY + 6, "HP1", "b", "end", "hp1")
-s.bar(HX0, HY - 7, HX1 - HX0, "hp1", 14)
-SN = [HX0 + 30, HX0 + 165, HX0 + 300, HX0 + 335, HX0 + 480]     # x of SNVs; 3rd and 4th close together
-for x in SN:
-    s.star(x, HY - 24, 10)
-# distance between two lone SNVs
-s.arrow(SN[0], HY - 56, SN[1], HY - 56, None, "ink2", 2, head=7)
-s.arrow(SN[1], HY - 56, SN[0], HY - 56, None, "ink2", 2, head=7)
-s.text((SN[0] + SN[1]) / 2, HY - 66, "相隔約 400 kb", "s", "middle", "ink2")
-# reads (20 kb) under each SNV
-RL, RY0 = 60, HY + 40
-for x in (SN[0], SN[1], SN[4]):
-    s.line(x - RL / 2, RY0, x + RL / 2, RY0, "ink", 4)
-    s.circle(x, RY0, 6.5, "mut")
-mx = (SN[2] + SN[3]) / 2
-s.line(mx - RL / 2 - 6, RY0, mx + RL / 2 + 6, RY0, "ink", 4)
-s.circle(SN[2], RY0, 6.5, "mut"); s.circle(SN[3], RY0, 6.5, "mut")
-s.text(SN[1], RY0 + 34, "read 20 kb", "s", "middle", "mute")
-# verdicts
-for x in (SN[0], SN[1], SN[4]):
-    s.xmark(x, RY0 + 72, 9, "mute", 3.5)
-s.path(f"M{mx - 11},{RY0 + 72} L{mx - 3},{RY0 + 81} L{mx + 13},{RY0 + 61}", "stok", 4)
-s.text(HX0 - 12, RY0 + 79, "配對", "s", "end", "ink2")
-
-s.line(X + 20, 340, X + RW - 20, 340, "line", 1.2)
-s.text(X + RW / 2, 410, "只有約 9% 的 SNV 有配對", "big", "middle", "mut")
-s.text(X + RW / 2, 452, "（每棵 1000 個中約 93 個）", "s", "middle", "mute")
-s.text(X + RW / 2, 498, "其他 91% 分群時只能靠 HP → 結果和只用 HP 一樣", "s", "middle", "ink2")
-
-s.text(W / 2, H + 36, "同第 12 頁 50 棵：3 個 clone、1000 個 SNV、purity 1.0、40×；讀長 20 kb、每 Mb 5 個 SNV；排樹都用讀數配對",
+# ---------------- one bar chart, same layout as pairs-result (right panel removed, user comment 2026-12-19) ----------------
+s.rect(0, 0, W, H, "panel", r=14)
+X0, X1, Y0, YT = 130, 1130, 440, 90          # axis origin, right end, top of axis (= 50 trees)
+sc = (Y0 - YT) / 50
+s.text(60, 50, "群數對（棵，共 50，排樹前）", "h", "start", "ink")
+for v in range(0, 51, 10):
+    yy = Y0 - v * sc
+    s.line(X0, yy, X1, yy, "line", 1.5)
+    s.text(X0 - 14, yy + 7, str(v), "n", "end", "mute")
+s.line(X0, YT, X0, Y0, "ink2", 2.5)
+s.line(X0, Y0, X1, Y0, "ink2", 2.5)
+for i, (runs, col, lab, tc) in enumerate((((39, 41, 38, 40, 38), "hp1l", "HP 分群", "ink2"), ((44, 48, 45, 47, 46), "hp1", "HP＋read_pair 聯合分群", "hp1"))):
+    v = sum(runs) / 5                        # bar = mean of the 5 runs, label = range
+    cx = X0 + 280 + i * 440
+    s.rect(cx - 95, Y0 - v * sc, 190, v * sc, col, r=4)
+    s.text(cx, Y0 - v * sc + 42, f"{min(runs)}–{max(runs)}", "big", "middle", "ink" if i == 0 else "on")
+    s.text(cx, Y0 + 46, lab, "h", "middle", tc)
+s.text(W / 2, H + 36, "同第 5 頁 50 棵：3 個 clone、1000 個 SNV、purity 1.0、40×；讀長 20 kb、每 Mb 5 個 SNV；沒有讀錯；read 模擬 5 次，長條是平均",
        "s", "middle", "ink2")
 
-NOTES = ("這頁把讀數配對放進分群，也就是排樹之前。同樣是第 12 頁那 50 棵樹、同樣參數。"
-         "左邊兩欄：只用 HP 分群，和 HP 加讀數配對（錨定修正：群中心固定，只讓有配對的 SNV 依配對換群）。"
-         "投影片只放群數對：兩者都是 41 棵（共 50）。其他指標也相同：分群一對一都是 33 棵，兩群被併成一群都是 9 棵，SNV 分到對的群約 94.5%，整棵樹全對都是 26 棵，逐棵也相同。"
-         "右邊是原因：每 Mb 5 個 SNV，分到同一條 HP 上平均相隔約 400 kb，而 read 只有 20 kb，"
-         "所以一條 read 幾乎只蓋到一個 SNV，只有約 9% 的 SNV 有配對；其他 91% 分群時只能靠 HP。"
-         "補充：沒有錨定的修正會重算群中心，連沒有配對的 SNV 也被搬動，反而弄壞 3 棵（一對一 30 棵、全對 23 棵）。"
-         "讀長 100 kb、每 Mb 25 個 SNV 時，九成 SNV 有配對，加配對分群讓整棵全對從 30 棵變 35 到 36 棵。")
+NOTES = ("這頁是這星期的結果：把讀數配對加進分群，群數對了幾棵。這裡只看群數對不對，還沒有排樹，所以不能和第 5 頁的 26 棵直接比。"
+         "同樣 50 棵樹，沒有讀錯，read 重新模擬 5 次。"
+         "左邊只用 HP 分群，群數對 38 到 41 棵；右邊 HP 和讀數配對放在同一個模型一起分群，群數對 44 到 48 棵。"
+         "以樹來算，18 棵變好，沒有一棵變差。"
+         "配對其實不多，只有約 9% 的 SNV 有配對，但只要碰到一條只帶其中一群突變的 read，多半就知道那是兩群。"
+         "提醒：這 50 棵幾乎都是 3 群，所以這個數字只說明讀數配對有幫助，不代表任何群數都這麼準。")
 
 write_page("pair-cluster", page("pair-cluster", "讀數配對：加入分群", s, notes=NOTES))
