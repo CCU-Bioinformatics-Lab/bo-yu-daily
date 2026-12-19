@@ -1,0 +1,78 @@
+last week wrong 21 still wrong 11 new wrong [] solved [4, 12, 19, 25, 30, 34, 39, 42, 60, 71]
+tree 1 line [(1.0, 500), (0.9508, 91), (0.1747, 400)] pair 1.0 0.9508 right 0 /5
+    0 wrong 2-line clusters 3 -> tree 2 | model tree line | {'pairs': 3, 'both': 19, 'big_only': 0, 'small_only': 0} {'0': {'4': 500, '5': 35}, '1': {'1': 400}, '2': {'5': 56}}
+    1 wrong 2-line clusters 3 -> tree 2 | model tree line | {'pairs': 3, 'both': 15, 'big_only': 0, 'small_only': 0} {'0': {'4': 500, '5': 40}, '1': {'1': 403}, '2': {'5': 51}}
+    2 wrong 2-line clusters 3 -> tree 2 | model tree line | {'pairs': 3, 'both': 14, 'big_only': 1, 'small_only': 0} {'0': {'4': 500, '5': 32}, '1': {'1': 397}, '2': {'5': 59}}
+    3 wrong 2-line clusters 3 -> tree 2 | model tree line | {'pairs': 3, 'both': 14, 'big_only': 0, 'small_only': 0} {'0': {'4': 500, '5': 38}, '1': {'1': 395}, '2': {'5': 53}}
+    4 wrong 2-line clusters 3 -> tree 2 | model tree line | {'pairs': 3, 'both': 16, 'big_only': 0, 'small_only': 0} {'0': {'4': 500, '5': 37}, '1': {'1': 391}, '2': {'5': 54}}
+tree 10 line [(1.0, 500), (0.8929, 101), (0.8228, 399)] pair 0.8929 0.8228 right 1 /5
+    0 wrong 2-line clusters 2 -> tree 2 | model tree 2-line | {'pairs': 2, 'both': 15, 'big_only': 0, 'small_only': 0} {'0': {'4': 500, '1': 7, '5': 7}, '1': {'1': 392, '5': 94}}
+    1 wrong 2-line clusters 3 -> tree 2 | model tree line | {'pairs': 2, 'both': 14, 'big_only': 1, 'small_only': 0} {'0': {'4': 500, '5': 14, '1': 7}, '1': {'1': 352, '5': 54}, '2': {'1': 40, '5': 33}}
+    2 wrong 2-line clusters 2 -> tree 2 | model tree 2-line | {'pairs': 2, 'both': 16, 'big_only': 1, 'small_only': 0} {'0': {'4': 500, '1': 15, '5': 9}, '1': {'1': 384, '5': 92}}
+    3 OK line clusters 3 -> tree 3 | model tree line | {'pairs': 2, 'both': 13, 'big_only': 3, 'small_only': 0} {'0': {'4': 500, '1': 13, '5': 10}, '1': {'1': 383, '5': 91}, '2': {'1': 3}}
+    4 wrong 2-line clusters 2 -> tree 2 | model tree 2-line | {'pairs': 2, 'both': 18, 'big_only': 0, 'small_only': 0} {'0': {'4': 500, '1': 17, '5': 12}, '1': {'1': 382, '5': 89}}
+tree 20 line [(1.0, 500), (0.9753, 306), (0.0492, 110)] pair 1.0 0.9753 right 1 /5
+    0 OK line clusters 3 -> tree 3 | model tree line | {'pairs': 18, 'both': 123, 'big_only': 4, 'small_only': 0} {'0': {'4': 500, '5': 185}, '1': {'2': 110}, '2': {'5': 121}}
+    1 wrong 2-line clusters 3 -> tree 2 | model tree line | {'pairs': 18, 'both': 131, 'big_only': 1, 'small_only': 0} {'0': {'4': 500, '5': 193}, '1': {'2': 129}, '2': {'5': 113}}
+    2 wrong 2-line clusters 3 -> tree 2 | model tree line | {'pairs': 18, 'both': 133, 'big_only': 3, 'small_only': 0} {'0': {'4': 500, '5': 184}, '1': {'2': 117}, '2': {'5': 122}}
+    3 wrong 2-line clusters 3 -> tree 2 | model tree line | {'pairs': 18, 'both': 113, 'big_only': 2, 'small_only': 0} {'0': {'4': 500, '5': 188}, '1': {'2': 122}, '2': {'5': 118}}
+    4 wrong 2-line clusters 3 -> tree 2 | model tree line | {'pairs': 18, 'both': 139, 'big_only': 2, 'small_only': 0} {'0': {'4': 500, '5': 190}, '1': {'2': 126}, '2': {'5': 116}}
+tree 24 line [(1.0, 500), (0.944, 412), (0.9204, 88)] pair 0.944 0.9204 right 0 /5
+    0 wrong 2-line clusters 2 -> tree 2 | model tree 2-line | {'pairs': 1, 'both': 14, 'big_only': 0, 'small_only': 0} {'0': {'4': 500, '5': 134, '3': 15}, '1': {'5': 278, '3': 73}}
+    1 wrong 2-line clusters 2 -> tree 2 | model tree 2-line | {'pairs': 1, 'both': 8, 'big_only': 1, 'small_only': 0} {'0': {'4': 500, '5': 128, '3': 17}, '1': {'5': 284, '3': 71}}
+    2 wrong 2-line clusters 2 -> tree 2 | model tree 2-line | {'pairs': 1, 'both': 11, 'big_only': 0, 'small_only': 0} {'0': {'4': 500, '5': 138, '3': 16}, '1': {'5': 274, '3': 72}}
+    3 wrong 2-line clusters 2 -> tree 2 | model tree 2-line | {'pairs': 1, 'both': 11, 'big_only': 1, 'small_only': 0} {'0': {'4': 500, '5': 123, '3': 13}, '1': {'5': 289, '3': 75}}
+    4 wrong 2-line clusters 2 -> tree 2 | model tree 2-line | {'pairs': 1, 'both': 15, 'big_only': 0, 'small_only': 0} {'0': {'4': 500, '5': 103, '3': 21}, '1': {'5': 309, '3': 67}}
+tree 28 line [(1.0, 500), (0.573, 484), (0.4926, 16)] pair 0.573 0.4926 right 0 /5
+    0 wrong 2-line clusters 2 -> tree 2 | model tree 2-line | {} {'0': {'4': 500}, '1': {'5': 484, '1': 16}}
+    1 wrong 2-line clusters 2 -> tree 2 | model tree 2-line | {} {'0': {'4': 500}, '1': {'5': 484, '1': 16}}
+    2 wrong 2-line clusters 2 -> tree 2 | model tree 2-line | {} {'0': {'4': 500}, '1': {'5': 484, '1': 16}}
+    3 wrong 2-line clusters 2 -> tree 2 | model tree 2-line | {} {'0': {'4': 500}, '1': {'5': 484, '1': 16}}
+    4 wrong 2-line clusters 2 -> tree 2 | model tree 2-line | {} {'0': {'4': 500}, '1': {'5': 484, '1': 16}}
+tree 29 line [(1.0, 500), (0.9422, 314), (0.673, 186)] pair 1.0 0.9422 right 2 /5
+    0 OK line clusters 3 -> tree 3 | model tree line | {'pairs': 20, 'both': 140, 'big_only': 10, 'small_only': 0} {'0': {'4': 500, '5': 99}, '1': {'3': 166, '5': 9}, '2': {'5': 206, '3': 20}}
+    1 wrong 2-line clusters 3 -> tree 2 | model tree line | {'pairs': 20, 'both': 151, 'big_only': 5, 'small_only': 0} {'0': {'4': 500, '5': 92, '3': 1}, '1': {'3': 170, '5': 10}, '2': {'5': 212, '3': 15}}
+    2 wrong ((((())))) clusters 4 -> tree 4 | model tree ((((())))) | {'pairs': 20, 'both': 137, 'big_only': 12, 'small_only': 0} {'0': {'4': 500, '5': 91, '3': 1}, '1': {'3': 5}, '2': {'3': 170, '5': 18}, '3': {'5': 205, '3': 10}}
+    3 OK line clusters 3 -> tree 3 | model tree line | {'pairs': 20, 'both': 139, 'big_only': 10, 'small_only': 0} {'0': {'4': 500, '5': 101}, '1': {'3': 171, '5': 5}, '2': {'5': 208, '3': 15}}
+    4 wrong 2-line clusters 3 -> tree 2 | model tree line | {'pairs': 20, 'both': 150, 'big_only': 6, 'small_only': 0} {'0': {'4': 500, '5': 101}, '1': {'3': 176, '5': 10}, '2': {'5': 203, '3': 10}}
+tree 5 branch [(1.0, 500), (0.3247, 479), (0.05, 11)] pair 0.3247 0.05 right 0 /5
+    0 wrong line clusters 3 -> tree 3 | model tree line | {} {'0': {'4': 500}, '1': {'2': 7}, '2': {'5': 479, '2': 4}}
+    1 wrong line clusters 3 -> tree 3 | model tree line | {} {'0': {'4': 500}, '1': {'2': 14, '5': 4}, '2': {'5': 476, '2': 1}}
+    2 wrong line clusters 3 -> tree 3 | model tree line | {} {'0': {'4': 500}, '1': {'2': 11, '5': 4}, '2': {'5': 475, '2': 4}}
+    3 wrong line clusters 3 -> tree 3 | model tree line | {} {'0': {'4': 500}, '1': {'2': 9, '5': 8}, '2': {'5': 471, '2': 2}}
+    4 wrong line clusters 3 -> tree 3 | model tree line | {} {'0': {'4': 500}, '1': {'2': 8, '5': 5}, '2': {'5': 475, '2': 4}}
+tree 9 branch [(1.0, 500), (0.5586, 23), (0.2333, 474)] pair 0.5586 0.2333 right 1 /5
+    0 OK branch clusters 3 -> tree 3 | model tree line | {} {'0': {'4': 500}, '1': {'5': 15, '1': 2}, '2': {'1': 472, '5': 8}}
+    1 wrong line clusters 3 -> tree 3 | model tree line | {} {'0': {'4': 500}, '1': {'1': 470, '5': 4}, '2': {'5': 19, '1': 4}}
+    2 wrong line clusters 3 -> tree 3 | model tree line | {} {'0': {'4': 500}, '1': {'1': 472, '5': 12}, '2': {'5': 11, '1': 2}}
+    3 wrong line clusters 3 -> tree 3 | model tree line | {} {'0': {'4': 500}, '1': {'1': 468, '5': 8}, '2': {'5': 15, '1': 2}}
+    4 wrong line clusters 3 -> tree 3 | model tree line | {} {'0': {'4': 500}, '1': {'5': 17, '1': 4}, '2': {'1': 467, '5': 6}}
+tree 22 branch [(1.0, 500), (0.569, 194), (0.0822, 245)] pair 0.569 0.0822 right 1 /5
+    0 wrong line clusters 3 -> tree 3 | model tree line | {'pairs': 2, 'both': 0, 'big_only': 0, 'small_only': 0} {'0': {'4': 500}, '1': {'1': 193, '5': 2}, '2': {'5': 243, '1': 1}}
+    1 wrong line clusters 3 -> tree 3 | model tree line | {'pairs': 3, 'both': 0, 'big_only': 4, 'small_only': 0} {'0': {'4': 500}, '1': {'1': 193, '5': 1}, '2': {'5': 231, '1': 1}}
+    2 OK branch clusters 3 -> tree 3 | model tree branch | {'pairs': 3, 'both': 0, 'big_only': 9, 'small_only': 1} {'0': {'4': 500}, '1': {'5': 249, '1': 1}, '2': {'1': 193}}
+    3 wrong line clusters 3 -> tree 3 | model tree line | {'pairs': 1, 'both': 0, 'big_only': 2, 'small_only': 0} {'0': {'4': 500}, '1': {'5': 255, '1': 2}, '2': {'1': 192}}
+    4 wrong line clusters 3 -> tree 3 | model tree line | {} {'0': {'4': 500}, '1': {'1': 194, '5': 2}, '2': {'5': 242}}
+tree 36 branch [(1.0, 500), (0.6089, 297), (0.0023, 11)] pair 0.6089 0.0023 right 1 /5
+    0 wrong line clusters 3 -> tree 3 | model tree line | {} {'0': {'4': 500}, '1': {'1': 11}, '2': {'5': 297}}
+    1 OK branch clusters 3 -> tree 3 | model tree branch | {'pairs': 1, 'both': 0, 'big_only': 10, 'small_only': 1} {'0': {'4': 500}, '1': {'1': 12}, '2': {'5': 297}}
+    2 wrong line clusters 3 -> tree 3 | model tree branch | {} {'0': {'4': 500}, '1': {'1': 5}, '2': {'5': 297}}
+    3 wrong line clusters 3 -> tree 3 | model tree line | {} {'0': {'4': 500}, '1': {'1': 12}, '2': {'5': 297}}
+    4 wrong line clusters 3 -> tree 3 | model tree branch | {} {'0': {'4': 500, '5': 1}, '1': {'5': 296}, '2': {'1': 7}}
+tree 77 branch [(1.0, 500), (0.6045, 478), (0.194, 21)] pair 0.6045 0.194 right 0 /5
+    0 wrong line clusters 3 -> tree 3 | model tree line | {} {'0': {'4': 500}, '1': {'5': 19, '2': 2}, '2': {'2': 476, '5': 2}}
+    1 wrong line clusters 3 -> tree 3 | model tree line | {} {'0': {'4': 500, '2': 1}, '1': {'5': 20}, '2': {'2': 477, '5': 2}}
+    2 wrong line clusters 3 -> tree 3 | model tree line | {} {'0': {'4': 500}, '1': {'5': 19, '2': 6}, '2': {'2': 472, '5': 3}}
+    3 wrong line clusters 3 -> tree 3 | model tree line | {} {'0': {'4': 500, '2': 1}, '1': {'5': 18, '2': 1}, '2': {'2': 476, '5': 2}}
+    4 wrong line clusters 3 -> tree 3 | model tree line | {} {'0': {'4': 500, '2': 1}, '1': {'5': 15}, '2': {'2': 477, '5': 6}}
+1 reads over 5 runs {'pairs': 15, 'both': 78, 'big_only': 1, 'small_only': 0}
+10 reads over 5 runs {'pairs': 10, 'both': 76, 'big_only': 5, 'small_only': 0}
+20 reads over 5 runs {'pairs': 90, 'both': 639, 'big_only': 12, 'small_only': 0}
+24 reads over 5 runs {'pairs': 5, 'both': 59, 'big_only': 2, 'small_only': 0}
+28 reads over 5 runs {}
+29 reads over 5 runs {'pairs': 100, 'both': 717, 'big_only': 43, 'small_only': 0}
+5 reads over 5 runs {}
+9 reads over 5 runs {}
+22 reads over 5 runs {'pairs': 9, 'both': 0, 'big_only': 15, 'small_only': 1}
+36 reads over 5 runs {'pairs': 1, 'both': 0, 'big_only': 10, 'small_only': 1}
+77 reads over 5 runs {}

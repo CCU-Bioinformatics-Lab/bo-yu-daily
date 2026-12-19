@@ -1,0 +1,23 @@
+hponly | K right per run [39, 41, 38, 40, 38] | whole tree right per run [19, 23, 18, 22, 22] | by true shape {'line': '85/125', 'branch': '10/115', '2-line': '9/10'} | right in >= 3 of 5: 19
+lastweek | K right per run [38, 36, 35, 39, 34] | whole tree right per run [30, 29, 28, 30, 27] | by true shape {'line': '78/125', 'branch': '57/115', '2-line': '9/10'} | right in >= 3 of 5: 29
+joint | K right per run [43, 44, 43, 45, 42] | whole tree right per run [39, 39, 37, 39, 36] | by true shape {'line': '93/125', 'branch': '88/115', '2-line': '9/10'} | right in >= 3 of 5: 39
+model | K right per run [44, 48, 45, 47, 46] | whole tree right per run [39, 44, 40, 41, 40] | by true shape {'line': '106/125', 'branch': '89/115', '2-line': '9/10'} | right in >= 3 of 5: 43
+lastweek vs hponly: trees better 20 worse 8 p 0.036
+joint vs lastweek: trees better 20 worse 2 p 0.00012
+model vs lastweek: trees better 24 worse 1 p 1.5e-06
+model vs joint: trees better 8 worse 3 p 0.23
+hponly wrong as {'branch->line': 81, 'line->2-line': 26, 'branch->2-line': 17, 'line->branch': 10, 'line->((((()))))': 4, 'branch->(((()())))': 3, 'branch->((((()))))': 2, 'branch->(((())()))': 2}
+lastweek wrong as {'line->2-line': 42, 'branch->line': 36, 'branch->2-line': 17, 'branch->(((())()))': 5, 'line->((((()))))': 3, 'line->branch': 1, 'line->(((()())))': 1, '2-line->line': 1}
+joint wrong as {'line->2-line': 30, 'branch->line': 25, 'branch->2-line': 2, 'line->((((()))))': 1, 'line->branch': 1, '2-line->line': 1}
+model wrong as {'branch->line': 24, 'line->2-line': 17, 'branch->2-line': 2, 'line->((((()))))': 1, 'line->branch': 1, '2-line->line': 1}
+nine trees, whole tree right of 5: hponly lastweek joint model
+24 line 0 0 0 0
+28 line 0 0 0 0
+4 line 1 1 4 4
+42 branch 0 0 3 3
+10 line 1 1 1 2
+39 line 0 0 3 3
+25 line 3 1 4 4
+34 branch 0 0 5 5
+60 branch 0 0 5 5
+always the same shape: line [25, 25, 25, 25, 25] branch [23, 23, 23, 23, 23]

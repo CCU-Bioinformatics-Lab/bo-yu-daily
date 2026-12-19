@@ -1,0 +1,138 @@
+5 ccf 0.3247 0.05 snv 480 12 lastweek ok 1 joint ok 0
+    False False {} recon {}
+    True False {} recon {}
+    False False {} recon {}
+    False False {} recon {}
+    False False {} recon {}
+6 ccf 0.8019 0.0967 snv 312 161 lastweek ok 5 joint ok 5
+    True True {'pairs': 2, 'both': 0, 'Aonly': 16, 'Bonly': 1} recon {'pairs': 2, 'both': 0, 'Aonly': 16, 'Bonly': 1}
+    True True {'pairs': 2, 'both': 0, 'Aonly': 10, 'Bonly': 3} recon {'pairs': 2, 'both': 0, 'Aonly': 10, 'Bonly': 3}
+    True True {'pairs': 2, 'both': 0, 'Aonly': 11, 'Bonly': 1} recon {'pairs': 2, 'both': 0, 'Aonly': 11, 'Bonly': 1}
+    True True {'pairs': 1, 'both': 0, 'Aonly': 2, 'Bonly': 2} recon {'pairs': 1, 'both': 0, 'Aonly': 2, 'Bonly': 2}
+    True True {'pairs': 2, 'both': 0, 'Aonly': 14, 'Bonly': 3} recon {'pairs': 2, 'both': 0, 'Aonly': 14, 'Bonly': 3}
+7 ccf 0.1892 0.0399 snv 258 130 lastweek ok 5 joint ok 5
+    True True {'pairs': 4, 'both': 0, 'Aonly': 12, 'Bonly': 3} recon {'pairs': 3, 'both': 0, 'Aonly': 9, 'Bonly': 2}
+    True True {'pairs': 4, 'both': 0, 'Aonly': 9, 'Bonly': 3} recon {'pairs': 2, 'both': 0, 'Aonly': 4, 'Bonly': 1}
+    True True {'pairs': 6, 'both': 0, 'Aonly': 7, 'Bonly': 5} recon {'pairs': 2, 'both': 0, 'Aonly': 5, 'Bonly': 1}
+    True True {'pairs': 5, 'both': 0, 'Aonly': 3, 'Bonly': 2} recon {'pairs': 6, 'both': 0, 'Aonly': 3, 'Bonly': 2}
+    True True {'pairs': 4, 'both': 0, 'Aonly': 8, 'Bonly': 1} recon {'pairs': 2, 'both': 0, 'Aonly': 4, 'Bonly': 0}
+9 ccf 0.5586 0.2333 snv 23 471 lastweek ok 0 joint ok 1
+    False True {} recon {}
+    False False {} recon {}
+    False False {} recon {}
+    False False {} recon {}
+    False False {} recon {}
+12 ccf 0.4187 0.33 snv 158 342 lastweek ok 0 joint ok 5
+    False True {'pairs': 3, 'both': 0, 'Aonly': 15, 'Bonly': 11} recon {}
+    False True {'pairs': 3, 'both': 0, 'Aonly': 15, 'Bonly': 7} recon {}
+    False True {'pairs': 3, 'both': 0, 'Aonly': 13, 'Bonly': 9} recon {}
+    False True {'pairs': 3, 'both': 0, 'Aonly': 13, 'Bonly': 14} recon {}
+    False True {'pairs': 3, 'both': 0, 'Aonly': 9, 'Bonly': 10} recon {}
+18 ccf 0.6409 0.1848 snv 435 61 lastweek ok 4 joint ok 5
+    True True {'pairs': 2, 'both': 0, 'Aonly': 9, 'Bonly': 3} recon {'pairs': 2, 'both': 0, 'Aonly': 9, 'Bonly': 3}
+    True True {'pairs': 2, 'both': 0, 'Aonly': 11, 'Bonly': 3} recon {'pairs': 2, 'both': 0, 'Aonly': 11, 'Bonly': 3}
+    False True {'pairs': 2, 'both': 0, 'Aonly': 7, 'Bonly': 2} recon {'pairs': 1, 'both': 0, 'Aonly': 3, 'Bonly': 2}
+    True True {'pairs': 2, 'both': 0, 'Aonly': 13, 'Bonly': 2} recon {'pairs': 2, 'both': 0, 'Aonly': 13, 'Bonly': 2}
+    True True {'pairs': 2, 'both': 0, 'Aonly': 8, 'Bonly': 5} recon {'pairs': 2, 'both': 0, 'Aonly': 8, 'Bonly': 5}
+19 ccf 0.1979 0.0833 snv 375 98 lastweek ok 2 joint ok 5
+    True True {'pairs': 4, 'both': 0, 'Aonly': 6, 'Bonly': 3} recon {'pairs': 3, 'both': 0, 'Aonly': 3, 'Bonly': 1}
+    False True {'pairs': 2, 'both': 0, 'Aonly': 5, 'Bonly': 2} recon {'pairs': 1, 'both': 0, 'Aonly': 2, 'Bonly': 0}
+    False True {'pairs': 5, 'both': 0, 'Aonly': 12, 'Bonly': 5} recon {'pairs': 1, 'both': 0, 'Aonly': 1, 'Bonly': 0}
+    False True {'pairs': 4, 'both': 0, 'Aonly': 7, 'Bonly': 6} recon {}
+    True True {'pairs': 5, 'both': 0, 'Aonly': 10, 'Bonly': 4} recon {'pairs': 2, 'both': 0, 'Aonly': 2, 'Bonly': 1}
+22 ccf 0.569 0.0822 snv 194 244 lastweek ok 1 joint ok 1
+    False False {'pairs': 2, 'both': 0, 'Aonly': 0, 'Bonly': 0} recon {'pairs': 2, 'both': 0, 'Aonly': 0, 'Bonly': 0}
+    False False {'pairs': 3, 'both': 0, 'Aonly': 4, 'Bonly': 0} recon {'pairs': 3, 'both': 0, 'Aonly': 4, 'Bonly': 0}
+    True True {'pairs': 3, 'both': 0, 'Aonly': 9, 'Bonly': 1} recon {'pairs': 3, 'both': 0, 'Aonly': 9, 'Bonly': 1}
+    False False {'pairs': 1, 'both': 0, 'Aonly': 2, 'Bonly': 0} recon {'pairs': 1, 'both': 0, 'Aonly': 2, 'Bonly': 0}
+    False False {} recon {}
+26 ccf 0.7218 0.0806 snv 140 279 lastweek ok 4 joint ok 4
+    True True {'pairs': 3, 'both': 0, 'Aonly': 10, 'Bonly': 4} recon {'pairs': 3, 'both': 0, 'Aonly': 10, 'Bonly': 4}
+    True True {'pairs': 3, 'both': 0, 'Aonly': 13, 'Bonly': 2} recon {'pairs': 3, 'both': 0, 'Aonly': 13, 'Bonly': 2}
+    False False {'pairs': 1, 'both': 0, 'Aonly': 5, 'Bonly': 0} recon {'pairs': 1, 'both': 0, 'Aonly': 5, 'Bonly': 0}
+    True True {'pairs': 2, 'both': 0, 'Aonly': 6, 'Bonly': 1} recon {'pairs': 2, 'both': 0, 'Aonly': 6, 'Bonly': 1}
+    True True {'pairs': 3, 'both': 0, 'Aonly': 18, 'Bonly': 5} recon {'pairs': 3, 'both': 0, 'Aonly': 18, 'Bonly': 5}
+32 ccf 0.4392 0.1881 snv 443 54 lastweek ok 4 joint ok 5
+    True True {'pairs': 2, 'both': 0, 'Aonly': 9, 'Bonly': 3} recon {'pairs': 3, 'both': 1, 'Aonly': 9, 'Bonly': 3}
+    True True {'pairs': 2, 'both': 0, 'Aonly': 6, 'Bonly': 5} recon {'pairs': 2, 'both': 0, 'Aonly': 6, 'Bonly': 5}
+    False True {'pairs': 2, 'both': 0, 'Aonly': 14, 'Bonly': 4} recon {'pairs': 1, 'both': 0, 'Aonly': 6, 'Bonly': 1}
+    True True {'pairs': 2, 'both': 0, 'Aonly': 4, 'Bonly': 3} recon {'pairs': 1, 'both': 0, 'Aonly': 4, 'Bonly': 1}
+    True True {'pairs': 2, 'both': 0, 'Aonly': 11, 'Bonly': 3} recon {}
+34 ccf 0.3131 0.1895 snv 479 19 lastweek ok 0 joint ok 5
+    False True {'pairs': 3, 'both': 0, 'Aonly': 5, 'Bonly': 4} recon {}
+    False True {'pairs': 3, 'both': 0, 'Aonly': 9, 'Bonly': 4} recon {}
+    False True {'pairs': 3, 'both': 0, 'Aonly': 9, 'Bonly': 2} recon {}
+    False True {'pairs': 3, 'both': 0, 'Aonly': 5, 'Bonly': 5} recon {}
+    False True {'pairs': 3, 'both': 0, 'Aonly': 4, 'Bonly': 3} recon {}
+35 ccf 0.6259 0.3234 snv 215 284 lastweek ok 4 joint ok 5
+    True True {'pairs': 7, 'both': 0, 'Aonly': 40, 'Bonly': 26} recon {'pairs': 7, 'both': 11, 'Aonly': 39, 'Bonly': 22}
+    True True {'pairs': 7, 'both': 0, 'Aonly': 42, 'Bonly': 20} recon {'pairs': 6, 'both': 2, 'Aonly': 32, 'Bonly': 7}
+    True True {'pairs': 7, 'both': 0, 'Aonly': 37, 'Bonly': 32} recon {'pairs': 7, 'both': 1, 'Aonly': 33, 'Bonly': 23}
+    False True {'pairs': 7, 'both': 0, 'Aonly': 42, 'Bonly': 22} recon {'pairs': 8, 'both': 20, 'Aonly': 34, 'Bonly': 14}
+    True True {'pairs': 7, 'both': 0, 'Aonly': 53, 'Bonly': 19} recon {'pairs': 9, 'both': 5, 'Aonly': 53, 'Bonly': 19}
+36 ccf 0.6089 0.0023 snv 297 7 lastweek ok 0 joint ok 1
+    False False {} recon {}
+    False True {'pairs': 1, 'both': 0, 'Aonly': 10, 'Bonly': 1} recon {'pairs': 1, 'both': 0, 'Aonly': 10, 'Bonly': 1}
+    False False {} recon {}
+    False False {} recon {}
+    False False {} recon {}
+42 ccf 0.0625 0.0097 snv 222 40 lastweek ok 0 joint ok 3
+    False False {} recon {}
+    False True {'pairs': 1, 'both': 0, 'Aonly': 1, 'Bonly': 0} recon {}
+    False True {'pairs': 1, 'both': 0, 'Aonly': 1, 'Bonly': 1} recon {}
+    False False {} recon {}
+    False True {'pairs': 2, 'both': 0, 'Aonly': 4, 'Bonly': 2} recon {}
+45 ccf 0.5285 0.0389 snv 346 75 lastweek ok 4 joint ok 5
+    True True {'pairs': 2, 'both': 0, 'Aonly': 16, 'Bonly': 3} recon {'pairs': 2, 'both': 0, 'Aonly': 16, 'Bonly': 3}
+    True True {'pairs': 2, 'both': 0, 'Aonly': 18, 'Bonly': 3} recon {'pairs': 2, 'both': 0, 'Aonly': 18, 'Bonly': 3}
+    True True {'pairs': 3, 'both': 0, 'Aonly': 11, 'Bonly': 3} recon {'pairs': 3, 'both': 0, 'Aonly': 11, 'Bonly': 3}
+    True True {'pairs': 2, 'both': 0, 'Aonly': 6, 'Bonly': 2} recon {'pairs': 2, 'both': 0, 'Aonly': 6, 'Bonly': 2}
+    False True {'pairs': 1, 'both': 0, 'Aonly': 3, 'Bonly': 2} recon {'pairs': 1, 'both': 0, 'Aonly': 3, 'Bonly': 2}
+47 ccf 0.5228 0.2033 snv 192 301 lastweek ok 5 joint ok 5
+    True True {'pairs': 11, 'both': 0, 'Aonly': 71, 'Bonly': 25} recon {'pairs': 12, 'both': 0, 'Aonly': 71, 'Bonly': 25}
+    True True {'pairs': 11, 'both': 0, 'Aonly': 66, 'Bonly': 27} recon {'pairs': 10, 'both': 0, 'Aonly': 44, 'Bonly': 11}
+    True True {'pairs': 11, 'both': 0, 'Aonly': 61, 'Bonly': 30} recon {'pairs': 10, 'both': 5, 'Aonly': 53, 'Bonly': 21}
+    True True {'pairs': 11, 'both': 0, 'Aonly': 61, 'Bonly': 32} recon {'pairs': 10, 'both': 0, 'Aonly': 60, 'Bonly': 25}
+    True True {'pairs': 9, 'both': 0, 'Aonly': 60, 'Bonly': 18} recon {'pairs': 9, 'both': 0, 'Aonly': 60, 'Bonly': 18}
+51 ccf 0.5744 0.1792 snv 273 225 lastweek ok 4 joint ok 5
+    True True {'pairs': 3, 'both': 0, 'Aonly': 16, 'Bonly': 4} recon {'pairs': 3, 'both': 0, 'Aonly': 16, 'Bonly': 4}
+    True True {'pairs': 3, 'both': 0, 'Aonly': 9, 'Bonly': 7} recon {'pairs': 5, 'both': 6, 'Aonly': 9, 'Bonly': 7}
+    True True {'pairs': 3, 'both': 0, 'Aonly': 15, 'Bonly': 6} recon {'pairs': 3, 'both': 0, 'Aonly': 15, 'Bonly': 6}
+    True True {'pairs': 3, 'both': 0, 'Aonly': 14, 'Bonly': 4} recon {'pairs': 3, 'both': 0, 'Aonly': 14, 'Bonly': 4}
+    False True {'pairs': 3, 'both': 0, 'Aonly': 19, 'Bonly': 1} recon {'pairs': 4, 'both': 5, 'Aonly': 19, 'Bonly': 1}
+60 ccf 0.3556 0.2481 snv 483 17 lastweek ok 0 joint ok 5
+    False True {'pairs': 1, 'both': 0, 'Aonly': 7, 'Bonly': 5} recon {}
+    False True {'pairs': 1, 'both': 0, 'Aonly': 8, 'Bonly': 3} recon {}
+    False True {'pairs': 1, 'both': 0, 'Aonly': 7, 'Bonly': 6} recon {}
+    False True {'pairs': 1, 'both': 0, 'Aonly': 8, 'Bonly': 3} recon {}
+    False True {'pairs': 1, 'both': 0, 'Aonly': 5, 'Bonly': 3} recon {}
+63 ccf 0.7529 0.0204 snv 357 36 lastweek ok 4 joint ok 4
+    True True {'pairs': 3, 'both': 0, 'Aonly': 27, 'Bonly': 3} recon {'pairs': 3, 'both': 0, 'Aonly': 27, 'Bonly': 3}
+    True True {'pairs': 1, 'both': 0, 'Aonly': 1, 'Bonly': 1} recon {'pairs': 1, 'both': 0, 'Aonly': 1, 'Bonly': 1}
+    False False {'pairs': 2, 'both': 0, 'Aonly': 1, 'Bonly': 0} recon {'pairs': 2, 'both': 0, 'Aonly': 1, 'Bonly': 0}
+    True True {'pairs': 2, 'both': 0, 'Aonly': 10, 'Bonly': 1} recon {'pairs': 2, 'both': 0, 'Aonly': 10, 'Bonly': 1}
+    True True {'pairs': 1, 'both': 0, 'Aonly': 6, 'Bonly': 1} recon {'pairs': 1, 'both': 0, 'Aonly': 6, 'Bonly': 1}
+71 ccf 0.3848 0.2139 snv 447 52 lastweek ok 2 joint ok 4
+    False True {'pairs': 1, 'both': 0, 'Aonly': 6, 'Bonly': 3} recon {}
+    False False {'pairs': 1, 'both': 0, 'Aonly': 8, 'Bonly': 0} recon {'pairs': 1, 'both': 0, 'Aonly': 8, 'Bonly': 0}
+    True True {'pairs': 1, 'both': 0, 'Aonly': 5, 'Bonly': 4} recon {}
+    False True {'pairs': 1, 'both': 0, 'Aonly': 3, 'Bonly': 5} recon {'pairs': 1, 'both': 0, 'Aonly': 0, 'Bonly': 0}
+    True True {'pairs': 1, 'both': 0, 'Aonly': 11, 'Bonly': 2} recon {'pairs': 1, 'both': 0, 'Aonly': 11, 'Bonly': 2}
+72 ccf 0.6889 0.0384 snv 379 52 lastweek ok 5 joint ok 5
+    True True {'pairs': 5, 'both': 0, 'Aonly': 32, 'Bonly': 2} recon {'pairs': 5, 'both': 0, 'Aonly': 32, 'Bonly': 2}
+    True True {'pairs': 5, 'both': 0, 'Aonly': 38, 'Bonly': 2} recon {'pairs': 5, 'both': 0, 'Aonly': 38, 'Bonly': 2}
+    True True {'pairs': 3, 'both': 0, 'Aonly': 11, 'Bonly': 2} recon {'pairs': 3, 'both': 0, 'Aonly': 11, 'Bonly': 2}
+    True True {'pairs': 5, 'both': 0, 'Aonly': 29, 'Bonly': 2} recon {'pairs': 5, 'both': 0, 'Aonly': 29, 'Bonly': 2}
+    True True {'pairs': 3, 'both': 0, 'Aonly': 22, 'Bonly': 1} recon {'pairs': 3, 'both': 0, 'Aonly': 22, 'Bonly': 1}
+75 ccf 0.3295 0.0758 snv 349 125 lastweek ok 3 joint ok 5
+    True True {'pairs': 3, 'both': 0, 'Aonly': 6, 'Bonly': 2} recon {'pairs': 3, 'both': 0, 'Aonly': 6, 'Bonly': 2}
+    False True {'pairs': 3, 'both': 0, 'Aonly': 5, 'Bonly': 1} recon {'pairs': 3, 'both': 1, 'Aonly': 2, 'Bonly': 0}
+    True True {'pairs': 2, 'both': 0, 'Aonly': 2, 'Bonly': 1} recon {'pairs': 2, 'both': 0, 'Aonly': 2, 'Bonly': 1}
+    True True {'pairs': 2, 'both': 0, 'Aonly': 6, 'Bonly': 2} recon {'pairs': 2, 'both': 0, 'Aonly': 6, 'Bonly': 2}
+    False True {'pairs': 2, 'both': 0, 'Aonly': 1, 'Bonly': 0} recon {'pairs': 3, 'both': 1, 'Aonly': 1, 'Bonly': 0}
+77 ccf 0.6045 0.194 snv 478 21 lastweek ok 0 joint ok 0
+    False False {} recon {}
+    False False {} recon {}
+    False False {} recon {}
+    False False {} recon {}
+    False False {} recon {}
