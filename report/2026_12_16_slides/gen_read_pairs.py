@@ -13,6 +13,19 @@ from slidekit import S, page, write_page
 W, H = 1200, 600
 s = S("read-pairs", W, H)
 PAT = ["11", "10", "01", "00"]
+HP11 = "#3FA535"          # reads with any alt = HP1-1 (user comment 2026-12-19, same green as hp-cluster)
+
+
+def readline(x1, y, x2, p, sw):
+    """Read line: green when it carries an alt (HP1-1), dark otherwise."""
+    if "1" in p:
+        s.raw(f'<line x1="{x1}" y1="{y}" x2="{x2}" y2="{y}" stroke="{HP11}" stroke-width="{sw + 1}" stroke-linecap="round"/>')
+    else:
+        s.line(x1, y, x2, y, "ink", sw)
+
+
+def hp11(x, y):
+    s.raw(f'<text x="{x}" y="{y}" text-anchor="end" class="b" style="fill:{HP11}">HP1-1</text>')
 
 
 def site(x, y, on, r=7):
@@ -25,7 +38,7 @@ def site(x, y, on, r=7):
 
 def glyph(x, y, p, r=7, gap=24):
     """Pattern glyph: two dots on a short read stub."""
-    s.line(x - 12, y, x + gap + 12, y, "ink", 2.5)
+    readline(x - 12, y, x + gap + 12, p, 2.5)
     site(x, y, p[0] == "1", r)
     site(x + gap, y, p[1] == "1", r)
 
@@ -51,7 +64,9 @@ READS = [(150, 640), (210, 690), (130, 600), (240, 670)]
 GX = 800
 for j, ((a, b), p) in enumerate(zip(READS, PAT)):
     y = 72 + j * 26
-    s.line(a, y, b, y, "ink", 3)
+    readline(a, y, b, p, 3)
+    if "1" in p:
+        hp11(X0 - 14, y + 7)
     site(SX1, y, p[0] == "1")
     site(SX2, y, p[1] == "1")
     s.arrow(b + 14, y, GX - 30, y, None, "line2", 2, head=7)
@@ -129,14 +144,15 @@ for k, (x0, name) in enumerate([(15, "CONIPHER"), (615, "diplosim")]):
     else:
         for j, p in enumerate(["11", "10", "00"]):
             y = BY0 + 116 + j * 18
-            s.line(b1 - 50, y, b2 + 50, y, "ink", 2.5)
+            readline(b1 - 50, y, b2 + 50, p, 2.5)
             site(b1, y, p[0] == "1", 5)
             site(b2, y, p[1] == "1", 5)
+        hp11(b1 - 60, BY0 + 132)
         tick(b2 + 80, BY0 + 134, True)
 
 TITLE = "讀數配對：一條 long read 跨過兩個 SNV"
-NOTES = ("上面是 HP1 上的兩個 SNV。每條黑線是一條 long read，同時蓋住兩個位置；實心紅點是 alt，帶這個突變，空心圈是 ref，沒帶；"
-         "所以一條 read 給出 11、10、01、00 其中一種。模擬設定是 read 長 20 kb、每 Mb 5 個 SNV。"
+NOTES = ("上面是 HP1 上的兩個 SNV。每條線是一條 long read，同時蓋住兩個位置；實心紅點是 alt，帶這個突變，空心圈是 ref，沒帶；"
+         "所以一條 read 給出 11、10、01、00 其中一種。只要帶任何一個 alt，這條 read 就是 HP1-1，畫成綠色；兩個都沒帶的 00 是 HP1，維持黑色。模擬設定是 read 長 20 kb、每 Mb 5 個 SNV。"
          "中間三格：兩個 SNV 都在 main，同一 clone，只有 11 和 00；"
          "SNV1 在 main、SNV2 在 subclone，祖先到後代，不會有 01；"
          "兩個 SNV 在兩個兄弟 subclone，不會有 11。"

@@ -36,13 +36,12 @@
     "conipher-vs-diplosim",
     "hp-cluster",
     "hp-merged",
+    "read-pairs",
+    "pair-rescue",
     "hp-result",
     "hp-gaps",
-    "read-pairs",
     "pairs-result",
     "pair-cluster",
-    "limit-1p1",
-    "ccf-nested",
     "cn-result",
     "seg-result",
     "body-events",
@@ -85,9 +84,35 @@
       "description": "拷貝數區域：分群考慮拷貝數狀態",
       "start": "seg-result"
     },
+    "s16": {
+      "description": "② 讀數配對：加入分群",
+      "start": "pair-cluster"
+    },
+    "s17": {
+      "before": "pairs-result",
+      "description": "① HP 分相：怎麼分群",
+      "seq": 0,
+      "start": null
+    },
+    "s18": {
+      "before": "pairs-result",
+      "description": "① HP 分相：分群還分不開的 9 棵",
+      "seq": 0,
+      "start": null
+    },
+    "s19": {
+      "before": "pairs-result",
+      "description": "① HP 分相：CCF 差太小就分不開",
+      "seq": 0,
+      "start": null
+    },
     "s2": {
       "description": "模擬器特徵總覽",
       "start": "features"
+    },
+    "s20": {
+      "description": "模擬乾淨 vs 接近真實",
+      "start": "sim-richness"
     },
     "s3": {
       "before": "conipher-vs-diplosim",
@@ -100,16 +125,22 @@
       "start": "conipher-vs-diplosim"
     },
     "s5": {
+      "before": "pairs-result",
       "description": "① HP 分相：重建結果",
-      "start": "hp-result"
+      "seq": 0,
+      "start": null
     },
     "s6": {
+      "before": "pairs-result",
       "description": "① HP 分相：還沒解決的樹",
-      "start": "hp-gaps"
+      "seq": 0,
+      "start": null
     },
     "s7": {
+      "before": "pairs-result",
       "description": "② 讀數配對",
-      "start": "read-pairs"
+      "seq": 0,
+      "start": null
     },
     "s8": {
       "description": "② 讀數配對：重建結果",
@@ -119,27 +150,9 @@
       "description": "拷貝數事件（背景）",
       "start": "body-events"
     },
-    "s16": {
-      "description": "② 讀數配對：加入分群",
-      "start": "pair-cluster"
-    },
-    "s17": {
-      "description": "① HP 分相：怎麼分群",
-      "start": "hp-cluster"
-    },
-    "s18": {
-      "description": "① HP 分相：分群還分不開的 9 棵",
-      "start": "hp-merged"
-    },
-    "s19": {
-      "before": "hp-result",
-      "description": "① HP 分相：CCF 差太小就分不開",
-      "seq": 0,
-      "start": null
-    },
-    "s20": {
-      "description": "模擬乾淨 vs 接近真實",
-      "start": "sim-richness"
+    "s21": {
+      "description": "② 讀數配對：分群救回 6 棵",
+      "start": "pair-rescue"
     }
   },
   "title": "模擬器 diplosim 與 CONIPHER"

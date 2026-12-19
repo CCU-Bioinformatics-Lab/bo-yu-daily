@@ -117,7 +117,7 @@ for y, (lab, icon, vals) in zip(RY, rows):
     if y != RY[-1]:
         s.line(625, y + 50, 1180, y + 50, "line", 1)
 
-NOTES = ("這頁加上讀數配對。同樣是第 8 頁那 50 棵模擬樹、同樣固定參數，多了讀長 20 kb、每 Mb 5 個 SNV，每棵樹大約 52 組配對。"
+NOTES = ("這頁加上讀數配對。同樣是第 10 頁那 50 棵模擬樹、同樣固定參數，多了讀長 20 kb、每 Mb 5 個 SNV，每棵樹大約 52 組配對。"
          "三組都先用同一份 HP 預先分群，分群完全相同，只換排樹用的資訊：HP 是用每個 SNV 那條 HP 上的讀數排樹，"
          "read pair 是幾乎只靠同一條 read 上兩個 SNV 的組合排樹，HP 加 read pair 是兩者一起。"
          "左邊整棵樹全對：HP 18 棵，read pair 26 棵，HP 加 read pair 也是 26 棵。read pair 比 HP 多對 9 棵、少對 1 棵，p 值 0.02；"

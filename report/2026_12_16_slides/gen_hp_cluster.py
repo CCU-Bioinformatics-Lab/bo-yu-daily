@@ -69,7 +69,8 @@ def site(x, y, on, r=5):
 
 
 ALT_L = {1, 5, 9, 12}   # 4 alt reads out of 16, mixed parents
-ALT_R = {0, 3, 5, 7}    # the same 4 alt reads, all on HP1
+ALT_R = {0, 1, 2, 3}    # the same 4 alt reads, all on HP1, grouped on top so one label fits (user comment 2026-12-19)
+HP11 = "#3FA535"          # HP1-1 reads: green, different from the main-clone green
 
 
 def reads_left(x0):
@@ -92,8 +93,13 @@ def reads_right(x0):
     s.star(sx, 82, 13, "mut")
     for j in range(8):
         y = 104 + j * 13
-        s.line(a + (j * 37) % 40, y, b - (j * 23) % 40, y, "hp1", 3)
+        if j in ALT_R:
+            s.raw(f'<line x1="{a + (j * 37) % 40}" y1="{y}" x2="{b - (j * 23) % 40}" y2="{y}" stroke="{HP11}" stroke-width="4" stroke-linecap="round"/>')
+        else:
+            s.line(a + (j * 37) % 40, y, b - (j * 23) % 40, y, "hp1", 3)
         site(sx, y, j in ALT_R)
+    s.raw(f'<text x="{b + 12}" y="131" text-anchor="start" class="b" style="fill:{HP11}">HP1-1</text>')
+    s.text(b + 12, 183, "HP1", "b", "start", "hp1")
     s.text(x0 + 56, 222, "HP2", "b", "end", "hp2")
     s.bar(a, 215, b - a, "hp2", 14)
     for j in range(8):
@@ -156,10 +162,10 @@ TITLE = "HP 分相：怎麼分群"
 NOTES = ("左邊是 PyClone-VI 的做法（PhyClone 建議用它先分群）：在每個 SNV 位置，把兩條親代染色體的 read 全部放在一起算，"
          "上面例子 16 條 read 裡 4 條帶突變，4 除以 16，大約是 CCF 的一半；每個 SNV 都算出這個值，再照這個值分群。"
          "右邊是 haploclone：先用 germline 分相把 read 分成 HP1 和 HP2，這個 SNV 在 HP1 上，"
-         "就只用 HP1 的 read，也就是 HP1-1 除以 HP1-1 加 HP1-0，4 除以 8，大約就是 CCF；"
+         "就只用 HP1 的 read。帶突變的 4 條是 HP1-1，畫成綠色；沒帶突變的 4 條是 HP1，維持藍色。HP1-1 除以 HP1-1 加 HP1，4 除以 8，大約就是 CCF；"
          "HP2 那邊永遠是 ref，不帶資訊，所以丟掉。接著對這個值做二項式混合模型分群，用 bootstrap 檢定決定幾群，"
          "分好的群在建樹時固定不動。"
-         "最下面是同一批 50 棵樹（第 8 頁那 50 棵）分群後群數對的棵數：左邊實際跑 PyClone-VI（總讀數，預設 beta-binomial）27 棵，"
+         "最下面是同一批 50 棵樹（第 10 頁那 50 棵）分群後群數對的棵數：左邊實際跑 PyClone-VI（總讀數，預設 beta-binomial）27 棵，"
          "右邊 haploclone 的 HP 預先分群 41 棵；PyClone-VI 改用 binomial 是 38 棵，讓它吃同 HP 讀數是 38 到 39 棵，"
          "所以差別來自 HP 資訊，不是分群程式。"
          f"下排是第 {SEED} 棵模擬樹的實際數字，三個 clone 的 CCF 是 {cc}，每群畫 20 個 SNV，顏色是真正屬於哪個 clone。"
