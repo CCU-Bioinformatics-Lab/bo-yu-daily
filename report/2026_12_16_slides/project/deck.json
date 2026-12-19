@@ -34,10 +34,11 @@
     "features",
     "flow-features",
     "pairs-result",
-    "pair-cluster",
-    "joint-model",
-    "hp-cluster",
     "hp-merged",
+    "joint-model",
+    "pair-cluster",
+    "joint-left",
+    "hp-cluster",
     "read-pairs",
     "pair-rescue",
     "sim-richness",
@@ -100,7 +101,7 @@
     },
     "s18": {
       "before": "cn-result",
-      "description": "① HP 分相：分群還分不開的 9 棵",
+      "description": "① HP 分群＋讀數配對排樹分不好的樹",
       "seq": 1,
       "start": null
     },
@@ -133,7 +134,7 @@
     "s23": {
       "before": null,
       "description": "這星期：HP 和讀數配對一起分群",
-      "start": "hp-merged"
+      "start": "read-pairs"
     },
     "s3": {
       "before": "pair-rescue",
@@ -174,6 +175,10 @@
     "s9": {
       "description": "拷貝數事件（背景）",
       "start": "body-events"
+    },
+    "s24": {
+      "description": "② 讀數配對：聯合分群後還剩的 11 棵",
+      "start": "joint-left"
     }
   },
   "title": "模擬器 diplosim 與 CONIPHER"

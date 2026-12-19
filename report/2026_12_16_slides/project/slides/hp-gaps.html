@@ -5,7 +5,7 @@
 
 <div style="position:absolute; left:128px; right:128px; bottom:64px; display:flex; flex-direction:row; justify-content:space-between">
 <p style="font-size:24px; color:#5A6A62">模擬器 diplosim 與 CONIPHER</p>
-<p style="font-size:24px; color:#5A6A62">15 / 22</p>
+<p style="font-size:24px; color:#5A6A62">16 / 23</p>
 </div>
 <p style="position:absolute; top:40px; right:128px; width:72px; font-size:56px; font-weight:700; line-height:1; text-align:right; color:#2C5F9E">①</p>
 <aside>給 HP 之後，50 棵裡還有 32 棵分不好，這頁看錯成什麼樣子。第一種 13 棵：真值是分支樹，兩個兄弟 subclone 被排成上下，變成一條直線，例如 CCF 0.64 和 0.18 的兄弟。第二種 2 棵：反過來，真值是直線，親代 0.37、子代 0.14，被排成兄弟。這兩種是樹形問題，分群已經對了，下一個特徵讀數配對可以處理：兄弟 clone 之間不會有 11 的 read，上下就會有。第三種 17 棵是分群就錯了：兩個 clone 被併成一群，或 SNV 分錯群，例如親代 0.94、子代 0.92 只差 0.02。分群錯的話，排樹用什麼都救不回來，要更深定序或更多 SNV。所以讀數配對可能幫上忙的是 15 棵。</aside>

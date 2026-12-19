@@ -1,7 +1,7 @@
 """12-16 deck page joint-model (user 2026-12-19: 「第五頁插入新分群模型hp和read-pair聯合架構，也是用示意圖表示，一樣用第四頁中的haplcone模組來修改」).
 The haploclone module of flow-features with the clustering step opened up: HP counts and read pairs enter ONE score; from 1 cluster, try one more cluster
 and keep it only when the data get clearly more likely (autoexp/20261218/real11/m6c.py: mixture model + EM, likelihood ratio against simulated data).
-Tree step drawn dashed: not evaluated yet for this model. Everything is 示意.
+Everything is 示意.
 """
 from slidekit import S, page, write_page, docfile, lib
 
@@ -99,12 +99,12 @@ for k in range(4):
         s.arrow(gx - 10, PY, gx + 11, PY, None, "ink2", 3.5, head=9)
         tick(cx, PY - CH / 2 - 24, not bad)
 
-# ---- next step: tree (not evaluated with this model) ----
+# ---- next step: tree, done by haploclone with read pairs as last week (evaluated 2026-12-19, summary_tree.txt) ----
 TX, TW = 1042, 150
 mid = X0 + 2 * (CW + CG) + CW / 2
 s.path(f"M{mid} {PY + CH / 2 + 44} L{mid} {YB + 92} L{TX + TW / 2} {YB + 92}", c="stok", sw=4)
 s.arrow(TX + TW / 2, YB + 92, TX + TW / 2, PY + 72, c="stok", sw=4, head=14)
-s.rect(TX, PY - 66, TW, 132, "on", "ink2", r=14, sw=2.5, dash=True)
+s.rect(TX, PY - 66, TW, 132, "on", "ink2", r=14, sw=3)
 P = [(TX + 24, PY), (TX + 72, PY), (TX + 122, PY - 34), (TX + 122, PY + 34)]
 for a, b in ((0, 1), (1, 2), (1, 3)):
     s.line(*P[a], *P[b], "line2", 3.5)
@@ -113,10 +113,10 @@ for q, c in zip(P, ("normal", "c1", "c2", "c3")):
 s.text(TX + TW / 2, PY - 84, "排樹", "h", "middle", "ink2")
 
 TITLE = "這星期：HP 和讀數配對一起分群"
-NOTES = ("這頁說明上一頁的聯合分群怎麼做：把第 4 頁 haploclone 的分群那一步換掉，圖是示意。"
+NOTES = ("這頁說明這星期的聯合分群怎麼做：把第 4 頁 haploclone 的分群那一步換掉，圖是示意。"
          "左邊兩種資料都進到分群。HP 分相看每個 SNV 的比例像不像同一群；讀數配對看兩個突變在同一條 read 上有沒有一起出現，從來不一起出現，就是不同群。"
          "重點是中間的加號：兩種證據放進同一個分數一起算，不是先用一個分完、再用另一個修。"
          "右邊決定幾群：從一群開始，每次試著多切一群，資料明顯更合理才切；不夠明顯就停，圖上停在三群。"
-         "分好群才排樹。虛線框表示這星期只評估分群，還沒有看排樹的結果；這個模型目前是實驗程式，還沒放進 haploclone。")
+         "分好群才排樹。排樹和上星期一樣，用讀數配對。這個分群模型目前是實驗程式，還沒放進 haploclone，排樹才是交給 haploclone。")
 
 write_page("joint-model", page("joint-model", TITLE, s, notes=NOTES))

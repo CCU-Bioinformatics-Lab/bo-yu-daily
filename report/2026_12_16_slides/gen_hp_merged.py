@@ -1,85 +1,94 @@
-"""12-16 deck page hp-merged: the 9 of 50 trees that HP-only clustering merges (user 2026-12-19: HP information only, simpler
-picture, keep only the key numbers and words).
+"""12-16 deck page hp-merged (page 6): the trees last week's method gets wrong, by category (user 2026-12-19: title 「HP 分群＋讀數配對排樹分不好的樹」,
+「幫我分析類別，並重新設計該頁，一樣以示意圖為主，不要用過多文字」). Replaces the HP-only 9-tree version (live_backup/2026-12-19).
 
-Counts: hp_merged_5draws.tsv = same 50 trees, reads simulated 5 times, no read errors, clustering on SNVs with >= 1 alt read
-(autoexp/20261218, arm hp1). A tree is listed when at least 3 of the 5 runs merge two clones.
-  CCF 太接近         6 trees (4, 10, 24, 28, 39, 42): gap 0.02-0.09, drawn s24
-  小 clone、SNV 太少  3 trees (25, 34, 60): gap 0.11-0.15, small clone 17-37 SNVs, drawn s34
-The 12-15 version (3 categories with dot plots, one run) is in git history.
+Source: lab_report/haploclone_reconstruction/2026-12-19_joint_same_reads/{why_lastweek.txt,sib_reads.txt}: 50 trees, reads simulated 5 times, no read errors,
+whole-tree topology; listed = wrong in >= 3 of 5 runs (21 trees). Category = most common wrong result, merged trees split by the CCF gap of the merged pair.
+  CCF 太接近  10 trees, gap 0.02-0.09, drawn 24 | 小 clone、SNV 太少  4 trees, 17-37 SNVs, gap 0.11-0.20, drawn 34
+  兄弟變父子   7 trees; in 28 of their 29 wrong runs no "01" read (small clone only) links the two reconstructed clusters, drawn 77.
 """
-import csv
 import math
+import re
 
 from slidekit import S, page, write_page
 
-ROWS = {int(r["tree"]): r for r in csv.DictReader(open("hp_merged_5draws.tsv"), delimiter="\t")}
-CLOSE, SMALL = (24, 28, 4, 10, 39, 42), (34, 60, 25)
-gap = {t: round(float(r["ccf_a"]) - float(r["ccf_b"]), 2) for t, r in ROWS.items()}
-small = {t: min(int(r["snv_a"]), int(r["snv_b"])) for t, r in ROWS.items()}
-assert sorted(CLOSE + SMALL) == sorted(ROWS) and all(int(r["hp_wrong_of5"]) >= 3 for r in ROWS.values())
-assert (min(gap[t] for t in CLOSE), max(gap[t] for t in CLOSE)) == (0.02, 0.09)
-assert (min(gap[t] for t in SMALL), max(gap[t] for t in SMALL)) == (0.11, 0.15)
-assert (min(small[t] for t in SMALL), max(small[t] for t in SMALL)) == (17, 37)
+CLOSE, SMALL, SIB = {1, 4, 10, 20, 24, 28, 29, 39, 12, 42}, {25, 30, 34, 60}, {5, 9, 19, 22, 36, 71, 77}
+SRC = "../../lab_report/haploclone_reconstruction/2026-12-19_joint_same_reads/why_lastweek.txt"
+listed = {int(x) for x in re.findall(r"^(\d+) (?:line|branch) \[", open(SRC).read(), re.M)}
+assert CLOSE | SMALL | SIB == listed and len(listed) == 21 == len(CLOSE) + len(SMALL) + len(SIB)
 
-W, H = 1200, 490
-PW, GAP, PH = 588, 24, 486
+GREEN = "#3FA535"                                      # HP1-1 reads, as on read-pairs
+W, H, PW, PG = 1200, 496, 384, 24
 s = S("hp-merged", W, H)
+R, GX = 22, 78
 
 
-# ---- helpers (same look as gen_hp_gaps.py) ----
-def node(x, y, r, col, faint=False):
-    if col == "normal":
-        s.circle(x, y, r, "normal", "cellline", 2)
-    elif faint:
-        s.circle(x, y, r, col, col, 2.5, dash=True, op=.35)
-    else:
-        s.circle(x, y, r, col, "on", 2)
-
-
-def half(x, y, r, left, right, sw=3):
+def half(x, y, r, sw=3):
     """Merged node (ICONS 兩群被併成一群)."""
-    s.raw(f'<path d="M{x},{y - r} A{r},{r} 0 0 0 {x},{y + r} Z" fill="var(--{left})"/>')
-    s.raw(f'<path d="M{x},{y - r} A{r},{r} 0 0 1 {x},{y + r} Z" fill="var(--{right})"/>')
+    s.raw(f'<path d="M{x},{y - r} A{r},{r} 0 0 0 {x},{y + r} Z" fill="var(--c2)"/>')
+    s.raw(f'<path d="M{x},{y - r} A{r},{r} 0 0 1 {x},{y + r} Z" fill="var(--c3)"/>')
     s.circle(x, y, r, None, "ink2", sw)
 
 
-def edge(a, b, r=15, dash=False):
-    dx, dy = b[0] - a[0], b[1] - a[1]
-    d = math.hypot(dx, dy)
-    s.line(a[0] + dx / d * r, a[1] + dy / d * r, b[0] - dx / d * r, b[1] - dy / d * r, "line2", 3.5, dash)
+def draw(edges, nodes):
+    """nodes: name -> (x, y, r, colour or 'half'); edges drawn between circle rims."""
+    for a, b in edges:
+        (x1, y1, r1, _), (x2, y2, r2, _) = nodes[a], nodes[b]
+        d = math.hypot(x2 - x1, y2 - y1)
+        ux, uy = (x2 - x1) / d, (y2 - y1) / d
+        s.line(x1 + ux * r1, y1 + uy * r1, x2 - ux * r2, y2 - uy * r2, "line2", 3.5)
+    for x, y, r, c in nodes.values():
+        half(x, y, r) if c == "half" else s.circle(x, y, r, c, "cellline" if c == "normal" else "on", 2)
 
 
-R, TY = 26, 232
+def tree(x, y, kind, r3=R):
+    n = {"n": (x, y, R, "normal"), "1": (x + GX, y, R, "c1")}
+    if kind == "merged":
+        n["m"] = (x + 2 * GX, y, R + 2, "half"); e = [("n", "1"), ("1", "m")]
+    elif kind == "chain":
+        n["2"], n["3"] = (x + 2 * GX, y, R, "c2"), (x + 3 * GX, y, r3, "c3"); e = [("n", "1"), ("1", "2"), ("2", "3")]
+    else:
+        n["2"], n["3"] = (x + 2 * GX, y - 36, R, "c2"), (x + 2 * GX, y + 36, r3, "c3"); e = [("n", "1"), ("1", "2"), ("1", "3")]
+    draw(e, n)
+    return n
 
 
-def panel(x0, title, n, small_clone, la, lb, key):
-    s.rect(x0, 0, PW, PH, "panel", r=14)
-    s.text(x0 + PW / 2, 52, title, "big", "middle", "ink")
-    s.text(x0 + PW / 2, 94, f"{n} 棵", "big", "middle", "mut")
-    s.text(x0 + 150, 146, "真值", "h", "middle", "ink2")
-    s.text(x0 + 462, 146, "HP 分群", "h", "middle", "ink2")
-    # clusters only, no tree edges (user 2026-12-19: 第7、9頁都改成只畫分群，不要連線)
-    r3 = 18 if small_clone else R
-    for dx, c, r in ((62, "c1", R), (150, "c2", R), (238, "c3", r3)):
-        node(x0 + dx, TY, r, c)
-    s.text(x0 + 150, TY + 64, la, "h", "middle", "c2")
-    s.text(x0 + 238, TY + 64, lb, "h", "middle", "c3d")
-    s.arrow(x0 + 306, TY, x0 + 360, TY, None, "ink2", 4, head=14)
-    node(x0 + 418, TY, R, "c1"); half(x0 + 506, TY, R + 2, "c2", "c3")
-    s.text(x0 + 506, TY + 64, "併成一群", "h", "middle", "mut")
-    for j, t in enumerate(key):
-        s.text(x0 + PW / 2, 380 + j * 46, t, "big", "middle", "ink")
-
-
-panel(0, "CCF 太接近", 6, False, "0.94", "0.92", ["CCF 只差 0.02–0.09"])
-panel(PW + GAP, "小 clone、SNV 太少", 3, True, "0.31", "0.19", ["小的那群只有 17–37 個 SNV", "CCF 差 0.11–0.15"])
+T1, T2 = 168, 318
+PANELS = [("CCF 太接近", CLOSE, "chain", "merged", R, ("0.94", "0.92")),
+          ("小 clone、SNV 太少", SMALL, "branch", "merged", 14, ("0.31", "0.19")),
+          ("兄弟變父子", SIB, "branch", "chain", 14, ("0.60", "0.19"))]
+for i, (title, trees, true, got, r3, (la, lb)) in enumerate(PANELS):
+    x0 = i * (PW + PG); cx = x0 + PW / 2; tx = x0 + 96
+    s.rect(x0, 0, PW, H, "panel", r=14)
+    s.text(cx, 48, title, "big", "middle", "ink")
+    s.text(cx, 90, f"{len(trees)} 棵", "big", "middle", "mut")
+    s.text(x0 + 20, T1 + 8, "真值", "b", "start", "ink2"); s.text(x0 + 20, T2 + 8, "重建", "b", "start", "ink2")
+    n = tree(tx, T1, true, r3)
+    if true == "chain":
+        s.text(n["2"][0], T1 + 50, la, "b", "middle", "c2"); s.text(n["3"][0], T1 + 50, lb, "b", "middle", "c3d")
+    else:
+        s.text(n["2"][0] + 32, n["2"][1] + 7, la, "b", "start", "c2"); s.text(n["3"][0] + 32, n["3"][1] + 7, lb, "b", "start", "c3d")
+    s.arrow(tx + GX, T1 + 62, tx + GX, T2 - 40, None, "ink2", 4, head=13)
+    tree(tx, T2, got, r3)
+    if i == 0:
+        s.text(cx, 440, "CCF 只差 0.02–0.09", "big", "middle", "ink")
+    elif i == 1:
+        s.text(cx, 440, "只有 17–37 個 SNV", "big", "middle", "ink")
+    else:                                              # the read that would tell siblings apart: small clone's SNV only (01)
+        a, b, y = cx - 50, cx + 50, 416
+        for sx, c in ((a, "c2"), (b, "c3")):
+            s.circle(sx, y - 26, 9, c, "on", 1.5)
+        s.raw(f'<line x1="{a - 55}" y1="{y}" x2="{b + 55}" y2="{y}" stroke="{GREEN}" stroke-width="5" stroke-linecap="round"/>')
+        s.circle(a, y, 9, "on", "mut", 3); s.circle(b, y, 10, "mut")
+        s.text(b + 72, y + 7, "01", "n", "start", "ink2")
+        s.text(cx, 466, "幾乎沒有這種 read", "big", "middle", "ink")
 
 NOTES = (
-    "這頁只看 HP 資訊的分群。和第 14 頁同樣的 50 棵樹，沒有讀錯，read 重新模擬 5 次，群數對 38 到 43 棵。"
-    "5 次裡至少錯 3 次的有 9 棵，全都是把兩個 clone 併成一群，原因分兩種。"
-    "左邊 6 棵是 CCF 太接近，只差 0.02 到 0.09。圖上是第 24 棵，0.94 和 0.92，兩群的 SNV 比例幾乎一樣，看不出是兩群。"
-    "右邊 3 棵差距比較大，0.11 到 0.15，但是小的那群只有 17 到 37 個 SNV，太少，就被大的那群蓋過去。圖上是第 34 棵，0.31 和 0.19。圖上一個圓就是一群，這頁只看分群，不看演化樹。"
-    "幾乎看不到的 clone 不算錯，所以比第 8 頁單次的 41 棵寬一點。"
+    "這頁看上星期的做法，HP 分群加讀數配對排樹，哪些樹重建不好。50 棵樹沒有讀錯，read 模擬 5 次，看整棵樹的拓樸；5 次裡至少錯 3 次的有 21 棵，分三類。"
+    "前兩類共 14 棵，都是兩群併成一群，少了一個 clone。"
+    "左邊 10 棵是 CCF 太接近，只差 0.02 到 0.09，圖上是第 24 棵。其中 3 棵是分群有分開，但是第二群很靠近主幹的 1.0，排樹時又被併掉。"
+    "中間 4 棵是小 clone，只有 17 到 37 個 SNV，CCF 差 0.11 到 0.20 還是被大的那群蓋過去，圖上是第 34 棵。"
+    "右邊 7 棵群數大多是對的，錯在樹形：兄弟被排成父子，圖上是第 77 棵。要證明是兄弟，要有 read 只帶小群的突變、沒帶大群的突變，也就是 01。"
+    "這 7 棵錯的 29 次裡，有 28 次排樹時一條 01 都看不到，剩下的資訊是小的 CCF 可以放進大的裡面，就被排成父子。"
 )
 
-write_page("hp-merged", page("hp-merged", "HP 分相：分群還分不開的 9 棵", s, notes=NOTES))
+write_page("hp-merged", page("hp-merged", "HP 分群＋讀數配對排樹分不好的樹", s, notes=NOTES))
