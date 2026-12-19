@@ -184,4 +184,4 @@
 
 ## autoexp 自主實驗
 
-全部 14 次（20261208–20261215）的題目、一句結論、報告、branch 與 main_work 外資料夾的位置，見 [`autoexp/README.md`](autoexp/README.md)。
+全部 15 次（20261208–20261218）的題目、一句結論、報告、branch 與 main_work 外資料夾的位置，見 [`autoexp/README.md`](autoexp/README.md)。

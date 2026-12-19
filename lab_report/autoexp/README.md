@@ -35,6 +35,7 @@
 | 20261213b | 多 SNV read、甲基化、SV、配對可辨識性 | 配對讓可辨識樹 46 → 64–79／120；SC7 PacBio 型保留組 22 → 32 | 只有 [`REVIEW.md`](../../autoexp/20261213b/REVIEW.md) | `read-error-20261214`、`sv-link-20261213b`、`cis-shared-reads-20261213b` |
 | 20261214 | 接近真實的 ONT 錯誤下超過 SC7 | 舊模擬偏樂觀（同 read 算兩次）；A7 第三保留組 10 → 25／120 | 只有 REVIEW（branch `autoexp/20261214`） | `badreads-20261214`、`sitedisp-20261214`、`readseed-20261214` |
 | 20261215 | HG008 讀數統計；A7 群數檢定；位點錯誤 | A7 假群 13／20 → 0；校準後配對 19 → 37／120；真實位點錯誤＝約 1% 離群，M2b 13 → 22、17 → 25 | 只有 REVIEW（branch `autoexp/20261215`） | `siteout-20261215` |
+| 20261218 | 1+1 只有 SNV：固定 50 棵的群數能不能穩定全對 | 沒做到：真實讀錯下固定 50 棵群數對 42–44（原做法 12），7 棵每份 read 都分不開；全新混合 1–5 群的樹 80／120（原做法 42／119），分得開的 76／81 沒過 95%；2% 假 SNV 讓 1 群的樹全部多切 | 只有 [`REVIEW.md`](../../autoexp/20261218/REVIEW.md)（branch `autoexp/20261218`，tag `autoexp-start-20261218`） | —（diplosim 沿用 `siteout-20261215`） |
 
 ## main_work 外的資料
 
@@ -56,6 +57,7 @@
 | 20261213b | `autoexp_20261213b_data/` | 已刪 | 2026-12-17 已不存在（原約 16 G） |
 | 20261214 | `autoexp_20261214_data/` | 已刪 | 2026-12-17 已不存在（原約 14 G） |
 | 20261215 | `autoexp_20261215_data/` | 6.7 G | `sets`（6.1 G：tune／hold／hold2／h3 等各組模擬與 A7／M2／M2b 輸出）、`audit`（乾淨 worktree 重現）、`eda`（HG008 逐 read 掃描）、`indel`、`meth`、`real`（HG008 抽樣）、`src`（diplosim `siteout-20261215` worktree）、`tmp_cal`、`tmp_cmp`、`scratch`、`bin` |
+| 20261218 | `autoexp_20261218_data/` | 5.1 G | `sets`（模擬與各方法答案：固定 50 棵 fix／nfix／cfix／cfs1–4、新樹 hold／nhold／chold／alt／mhold、審查 v_*）、`audit`（乾淨 worktree 重現）、`hg008_reads`（HG008 主幹 SNV 的逐 read 表）、`b1_out`、`verify_agent`、`dir2_agent`、`scratch_agent`、`src`（diplosim worktree）、`bin` |
 
 數字仍可從 `autoexp/<日期>/` 的摘要讀到；要重跑照 `LOG.md` 的重跑指令（模擬由 seed 決定，可重產）。
 
