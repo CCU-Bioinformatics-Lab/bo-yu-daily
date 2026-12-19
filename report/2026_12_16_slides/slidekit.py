@@ -42,7 +42,7 @@ FONT = "Noto Sans TC, Arial, sans-serif"
 MONO = "JetBrains Mono, Courier New, monospace"
 
 DECK_TITLE = "模擬器 diplosim 與 CONIPHER"
-ORDER = ["arch", "validation-flow", "features", "conipher-vs-diplosim", "hp-cluster", "hp-merged", "ccf-gap", "hp-result", "hp-gaps", "read-pairs", "pairs-result", "pair-cluster", "limit-1p1", "ccf-nested", "cn-result", "seg-result", "body-events", "event-trees", "second-event", "mut-loss", "multicopy-pairs"]
+ORDER = ["arch", "validation-flow", "sim-richness", "features", "conipher-vs-diplosim", "hp-cluster", "hp-merged", "hp-result", "hp-gaps", "read-pairs", "pairs-result", "pair-cluster", "limit-1p1", "ccf-nested", "cn-result", "seg-result", "body-events", "event-trees", "second-event", "mut-loss", "multicopy-pairs"]
 SECTIONS = {
  "arch": "研究架構",
  "two-data": "模擬器的兩種資料",
@@ -58,6 +58,7 @@ SECTIONS = {
  "multicopy-pairs": "多拷貝區的配對",
  "features": "模擬器特徵",
  "validation-flow": "驗證流程",
+ "sim-richness": "模擬乾淨 vs 接近真實",
  "hp-result": "HP 分相：重建結果",
  "hp-gaps": "HP 分相：還沒解決的樹",
  "pairs-result": "讀數配對：重建結果",

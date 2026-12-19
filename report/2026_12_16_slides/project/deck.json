@@ -31,11 +31,11 @@
   "order": [
     "arch",
     "validation-flow",
+    "sim-richness",
     "features",
     "conipher-vs-diplosim",
     "hp-cluster",
     "hp-merged",
-    "ccf-gap",
     "hp-result",
     "hp-gaps",
     "read-pairs",
@@ -132,8 +132,14 @@
       "start": "hp-merged"
     },
     "s19": {
+      "before": "hp-result",
       "description": "① HP 分相：CCF 差太小就分不開",
-      "start": "ccf-gap"
+      "seq": 0,
+      "start": null
+    },
+    "s20": {
+      "description": "模擬乾淨 vs 接近真實",
+      "start": "sim-richness"
     }
   },
   "title": "模擬器 diplosim 與 CONIPHER"
