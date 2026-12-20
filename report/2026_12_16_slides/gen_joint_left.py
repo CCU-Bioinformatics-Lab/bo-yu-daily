@@ -20,7 +20,7 @@ assert CLOSE | TRUNK | SIB == {int(x) for x in re.findall(r"^tree (\d+) ", open(
 GREEN = "#3FA535"                                      # HP1-1 reads, as on read-pairs
 W, H, PW, PG = 1200, 530, 384, 24
 s = S("joint-left", W, H)
-R, GX = 21, 74
+R, GX = 21, 62
 T1, T2, T3 = 156, 272, 362
 
 
@@ -60,12 +60,13 @@ PANELS = [("CCF 太接近", CLOSE, [None, "c1", ("c2", "c3")], [N, "c1", ("c2", 
           ("貼近主幹", TRUNK, [None, "c1", "c2", "c3"], [N, ("c1", "c2"), "c3"], 3, R),
           ("兄弟變父子", SIB, [None, "c1", "c2", "c3"], [N, "c1", "c2", "c3"], 3, 14)]
 for i, (title, trees, groups, got, bad, r3) in enumerate(PANELS):
-    x0 = i * (PW + PG); cx = x0 + PW / 2; tx = x0 + 92
+    x0 = i * (PW + PG); cx = x0 + PW / 2; tx = x0 + 131
     s.rect(x0, 0, PW, H, "panel", r=14)
     s.text(cx, 46, title, "big", "middle", "ink")
     s.text(cx, 86, f"{len(trees)} 棵", "big", "middle", "mut")
-    for y, lab in ((T1, "真值"), (T2, "分群"), (T3, "排樹")):
-        s.text(x0 + 16, y + 8, lab, "b", "start", "ink2")
+    ax = x0 + 56                                       # labels name the architecture (user 2026-12-20: 「看清楚是甚麼架構」)
+    for y, lab in ((T1 + 8, "真值"), (T2 + 8, "聯合分群"), (T3 - 3, "read_pair"), (T3 + 21, "排樹")):
+        s.text(ax, y, lab, "b", "middle", "ink2")
     if i < 2:
         row(tx, T1, [N, "c1", "c2", "c3"])
         for k, v, c in (((2, "0.94", "c2"), (3, "0.92", "c3d")) if i == 0 else ((1, "1.00", "c1"), (2, "0.95", "c2"))):
@@ -73,11 +74,10 @@ for i, (title, trees, groups, got, bad, r3) in enumerate(PANELS):
     else:
         branch(tx, T1, r3)
         s.text(tx + 2 * GX + 30, T1 - 27, "0.60", "b", "start", "c2"); s.text(tx + 2 * GX + 30, T1 + 41, "0.19", "b", "start", "c3d")
-    ax = x0 + 36
-    s.arrow(ax, T1 + 26, ax, T2 - 24, None, "ink2", 3.5, head=11); s.arrow(ax, T2 + 22, ax, T3 - 22, None, "ink2", 3.5, head=11)
+    s.arrow(ax, T1 + 26, ax, T2 - 24, None, "ink2", 3.5, head=11); s.arrow(ax, T2 + 22, ax, T3 - 26, None, "ink2", 3.5, head=11)
     row(tx, T2, groups, lines=False, r3=r3); row(tx, T3, got, r3=r3)
     n, y = (len(groups), T2) if bad == 2 else (len(got), T3)
-    cross(min(tx + n * GX - 14, x0 + PW - 22), y)
+    cross(min(tx + n * GX - 8, x0 + PW - 20), y)
     if i == 0:
         s.text(cx, 470, "CCF 只差 0.02–0.08", "big", "middle", "ink")
     elif i == 1:
@@ -92,12 +92,12 @@ for i, (title, trees, groups, got, bad, r3) in enumerate(PANELS):
         s.text(cx, 498, "這種 read 一條都沒有", "big", "middle", "ink")
 
 NOTES = (
-    "這頁接第 8 頁：只把分群換成聯合分群、排樹還沒換的時候，第 6 頁那 21 棵救回 10 棵，還剩 11 棵，5 次裡至少錯 3 次，沒有新增錯的樹。小 clone 那一類 4 棵全部救回，所以這頁沒有。"
-    "每一格從上到下是真值、分群、排樹，紅色叉叉是出錯的那一步。"
+    "這頁的架構是聯合分群加 read_pair 排樹，就是第 8 頁右邊那根：分群同時用 HP 和讀數配對，排樹只用讀數配對，還沒換成聯合排樹。第 6 頁那 21 棵救回 10 棵，還剩 11 棵，5 次裡至少錯 3 次，沒有新增錯的樹。小 clone 那一類 4 棵全部救回，所以這頁沒有。"
+    "每一格從上到下是真值、聯合分群、read_pair 排樹，紅色叉叉是出錯的那一步。"
     "左邊 3 棵是 CCF 太接近，只差 0.02 到 0.08，分群還是併在一起。圖上是第 24 棵，跨到兩群的 read 幾乎兩個突變都帶，分不出來。"
     "中間 3 棵是第二群貼近主幹，CCF 只比主幹低 0.02 到 0.06。分群其實已經分開了，是排樹那一步又把它併回主幹。圖上是第 1 棵。"
     "這一類換成第 10 頁的聯合排樹就解決了：這 3 棵分別對 5 次、5 次、4 次。另外兩類 8 棵還是沒解決。"
     "右邊 5 棵是兄弟變父子，圖上是第 77 棵。要證明是兄弟，要有只帶小群突變的 read，也就是 01。這 5 棵錯的 22 次，兩群之間一條 01 都沒有。"
 )
 
-write_page("joint-left", page("joint-left", "聯合分群後還沒解決的 11 棵", s, notes=NOTES))
+write_page("joint-left", page("joint-left", "聯合分群＋read_pair 排樹後還沒解決的 11 棵", s, notes=NOTES))

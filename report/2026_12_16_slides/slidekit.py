@@ -110,7 +110,7 @@ def svg_markup(s, label, max_h=None):
 
 NO_EYEBROW = set(ORDER)  # user 2026-12-12: pure pictures, no text
 # user 2026-12-12: from the HP page on, each page shows the feature name from the overview page as its title
-FEATURE_TITLE = {"joint-left8": "聯合分群＋聯合排樹後還沒解決的 8 棵", "joint-flow": "驗證流程：聯合分群＋聯合排樹", "joint-result": "聯合分群＋聯合排樹：重建結果", "joint-left": "聯合分群後還沒解決的 11 棵", "joint-model": "這星期：HP 和讀數配對一起分群", "flow-features": "驗證流程：加上 HP 分相和讀數配對", "ccf-gap": "HP 分相：CCF 差太小就分不開", "hp-cluster": "HP 分相：怎麼分群", "hp-merged": "HP 分群＋讀數配對排樹分不好的樹", "validation-flow": "模擬和重建的驗證流程", "conipher-vs-diplosim": "HP 分相", "hp-result": "HP 分相：重建結果",
+FEATURE_TITLE = {"joint-left8": "聯合分群＋聯合排樹後還沒解決的 8 棵", "joint-flow": "驗證流程：聯合分群＋聯合排樹", "joint-result": "聯合分群＋聯合排樹：重建結果", "joint-left": "聯合分群＋read_pair 排樹後還沒解決的 11 棵", "joint-model": "這星期：HP 和讀數配對一起分群", "flow-features": "驗證流程：加上 HP 分相和讀數配對", "ccf-gap": "HP 分相：CCF 差太小就分不開", "hp-cluster": "HP 分相：怎麼分群", "hp-merged": "HP 分群＋讀數配對排樹分不好的樹", "validation-flow": "模擬和重建的驗證流程", "conipher-vs-diplosim": "HP 分相", "hp-result": "HP 分相：重建結果",
  "hp-gaps": "HP 分相：還沒解決的樹", "limit-1p1": "1+1 只有 SNV：分群和樹形都到資料上限",
  "pairs-result": "上星期：HP 分群＋讀數配對排樹結果", "read-pairs": "讀數配對", "pairs-result": "上星期：HP 分群＋讀數配對排樹結果", "cn-result": "拷貝數區域：重建結果", "seg-result": "拷貝數區域：分群加入拷貝數狀態", "body-events": "拷貝數事件",
                  "event-trees": "拷貝數事件", "second-event": "第二次事件", "mut-loss": "突變消失",
