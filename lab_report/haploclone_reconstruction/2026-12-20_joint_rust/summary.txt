@@ -1,0 +1,17 @@
+original 50 | rust_joint vs python joint_hp1 | same K 247/250, same clusters 241/250, same tree shape 247/250 | LR of the first two steps: differs > 0.1 in 7/500, max 2.43
+   joint_hp1 [39, 43, 39, 42, 39] 202 >=3/5 42
+   rust_joint [38, 43, 39, 42, 39] 201 >=3/5 41
+   changed [(0, 41, 'K 2->3', 'right True->False', 'p(2->3) 0.00247'), (1, 24, 'K 2->3', 'right False->True', 'p(2->3) 0.00825'), (1, 42, 'K 3->2', 'right True->False', 'p(2->3) 0.0103')]
+original 50 | rust_rule vs python rule_hp1 | same K 249/250, same clusters 241/250, same tree shape 248/250 | LR of the first two steps: differs > 0.1 in 7/500, max 2.43
+   rule_hp1 [39, 44, 40, 43, 40] 206 >=3/5 43
+   rust_rule [38, 43, 40, 43, 40] 204 >=3/5 42
+   changed [(0, 41, 'K 2->3', 'right True->False', 'p(2->3) 0.00247'), (1, 42, 'K 3->3', 'right True->False', 'p(2->3) 0.0103')]
+fresh 50 | rust_joint vs python joint_hp1 | same K 247/250, same clusters 235/250, same tree shape 247/250 | LR of the first two steps: differs > 0.1 in 6/500, max 1.85
+   joint_hp1 [46, 43, 43, 40, 42] 214 >=3/5 43
+   rust_joint [45, 43, 43, 41, 43] 215 >=3/5 43
+   changed [(0, 31011, 'K 3->2', 'right True->False', 'p(2->3) 0.0225'), (3, 31006, 'K 4->3', 'right False->True', 'p(2->3) 6.57e-19'), (4, 31011, 'K 2->3', 'right False->True', 'p(2->3) 0.00996')]
+fresh 50 | rust_rule vs python rule_hp1 | same K 248/250, same clusters 234/250, same tree shape 248/250 | LR of the first two steps: differs > 0.1 in 6/500, max 1.85
+   rule_hp1 [46, 44, 43, 40, 44] 217 >=3/5 44
+   rust_rule [46, 44, 43, 41, 45] 219 >=3/5 44
+   changed [(3, 31006, 'K 4->3', 'right False->True', 'p(2->3) 6.57e-19'), (4, 31011, 'K 2->3', 'right False->True', 'p(2->3) 0.00996')]
+seconds per run, clustering + tree: median 15.3 max 63.0 n 1000
