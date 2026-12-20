@@ -1,0 +1,36 @@
+== genome x1 (0 Gb, 1000 SNVs): right of finished runs; last column = reads that only carry the smaller clone (siblings: 01) / only the bigger (10), per run
+  1  lastweek_vaf100 1/5  lastweek_hp1 3/5  joint_vaf100 3/5  joint_hp1 5/5 | 01/10/11 0/0/76 0/3/30 0/1/13 0/3/28 0/8/31
+ 20  lastweek_vaf100 4/5  lastweek_hp1 5/5  joint_vaf100 3/5  joint_hp1 5/5 | 01/10/11 0/4/159 0/3/168 0/3/77 0/4/189 0/5/163
+ 29  lastweek_vaf100 4/5  lastweek_hp1 5/5  joint_vaf100 3/5  joint_hp1 5/5 | 01/10/11 0/2/88 0/5/95 0/13/266 0/8/110 0/17/189
+ 10  lastweek_vaf100 2/5  lastweek_hp1 2/5  joint_vaf100 2/5  joint_hp1 4/5 | 01/10/11 0/4/39 0/4/110 0/7/63 0/1/10 0/2/22
+ 24  lastweek_vaf100 2/5  lastweek_hp1 2/5  joint_vaf100 0/5  joint_hp1 1/5 | 01/10/11 0/0/68 0/0/25 0/2/69 0/0/37 0/1/41
+ 28  lastweek_vaf100 0/5  lastweek_hp1 0/5  joint_vaf100 1/5  joint_hp1 1/5 | 01/10/11 0/0/0 0/1/5 0/0/0 0/2/0 0/0/0
+  5  lastweek_vaf100 1/5  lastweek_hp1 0/5  joint_vaf100 0/5  joint_hp1 1/5 | 01/10/11 0/0/0 0/0/0 0/0/0 0/1/0 0/0/0
+  9  lastweek_vaf100 2/5  lastweek_hp1 2/5  joint_vaf100 2/5  joint_hp1 2/5 | 01/10/11 4/9/0 0/0/0 0/0/0 0/0/0 4/9/0
+ 22  lastweek_vaf100 5/5  lastweek_hp1 5/5  joint_vaf100 5/5  joint_hp1 5/5 | 01/10/11 4/29/0 7/16/0 10/32/0 3/21/0 3/22/0
+ 36  lastweek_vaf100 1/5  lastweek_hp1 1/5  joint_vaf100 1/5  joint_hp1 2/5 | 01/10/11 1/5/0 0/0/0 0/0/0 0/0/0 0/0/0
+ 77  lastweek_vaf100 2/5  lastweek_hp1 2/5  joint_vaf100 3/5  joint_hp1 3/5 | 01/10/11 1/7/0 2/1/0 0/0/0 3/1/0 0/0/0
+== genome x5 (1 Gb, 5000 SNVs): right of finished runs; last column = reads that only carry the smaller clone (siblings: 01) / only the bigger (10), per run
+  1  lastweek_vaf100 5/5  lastweek_hp1 5/5  joint_vaf100 5/5  joint_hp1 5/5 | 01/10/11 0/10/319 0/10/220 0/19/230 0/7/167 0/15/251
+ 20  lastweek_vaf100 5/5  lastweek_hp1 5/5  joint_vaf100 5/5  joint_hp1 5/5 | 01/10/11 0/23/839 0/16/701 0/16/819 0/24/757 0/18/675
+ 29  lastweek_vaf100 4/5  lastweek_hp1 4/5  joint_vaf100 5/5  joint_hp1 5/5 | 01/10/11 0/33/551 0/44/641 0/50/629 0/46/764 0/45/685
+ 10  lastweek_vaf100 2/5  lastweek_hp1 2/5  joint_vaf100 4/5  joint_hp1 4/5 | 01/10/11 0/14/140 0/13/156 0/5/164 0/9/120 0/3/138
+ 24  lastweek_vaf100 0/5  lastweek_hp1 0/5  joint_vaf100 2/5  joint_hp1 2/5 | 01/10/11 0/4/150 0/3/128 0/1/111 0/3/132 0/5/206
+ 28  lastweek_vaf100 2/5  lastweek_hp1 1/5  joint_vaf100 4/5  joint_hp1 4/5 | 01/10/11 0/0/12 0/2/12 0/3/18 0/3/25 0/2/20
+  5  lastweek_vaf100 4/5  lastweek_hp1 4/5  joint_vaf100 5/5  joint_hp1 5/5 | 01/10/11 10/28/0 6/23/0 10/38/0 1/9/0 3/5/0
+  9  lastweek_vaf100 2/5  lastweek_hp1 2/5  joint_vaf100 5/5  joint_hp1 5/5 | 01/10/11 17/54/0 21/28/0 16/41/0 15/17/0 8/24/0
+ 22  lastweek_vaf100 5/5  lastweek_hp1 5/5  joint_vaf100 5/5  joint_hp1 5/5 | 01/10/11 35/158/0 14/102/0 22/140/0 17/131/0 25/146/0
+ 36  lastweek_vaf100 4/5  lastweek_hp1 4/5  joint_vaf100 4/5  joint_hp1 5/5 | 01/10/11 1/26/0 0/0/0 1/4/0 1/9/0 2/11/0
+ 77  lastweek_vaf100 4/5  lastweek_hp1 4/5  joint_vaf100 4/5  joint_hp1 4/5 | 01/10/11 12/34/0 7/16/0 12/32/0 8/26/0 12/50/0
+== genome x15 (3 Gb, 15000 SNVs): right of finished runs; last column = reads that only carry the smaller clone (siblings: 01) / only the bigger (10), per run
+  1  lastweek_vaf100 5/5  lastweek_hp1 5/5  joint_vaf100 0/0  joint_hp1 0/0 | 01/10/11 0/31/667 0/32/498 0/19/504 0/41/588 0/26/700
+ 20  lastweek_vaf100 5/5  lastweek_hp1 5/5  joint_vaf100 0/0  joint_hp1 0/0 | 01/10/11 0/59/2254 0/53/2230 0/57/2379 0/51/2263 0/71/2369
+ 29  lastweek_vaf100 5/5  lastweek_hp1 5/5  joint_vaf100 0/0  joint_hp1 0/0 | 01/10/11 0/135/2252 0/102/1985 0/137/2378 0/126/2201 0/122/2241
+ 10  lastweek_vaf100 3/5  lastweek_hp1 2/5  joint_vaf100 4/5  joint_hp1 3/5 | 01/10/11 0/36/515 0/25/460 0/40/502 0/57/564 0/57/659
+ 24  lastweek_vaf100 0/5  lastweek_hp1 0/5  joint_vaf100 3/5  joint_hp1 3/5 | 01/10/11 0/8/398 0/13/580 0/9/416 0/29/577 0/11/430
+ 28  lastweek_vaf100 2/5  lastweek_hp1 2/5  joint_vaf100 5/5  joint_hp1 5/5 | 01/10/11 0/7/82 0/8/75 0/10/85 0/18/78 0/8/53
+  5  lastweek_vaf100 4/5  lastweek_hp1 5/5  joint_vaf100 5/5  joint_hp1 5/5 | 01/10/11 11/40/0 7/17/0 6/22/0 5/24/0 6/24/0
+  9  lastweek_vaf100 5/5  lastweek_hp1 4/5  joint_vaf100 5/5  joint_hp1 5/5 | 01/10/11 25/59/0 37/72/0 54/112/0 21/53/0 31/71/0
+ 22  lastweek_vaf100 5/5  lastweek_hp1 5/5  joint_vaf100 0/0  joint_hp1 0/0 | 01/10/11 63/401/0 71/373/0 86/500/0 99/505/0 66/342/0
+ 36  lastweek_vaf100 5/5  lastweek_hp1 4/5  joint_vaf100 5/5  joint_hp1 5/5 | 01/10/11 2/23/0 1/2/0 0/9/0 4/26/0 3/54/0
+ 77  lastweek_vaf100 5/5  lastweek_hp1 5/5  joint_vaf100 0/0  joint_hp1 0/0 | 01/10/11 40/113/0 21/101/0 23/67/0 48/148/0 24/119/0

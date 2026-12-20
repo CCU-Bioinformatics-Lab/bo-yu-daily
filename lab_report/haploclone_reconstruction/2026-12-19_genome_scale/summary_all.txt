@@ -1,0 +1,7 @@
+missing 0
+lastweek_vaf100 x1 right per draw of 50 [33, 33, 32, 32, 34] {'close': '4/15', 'trunk': '9/15', 'siblings': '11/25'}
+lastweek_vaf100 x5 right per draw of 50 [37, 39, 40, 40, 40] {'close': '4/15', 'trunk': '14/15', 'siblings': '19/25'}
+   x5 vs x1 trees better 24 worse 6 p 0.0014
+lastweek_hp1 x1 right per draw of 50 [35, 36, 34, 31, 33] {'close': '4/15', 'trunk': '13/15', 'siblings': '10/25'}
+lastweek_hp1 x5 right per draw of 50 [36, 40, 39, 40, 40] {'close': '3/15', 'trunk': '14/15', 'siblings': '19/25'}
+   x5 vs x1 trees better 22 worse 7 p 0.0081
