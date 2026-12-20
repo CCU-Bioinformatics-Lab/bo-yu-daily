@@ -5,7 +5,7 @@
 
 <div style="position:absolute; left:128px; right:128px; bottom:64px; display:flex; flex-direction:row; justify-content:space-between">
 <p style="font-size:24px; color:#5A6A62">模擬器 diplosim 與 CONIPHER</p>
-<p style="font-size:24px; color:#5A6A62">4 / 23</p>
+<p style="font-size:24px; color:#5A6A62">4 / 26</p>
 </div>
 
 <aside>這頁接第 2 頁的流程，把 diplosim 換成加了兩個特徵的版本，不再畫沒加特徵的對照。diplosim 隨機產生 50 棵樹，每棵模擬兩種 long read 資料。第一種是 HP 分相，每條 read 知道來自 HP1 還是 HP2。第二種是讀數配對，一條 read 同時蓋到兩個 SNV，就有兩個都帶、只帶一個、都沒帶這幾種組合。兩種資料交給 haploclone，用在不同步驟：分群用 HP 分相，讓每個 SNV 的比例更準；排樹用讀數配對，看兩個突變有沒有一起出現，判斷是祖先和後代，還是兄弟。最後拿重建的樹和模擬的真值比，看形狀是不是一樣；問號表示不一定每棵都對。</aside>

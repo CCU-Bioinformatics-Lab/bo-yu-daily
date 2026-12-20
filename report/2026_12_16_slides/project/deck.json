@@ -38,6 +38,9 @@
     "joint-model",
     "pair-cluster",
     "joint-left",
+    "joint-flow",
+    "joint-result",
+    "joint-left8",
     "hp-cluster",
     "read-pairs",
     "pair-rescue",
@@ -136,6 +139,11 @@
       "description": "這星期：HP 和讀數配對一起分群",
       "start": "read-pairs"
     },
+    "s24": {
+      "before": null,
+      "description": "② 讀數配對：聯合分群後還剩的 11 棵",
+      "start": "hp-cluster"
+    },
     "s3": {
       "before": "pair-rescue",
       "description": "驗證流程",
@@ -175,10 +183,6 @@
     "s9": {
       "description": "拷貝數事件（背景）",
       "start": "body-events"
-    },
-    "s24": {
-      "description": "② 讀數配對：聯合分群後還剩的 11 棵",
-      "start": "joint-left"
     }
   },
   "title": "模擬器 diplosim 與 CONIPHER"
