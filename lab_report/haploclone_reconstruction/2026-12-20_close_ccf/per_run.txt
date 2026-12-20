@@ -1,0 +1,11 @@
+4 CCF 0.4699 0.3787 (10 reads, 11 reads, separated): [(3, 2, True), (3, 3, True), (0, 5, False), (1, 4, True), (3, 3, True)]
+39 CCF 0.1343 0.1048 (10 reads, 11 reads, separated): [(0, 4, False), (3, 12, True), (2, 3, True), (3, 6, True), (1, 13, False)]
+10 CCF 0.8929 0.8228 (10 reads, 11 reads, separated): [(0, 15, False), (1, 14, True), (1, 16, False), (3, 13, True), (0, 18, False)]
+24 CCF 0.944 0.9204 (10 reads, 11 reads, separated): [(0, 14, False), (1, 8, False), (0, 11, False), (1, 11, False), (0, 15, False)]
+28 CCF 0.573 0.4926 (10 reads, 11 reads, separated): [(0, 0, False), (0, 0, False), (0, 0, False), (0, 0, False), (0, 0, False)]
+31022 CCF 0.1642 0.1192 (10 reads, 11 reads, separated): [(0, 0, False), (0, 0, False), (0, 0, False), (0, 0, False), (0, 0, False)]
+31033 CCF 0.8561 0.8395 (10 reads, 11 reads, separated): [(0, 42, False), (1, 44, False), (2, 46, True), (0, 47, False), (1, 42, False)]
+31034 CCF 0.5105 0.5026 (10 reads, 11 reads, separated): [(0, 43, False), (0, 36, False), (0, 46, False), (0, 52, False), (1, 39, False)]
+10 reads 0 separated 0 / 23
+10 reads 1 separated 2 / 9
+10 reads >=2 separated 8 / 8
