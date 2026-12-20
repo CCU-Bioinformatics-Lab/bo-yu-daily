@@ -51,7 +51,7 @@ for i, (runs, col, lab, tc) in enumerate((((30, 29, 28, 30, 27), "hp1l", ("上�
     s.text(cx, Y0 - v * sc + 42, f"{min(runs)}–{max(runs)}", "big", "middle", "ink" if i == 0 else "on")
     s.text(cx, Y0 + 36, lab[0], "h", "middle", tc)
     s.text(cx, Y0 + 70, lab[1], "h", "middle", tc)
-s.text(W / 2, H + 36, "同第 5 頁 50 棵：3 個 clone、1000 個 SNV、purity 1.0、40×；讀長 20 kb、每 Mb 5 個 SNV；沒有讀錯；read 模擬 5 次，長條是平均",
+s.text(W / 2, H + 36, "同第 7 頁 50 棵：3 個 clone、1000 個 SNV、purity 1.0、40×；讀長 20 kb、每 Mb 5 個 SNV；沒有讀錯；read 模擬 5 次，長條是平均",
        "s", "middle", "ink2")
 
 NOTES = ("這頁是這星期的結果，直接看整棵演化樹的拓樸對了幾棵：群數要一樣，樹的形狀也要一模一樣。"
@@ -59,7 +59,7 @@ NOTES = ("這頁是這星期的結果，直接看整棵演化樹的拓樸對了�
          "左邊是上星期的做法，只用 HP 分群，27 到 30 棵；右邊換成 HP 和讀數配對的聯合分群，36 到 39 棵。"
          "以樹來算，20 棵變好、2 棵變差，p 值 0.0001。"
          "主要進步在分支的樹：5 次合計，分支樹從 115 次對 57 次增加到 88 次。"
-         "左邊和第 5 頁右邊那條是同一個結果。"
+         "左邊和第 7 頁右邊那條是同一個結果。"
          "還沒對的，大多是兩群還是併在一起，或是兄弟被排成父子。")
 
 write_page("pair-cluster", page("pair-cluster", "讀數配對：加入分群", s, notes=NOTES))
