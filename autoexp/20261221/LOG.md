@@ -137,3 +137,5 @@
 ### 模擬器修正：copy 連鎖 read（diplosim 498ede4，subagent；`bin/diplosim_rs_cl`）
 - `--read-copy-linked`：每條 read 取細胞裡一個實體 copy，所有位置一致；增加／WGD 會複製帶突變的 copy。1+1 逐位元相同、不加旗標與舊執行檔相同。smoke（230001 WGD，2 copy 的 44 對）：11/10/01/00 = 無旗標 298/289/297/434（20 對三種都 ≥2）→ 有旗標 287/331/408/408（0 對）。
 - 新資料 `sets_cl/`（job gencl-A01），PROTOCOL 追加 17:50。基線重跑：job cl-base-A01、cl-mean2-A01、cl-orm-A01。
+### sets_cl 基線（job cl-base-A01、cl-mean2-A01、cl-orm-A01）
+- base_hp 7／90、G 5／30；jcn_mean2（A8b）14／90、G 11／30；oracle_model_m1 53／90、G 24／30 → 和原資料幾乎相同（7、13、53）。copy 連鎖只改變多 copy 區的配對，而現有做法都丟掉這些配對，符合預期。
