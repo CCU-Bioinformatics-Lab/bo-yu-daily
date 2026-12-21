@@ -9,6 +9,7 @@ sd = float(os.environ.get('CNSD', '0'))
 if sd > 0:
     g = random.Random(sys.argv[1]); err = {}
     def noisy(v, h):
+        if os.environ.get('CNKEEPINT') and float(v) == round(float(v)): return v
         if (v, h) not in err: err[v, h] = g.gauss(0, sd)
         return str(max(0.0, round(float(v) + err[v, h], 4)))
     cn = {m: (noisy(a, 1), noisy(b, 2)) for m, (a, b) in cn.items()}
