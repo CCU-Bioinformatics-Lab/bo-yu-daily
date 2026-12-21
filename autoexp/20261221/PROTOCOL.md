@@ -41,3 +41,7 @@
 
 ## 追加（2026-12-21 15:32）
 - 第 6 行的 ONT 讀錯寫錯：`gen_sets.py` 實際用 autoexp 20261218 M2b 的真實 ONT 設定（每 read 0.014／0.003＋7% 壞 read 0.20／0.05 並丟掉壞 read、`--site-error-disp 2`、outlier 1.3%、`--depth-disp 0.2`、`--noise-profile ont` 含假 SNV）。資料以程式為準，資料沒有改。
+
+## 追加（2026-12-21 17:20）觀察指標：可辨識的樹
+- 理由：外圈 1 發現 CCF 差 < 0.1 的對大半在資訊上分不開（`ident/`），只看 /90 會把資訊上限和方法缺陷混在一起。
+- 新增觀察指標（不改主指標、不改採用門檻）：`ident/ident_trees.tsv` 的 identifiable=yes 的 tree-draw（D1–D3 共 39）中，整棵樹對幾個；以及 identifiable=no 的 51 個中對幾個（表示運氣或多答）。`ident.py` 用了真值與模擬器的 CN 欄，只用於計分，加入 protected.sha256。

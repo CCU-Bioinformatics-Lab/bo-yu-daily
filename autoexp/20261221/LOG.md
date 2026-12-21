@@ -90,3 +90,27 @@
   1. **A8（主線，一般改進）**：方法改吃平均拷貝數（`cnm_hp1/2`，等於完美 CN 呼叫器；`arms/add_cnm.py` 只取 CN_A/CN_B 欄，不碰真值欄）。haploclone 加 `--joint-cn-mean`（subagent 做中）。標明「完美 CN 呼叫」。
   2. **A9（第二線，貢獻）**：分相深度 → 每個 CN 事件的比例 φ 當第二讀值（p1）；先做 p1 的便宜檢驗（φ 是否落在路徑上的 CCF，對照打亂標籤）。
   3. **主線 (3) 偵測下限**：p2 的「真標籤起點的 LR vs 1% 虛無」逐對算，給每棵樹標「分得開／分不開」，報告分得開的樹的正確率（PROTOCOL 追加觀察指標，不改主指標）。
+
+### 試探 A9（第二線：逐位點分相深度 → 事件比例 φ 當系譜標記）〔探索；subagent，`/bip8_disk/boyu114/autoexp_20261221_data/scratch_phi/`〕
+- 結果：**否**。真有亞克隆事件的位點只有 5%（256／5,171）達到 z > 3（φ≈0.4 的一個 copy 在每 HP 20 條 read 下 z≈1）；估到的 φ 中位誤差 0.33、偏高。φ 落在自己路徑 CCF 上：估計值 0.50 vs 打亂 0.31（n=52）、真值 φ 0.70 vs 0.28；相近對上指向自己群 vs 指向另一群幾乎一樣（父子 123：120、兄弟 7：10）。
+- 而且這點訊號幾乎全來自模擬器的放法（diplosim CONIPHER 模式 `prevent_subclonal_cnas`：亞克隆事件只放在亞克隆 SNV 位置、事件 clone 不會是 SNV clone 的後代）；真實的 CN 片段跨所有 clone，訊號會消失。
+- 失敗類型：**資訊上限**（逐位點深度太少）＋評估漏洞（訊號來自模擬器的放法）。若要用 CN 當錨點，要用整段片段（上千條 read）與 alt read 的重數，不是單一位點的深度。→ 第二線改成「片段化 CN」的模擬（`--cn-contiguous`）再測，列為待辦，不在目前的隨機參數資料上做。
+
+### 嘗試 A8：jcn_mean（A7＋平均拷貝數 `--joint-cn-mean`，haploclone 2c8bbd7，`bin/haploclone_jcn_mean`）〔一般改進；完美 CN 呼叫的上限〕
+- 親代 A7（12／90）。預期：同群內 VAF 散開變小、假的低 CCF 群消失（S5）；少切中「被隱藏 CN 遮住」的那部分解開 → 整棵樹 12 → 20+；G 多切減少。陽性對照 oracle_model_mean（真值標籤）預期 > 53。
+- 其他解釋：p2 說剩下的多半是資訊上限 → 若 A8 只減少多切、不減少少切，就支持 p2。放棄條件：整棵樹 ≤ 14／90 且少切不降。
+- 重跑：`bash autoexp/20261221/eval.sh jcn_mean "D1 D2 D3 G" "0 1 2" 20`（job jmean-A01）；`bash autoexp/20261221/eval.sh oracle_model_mean "D1 D2 D3 G" "0 1 2" 8`（job ormean-A01）。
+
+### 偵測下限（主線 (3)；subagent，`ident/ident.py`、`ident/ident_trees.tsv`、`ident/ident_pairs.tsv`）〔oracle〕
+- 定義：真值標籤已知，兩群「分得開」＝分開估 CCF 比共用一個 CCF 的 LR（own-HP 二項式，平均拷貝數、子群 m=1、平台讀錯；加上兩群之間 1 copy 的 read pair）超過 199 次參數 bootstrap 的 99 百分位。整棵樹「可辨識」＝所有 ≥ 5 SNV 的群兩兩分得開。
+- **可辨識的樹：D1 22／30、D2 11／30、D3 6／30 → 39／90**；G 30／30。分不開的 82 對中 80 對 CCF 差 < 0.1（另 2 對是 11 與 30 個 SNV 的小群）；CCF 差 < 0.1 的 163 對只有 83 對分得開，差 ≥ 0.1 的 814 對 812 對分得開。分不開的對多數兩群之間 0 條 read pair。
+- 讀法：**就算知道哪些 SNV 屬於同一群，這批資料最多 39／90 的樹群數可以全對**；剩下的損失幾乎都是 CCF 差 < 0.1 的對。目前最好 12／90。之後報「可辨識的樹中做對幾棵」當觀察指標（PROTOCOL 追加）。
+- oracle_model_mean（真值標籤＋平均 CN，模型自己排樹）：44／90（D1 15、D2 15、D3 14），G 23／30 → 比 oracle_model_m1（53）低 9。原本以為正確的 CN 會讓排樹更準，實際變差 → SURPRISES S6。
+### 結果 A8（jcn_mean；job jmean-A01）〔作廢：實作錯誤〕
+- 11／90，G 7／30 且 3 棵 G 樹只分出 1 群（1→2 LR 0.0）。查 270013：去掉 25 個非整數 CN 的 SNV 就正常（3 群，CCF 0.21／0.38，真值 0.21／0.37）。原因：kf 非整數（1.63）時 m = round(kf) = 2 讓預期 alt 比例 > 1 → NaN 列 → 整個似然壞掉。失敗類型：實作問題。oracle_model_mean（44／90，S6）用的是同一個壞的執行檔 → S6 也要重跑才算。
+- 修正：預期比例上限 1（haploclone 0f8efaa；`bin/haploclone_jcn_mean2`）。重跑為 A8b：`bash autoexp/20261221/eval.sh jcn_mean2 "D1 D2 D3 G" "0 1 2" 20`（job jmean2-A01）、oracle_model_mean2（job ormean2-A01）。
+### 結果 A8b（jcn_mean2；job jmean2-A01，G 1 棵沒跑完）
+- **13／90**（D1 8、D2 5、D3 0），模型自己的樹 13／90；G 9／29（模型樹 12／30）。對 A7：好 2、壞 3（p 1）→ 不採用；對 base：好 5、壞 1（p 0.22）。平均 CN 讓 G 少切 18 → 10、多切 8 → 3，D 組的少切沒動（68 → 71）。
+- oracle_model_mean2：D1–D3 44／90（同壞執行檔的結果）→ S6 成立：真值標籤下，正確平均 CN 的排樹比整數 CN 差（53 → 44）。
+- 觀察指標（`analysis/ident_score.py`）：可辨識的 39 個 tree-draw 中，base 群數對 10、整棵樹 4；A7 11／8；A8b 12／9；oracle_model_m1 39／28。→ **方法在「可辨識」的樹上仍少切 24／39**。
+- 但逐棵看（可辨識卻少切的 24 個）：多數是 0.63／0.61、0.27／0.26、0.94／0.89 這種對。`ident.py` 是「標籤已知」的兩樣本檢定，比任何不知標籤的分群都強太多 → **可辨識的定義太寬**。已請同一個 subagent 加「不知標籤的混合模型」版本（ident2）。在那之前，39 只當上限的上限。
