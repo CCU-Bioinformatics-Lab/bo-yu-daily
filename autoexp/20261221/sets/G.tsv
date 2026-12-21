@@ -1,0 +1,11 @@
+set	seed	kind	pair	ccf	nsnv	n_clones	topology	clone_alpha	n_snv	snvs_per_mb	purity	coverage	read_length	gained	lost	gained_truncal	lost_truncal	wgd	platform
+G	270001	none	/	/	/	4	conipher	1.746	1676	5.191	0.43	50	19000	0.043	0.116	0.507	0.417	False	ont
+G	270004	none	/	/	/	4	conipher	1.117	570	7.924	0.587	40	11000	0.139	0.09	0.391	0.365	True	hifi
+G	270006	none	/	/	/	3	conipher	1.025	1413	7.796	0.985	52	10000	0.084	0.244	0.308	0.711	False	ont
+G	270007	none	/	/	/	4	recursive	1.041	1482	6.429	0.584	60	27000	0.239	0.242	0.63	0.66	False	hifi
+G	270012	none	/	/	/	3	recursive	1.555	557	7.422	0.465	57	24000	0.317	0.049	0.466	0.443	False	hifi
+G	270013	none	/	/	/	3	recursive	1.44	771	6.246	0.772	55	30000	0.061	0.188	0.752	0.9	True	ont
+G	270014	none	/	/	/	3	recursive	1.684	711	6.56	0.718	31	14000	0.032	0.177	0.759	0.707	True	ont
+G	270022	none	/	/	/	3	recursive	0.588	1537	6.062	0.393	56	16000	0.389	0.025	0.68	0.575	False	hifi
+G	270023	none	/	/	/	4	recursive	1.493	1316	5.116	0.358	57	18000	0.02	0.095	0.833	0.398	True	ont
+G	270024	none	/	/	/	3	recursive	1.728	905	8.44	0.982	31	23000	0.384	0.051	0.853	0.724	False	ont
