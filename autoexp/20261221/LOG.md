@@ -132,3 +132,8 @@
 - 多 copy 區只占 HG008 跨讀配對的 5–6.5%（約 126 Mb 有 ≥ 2 copy 的 HP，非 WGD）。本輪資料（CONIPHER 逐位置 CN、20% WGD）約一半 → **多 copy 配對的量在這批資料被高估**，對真實非 WGD 腫瘤幫助小，對 WGD 腫瘤才大。
 - 限制：約 14 對、10 個位點、一個細胞株；沒測亞克隆 CN。
 - 影響：(1) S2 的解釋 = (b) 模擬器設定；**評估資料的多 copy 配對是不真實的**（會假造 10／01）。(2) A11 改成 copy 連鎖模型（同 copy／不同 copy 的混合，s = 0.5）。(3) 模擬器 `--read-patterns` 不能和 `--pair-copy-reads` 一起用 → 派 subagent 在 diplosim 新 branch `copylinked-reads-20261221` 加 `--read-copy-linked`（預設關）。
+### 診斷：真值標籤下的排樹錯誤是不是「CCF 本身就允許」？（`analysis/order_ambig.py`）
+- oracle_model_m1 的 D1–D3：對 52、錯 38；錯的 38 個中 **35 個選到的樹在真值 CCF 下也合 sum rule**（容差 0.02），只有 3 個違反。→ 排樹的錯幾乎都是「CCF 允許多種樹、又沒有 read pair 能分辨」的資訊上限，不是模型估錯。唯一能分辨的是群與群之間的 read（11 → 巢狀；10＋01 → 不同群／兄弟），也就是 read pair 的量。
+### 模擬器修正：copy 連鎖 read（diplosim 498ede4，subagent；`bin/diplosim_rs_cl`）
+- `--read-copy-linked`：每條 read 取細胞裡一個實體 copy，所有位置一致；增加／WGD 會複製帶突變的 copy。1+1 逐位元相同、不加旗標與舊執行檔相同。smoke（230001 WGD，2 copy 的 44 對）：11/10/01/00 = 無旗標 298/289/297/434（20 對三種都 ≥2）→ 有旗標 287/331/408/408（0 對）。
+- 新資料 `sets_cl/`（job gencl-A01），PROTOCOL 追加 17:50。基線重跑：job cl-base-A01、cl-mean2-A01、cl-orm-A01。

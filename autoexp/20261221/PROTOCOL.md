@@ -45,3 +45,8 @@
 ## 追加（2026-12-21 17:20）觀察指標：可辨識的樹
 - 理由：外圈 1 發現 CCF 差 < 0.1 的對大半在資訊上分不開（`ident/`），只看 /90 會把資訊上限和方法缺陷混在一起。
 - 新增觀察指標（不改主指標、不改採用門檻）：`ident/ident_trees.tsv` 的 identifiable=yes 的 tree-draw（D1–D3 共 39）中，整棵樹對幾個；以及 identifiable=no 的 51 個中對幾個（表示運氣或多答）。`ident.py` 用了真值與模擬器的 CN 欄，只用於計分，加入 protected.sha256。
+
+## 追加（2026-12-21 17:50）copy 連鎖版資料 sets_cl
+- 理由：E1（HG008 真實 read）否定了模擬器預設的「逐位置獨立」多 copy 配對；評估資料的多 copy 區配對不真實。diplosim `copylinked-reads-20261221`（498ede4）加 `--read-copy-linked`，1+1 時輸出逐位元相同。
+- `gen_sets_cl.py` 用同樣的樹、參數、read seed 產生 `sets_cl/`（D1–D3、G、H1–H3）；`eval_cl.sh`、`score_cl.py` 只改資料路徑。真值與這些檔案加入 protected.sha256。
+- 之後的主要比較在 sets（原資料）與 sets_cl 兩份都報；涉及多 copy 配對的做法（A11）以 sets_cl 為準，因為只有它的配對是真實的。採用門檻、雜訊與保留組規則不變；保留組的 sets_cl 版本與 sets 版本算同一份保留組（同樣的樹），不另外多用。
