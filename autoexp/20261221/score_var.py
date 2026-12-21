@@ -6,7 +6,7 @@ usage: python3 score.py <arm> "<sets>" "<draws>" [--rows]"""
 import csv, collections, sys, os
 sys.path.insert(0, '/bip8_disk/boyu114/main_work/tools')
 from eval_diplosim_haploclone import newick_parents
-DATA = '/bip8_disk/boyu114/autoexp_20261221_data'; HERE = os.path.dirname(os.path.abspath(__file__))
+VT = os.environ['VTAG']; DATA = '/bip8_disk/boyu114/autoexp_20261221_data'; HERE = os.path.dirname(os.path.abspath(__file__))
 tsv = lambda p: list(csv.DictReader(open(p), delimiter='\t'))
 
 def shape(par):
@@ -31,7 +31,7 @@ def answer(O):
     return {c: up(p) for c, p in ip.items() if c in used}
 
 def score(arm, S, s, r, pair):
-    I = f'{DATA}/sets_var/{os.environ['VTAG']}/{S}/s{s}/r{r}/in'; O = f'{DATA}/runs/{arm}/{S}/s{s}/r{r}'
+    I = f'{DATA}/sets_var/{VT}/{S}/s{s}/r{r}/in'; O = f'{DATA}/runs/{arm}/{S}/s{s}/r{r}'
     if not (os.path.exists(O + '/tree.nwk') and os.path.exists(O + '/map.tsv')): return None
     tc = {x['mutation_id']: x['clone'] for x in tsv(I + '/truth.tsv')}
     seen = collections.Counter(tc[x['mutation_id']] for x in tsv(O + '/a1.tsv') if tc.get(x['mutation_id'], '0') != '0')
