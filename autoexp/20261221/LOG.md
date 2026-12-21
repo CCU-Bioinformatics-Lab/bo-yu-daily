@@ -127,3 +127,8 @@
 ### 嘗試 A11（主線，貢獻）：多 copy 區的 read pair 進聯合似然（`--joint-mc-pairs`，subagent 實作中）
 - 模型：讀自某細胞的一個 copy，各 SNV 以「突變 copy／HP copy」獨立顯示 alt（＝diplosim 預設；S2 提醒真實可能是 copy 連鎖）。親代 A8b（13／90）。預期：相近子群之間可用的 read 約加倍；可辨識但少切的樹 + 3–6；排樹（兄弟 vs 父子）也受益。放棄條件：≤ 14／90。
 ### 探索 E1（真實資料）：HG008 多 copy 區的配對模式是 copy 連鎖還是獨立？（subagent）→ 決定 A11 的模型在真實資料上是否成立。
+### 探索 E1 結果（HG008 真實 read，subagent；`/bip8_disk/boyu114/autoexp_20261221_data/scratch_real_mc/`）〔實測〕
+- **真實資料是 copy 連鎖**：2 copy 的 HP 上，兩個各在一個 copy 的主幹 SNV，同 copy 時 11/10/01/00 = PacBio 431/0/1/440、ONT 233/9/11/301；不同 copy 時 PacBio 0/50/60/1、ONT 0/45/59/4（從來沒有 11）。模擬器預設（逐位置獨立）預測 25/25/25/25 → 被否定。
+- 多 copy 區只占 HG008 跨讀配對的 5–6.5%（約 126 Mb 有 ≥ 2 copy 的 HP，非 WGD）。本輪資料（CONIPHER 逐位置 CN、20% WGD）約一半 → **多 copy 配對的量在這批資料被高估**，對真實非 WGD 腫瘤幫助小，對 WGD 腫瘤才大。
+- 限制：約 14 對、10 個位點、一個細胞株；沒測亞克隆 CN。
+- 影響：(1) S2 的解釋 = (b) 模擬器設定；**評估資料的多 copy 配對是不真實的**（會假造 10／01）。(2) A11 改成 copy 連鎖模型（同 copy／不同 copy 的混合，s = 0.5）。(3) 模擬器 `--read-patterns` 不能和 `--pair-copy-reads` 一起用 → 派 subagent 在 diplosim 新 branch `copylinked-reads-20261221` 加 `--read-copy-linked`（預設關）。
