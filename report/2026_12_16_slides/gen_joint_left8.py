@@ -64,7 +64,6 @@ for i, (title, trees, groups, got, r3) in enumerate(PANELS):
     x0 = i * (PW + PG); cx = x0 + PW / 2; tx = x0 + 176
     s.rect(x0, 0, PW, H, "panel", r=14)
     s.text(cx, 46, title, "big", "middle", "ink")
-    s.text(cx, 86, f"{len(trees)} 棵", "big", "middle", "mut")
     for y, lab in ((T1, "真值"), (T2, "聯合分群"), (T3, "聯合排樹")):
         s.text(x0 + 70, y + 8, lab, "b", "middle", "ink2")
     ax = x0 + 70

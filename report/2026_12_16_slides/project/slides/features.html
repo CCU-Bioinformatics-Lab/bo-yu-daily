@@ -5,7 +5,7 @@
 
 <div style="position:absolute; left:128px; right:128px; bottom:64px; display:flex; flex-direction:row; justify-content:space-between">
 <p style="font-size:24px; color:#5A6A62">模擬器 diplosim 與 CONIPHER</p>
-<p style="font-size:24px; color:#5A6A62">3 / 27</p>
+<p style="font-size:24px; color:#5A6A62">3 / 29</p>
 </div>
 
 <aside>這頁是總覽：模擬器用到的兩個 long read 特徵，後面頁面右上角的圓圈編號一和二就對應這裡。第一個是 HP phasing，中文叫 HP 分相：每個 SNV 會落在 HP1 或 HP2 其中一條上，圖裡紅星在 HP1，青色星在 HP2。第二個是 read-pair，中文叫讀數配對：一條 read 夠長，同時蓋到兩個 SNV，就能看它們是不是一起出現。實心紅點是 alt，代表這條 read 帶這個突變；空心紅圈是 ref，代表沒有帶。這兩個特徵都已經加上 HP 資訊：HP1、HP2 是沒帶突變的 read，HP1-1、HP2-1 是帶突變的 read。接下來先講 HP 分相，再講讀數配對。</aside>

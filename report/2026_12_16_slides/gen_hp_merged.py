@@ -60,7 +60,6 @@ for i, (title, trees, true, got, r3, (la, lb)) in enumerate(PANELS):
     x0 = i * (PW + PG); cx = x0 + PW / 2; tx = x0 + 96
     s.rect(x0, 0, PW, H, "panel", r=14)
     s.text(cx, 48, title, "big", "middle", "ink")
-    s.text(cx, 90, f"{len(trees)} 棵", "big", "middle", "mut")
     s.text(x0 + 20, T1 + 8, "真值", "b", "start", "ink2"); s.text(x0 + 20, T2 + 8, "重建", "b", "start", "ink2")
     n = tree(tx, T1, true, r3)
     if true == "chain":

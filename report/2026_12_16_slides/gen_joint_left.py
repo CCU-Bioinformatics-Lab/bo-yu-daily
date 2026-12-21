@@ -63,7 +63,6 @@ for i, (title, trees, groups, got, bad, r3) in enumerate(PANELS):
     x0 = i * (PW + PG); cx = x0 + PW / 2; tx = x0 + 131
     s.rect(x0, 0, PW, H, "panel", r=14)
     s.text(cx, 46, title, "big", "middle", "ink")
-    s.text(cx, 86, f"{len(trees)} 棵", "big", "middle", "mut")
     ax = x0 + 56                                       # labels name the architecture (user 2026-12-20: 「看清楚是甚麼架構」)
     for y, lab in ((T1 + 8, "真值"), (T2 + 8, "聯合分群"), (T3 - 3, "read_pair"), (T3 + 21, "排樹")):
         s.text(ax, y, lab, "b", "middle", "ink2")

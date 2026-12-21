@@ -43,6 +43,8 @@
     "joint-flow",
     "joint-result",
     "joint-left8",
+    "purity-sweep",
+    "purity-left",
     "hp-cluster",
     "pair-rescue",
     "sim-richness",
