@@ -139,3 +139,10 @@
 - 新資料 `sets_cl/`（job gencl-A01），PROTOCOL 追加 17:50。基線重跑：job cl-base-A01、cl-mean2-A01、cl-orm-A01。
 ### sets_cl 基線（job cl-base-A01、cl-mean2-A01、cl-orm-A01）
 - base_hp 7／90、G 5／30；jcn_mean2（A8b）14／90、G 11／30；oracle_model_m1 53／90、G 24／30 → 和原資料幾乎相同（7、13、53）。copy 連鎖只改變多 copy 區的配對，而現有做法都丟掉這些配對，符合預期。
+### A11 實作（subagent；haploclone c8d8dce、2e71c0c、7b5a815）
+- `--joint-mc-pairs`（copy 連鎖：每對是「同 copy」與「不同 copy」的混合，s = 0.5；主幹 SNV 在所有 copy 上）、`--joint-mc-pairs-indep`（逐位置獨立）。不加旗標逐位元相同。慢 30–50 倍（每棵約 5–10 分鐘）。
+- smoke（舊資料 sets）：230001 r0 3 群 → 5 群（多出 0.595／0.491，接近真值 0.59／0.52，但另多一個 **CCF 0.999、16 個 SNV 的群**）；210012 r1 4 → 5 群（也多一個 0.999 群）。subagent 推測：增加之後才發生、只在一個 copy 上的主幹 SNV（m < k），模型在配對裡假設主幹 m = k，就被逼成另一群。→ 若 A11 的多切集中在 0.999 群，下一步讓主幹在配對裡也對 m 取混合。
+- A11 部分結果（D1 29／30、D2 14／30）：D1 整棵樹 6／29（A8b_cl 8／30）；少切 18 → 11、**多切 1 → 7**。多出來的都是 3–16 個 SNV 的 CCF 0.99 群（210001 r0：0.999／9 SNV、0.738／11 SNV；210005 r0：0.993／3）→ 照 smoke 的預測，是主幹 SNV 在配對裡被假設 m = k。210012 三次都群數對（之前 0 次）。→ 請 subagent 讓主幹在配對裡對 m 取混合（`bin/haploclone_jcn_mc2`，A11b）。
+### A11b（主幹在多 copy 配對裡對 m 取混合；haploclone 2159322，`bin/haploclone_jcn_mc2`）
+- smoke（sets_cl 210001 r0）：0.999 群消失；仍剩一個 **CCF 0.739、11 SNV** 的群（真值 0.41／0.36；0.74 ≈ 2 × 0.37 → 推測是 m = 2 的亞克隆 SNV，即 S… 的 5%）。
+- 跑 A11b（job mc2-cl-A01）與 A11c（A11b＋`--joint-cn-sub-mprior 0.05`，等 A11b 後跑）。
