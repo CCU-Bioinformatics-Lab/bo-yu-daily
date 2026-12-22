@@ -26,3 +26,4 @@
 - 每 Mb 5–10 個 SNV、基因組 ≤ 400 Mb 沿用 autoexp 20261221。
 - 解除過 `tools/diplosim_to_haploclone.py` 的唯讀（autoexp 20261214 設的），改完已設回；它不再符合 `autoexp/20261214/protected.sha256`，重現舊結果用 `--legacy-cn`。
 - 資料：`/bip8_disk/boyu114/cn_fix_20261222_data/`。重跑：`python3 gen.py`、`bash run.sh`、`python3 score.py`、`python3 why.py`。
+- 〔已更正 2026-12-22〕10 棵中 7 棵是 ONT，沿用 autoexp 20261221 的雜訊：壞位點 1.3%（真 1+1 是 0.40%）、`--noise-profile ont` 的暫定假 SNV。這 7 棵的雜訊和真實資料不符，成績待重驗；三種做法用同一份資料，但彼此的差距也可能受影響。見 [總索引「已更正的錯誤」](../../autoexp/README.md)。

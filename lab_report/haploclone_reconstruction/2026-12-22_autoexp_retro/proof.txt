@@ -1,0 +1,53 @@
+210001 0 sib proof pairs all/1copy 6 2 | in one answer cluster (1copy) A7,A8b,A12b 0 0 0
+210001 1 sib proof pairs all/1copy 6 2 | in one answer cluster (1copy) A7,A8b,A12b 0 0 0
+210001 2 sib proof pairs all/1copy 6 2 | in one answer cluster (1copy) A7,A8b,A12b 0 0 0
+210003 1 sib proof pairs all/1copy 1 1 | in one answer cluster (1copy) A7,A8b,A12b 0 0 0
+210005 0 sib proof pairs all/1copy 3 1 | in one answer cluster (1copy) A7,A8b,A12b 0 0 0
+210005 1 sib proof pairs all/1copy 1 0 | in one answer cluster (1copy) A7,A8b,A12b 0 0 0
+210005 2 sib proof pairs all/1copy 3 1 | in one answer cluster (1copy) A7,A8b,A12b 0 0 0
+210012 0 sib proof pairs all/1copy 3 1 | in one answer cluster (1copy) A7,A8b,A12b 0 0 0
+210012 1 sib proof pairs all/1copy 4 1 | in one answer cluster (1copy) A7,A8b,A12b 0 0 0
+210012 2 sib proof pairs all/1copy 3 1 | in one answer cluster (1copy) A7,A8b,A12b 0 0 1
+210027 0 line proof pairs all/1copy 1 0 | in one answer cluster (1copy) A7,A8b,A12b 0 0 0
+210027 1 line proof pairs all/1copy 1 0 | in one answer cluster (1copy) A7,A8b,A12b 0 0 0
+210033 0 sib proof pairs all/1copy 1 0 | in one answer cluster (1copy) A7,A8b,A12b 0 0 0
+220002 1 sib proof pairs all/1copy 1 1 | in one answer cluster (1copy) A7,A8b,A12b 0 0 0
+220004 0 sib proof pairs all/1copy 3 1 | in one answer cluster (1copy) A7,A8b,A12b 0 0 0
+220004 1 sib proof pairs all/1copy 1 0 | in one answer cluster (1copy) A7,A8b,A12b 0 0 0
+220004 2 sib proof pairs all/1copy 1 0 | in one answer cluster (1copy) A7,A8b,A12b 0 0 0
+230001 0 line proof pairs all/1copy 2 0 | in one answer cluster (1copy) A7,A8b,A12b 0 0 0
+230001 1 line proof pairs all/1copy 2 0 | in one answer cluster (1copy) A7,A8b,A12b 0 0 0
+230001 2 line proof pairs all/1copy 2 0 | in one answer cluster (1copy) A7,A8b,A12b 0 0 0
+230011 2 sib proof pairs all/1copy 1 0 | in one answer cluster (1copy) A7,A8b,A12b 0 0 0
+('1copy', 'closepair') 14
+('1copy', 'jcn_rule_cl', 'closepair') 1
+('1copy', 'jcn_rule_cl', 'sib') 1
+('1copy', 'sib') 39
+('all', 'closepair') 52
+('all', 'jcn_m1b_na_cl', 'closepair') 14
+('all', 'jcn_m1b_na_cl', 'line') 37
+('all', 'jcn_m1b_na_cl', 'same') 49
+('all', 'jcn_m1b_na_cl', 'sib') 14
+('all', 'jcn_mean2_cl', 'closepair') 28
+('all', 'jcn_mean2_cl', 'line') 35
+('all', 'jcn_mean2_cl', 'same') 53
+('all', 'jcn_mean2_cl', 'sib') 38
+('all', 'jcn_rule_cl', 'closepair') 19
+('all', 'jcn_rule_cl', 'line') 35
+('all', 'jcn_rule_cl', 'same') 53
+('all', 'jcn_rule_cl', 'sib') 26
+('all', 'line') 124
+('all', 'same') 63
+('all', 'sib') 110
+('draws proof inside ONE answer cluster', '1copy', 'jcn_rule_cl', 'sib') 1
+('draws proof inside ONE answer cluster', 'all', 'jcn_m1b_na_cl', 'line') 4
+('draws proof inside ONE answer cluster', 'all', 'jcn_m1b_na_cl', 'sib') 7
+('draws proof inside ONE answer cluster', 'all', 'jcn_mean2_cl', 'line') 4
+('draws proof inside ONE answer cluster', 'all', 'jcn_mean2_cl', 'sib') 12
+('draws proof inside ONE answer cluster', 'all', 'jcn_rule_cl', 'line') 4
+('draws proof inside ONE answer cluster', 'all', 'jcn_rule_cl', 'sib') 9
+('draws with proof', '1copy', 'sib') 11
+('draws with proof', 'all', 'line') 5
+('draws with proof', 'all', 'sib') 16
+('rel', 'line') 48
+('rel', 'sib') 42

@@ -17,6 +17,15 @@
 
 `autoexp/<日期>/` 指 `main_work/autoexp/<日期>/`。20261208–20261213b 已在 main；20261214、20261215 只在各自的 branch（`git checkout autoexp/<日期>`，或 `git show autoexp/<日期>:autoexp/<日期>/REVIEW.md`）。每次的起點都有 tag `autoexp-start-<日期>`。
 
+## 已更正的錯誤（引用舊結論或沿用舊設定前先看）
+
+| 錯誤 | 正確 | 受影響 | 更正日期與依據 |
+|---|---|---|---|
+| ONT 壞位點約 1%（1.3%） | 真 1+1 是 0.40%；模擬用 `--site-error-disp 0.9 --site-error-outlier-frac 0.0045 --site-error-outlier-rate 0.48` | 20261215 全部「真實型雜訊」結果；20261218 的 `ntune`、`nfix`、`nhold`；20261221 的 ONT 樹；`2026-12-22_cn_fix` 的 ONT 樹；`2026-12-22_proof_split` 除 `hg8r` 外 | 12-19，`autoexp/20261218/REVIEW.md` |
+| 轉檔把平均拷貝數捨去成整數 | 已修正（commit 3d12a48d）；`--legacy-cn` 只供重現 | 20261221 全部成績（基線 7、最佳 9／90） | 12-22，`lab_report/haploclone_reconstruction/2026-12-22_cn_fix/` |
+| 20261221 LOG A12b「被併的群之間根本沒有可用的證明」 | 最相近那對 11／90 次有證明 | 20261221 的 A12b | 12-22，`lab_report/haploclone_reconstruction/2026-12-22_autoexp_retro/` |
+| `--noise-profile ont` 的假 SNV（5%、VAF 0.1、75% 跨兩條 HP） | HG008：約 15%，大多只在一條 HP；用 `--artifact-frac 0.153 --artifact-from` | 20261221 的 ONT 樹；`2026-12-22_cn_fix` 的 ONT 樹；`2026-12-22_proof_split` 第一輪 | 12-13 校準，`autoexp/20261213/REVIEW.md` |
+
 ## 每次的題目與結論
 
 | 日期 | 題目 | 一句結論 | lab_report 報告 | 程式碼 branch（diplosim／haploclone） |
@@ -34,13 +43,13 @@
 | 20261213 | 1+1＋真實假 SNV；HP 過濾 vs read 層過濾 | 假 SNV 讓全對 18 → 7／120；HP 過濾無用（8 vs 8／240）；read 末端過濾 8 → 17／240 | 只有 [`REVIEW.md`](../../autoexp/20261213/REVIEW.md) | `artifact-from-20261213` |
 | 20261213b | 多 SNV read、甲基化、SV、配對可辨識性 | 配對讓可辨識樹 46 → 64–79／120；SC7 PacBio 型保留組 22 → 32 | 只有 [`REVIEW.md`](../../autoexp/20261213b/REVIEW.md) | `read-error-20261214`、`sv-link-20261213b`、`cis-shared-reads-20261213b` |
 | 20261214 | 接近真實的 ONT 錯誤下超過 SC7 | 舊模擬偏樂觀（同 read 算兩次）；A7 第三保留組 10 → 25／120 | 只有 REVIEW（branch `autoexp/20261214`） | `badreads-20261214`、`sitedisp-20261214`、`readseed-20261214` |
-| 20261215 | HG008 讀數統計；A7 群數檢定；位點錯誤 | A7 假群 13／20 → 0；校準後配對 19 → 37／120；真實位點錯誤＝約 1% 離群，M2b 13 → 22、17 → 25 | 只有 REVIEW（branch `autoexp/20261215`） | `siteout-20261215` |
+| 20261215 | HG008 讀數統計；A7 群數檢定；位點錯誤 | A7 假群 13／20 → 0；校準後配對 19 → 37／120；真實位點錯誤＝約 1% 離群〔已更正 2026-12-22：真 1+1 只有 0.40%〕，M2b 13 → 22、17 → 25 | 只有 REVIEW（branch `autoexp/20261215`） | `siteout-20261215` |
 | 20261218 | 1+1 只有 SNV：固定 50 棵的群數能不能穩定全對 | 沒做到：真實讀錯下固定 50 棵群數對 42–44（原做法 12），7 棵每份 read 都分不開；全新混合 1–5 群的樹 80／120（原做法 42／119），分得開的 76／81 沒過 95%；2% 假 SNV 讓 1 群的樹全部多切 | 只有 [`REVIEW.md`](../../autoexp/20261218/REVIEW.md)（branch `autoexp/20261218`，tag `autoexp-start-20261218`） | —（diplosim 沿用 `siteout-20261215`） |
-| 20261221 | CCF 相近（差 < 0.1）的 clone；每組 10 棵、參數隨機（拷貝數、purity、ONT／HiFi） | 沒解掉：真實條件下沒有做法贏過基線（D1–D3 基線 7、最佳 9／90；保留組 20 棵新樹 2 vs 3／60）；給真值分群時排樹 53／90；相近對主要是資訊上限；真實 long read 是 copy 連鎖（HG008＋4 株 ONT），模擬器已補 | 只有 [`REVIEW.md`](../../autoexp/20261221/REVIEW.md)（branch `autoexp/20261221`，tag `autoexp-start-20261221`） | haploclone `joint-cn-20261221`；diplosim `copylinked-reads-20261221` |
+| 20261221 | CCF 相近（差 < 0.1）的 clone；每組 10 棵、參數隨機（拷貝數、purity、ONT／HiFi） | 沒解掉：真實條件下沒有做法贏過基線（D1–D3 基線 7、最佳 9／90；保留組 20 棵新樹 2 vs 3／60）〔已更正 2026-12-22：模擬輸入有錯，待重驗〕；給真值分群時排樹 53／90；相近對主要是資訊上限〔已更正 2026-12-22：待重驗〕；真實 long read 是 copy 連鎖（HG008＋4 株 ONT），模擬器已補 | 只有 [`REVIEW.md`](../../autoexp/20261221/REVIEW.md)（branch `autoexp/20261221`，tag `autoexp-start-20261221`） | haploclone `joint-cn-20261221`；diplosim `copylinked-reads-20261221` |
 
 ## main_work 外的資料
 
-都在 `/bip8_disk/boyu114/`。內容是模擬資料、逐 seed 的建樹輸出、log、凍結的執行檔（`bin/`）與 git worktree（`src/`）。**2026-12-17 全部刪除**；要重看逐 seed 結果就照 `LOG.md` 的重跑指令重產（模擬由 seed 決定）。worktree 移除時 branch 都保留。子資料夾的用途在該次 `LOG.md` 搜尋子資料夾名。
+**2026-12-22 起集中在 `/bip8_disk/boyu114/autoexp_runs/`**（`data/` 資料、`src/` 程式碼工作目錄；兩次 autoexp 之間的後續實驗也在，對照表見該處 `README.md`），舊路徑留連結。以下 12-17 前的都在 `/bip8_disk/boyu114/`。內容是模擬資料、逐 seed 的建樹輸出、log、凍結的執行檔（`bin/`）與 git worktree（`src/`）。**2026-12-17 全部刪除**；要重看逐 seed 結果就照 `LOG.md` 的重跑指令重產（模擬由 seed 決定）。worktree 移除時 branch 都保留。子資料夾的用途在該次 `LOG.md` 搜尋子資料夾名。
 
 | 日期 | 資料夾 | 大小（刪除前） | 主要子資料夾（刪除前） |
 |---|---|---|---|
@@ -58,11 +67,11 @@
 | 20261213b | `autoexp_20261213b_data/` | 已刪 | 2026-12-17 已不存在（原約 16 G） |
 | 20261214 | `autoexp_20261214_data/` | 已刪 | 2026-12-17 已不存在（原約 14 G） |
 | 20261215 | `autoexp_20261215_data/` | 6.7 G | `sets`（6.1 G：tune／hold／hold2／h3 等各組模擬與 A7／M2／M2b 輸出）、`audit`（乾淨 worktree 重現）、`eda`（HG008 逐 read 掃描）、`indel`、`meth`、`real`（HG008 抽樣）、`src`（diplosim `siteout-20261215` worktree）、`tmp_cal`、`tmp_cmp`、`scratch`、`bin` |
-| 20261218 | `autoexp_20261218_data/` | 5.1 G | `sets`（模擬與各方法答案：固定 50 棵 fix／nfix／cfix／cfs1–4、新樹 hold／nhold／chold／alt／mhold、審查 v_*）、`audit`（乾淨 worktree 重現）、`hg008_reads`（HG008 主幹 SNV 的逐 read 表）、`b1_out`、`verify_agent`、`dir2_agent`、`scratch_agent`、`src`（diplosim worktree）、`bin` |
-| 20261221 | `autoexp_20261221_data/` | 11 G | `sets`（0.9 G，評估資料 D1–D3、H1–H3、G）、`sets_cl`（0.9 G，copy 連鎖 read）、`sets_var`（3.5 G：rl3、dp2、dp4、seg、den4、art1 變體）、`runs`（4.1 G，各做法輸出）、`bin`（凍結執行檔）、`audit_wt`（重現用 worktree）、`scratch_*`（subagent 試探，約 0.9 G）；另有 worktree `/bip8_disk/boyu114/haploclone_jointcn`、`/bip8_disk/boyu114/diplosim_cl` |
+| 20261218 | `autoexp_20261218_data/` | 15 G（12-22 刪除 1 Gb 模擬 `sets/g1`、`g5`、`g15`） | `sets`（模擬與各方法答案：固定 50 棵 fix／nfix／cfix／cfs1–4、新樹 hold／nhold／chold／alt／mhold、審查 v_*）、`audit`（乾淨 worktree 重現）、`hg008_reads`（HG008 主幹 SNV 的逐 read 表）、`b1_out`、`verify_agent`、`dir2_agent`、`scratch_agent`、`src`（diplosim worktree）、`bin` |
+| 20261221 | `autoexp_20261221_data/` | 6.7 G（12-22 刪除 `sets`、`sets_var`；`protected.sha256` 中這部分不再能核對） | `sets`（0.9 G，評估資料 D1–D3、H1–H3、G）、`sets_cl`（0.9 G，copy 連鎖 read）、`sets_var`（3.5 G：rl3、dp2、dp4、seg、den4、art1 變體）、`runs`（4.1 G，各做法輸出）、`bin`（凍結執行檔）、`audit_wt`（重現用 worktree）、`scratch_*`（subagent 試探，約 0.9 G）；另有 worktree `/bip8_disk/boyu114/haploclone_jointcn`、`/bip8_disk/boyu114/diplosim_cl` |
 
 數字仍可從 `autoexp/<日期>/` 的摘要讀到；要重跑照 `LOG.md` 的重跑指令（模擬由 seed 決定，可重產）。
 
 ## 維護
 
-autoexp 收尾時（skill 收尾步驟）在上面兩張表各加一列，並在 `research/findings.md` 對應問題加一段連回這次的 REVIEW；刪除或搬走 main_work 外的資料時，改「大小」欄。
+autoexp 收尾時（skill 收尾步驟）在上面兩張表各加一列，並在 `research/findings.md` 對應問題加一段連回這次的 REVIEW；main_work 外的新資料放 `autoexp_runs/data/`、worktree 放 `autoexp_runs/src/`，並在該處 `README.md` 加一列；刪除或搬走時改「大小」欄。

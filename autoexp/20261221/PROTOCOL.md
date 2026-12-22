@@ -50,3 +50,8 @@
 - 理由：E1（HG008 真實 read）否定了模擬器預設的「逐位置獨立」多 copy 配對；評估資料的多 copy 區配對不真實。diplosim `copylinked-reads-20261221`（498ede4）加 `--read-copy-linked`，1+1 時輸出逐位元相同。
 - `gen_sets_cl.py` 用同樣的樹、參數、read seed 產生 `sets_cl/`（D1–D3、G、H1–H3）；`eval_cl.sh`、`score_cl.py` 只改資料路徑。真值與這些檔案加入 protected.sha256。
 - 之後的主要比較在 sets（原資料）與 sets_cl 兩份都報；涉及多 copy 配對的做法（A11）以 sets_cl 為準，因為只有它的配對是真實的。採用門檻、雜訊與保留組規則不變；保留組的 sets_cl 版本與 sets 版本算同一份保留組（同樣的樹），不另外多用。
+
+## 追加（2026-12-22，收尾後）已更正：ONT 雜訊參數不要沿用
+- `--site-error-disp 2`、outlier 1.3% 不適用於 1+1：真 1+1 是 0.40%（autoexp 20261218）。之後用 `--site-error-disp 0.9 --site-error-outlier-frac 0.0045 --site-error-outlier-rate 0.48`。
+- `--noise-profile ont` 的假 SNV 是暫定值。之後加 `--artifact-frac 0.153 --artifact-from autoexp/20261213/calib/fp_rates_clairs_tn.tsv`（diplosim branch `artifact-from-20261222`）。
+- `gen_sets.py`、`gen_sets_cl.py` 保持原樣，只供重現本輪結果；不要拿來產生新的評估資料。
