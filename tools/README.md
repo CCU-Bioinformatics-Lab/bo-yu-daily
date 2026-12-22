@@ -56,6 +56,7 @@
 | `plot_diplosim_demo.py` | 同一 seed 三種參數的示範圖 |
 | `plot_diplosim_truth_tree.py` | 畫一次 diplosim 輸出的真值樹：每條邊新增幾個 SNV、各在 HP1／HP2 幾個，每個 clone 的比例與 CCF（`python3 tools/plot_diplosim_truth_tree.py <diplosim 輸出目錄> <out.png>`；範例 `diplosim/docs/figs/truth_tree_seed7.png`） |
 | `diplosim_to_haploclone.py` | 把一次 diplosim 輸出轉成 haploclone 輸入（`data.tsv`、A1 用的 `data_hp.tsv`），真值另存 `truth.tsv`、`truth_tree.tsv`（`lab_report/haploclone_reconstruction/2026-11-12_diplosim_haploclone_first_run/`）（共現輸出 11-18 暫時移除） |
+| `check_diplosim_input.py` | 把 haploclone 實際讀到的欄位（read 數、purity、拷貝數、分段、假 SNV 的拷貝數、read pair）和 diplosim 輸出逐欄核對，給 autoexp `gate input` 用；弄壞的輸入用 `diplosim_to_haploclone.py --legacy-cn` 產生 |
 | `eval_diplosim_haploclone.py` | haploclone MAP 結果對 diplosim 真值：clone 數、ARI、pair accuracy、CCF 誤差（同上） |
 | `run_diplosim_haploclone_batch.py` | 批次：多棵 diplosim 樹 × haploclone base／A1 × 多個 seed，平行執行；預設固定 3 群、1000 個 SNV、深度 40、purity 1.0（使用者 11-18；深度 11-22 由 60 改 40，之前的實驗是 60），`--coverage`、`--purity` 可改；輸出 `results.tsv`（`lab_report/haploclone_reconstruction/2026-11-12_diplosim_haploclone_hp_vs_base/`、`2026-11-14_diplosim_haploclone_ofat/`）；`--modes` 只剩 `base`、`a1`（共現模式 11-18 暫時移除，見 `diplosim/DECISIONS.md`） |
 | `summarize_diplosim_haploclone_batch.py` | 上一支的成對統計：每棵樹 A1 − base、t 95% CI、seed 間差異 |

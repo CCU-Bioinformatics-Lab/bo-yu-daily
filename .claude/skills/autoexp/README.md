@@ -19,6 +19,9 @@
   - 2026-12-09：開場讀專案知識庫（`research/findings.md`、`research/index.md`），README 模板加「已知背景」；外圈篩選時每個候選查知識庫並寫進方向卡（提方向的 subagent 仍不看知識庫）。
   - 2026-12-17：收尾加「歸檔」：實驗索引（本專案 `lab_report/autoexp/README.md`）加一列、列出專案外資料夾的路徑與大小、知識庫加一段；REVIEW 模板加對應兩行。
   - 2026-12-18：刪中間檔被權限擋下時不繞過，記路徑與大小交給使用者刪；安裝說明改為 `./install.sh`。
+  - 2026-12-22：加強制關卡 `scripts/gate`，由 `job run` 執行（autoexp 20261221 的四個錯：輸入錯誤太晚發現且只繞過、22 個嘗試 16 個改同一個模型、規則觸發 0 次沒追查就判資訊上限、多個困難因素混在一起）。測試：`bash tests/test_gate.sh`。
+    它擋的是疏漏，擋不了刻意繞過（直接用 bash 跑、把嘗試取名 `diag-`）；`gate audit` 會列出沒登記的工作供稽核。
+    專案的 pre-commit 可加：commit `autoexp/<日期>/REVIEW.md` 時執行 `gate audit autoexp/<日期>`。
 
 ## 安裝
 

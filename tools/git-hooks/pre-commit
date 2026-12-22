@@ -4,4 +4,11 @@ bad=$(git diff --cached --name-only --diff-filter=ACR | grep -iE '\.(pdf|xlsx|pe
 key=$(git diff --cached -U0 --diff-filter=ACMR | grep -E '^\+' | grep -cE 'BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{50}|sk-ant-[A-Za-z0-9_-]{20}|AKIA[0-9A-Z]{16}')
 [ -n "$bad" ] && printf 'blocked: not allowed in a public repo:\n%s\n' "$bad" >&2
 [ "$key" -gt 0 ] && echo "blocked: staged changes contain what looks like a key ($key lines)" >&2
-[ -z "$bad" ] && [ "$key" -eq 0 ]
+# autoexp REVIEW: the run must pass its gates (runs up to 20261222 predate them)
+gate=0
+for r in $(git diff --cached --name-only --diff-filter=ACMR | grep -oE '^autoexp/[0-9]{8}[a-z]*/REVIEW\.md$'); do
+  d=${r%/REVIEW.md}; n=${d#autoexp/}
+  [ "${n:0:8}" -le 20261222 ] && [ ! -d "$d/gates" ] && continue
+  .claude/skills/autoexp/scripts/gate audit "$d" >&2 || { echo "blocked: $d did not pass gate audit" >&2; gate=1; }
+done
+[ -z "$bad" ] && [ "$key" -eq 0 ] && [ "$gate" -eq 0 ]

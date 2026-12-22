@@ -1,0 +1,218 @@
+#!/usr/bin/env python3
+"""autoexp 的強制關卡。`job run` 會先呼叫 `gate check`，沒過就不啟動實驗。從專案根目錄執行。
+紀錄只追加在 autoexp/<日期>/gates/events.jsonl（用 AUTOEXP_RUN 可指定執行資料夾）。
+
+  gate input --files <轉檔程式…> --bad '<指令>' -- <檢查指令…>   輸入逐欄核對；--bad 是同一個檢查跑在故意弄壞的輸入上，必須失敗
+  gate factors <因素…>                                          宣告評估資料裡同時存在的困難因素（只能增加）
+  gate factor <因素|all-on> --base <分數> --oracle <分數> --evidence <檔案>   只拿掉這一項時，基線與真值上限的分數
+  gate issue open <ID> --file <出錯的檔案> --desc <說明>        輸入或工具有錯：修好前不能跑新嘗試
+  gate issue close <ID>                                         檔案要真的改過，而且之後重跑過 gate input
+  gate issue waive <ID> --reason <理由>                         只有修正超出授權時用；REVIEW 必須寫出這個 ID
+  gate new <嘗試ID> --component <改動的元件> --mech <機制> --expect <預期> --trigger <觸發量的定義> --kill <放棄條件>
+  gate merge <元件> <併入的元件>                                外圈的分群 subagent 判定兩個元件其實同機制時合併（不能拆回）
+  gate close <嘗試ID> --score <分數> --trigger-n <次數> --type <結果類型> [--trace <證據去向.tsv>]
+  gate status | gate check <工作名稱> | gate audit [執行資料夾]
+
+結果類型：採用、機制錯、瓶頸判斷錯、證據沒用到、未觸發、資訊上限、實作或資源、只量了上限
+證據去向.tsv：表頭 unit evidence outcome where；每個評估單位一列（能支持正解的證據有幾筆、ok 或 wrong、證據最後被放到哪裡）
+工作名稱：嘗試用 <嘗試ID>-A01；不算嘗試的用開頭 pre-（基線、因素、輸入檢查）、diag-（診斷）、ctl-（對照）、aud-（稽核、保留組）
+"""
+import argparse, csv, glob, hashlib, json, os, re, subprocess, sys, time
+
+FREE = ("pre-", "diag-", "ctl-", "aud-")
+TYPES = ["採用", "機制錯", "瓶頸判斷錯", "證據沒用到", "未觸發", "資訊上限", "實作或資源", "只量了上限"]
+MAX_SAME, MAX_SHARE, MAX_OPEN = 3, 0.5, 3
+
+
+def die(msg):
+    sys.exit(f"[GATE] {msg}")
+
+
+def run_dir():
+    if os.environ.get("AUTOEXP_RUN"):
+        return os.environ["AUTOEXP_RUN"].rstrip("/")
+    if os.environ.get("AUTOEXP_JOBS"):
+        return os.path.dirname(os.environ["AUTOEXP_JOBS"].rstrip("/")) or "."
+    d = sorted(glob.glob("autoexp/*/"))
+    return d[-1].rstrip("/") if d else die("找不到 autoexp/<日期>/（請在專案根目錄執行）")
+
+
+def sha(p):
+    return hashlib.sha256(open(p, "rb").read()).hexdigest() if os.path.isfile(p) else None
+
+
+def log(run, **e):
+    os.makedirs(f"{run}/gates", exist_ok=True)
+    with open(f"{run}/gates/events.jsonl", "a") as f:
+        f.write(json.dumps({"t": time.time(), **e}, ensure_ascii=False) + "\n")
+
+
+class State:
+    def __init__(self, run):
+        self.run, self.input, self.factors, self.done, self.issues, self.att, self.alias, self.fields = run, None, [], {}, {}, {}, {}, set()
+        p = f"{run}/gates/events.jsonl"
+        for e in map(json.loads, open(p)) if os.path.exists(p) else []:
+            k = e["e"]
+            if k == "input": self.input = e; self.fields |= set(e["fields"]) if e["ok"] else set()
+            elif k == "factors": self.factors += [f for f in e["names"] if f not in self.factors]
+            elif k == "factor": self.done[e["name"]] = e
+            elif k == "issue": self.issues[e["id"]] = {**self.issues.get(e["id"], {}), **e}
+            elif k == "new": self.att[e["id"]] = e
+            elif k == "merge": self.alias[e["a"]] = e["b"]
+            elif k == "close": self.att[e["id"]]["closed"] = e
+
+    def input_problem(self):
+        if not self.input: return "還沒有做輸入逐欄核對（gate input）"
+        if not self.input["ok"]: return "最近一次輸入核對沒過：" + "；".join(self.input["bad"])
+        ch = [p for p, h in self.input["files"].items() if sha(p) != h]
+        return f"輸入核對過期，檔案在核對後改過：{'、'.join(ch)}；重跑 gate input" if ch else None
+
+    def problems(self):
+        out = [self.input_problem()]
+        for i, v in self.issues.items():
+            if v["state"] == "open": out.append(f"輸入錯誤 {i} 還沒從源頭修好（{v['file']}：{v['desc']}）")
+        if len(self.factors) < 2: out.append("還沒宣告評估資料的困難因素（gate factors，至少 2 項）")
+        miss = [f for f in ["all-on", *self.factors] if f not in self.done]
+        if miss: out.append("還沒量逐項拿掉的分數（gate factor）：" + "、".join(miss))
+        return [x for x in out if x]
+
+    def root(self, c):
+        while c in self.alias: c = self.alias[c]
+        return c
+
+    def share_problem(self, comp):
+        """Failed or running attempts on one component; adopted ones do not count as going in circles."""
+        comp = self.root(comp)
+        live = [a for a in self.att.values() if a.get("closed", {}).get("type") != "採用"]
+        n, tot = sum(self.root(a["component"]) == comp for a in live) + 1, len(live) + 1
+        if n > MAX_SAME and n / tot > MAX_SHARE:
+            return f"元件「{comp}」會變成 {n}/{tot} 個未成功的嘗試（上限：超過 {MAX_SAME} 個時不得過半）。先做別的元件，或做外圈換方向"
+
+
+def cmd_input(a, s):
+    if not a.cmd: die("缺少檢查指令（-- 之後）")
+    for p in a.files:
+        if not os.path.isfile(p): die(f"沒有檔案 {p}")
+    r = subprocess.run(a.cmd, capture_output=True, text=True)
+    rows = [l.split(None, 3)[1:] for l in r.stdout.splitlines() if l.startswith("FIELD ") and len(l.split()) >= 3]
+    bad = [" ".join(x) for x in rows if x[1] != "ok"]
+    if not rows: bad.append("檢查沒有輸出任何 FIELD <欄位> <ok|bad> <說明>")
+    if r.returncode and not bad: bad.append(f"檢查指令失敗（{r.returncode}）{r.stderr[-300:]}")
+    lost = s.fields - {x[0] for x in rows}
+    if lost: bad.append("這次少核對了之前有的欄位：" + "、".join(sorted(lost)))
+    b = subprocess.run(a.bad, shell=True, capture_output=True, text=True)
+    caught = re.search(r"^FIELD \S+ bad", b.stdout, re.M)
+    if not caught: bad.append("故意弄壞的輸入沒有被抓到（沒有任何 FIELD … bad）：這個檢查沒有鑑別力")
+    log(s.run, e="input", ok=not bad, bad=bad, fields=[x[0] for x in rows], files={p: sha(p) for p in a.files}, cmd=a.cmd, badcmd=a.bad)
+    print(r.stdout, end="")
+    if bad: die("輸入核對沒過：" + "；".join(bad))
+    print(f"輸入核對通過：{len(rows)} 個欄位；弄壞的輸入有被抓到")
+
+
+def cmd_issue(a, s):
+    v = s.issues.get(a.id)
+    if a.action == "open":
+        if not (a.file and a.desc and os.path.isfile(a.file)): die("open 需要 --file（存在的檔案）與 --desc")
+        log(s.run, e="issue", id=a.id, state="open", file=a.file, desc=a.desc, sha=sha(a.file), opened=time.time())
+    elif not v or v["state"] != "open": die(f"沒有未解決的 {a.id}")
+    elif a.action == "close":
+        if sha(v["file"]) == v["sha"]: die(f"{v['file']} 沒有改過。在別處繞過不算修好")
+        if s.input_problem() or s.input["t"] < v["opened"]: die("修好後要先重跑 gate input 並通過")
+        log(s.run, e="issue", id=a.id, state="closed")
+    else:
+        if not a.reason: die("waive 需要 --reason（為什麼超出授權）")
+        log(s.run, e="issue", id=a.id, state="waived", reason=a.reason)
+
+
+def cmd_merge(a, s):
+    if s.root(a.a) == s.root(a.b): die("已經是同一個元件")
+    log(s.run, e="merge", a=s.root(a.a), b=s.root(a.b))
+
+
+def cmd_new(a, s):
+    if not re.fullmatch(r"[A-Za-z0-9._]+", a.id) or a.id.startswith(tuple(x[:-1] for x in FREE)): die("嘗試 ID 只能用英數字、. 與 _，且不能用 pre／diag／ctl／aud 開頭")
+    if a.id in s.att: die(f"{a.id} 已登記過")
+    p = s.problems()
+    if p: die("不能開始新嘗試：\n  - " + "\n  - ".join(p))
+    op = [i for i, v in s.att.items() if "closed" not in v]
+    if len(op) >= MAX_OPEN: die(f"還有 {len(op)} 個嘗試沒有結案（{'、'.join(op)}）。先 gate close")
+    q = s.share_problem(a.component)
+    if q: die(q)
+    log(s.run, e="new", id=a.id, component=a.component, mech=a.mech, expect=a.expect, trigger=a.trigger, kill=a.kill)
+    print(f"已登記 {a.id}；用 job run {a.id}-A01 -- … 啟動")
+
+
+def cmd_close(a, s):
+    v = s.att.get(a.id) or die(f"沒有登記 {a.id}")
+    if "closed" in v: die(f"{a.id} 已結案")
+    ev = wrong = unused = 0
+    if a.trigger_n == 0 and a.type not in ("未觸發", "實作或資源"): die("觸發 0 次代表機制沒有被測到，類型只能是「未觸發」或「實作或資源」")
+    if a.trace and not os.path.isfile(a.trace): die(f"沒有檔案 {a.trace}")
+    if a.trace:
+        rows = list(csv.DictReader(open(a.trace), delimiter="\t"))
+        if not rows or not {"unit", "evidence", "outcome", "where"} <= set(rows[0]): die("trace 需要表頭 unit evidence outcome where，至少一列")
+        if any(r["outcome"] not in ("ok", "wrong") for r in rows): die("outcome 只能是 ok 或 wrong")
+        ev = sum(float(r["evidence"]) > 0 for r in rows); wrong = sum(r["outcome"] == "wrong" for r in rows)
+        bad = [r for r in rows if float(r["evidence"]) > 0 and r["outcome"] == "wrong"]; unused = len(bad)
+        if any(not (r["where"] or "").strip() for r in bad): die("有證據卻仍錯的單位，where 要寫出證據最後被放到哪裡")
+    elif a.type not in ("採用", "實作或資源"): die("沒成功的嘗試要附 --trace（逐單位的證據去向），不能只報總分")
+    if a.type == "資訊上限" and unused: die(f"{unused} 個單位有證據卻仍然錯（{'、'.join(r['unit'] for r in bad[:5])}…），不能判資訊上限；類型用「證據沒用到」")
+    if a.type == "資訊上限" and not wrong: die("trace 沒有任何 wrong 的單位，看不出是什麼的上限")
+    log(s.run, e="close", id=a.id, score=a.score, trigger_n=a.trigger_n, type=a.type, trace=a.trace, units_wrong=wrong, units_with_evidence=ev, units_unused=unused)
+    print(f"{a.id} 結案：{a.type}；錯 {wrong} 個單位，其中有證據卻沒用到 {unused}")
+
+
+def cmd_check(a, s):
+    if a.name.startswith(FREE): return
+    i = re.sub(r"-A\d+$", "", a.name)
+    if i not in s.att: die(f"{i} 沒有登記。嘗試先 gate new；基線、診斷、對照、稽核用 pre-／diag-／ctl-／aud- 開頭")
+    if "closed" in s.att[i]: die(f"{i} 已結案；改過的做法要登記成新嘗試")
+    p = s.problems()
+    if p: die("不能啟動：\n  - " + "\n  - ".join(p))
+
+
+def cmd_status(a, s):
+    print("輸入核對：", s.input_problem() or "通過")
+    print("因素：", "、".join(f"{f}（基線 {s.done[f]['base']}、上限 {s.done[f]['oracle']}）" if f in s.done else f"{f}（未量）" for f in ["all-on", *s.factors]))
+    for i, v in s.issues.items(): print(f"輸入錯誤 {i}：{v['state']}，{v['file']}，{v['desc']}")
+    for i, v in s.att.items():
+        c = v.get("closed"); print(f"{i}\t{s.root(v['component'])}\t" + (f"{c['type']}\t分數 {c['score']}\t觸發 {c['trigger_n']}\t有證據沒用到 {c['units_unused']}" if c else "進行中"))
+
+
+def cmd_audit(a, s):
+    run = a.run or s.run; s = State(run); p = s.problems()
+    p += [f"嘗試 {i} 沒有結案" for i, v in s.att.items() if "closed" not in v]
+    t = open(f"{run}/REVIEW.md").read() if os.path.exists(f"{run}/REVIEW.md") else p.append("沒有 REVIEW.md") or ""
+    p += [f"未修的輸入錯誤 {i} 沒有寫進 REVIEW" for i, v in s.issues.items() if v["state"] == "waived" and i not in t]
+    p += [f"嘗試 {i} 有 {v['closed']['units_unused']} 個單位「有證據沒用到」，REVIEW 沒提到 {i}" for i, v in s.att.items() if v.get("closed", {}).get("units_unused") and i not in t]
+    if re.search("資訊上限|資訊不足", t) and not any(v.get("closed", {}).get("type") == "資訊上限" for v in s.att.values()):
+        print("注意：REVIEW 提到資訊上限／資訊不足，但沒有嘗試以此結案；確認那句話有證據")
+    free = sorted({os.path.basename(x)[:-6] for x in glob.glob(f"{run}/jobs/*.start")} & {os.path.basename(x)[:-6] for k in FREE for x in glob.glob(f"{run}/jobs/{k}*.start")})
+    if free: print("沒登記成嘗試的工作（確認裡面沒有藏嘗試）：", "、".join(free))
+    if p: die("稽核沒過：\n  - " + "\n  - ".join(p))
+    print("稽核通過")
+
+
+def main():
+    if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"): print(__doc__); return
+    argv, tail = sys.argv[1:], []
+    if "--" in argv: k = argv.index("--"); argv, tail = argv[:k], argv[k + 1:]
+    ap = argparse.ArgumentParser(prog="gate"); sp = ap.add_subparsers(dest="c", required=True)
+    x = sp.add_parser("input"); x.add_argument("--files", nargs="+", required=True); x.add_argument("--bad", required=True)
+    x = sp.add_parser("factors"); x.add_argument("names", nargs="+")
+    x = sp.add_parser("factor"); x.add_argument("name"); [x.add_argument(o, required=True) for o in ("--base", "--oracle", "--evidence")]
+    x = sp.add_parser("issue"); x.add_argument("action", choices=["open", "close", "waive"]); x.add_argument("id"); [x.add_argument(o) for o in ("--file", "--desc", "--reason")]
+    x = sp.add_parser("new"); x.add_argument("id"); [x.add_argument(o, required=True) for o in ("--component", "--mech", "--expect", "--trigger", "--kill")]
+    x = sp.add_parser("close"); x.add_argument("id"); x.add_argument("--score", required=True); x.add_argument("--trigger-n", type=int, required=True); x.add_argument("--type", choices=TYPES, required=True); x.add_argument("--trace")
+    x = sp.add_parser("merge"); x.add_argument("a"); x.add_argument("b")
+    sp.add_parser("status"); x = sp.add_parser("check"); x.add_argument("name"); x = sp.add_parser("audit"); x.add_argument("run", nargs="?")
+    a = ap.parse_args(argv); a.cmd = tail; s = State(run_dir())
+    if a.c == "factors": log(s.run, e="factors", names=a.names)
+    elif a.c == "factor":
+        if a.name not in ["all-on", *s.factors]: die(f"{a.name} 沒有宣告（gate factors）")
+        if not os.path.isfile(a.evidence): die(f"沒有檔案 {a.evidence}")
+        log(s.run, e="factor", name=a.name, base=a.base, oracle=a.oracle, evidence=a.evidence)
+    else: globals()["cmd_" + a.c](a, s)
+
+
+main()
