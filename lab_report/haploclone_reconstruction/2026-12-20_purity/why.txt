@@ -1,0 +1,118 @@
+===== fresh 50
+31001 line ccf [1.0, 0.45, 0.06] xxoooooo | 0.3:merge-sub 0.45/0.06 gap 0.39 n 361/43 ; 0.4:merge-sub 0.45/0.06 gap 0.39 n 385/39
+31003 line ccf [1.0, 0.93, 0.55] xxoooxoo | 0.3:merge-trunk 1.00/0.93 gap 0.07 n 500/313 ; 0.4:merge-trunk 1.00/0.93 gap 0.07 n 500/313 ; 0.8:over K 4
+31009 line ccf [1.0, 0.42, 0.24] xxoxxooo | 0.3:merge-sub 0.24/0.42 gap 0.18 n 307/57 ; 0.4:merge-sub 0.24/0.42 gap 0.18 n 364/56 ; 0.6:merge-sub 0.24/0.42 gap 0.18 n 416/59 ; 0.7:merge-sub 0.24/0.42 gap 0.18 n 435/59
+31010 line ccf [1.0, 0.37, 0.22] xxoooxoo | 0.3:merge-sub 0.37/0.22 gap 0.15 n 159/236 ; 0.4:merge-sub 0.37/0.22 gap 0.15 n 175/261 ; 0.8:line->branch ccf 0.37/0.22 small-only reads 0
+31011 line ccf [1.0, 0.98, 0.87] xxxxxxoo | 0.3:merge-trunk 1.00/0.98 gap 0.02 n 498/187 ; 0.4:merge-trunk 1.00/0.98 gap 0.02 n 500/187 ; 0.5:merge-trunk 1.00/0.98 gap 0.02 n 500/187 ; 0.6:merge-trunk 1.00/0.98 gap 0.02 n 500/187 ; 0.7:merge-trunk 1.00/0.98 gap 0.02 n 500/187 ; 0.8:merge-trunk 1.00/0.98 gap 0.02 n 500/187
+31012 line ccf [1.0, 0.58, 0.37] xoxooooo | 0.3:merge-sub 0.58/0.37 gap 0.21 n 424/54 ; 0.5:merge-sub 0.58/0.37 gap 0.21 n 438/59
+31013 line ccf [1.0, 0.65, 0.26] xxoooooo | 0.3:merge-sub 0.65/0.26 gap 0.38 n 451/31 ; 0.4:merge-sub 0.65/0.26 gap 0.38 n 459/33
+31015 line ccf [1.0, 0.95, 0.73] xxxxxxxo | 0.3:merge-trunk 1.00/0.95 gap 0.05 n 496/18 ; 0.4:merge-trunk 1.00/0.95 gap 0.05 n 500/18 ; 0.5:merge-trunk 1.00/0.95 gap 0.05 n 500/18 ; 0.6:merge-trunk 1.00/0.95 gap 0.05 n 500/18 ; 0.7:merge-trunk 1.00/0.95 gap 0.05 n 500/18 ; 0.8:merge-trunk 1.00/0.95 gap 0.05 n 500/18 ; 0.9:merge-trunk 1.00/0.95 gap 0.05 n 500/18
+31016 line ccf [1.0, 0.99, 0.62] xxxxxxoo | 0.3:merge-trunk 0.99/1.00 gap 0.01 n 444/499 ; 0.4:merge-trunk 0.99/1.00 gap 0.01 n 445/500 ; 0.5:merge-trunk 0.99/1.00 gap 0.01 n 445/500 ; 0.6:merge-trunk 0.99/1.00 gap 0.01 n 445/500 ; 0.7:merge-trunk 0.99/1.00 gap 0.01 n 445/500 ; 0.8:merge-trunk 0.99/1.00 gap 0.01 n 445/500
+31017 line ccf [1.0, 0.85, 0.28] xooooooo | 0.3:merge-trunk 0.85/1.00 gap 0.15 n 132/498
+31018 line ccf [1.0, 0.53, 0.34] xxoooxoo | 0.3:merge-sub 0.34/0.53 gap 0.19 n 324/122 ; 0.4:merge-sub 0.34/0.53 gap 0.19 n 347/127 ; 0.8:over K 4
+31019 line ccf [1.0, 0.38, 0.26] xxxoxooo | 0.3:merge-sub 0.38/0.26 gap 0.12 n 131/280 ; 0.4:merge-sub 0.38/0.26 gap 0.12 n 137/316 ; 0.5:merge-sub 0.38/0.26 gap 0.12 n 140/329 ; 0.7:merge-sub 0.38/0.26 gap 0.12 n 144/347
+31021 line ccf [1.0, 0.69, 0.19] oooooooo | 
+31022 line ccf [1.0, 0.16, 0.12] xxxxxxox | 0.3:merge-sub 0.16/0.12 gap 0.05 n 310/11 ; 0.4:merge-sub 0.16/0.12 gap 0.05 n 330/18 ; 0.5:merge-sub 0.16/0.12 gap 0.05 n 368/23 ; 0.6:merge-sub 0.16/0.12 gap 0.05 n 407/16 ; 0.7:merge-sub 0.16/0.12 gap 0.05 n 417/24 ; 0.8:merge-sub 0.16/0.12 gap 0.05 n 436/22 ; 1.0:merge-sub 0.16/0.12 gap 0.05 n 457/24
+31023 line ccf [1.0, 0.58, 0.01] xooooxoo | 0.3:merge-sub 0.58/0.01 gap 0.56 n 400/7 ; 0.8:over K 4
+31024 line ccf [1.0, 0.82, 0.28] xxxxxxoo | 0.3:merge-trunk 1.00/0.82 gap 0.18 n 500/32 ; 0.4:merge-trunk 1.00/0.82 gap 0.18 n 500/32 ; 0.5:merge-trunk 1.00/0.82 gap 0.18 n 500/32 ; 0.6:merge-trunk 1.00/0.82 gap 0.18 n 500/32 ; 0.7:merge-trunk 1.00/0.82 gap 0.18 n 500/32 ; 0.8:merge-trunk 1.00/0.82 gap 0.18 n 500/32
+31025 line ccf [1.0, 0.6, 0.4] xxxooxoo | 0.3:merge-sub 0.60/0.40 gap 0.20 n 425/51 ; 0.4:merge-sub 0.60/0.40 gap 0.20 n 437/54 ; 0.5:merge-sub 0.60/0.40 gap 0.20 n 443/57 ; 0.8:over K 4
+31027 line ccf [1.0, 0.64, 0.24] oooooooo | 
+31028 line ccf [1.0, 0.95, 0.32] xooooooo | 0.3:merge-trunk 1.00/0.95 gap 0.05 n 498/275
+31029 line ccf [1.0, 0.71, 0.54] xxxxoooo | 0.3:merge-sub 0.71/0.54 gap 0.17 n 462/34 ; 0.4:merge-sub 0.71/0.54 gap 0.17 n 463/34 ; 0.5:merge-sub 0.71/0.54 gap 0.17 n 465/35 ; 0.6:merge-sub 0.71/0.54 gap 0.17 n 465/35
+31031 line ccf [1.0, 0.32, 0.01] xxxoooxo | 0.3:merge-sub 0.32/0.01 gap 0.31 n 211/8 ; 0.4:merge-sub 0.32/0.01 gap 0.31 n 246/13 ; 0.5:merge-sub 0.32/0.01 gap 0.31 n 254/16 ; 0.9:line->branch ccf 0.32/0.01 small-only reads 0
+31032 line ccf [1.0, 0.88, 0.61] xxxxoxoo | 0.3:merge-trunk 1.00/0.88 gap 0.12 n 498/97 ; 0.4:merge-trunk 1.00/0.88 gap 0.12 n 500/97 ; 0.5:merge-trunk 1.00/0.88 gap 0.12 n 500/97 ; 0.6:merge-trunk 1.00/0.88 gap 0.12 n 500/97 ; 0.8:merge-trunk 1.00/0.88 gap 0.12 n 500/97
+31033 line ccf [1.0, 0.86, 0.84] xxxxxxxx | 0.3:merge-sub 0.86/0.84 gap 0.02 n 55/443 ; 0.4:merge-sub 0.86/0.84 gap 0.02 n 55/445 ; 0.5:merge-sub 0.86/0.84 gap 0.02 n 55/445 ; 0.6:merge-sub 0.86/0.84 gap 0.02 n 55/445 ; 0.7:merge-sub 0.86/0.84 gap 0.02 n 55/445 ; 0.8:merge-trunk 0.86/1.00 gap 0.14 n 55/500 ; 0.9:merge-sub 0.86/0.84 gap 0.02 n 55/445 ; 1.0:merge-sub 0.86/0.84 gap 0.02 n 55/445
+31034 line ccf [1.0, 0.51, 0.5] xxxxxxxx | 0.3:merge-sub 0.50/0.51 gap 0.01 n 235/242 ; 0.4:merge-sub 0.50/0.51 gap 0.01 n 246/248 ; 0.5:merge-sub 0.50/0.51 gap 0.01 n 247/251 ; 0.6:merge-sub 0.50/0.51 gap 0.01 n 248/251 ; 0.7:merge-sub 0.50/0.51 gap 0.01 n 248/252 ; 0.8:merge-sub 0.50/0.51 gap 0.01 n 248/251 ; 0.9:merge-sub 0.50/0.51 gap 0.01 n 248/252 ; 1.0:merge-sub 0.50/0.51 gap 0.01 n 248/252
+31036 line ccf [1.0, 0.93, 0.54] xxxoxooo | 0.3:merge-trunk 1.00/0.93 gap 0.07 n 498/186 ; 0.4:merge-trunk 1.00/0.93 gap 0.07 n 500/187 ; 0.5:merge-trunk 1.00/0.93 gap 0.07 n 500/187 ; 0.7:merge-trunk 1.00/0.93 gap 0.07 n 500/187
+31002 branch ccf [1.0, 0.68, 0.18] xxoxoxxo | 0.3:merge-sub 0.68/0.18 gap 0.49 n 464/13 ; 0.4:merge-sub 0.68/0.18 gap 0.49 n 472/17 ; 0.6:branch->line ccf 0.18/0.68 small-only reads 0 ; 0.8:branch->line ccf 0.18/0.68 small-only reads 0 ; 0.9:branch->line ccf 0.18/0.68 small-only reads 0
+31004 branch ccf [1.0, 0.48, 0.15] xooooooo | 0.3:branch->line ccf 0.15/0.48 small-only reads 0
+31005 branch ccf [1.0, 0.35, 0.0] oxoxoxoo | 0.4:merge-sub 0.35/0.00 gap 0.35 n 169/6 ; 0.6:merge-sub 0.35/0.00 gap 0.35 n 183/8 ; 0.8:branch->line ccf 0.35/0.00 small-only reads 0
+31006 branch ccf [1.0, 0.4, 0.36] xxoxxooo | 0.3:merge-sub 0.36/0.40 gap 0.03 n 427/15 ; 0.4:merge-sub 0.36/0.40 gap 0.03 n 457/19 ; 0.6:merge-sub 0.36/0.40 gap 0.03 n 476/19 ; 0.7:merge-sub 0.36/0.40 gap 0.03 n 480/19
+31007 branch ccf [1.0, 0.49, 0.39] xxxoxxoo | 0.3:merge-sub 0.49/0.39 gap 0.10 n 464/10 ; 0.4:merge-sub 0.49/0.39 gap 0.10 n 479/10 ; 0.5:merge-sub 0.49/0.39 gap 0.10 n 488/9 ; 0.7:merge-sub 0.49/0.39 gap 0.10 n 488/10 ; 0.8:merge-sub 0.49/0.39 gap 0.10 n 489/10
+31008 branch ccf [1.0, 0.68, 0.31] oxoooooo | 0.4:branch->line ccf 0.31/0.68 small-only reads 0
+31014 branch ccf [1.0, 0.52, 0.04] xooooooo | 0.3:branch->line ccf 0.52/0.04 small-only reads 0
+31020 branch ccf [1.0, 0.27, 0.12] xooxoooo | 0.3:merge-sub 0.12/0.27 gap 0.15 n 185/129 ; 0.6:branch->line ccf 0.12/0.27 small-only reads 0
+31026 branch ccf [1.0, 0.89, 0.1] oooooooo | 
+31030 branch ccf [1.0, 0.49, 0.4] oooooooo | 
+31035 branch ccf [1.0, 0.13, 0.1] oooooooo | 
+31037 branch ccf [1.0, 0.17, 0.09] oxoooooo | 0.4:merge-sub 0.17/0.09 gap 0.08 n 185/145
+31039 branch ccf [1.0, 0.32, 0.26] xooooooo | 0.3:merge-sub 0.26/0.32 gap 0.07 n 323/75
+31040 branch ccf [1.0, 0.29, 0.01] xxoxxxoo | 0.3:merge-sub 0.29/0.01 gap 0.28 n 139/17 ; 0.4:merge-sub 0.29/0.01 gap 0.28 n 151/26 ; 0.6:branch->line ccf 0.01/0.29 small-only reads 0 ; 0.7:branch->line ccf 0.01/0.29 small-only reads 0 ; 0.8:branch->line ccf 0.01/0.29 small-only reads 0
+31041 branch ccf [1.0, 0.42, 0.1] oooooooo | 
+31044 branch ccf [1.0, 0.47, 0.18] xxoooooo | 0.3:merge-sub 0.47/0.18 gap 0.29 n 75/285 ; 0.4:merge-sub 0.47/0.18 gap 0.29 n 77/316
+31046 branch ccf [1.0, 0.27, 0.14] oooooooo | 
+31047 branch ccf [1.0, 0.43, 0.33] oooxoooo | 0.6:branch->line ccf 0.43/0.33 small-only reads 3
+31050 branch ccf [1.0, 0.14, 0.12] oooooxoo | 0.8:branch->line ccf 0.14/0.12 small-only reads 2
+31056 branch ccf [1.0, 0.53, 0.15] xoooxooo | 0.3:branch->line ccf 0.53/0.15 small-only reads 0 ; 0.7:branch->line ccf 0.53/0.15 small-only reads 0
+31058 branch ccf [1.0, 0.33, 0.19] oooooxoo | 0.8:branch->line ccf 0.19/0.33 small-only reads 0
+31060 branch ccf [1.0, 0.36, 0.28] ooooxooo | 0.7:merge-sub 0.28/0.36 gap 0.08 n 345/143
+31061 branch ccf [1.0, 0.66, 0.22] oooooooo | 
+31064 branch ccf [1.0, 0.36, 0.15] xoxooooo | 0.3:merge-sub 0.36/0.15 gap 0.20 n 385/31 ; 0.5:merge-sub 0.15/0.36 gap 0.20 n 38/432
+31070 branch ccf [1.0, 0.83, 0.03] ooxoooxx | 0.5:branch->line ccf 0.03/0.83 small-only reads 0 ; 0.9:branch->line ccf 0.03/0.83 small-only reads 0 ; 1.0:branch->line ccf 0.03/0.83 small-only reads 0
+purity 0.3 {'merge-sub': (22, [31001, 31009, 31010, 31012, 31013, 31018, 31019, 31022, 31023, 31025, 31029, 31031, 31033, 31034, 31002, 31006, 31007, 31020, 31039, 31040, 31044, 31064]), 'merge-trunk': (9, [31003, 31011, 31015, 31016, 31017, 31024, 31028, 31032, 31036]), 'branch->line': (3, [31004, 31014, 31056])}
+purity 0.4 {'merge-sub': (19, [31001, 31009, 31010, 31013, 31018, 31019, 31022, 31025, 31029, 31031, 31033, 31034, 31002, 31005, 31006, 31007, 31037, 31040, 31044]), 'merge-trunk': (7, [31003, 31011, 31015, 31016, 31024, 31032, 31036]), 'branch->line': (1, [31008])}
+purity 0.5 {'merge-trunk': (6, [31011, 31015, 31016, 31024, 31032, 31036]), 'merge-sub': (10, [31012, 31019, 31022, 31025, 31029, 31031, 31033, 31034, 31007, 31064]), 'branch->line': (1, [31070])}
+purity 0.6 {'merge-sub': (7, [31009, 31022, 31029, 31033, 31034, 31005, 31006]), 'merge-trunk': (5, [31011, 31015, 31016, 31024, 31032]), 'branch->line': (4, [31002, 31020, 31040, 31047])}
+purity 0.7 {'merge-sub': (8, [31009, 31019, 31022, 31033, 31034, 31006, 31007, 31060]), 'merge-trunk': (5, [31011, 31015, 31016, 31024, 31036]), 'branch->line': (2, [31040, 31056])}
+purity 0.8 {'over': (4, [31003, 31018, 31023, 31025]), 'line->branch': (1, [31010]), 'merge-trunk': (6, [31011, 31015, 31016, 31024, 31032, 31033]), 'merge-sub': (3, [31022, 31034, 31007]), 'branch->line': (5, [31002, 31005, 31040, 31050, 31058])}
+purity 0.9 {'merge-trunk': (1, [31015]), 'line->branch': (1, [31031]), 'merge-sub': (2, [31033, 31034]), 'branch->line': (2, [31002, 31070])}
+purity 1.0 {'merge-sub': (3, [31022, 31033, 31034]), 'branch->line': (1, [31070])}
+===== original 50
+1 line ccf [1.0, 0.95, 0.17] xxxxoxoo | 0.3:merge-trunk 1.00/0.95 gap 0.05 n 499/90 ; 0.4:merge-trunk 1.00/0.95 gap 0.05 n 500/91 ; 0.5:merge-trunk 1.00/0.95 gap 0.05 n 500/91 ; 0.6:merge-trunk 1.00/0.95 gap 0.05 n 500/91 ; 0.8:merge-trunk 1.00/0.95 gap 0.05 n 500/91
+2 line ccf [1.0, 0.76, 0.02] oooooooo | 
+3 line ccf [1.0, 0.54, 0.36] xooooooo | 0.3:merge-sub 0.54/0.36 gap 0.18 n 268/196
+4 line ccf [1.0, 0.47, 0.38] xxxooxoo | 0.3:merge-sub 0.38/0.47 gap 0.09 n 360/88 ; 0.4:merge-sub 0.38/0.47 gap 0.09 n 391/88 ; 0.5:merge-sub 0.38/0.47 gap 0.09 n 404/91 ; 0.8:merge-sub 0.38/0.47 gap 0.09 n 408/91
+10 line ccf [1.0, 0.89, 0.82] xxxxoxxx | 0.3:merge-sub 0.82/0.89 gap 0.07 n 394/101 ; 0.4:merge-sub 0.82/0.89 gap 0.07 n 399/101 ; 0.5:merge-sub 0.82/0.89 gap 0.07 n 399/101 ; 0.6:merge-sub 0.82/0.89 gap 0.07 n 399/101 ; 0.8:merge-sub 0.82/0.89 gap 0.07 n 399/101 ; 0.9:merge-sub 0.82/0.89 gap 0.07 n 399/101 ; 1.0:merge-sub 0.82/0.89 gap 0.07 n 399/101
+11 line ccf [1.0, 0.42, 0.08] xxxooooo | 0.3:merge-sub 0.08/0.42 gap 0.33 n 185/25 ; 0.4:merge-trunk 0.42/1.00 gap 0.58 n 25/500 ; 0.5:merge-sub 0.42/0.08 gap 0.33 n 27/275
+13 line ccf [1.0, 0.87, 0.24] oooooooo | 
+14 line ccf [1.0, 0.85, 0.17] oooooooo | 
+15 line ccf [1.0, 0.59, 0.18] xooooooo | 0.3:merge-sub 0.59/0.18 gap 0.41 n 228/176
+16 line ccf [1.0, 0.37, 0.14] xxxxoxoo | 0.3:merge-sub 0.37/0.14 gap 0.23 n 379/46 ; 0.4:merge-sub 0.37/0.14 gap 0.23 n 409/49 ; 0.5:merge-sub 0.37/0.14 gap 0.23 n 422/58 ; 0.6:line->branch ccf 0.37/0.14 small-only reads 0 ; 0.8:line->branch ccf 0.37/0.14 small-only reads 0
+17 line ccf [1.0, 0.75, 0.39] xooooooo | 0.3:merge-trunk 0.75/1.00 gap 0.25 n 211/500
+20 line ccf [1.0, 0.98, 0.05] xoxoxooo | 0.3:merge-trunk 0.98/1.00 gap 0.02 n 304/500 ; 0.5:merge-trunk 0.98/1.00 gap 0.02 n 306/500 ; 0.7:merge-trunk 0.98/1.00 gap 0.02 n 306/500
+21 line ccf [1.0, 0.76, 0.28] oooxoooo | 0.6:over K 4
+23 line ccf [1.0, 0.32, 0.12] xxxooooo | 0.3:merge-sub 0.12/0.32 gap 0.20 n 221/54 ; 0.4:merge-sub 0.12/0.32 gap 0.20 n 280/57 ; 0.5:merge-sub 0.12/0.32 gap 0.20 n 307/58
+24 line ccf [1.0, 0.94, 0.92] xxxxxxxx | 0.3:merge-sub 0.94/0.92 gap 0.02 n 411/88 ; 0.4:merge-sub 0.94/0.92 gap 0.02 n 412/88 ; 0.5:merge-sub 0.94/0.92 gap 0.02 n 412/88 ; 0.6:merge-sub 0.94/0.92 gap 0.02 n 412/88 ; 0.7:merge-sub 0.94/0.92 gap 0.02 n 412/88 ; 0.8:merge-sub 0.94/0.92 gap 0.02 n 412/88 ; 0.9:merge-sub 0.94/0.92 gap 0.02 n 412/88 ; 1.0:merge-sub 0.94/0.92 gap 0.02 n 412/88
+25 line ccf [1.0, 0.46, 0.31] xxxxxxxx | 0.3:merge-sub 0.31/0.46 gap 0.15 n 405/35 ; 0.4:merge-sub 0.31/0.46 gap 0.15 n 416/37 ; 0.5:merge-sub 0.31/0.46 gap 0.15 n 441/36 ; 0.6:merge-sub 0.31/0.46 gap 0.15 n 452/37 ; 0.7:merge-sub 0.31/0.46 gap 0.15 n 459/36 ; 0.8:merge-sub 0.31/0.46 gap 0.15 n 462/37 ; 0.9:merge-sub 0.31/0.46 gap 0.15 n 459/37 ; 1.0:merge-sub 0.31/0.46 gap 0.15 n 461/37
+27 line ccf [1.0, 0.91, 0.26] oooooooo | 
+28 line ccf [1.0, 0.57, 0.49] xxxxxxxx | 0.3:merge-sub 0.57/0.49 gap 0.08 n 465/14 ; 0.4:merge-sub 0.57/0.49 gap 0.08 n 483/16 ; 0.5:merge-sub 0.57/0.49 gap 0.08 n 484/16 ; 0.6:merge-sub 0.57/0.49 gap 0.08 n 483/16 ; 0.7:merge-sub 0.57/0.49 gap 0.08 n 484/16 ; 0.8:merge-sub 0.57/0.49 gap 0.08 n 484/16 ; 0.9:merge-sub 0.57/0.49 gap 0.08 n 484/16 ; 1.0:merge-sub 0.57/0.49 gap 0.08 n 484/16
+29 line ccf [1.0, 0.94, 0.67] xxxxoooo | 0.3:merge-trunk 1.00/0.94 gap 0.06 n 499/313 ; 0.4:merge-trunk 1.00/0.94 gap 0.06 n 500/314 ; 0.5:merge-trunk 1.00/0.94 gap 0.06 n 500/314 ; 0.6:merge-trunk 1.00/0.94 gap 0.06 n 500/314
+30 line ccf [1.0, 0.22, 0.02] xxxxoooo | 0.3:merge-sub 0.22/0.02 gap 0.20 n 263/14 ; 0.4:merge-sub 0.22/0.02 gap 0.20 n 310/24 ; 0.5:merge-sub 0.22/0.02 gap 0.20 n 319/28 ; 0.6:merge-sub 0.22/0.02 gap 0.20 n 344/24
+31 line ccf [1.0, 0.4, 0.12] xxoooooo | 0.3:merge-sub 0.12/0.40 gap 0.28 n 200/73 ; 0.4:merge-sub 0.12/0.40 gap 0.28 n 232/74
+33 line ccf [1.0, 0.59, 0.16] xooooooo | 0.3:merge-sub 0.59/0.16 gap 0.43 n 436/19
+37 line ccf [1.0, 0.81, 0.07] oooooooo | 
+38 line ccf [1.0, 0.18, 0.05] xxxooooo | 0.3:merge-sub 0.18/0.05 gap 0.12 n 163/75 ; 0.4:merge-sub 0.18/0.05 gap 0.12 n 182/95 ; 0.5:merge-sub 0.18/0.05 gap 0.12 n 199/111
+39 line ccf [1.0, 0.13, 0.1] xoxxxxxx | 0.3:merge-sub 0.10/0.13 gap 0.03 n 175/81 ; 0.5:merge-sub 0.10/0.13 gap 0.03 n 266/88 ; 0.6:merge-sub 0.10/0.13 gap 0.03 n 272/104 ; 0.7:merge-sub 0.10/0.13 gap 0.03 n 287/110 ; 0.8:line->branch ccf 0.13/0.10 small-only reads 0 ; 0.9:merge-sub 0.10/0.13 gap 0.03 n 306/114 ; 1.0:merge-sub 0.10/0.13 gap 0.03 n 324/120
+5 branch ccf [1.0, 0.32, 0.05] xxxxxxox | 0.3:merge-sub 0.32/0.05 gap 0.27 n 414/5 ; 0.4:merge-sub 0.32/0.05 gap 0.27 n 451/6 ; 0.5:merge-sub 0.32/0.05 gap 0.27 n 453/7 ; 0.6:merge-sub 0.32/0.05 gap 0.27 n 472/9 ; 0.7:merge-sub 0.32/0.05 gap 0.27 n 470/6 ; 0.8:branch->line ccf 0.05/0.32 small-only reads 0 ; 1.0:branch->line ccf 0.05/0.32 small-only reads 0
+6 branch ccf [1.0, 0.8, 0.1] ooooxooo | 0.7:branch->line ccf 0.80/0.10 small-only reads 0
+7 branch ccf [1.0, 0.19, 0.04] xoxoooxo | 0.3:merge-sub 0.19/0.04 gap 0.15 n 176/56 ; 0.5:branch->line ccf 0.19/0.04 small-only reads 0 ; 0.9:branch->line ccf 0.19/0.04 small-only reads 0
+8 branch ccf [1.0, 0.48, 0.43] oooooooo | 
+9 branch ccf [1.0, 0.56, 0.23] oooxoxox | 0.6:merge-trunk 1.00/0.56 gap 0.44 n 500/23 ; 0.8:branch->line ccf 0.23/0.56 small-only reads 0 ; 1.0:branch->line ccf 0.23/0.56 small-only reads 0
+12 branch ccf [1.0, 0.42, 0.33] oxxooooo | 0.4:branch->line ccf 0.33/0.42 small-only reads 0 ; 0.5:merge-sub 0.33/0.42 gap 0.09 n 330/156
+18 branch ccf [1.0, 0.64, 0.18] oooooooo | 
+19 branch ccf [1.0, 0.2, 0.08] xooooooo | 0.3:merge-sub 0.20/0.08 gap 0.11 n 247/46
+22 branch ccf [1.0, 0.57, 0.08] oxooooox | 0.4:branch->line ccf 0.08/0.57 small-only reads 0 ; 1.0:branch->line ccf 0.08/0.57 small-only reads 0
+26 branch ccf [1.0, 0.72, 0.08] xooooooo | 0.3:branch->line ccf 0.72/0.08 small-only reads 1
+32 branch ccf [1.0, 0.44, 0.19] xooxxooo | 0.3:merge-sub 0.19/0.44 gap 0.25 n 40/406 ; 0.6:merge-sub 0.19/0.44 gap 0.25 n 50/441 ; 0.7:branch->line ccf 0.44/0.19 small-only reads 0
+34 branch ccf [1.0, 0.31, 0.19] xxoxoxxo | 0.3:merge-sub 0.31/0.19 gap 0.12 n 399/11 ; 0.4:merge-sub 0.31/0.19 gap 0.12 n 440/15 ; 0.6:merge-sub 0.31/0.19 gap 0.12 n 470/17 ; 0.8:merge-sub 0.31/0.19 gap 0.12 n 477/18 ; 0.9:merge-sub 0.31/0.19 gap 0.12 n 479/16
+35 branch ccf [1.0, 0.63, 0.32] oooooooo | 
+36 branch ccf [1.0, 0.61, 0.0] ooxxxxxx | 0.5:merge-sub 0.61/0.00 gap 0.61 n 297/8 ; 0.6:branch->line ccf 0.00/0.61 small-only reads 0 ; 0.7:branch->line ccf 0.00/0.61 small-only reads 0 ; 0.8:over K 3 ; 0.9:branch->line ccf 0.00/0.61 small-only reads 0 ; 1.0:branch->line ccf 0.00/0.61 small-only reads 0
+41 branch ccf [1.0, 0.35, 0.0] ooooooox | 1.0:over K 3
+42 branch ccf [1.0, 0.06, 0.01] xxxxxxxx | 0.3:merge-sub 0.01/0.06 gap 0.05 n 11/95 ; 0.4:merge-sub 0.06/0.01 gap 0.05 n 121/14 ; 0.5:branch->line ccf 0.06/0.01 small-only reads 1 ; 0.6:merge-sub 0.06/0.01 gap 0.05 n 172/18 ; 0.7:merge-sub 0.06/0.01 gap 0.05 n 188/27 ; 0.8:branch->line ccf 0.06/0.01 small-only reads 0 ; 0.9:merge-sub 0.06/0.01 gap 0.05 n 203/33 ; 1.0:merge-sub 0.06/0.01 gap 0.05 n 219/30
+45 branch ccf [1.0, 0.53, 0.04] oooxxooo | 0.6:branch->line ccf 0.04/0.53 small-only reads 0 ; 0.7:branch->line ccf 0.04/0.53 small-only reads 0
+47 branch ccf [1.0, 0.52, 0.2] xooooooo | 0.3:merge-sub 0.20/0.52 gap 0.32 n 228/183
+51 branch ccf [1.0, 0.57, 0.18] oooooooo | 
+60 branch ccf [1.0, 0.36, 0.25] oxoxxoxo | 0.4:merge-sub 0.36/0.25 gap 0.11 n 446/16 ; 0.6:merge-sub 0.36/0.25 gap 0.11 n 481/17 ; 0.7:merge-sub 0.36/0.25 gap 0.11 n 481/16 ; 0.9:merge-sub 0.36/0.25 gap 0.11 n 482/17
+63 branch ccf [1.0, 0.75, 0.02] xxooxxoo | 0.3:merge-trunk 1.00/0.75 gap 0.25 n 499/351 ; 0.4:branch->line ccf 0.02/0.75 small-only reads 0 ; 0.7:branch->line ccf 0.02/0.75 small-only reads 0 ; 0.8:branch->line ccf 0.02/0.75 small-only reads 0
+71 branch ccf [1.0, 0.38, 0.21] ooooooxo | 0.9:branch->line ccf 0.38/0.21 small-only reads 0
+72 branch ccf [1.0, 0.69, 0.04] xooxxooo | 0.3:branch->line ccf 0.69/0.04 small-only reads 0 ; 0.6:branch->line ccf 0.69/0.04 small-only reads 0 ; 0.7:branch->line ccf 0.69/0.04 small-only reads 0
+75 branch ccf [1.0, 0.33, 0.08] oooooxoo | 0.8:branch->line ccf 0.33/0.08 small-only reads 0
+77 branch ccf [1.0, 0.6, 0.19] xxxoxxxx | 0.3:merge-sub 0.60/0.19 gap 0.41 n 468/14 ; 0.4:merge-sub 0.60/0.19 gap 0.41 n 476/17 ; 0.5:merge-sub 0.60/0.19 gap 0.41 n 476/19 ; 0.7:branch->line ccf 0.60/0.19 small-only reads 0 ; 0.8:branch->line ccf 0.60/0.19 small-only reads 0 ; 0.9:branch->line ccf 0.60/0.19 small-only reads 0 ; 1.0:branch->line ccf 0.60/0.19 small-only reads 0
+purity 0.3 {'merge-trunk': (5, [1, 17, 20, 29, 63]), 'merge-sub': (23, [3, 4, 10, 11, 15, 16, 23, 24, 25, 28, 30, 31, 33, 38, 39, 5, 7, 19, 32, 34, 42, 47, 77]), 'branch->line': (2, [26, 72])}
+purity 0.4 {'merge-trunk': (3, [1, 11, 29]), 'merge-sub': (15, [4, 10, 16, 23, 24, 25, 28, 30, 31, 38, 5, 34, 42, 60, 77]), 'branch->line': (3, [12, 22, 63])}
+purity 0.5 {'merge-trunk': (3, [1, 20, 29]), 'merge-sub': (15, [4, 10, 11, 16, 23, 24, 25, 28, 30, 38, 39, 5, 12, 36, 77]), 'branch->line': (2, [7, 42])}
+purity 0.6 {'merge-trunk': (3, [1, 29, 9]), 'merge-sub': (11, [10, 24, 25, 28, 30, 39, 5, 32, 34, 42, 60]), 'line->branch': (1, [16]), 'over': (1, [21]), 'branch->line': (3, [36, 45, 72])}
+purity 0.7 {'merge-trunk': (1, [20]), 'merge-sub': (7, [24, 25, 28, 39, 5, 42, 60]), 'branch->line': (7, [6, 32, 36, 45, 63, 72, 77])}
+purity 0.8 {'merge-trunk': (1, [1]), 'merge-sub': (6, [4, 10, 24, 25, 28, 34]), 'line->branch': (2, [16, 39]), 'branch->line': (6, [5, 9, 42, 63, 75, 77]), 'over': (1, [36])}
+purity 0.9 {'merge-sub': (8, [10, 24, 25, 28, 39, 34, 42, 60]), 'branch->line': (4, [7, 36, 71, 77])}
+purity 1.0 {'merge-sub': (6, [10, 24, 25, 28, 39, 42]), 'branch->line': (5, [5, 9, 22, 36, 77]), 'over': (1, [41])}
