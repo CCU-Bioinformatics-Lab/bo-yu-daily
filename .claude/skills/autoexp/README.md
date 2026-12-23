@@ -23,6 +23,12 @@
     它擋的是疏漏，擋不了刻意繞過（直接用 bash 跑、把嘗試取名 `diag-`）；`gate audit` 會列出沒登記的工作供稽核。
     專案的 pre-commit 可加：commit `autoexp/<日期>/REVIEW.md` 時執行 `gate audit autoexp/<日期>`。
 
+  - 2026-12-22：實驗與測試一律用 Rust（使用者決定，Python 太慢）。`job run`、`gate input` 擋下 Python／R／Perl／Julia，`gate audit` 檢查執行資料夾；例外只有畫圖與登記過的第三方工具。
+    限制：看不到執行檔自己呼叫的程式，也看不懂用變數組出來的程式名稱（例如 `$PY x`，但 `x.py` 會被抓到）。關卡腳本本身仍是 Python（每次約 0.05 秒，不算實驗）。
+
+  - 2026-12-22：探索線加「探勘」（使用者指出探索不夠廣；16 次執行只提過 129 篇論文中的 7–21 篇、122 個舊實驗中的 44 個）。`autoexp/sources.conf` 列來源，`gate sources` 看覆蓋與抽籤，`gate scout` 登記，`gate new` 沒探勘或探索線不到四分之一就擋。
+    限制：「用過」是用名稱在紀錄裡有沒有出現來估，用編號或簡稱引用的會漏算；關卡只能確認有證據檔，不能確認看得夠不夠仔細。
+
 ## 安裝
 
 ```bash
@@ -38,6 +44,8 @@
   [ -f "$U" ] && [ "$(date +%s)" -lt "$(tr -dc 0-9 < "$U")" ] && DECISION=deny
   ```
   直接擋下（exit 2 或 deny）的 hook 不用改。把 `autoexp/.unattended_until` 加進 `.gitignore`
+- **探勘清單**：`autoexp/sources.conf`，每行 `<類別><TAB><路徑，可用 *>`；新增資料時補一行
+- **Rust 工具鏈**：`cargo --version` 要能跑；專案的 `.gitignore` 要有 `target/`
 - **會跳確認的工具加進 allow**：至少 `Monitor`、`ScheduleWakeup`
 - **session 不會被關掉**：在 tmux／screen 裡開 Claude Code，SSH 斷線也不影響
 

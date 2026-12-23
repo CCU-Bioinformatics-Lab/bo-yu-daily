@@ -36,7 +36,7 @@ cmd_run() {
   (( $# )) || { echo "缺少指令" >&2; exit 2; }
   [[ $name =~ ^[A-Za-z0-9._-]+$ ]] || { echo "名稱只能用英數字與 . _ -" >&2; exit 2; }
   local d; d=$(jobs_dir)
-  AUTOEXP_RUN=$(dirname "$d") "$(dirname "$(readlink -f "$0")")/gate" check "$name" || exit 3   # 強制關卡：沒過就不啟動
+  AUTOEXP_RUN=$(dirname "$d") "$(dirname "$(readlink -f "$0")")/gate" check "$name" -- "$@" || exit 3   # 強制關卡：沒過就不啟動
   mkdir -p "$d"
   local b=$d/$name
   # 原子保留名稱：.start 用 noclobber 建立，同名（含同時搶）只有一個成功
