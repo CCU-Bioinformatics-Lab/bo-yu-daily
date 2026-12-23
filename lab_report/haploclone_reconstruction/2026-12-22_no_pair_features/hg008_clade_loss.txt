@@ -1,0 +1,18 @@
+['2D6', '2E6', '3E4', 'SC14', 'SC24', 'SC28', 'SC6', 'SC9']
+bins with all clones 2460
+7 (all but 3E4): 11 Mb {'chr7': 11}
+6: 0 Mb {}
+4 (SC14 SC24 SC28 SC9): 0 Mb {}
+2D6+2E6: 0 Mb {}
+SC14+SC28: 0 Mb {}
+SC24+SC9: 0 Mb {}
+SC24 only: 0 Mb {}
+SC6 only: 92 Mb {'chr1': 89, 'chr12': 3}
+SC28 only: 0 Mb {}
+SC14 only: 0 Mb {}
+SC9 only: 1 Mb {'chr2': 1}
+2D6 only: 1 Mb {'chr12': 1}
+2E6 only: 29 Mb {'chr10': 29}
+3E4 only: 59 Mb {'chr10': 33, 'chr11': 26}
+lost in no clone 942 in all 1307
+other patterns [(2, ('2D6', 'SC6'), 16), (2, ('SC24', 'SC6'), 1), (7, ('2D6', '2E6', '3E4', 'SC14', 'SC28', 'SC6', 'SC9'), 1)]

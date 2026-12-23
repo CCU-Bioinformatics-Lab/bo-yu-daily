@@ -1,0 +1,13 @@
+SNVs {'trunk': 332, 'A': 7} | assigned to a haplotype {('trunk', 'hap2'): 174, ('trunk', 'hap1'): 157, ('A', 'hap2'): 3, ('A', 'hap1'): 3}
+trunk SNVs on hap1, PacBio: own-haplotype VAF 0.995 (95% CI 0.987-0.999), 146 SNVs, 3322 reads
+trunk SNVs on hap1, ONT: own-haplotype VAF 0.991 (95% CI 0.986-0.995), 154 SNVs, 1761 reads
+trunk SNVs on hap1, UL: own-haplotype VAF 0.989 (95% CI 0.982-0.994), 157 SNVs, 1637 reads
+trunk SNVs on hap2, PacBio: own-haplotype VAF 0.985 (95% CI 0.967-0.999), 162 SNVs, 5979 reads
+trunk SNVs on hap2, ONT: own-haplotype VAF 0.977 (95% CI 0.955-0.992), 172 SNVs, 3194 reads
+trunk SNVs on hap2, UL: own-haplotype VAF 0.963 (95% CI 0.937-0.985), 174 SNVs, 3087 reads
+A SNVs on hap1, PacBio: own-haplotype VAF 0.842 (95% CI 0.789-0.868), 2 SNVs, 57 reads
+A SNVs on hap1, ONT: own-haplotype VAF 0.920 (95% CI 0.875-1.000), 3 SNVs, 25 reads
+A SNVs on hap1, UL: own-haplotype VAF 0.938 (95% CI 0.857-1.000), 3 SNVs, 32 reads
+A SNVs on hap2, PacBio: own-haplotype VAF 0.970 (95% CI 0.909-1.000), 3 SNVs, 101 reads
+A SNVs on hap2, ONT: own-haplotype VAF 0.920 (95% CI 0.826-1.000), 3 SNVs, 50 reads
+A SNVs on hap2, UL: own-haplotype VAF 0.891 (95% CI 0.636-1.000), 3 SNVs, 46 reads

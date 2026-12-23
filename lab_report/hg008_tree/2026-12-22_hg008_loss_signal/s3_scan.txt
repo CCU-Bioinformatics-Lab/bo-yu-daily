@@ -1,0 +1,43 @@
+S3  own-haplotype VAF of clade SNVs in bulk 1+1 regions, pooled (95% CI over SNVs) = CCF if purity 1
+   	PacBio	main: 0.996 (0.990-0.999), 115 SNVs, median 1.000	A_not3E4: 0.951 (0.943-0.959), 66 SNVs, median 0.952	D_SC14_24_28_9: 0.267 (0.223-0.305), 11 SNVs, median 0.256	E_SC14_28: 0.089 (0.077-0.102), 48 SNVs, median 0.088
+   	ONT	main: 0.990 (0.981-0.996), 116 SNVs, median 1.000	A_not3E4: 0.951 (0.939-0.962), 72 SNVs, median 0.957	D_SC14_24_28_9: 0.280 (0.184-0.377), 10 SNVs, median 0.200	E_SC14_28: 0.102 (0.079-0.126), 50 SNVs, median 0.077
+   	UL	main: 0.989 (0.979-0.996), 118 SNVs, median 1.000	A_not3E4: 0.941 (0.928-0.953), 83 SNVs, median 0.950	D_SC14_24_28_9: 0.213 (0.131-0.296), 12 SNVs, median 0.150	E_SC14_28: 0.095 (0.080-0.111), 55 SNVs, median 0.087
+    cells with the chr7 loss = 1 - hap2 / hap1 reads: PacBio 0.945 (0.938-0.951)
+    cells with the chr7 loss = 1 - hap2 / hap1 reads: ONT 0.945 (0.920-0.962)
+    cells with the chr7 loss = 1 - hap2 / hap1 reads: UL 0.913 (0.838-0.956)
+clone losses in the bulk (PacBio windows): lost in | Mb with windows | bulk minor-haplotype share
+   	SC6	chr1	77.5	minor share 0.437 (0.431-0.444)
+   	SC6	chrX	36.0	minor share 0.468 (0.455-0.481)
+   	2E6	chr10	31.5	minor share 0.352 (0.340-0.361)
+   	3E4	chr10	31.5	minor share 0.391 (0.386-0.396)
+   	3E4	chr11	27.5	minor share 0.491 (0.485-0.497)
+   	2D6+SC6	chr12	17.5	minor share 0.489 (0.469-0.499)
+   	2D6+2E6+SC14+SC24+SC28+SC6+SC9	chr7	7.0	minor share 0.053 (0.043-0.066)
+   	2D6+2E6+3E4+SC14+SC24+SC28+SC6	chr5	6.0	minor share 0.000 (0.000-0.000)
+   	2D6+2E6+3E4+SC14+SC28+SC6+SC9	chr5	3.0	minor share 0.000 (0.000-0.000)
+   	2D6+2E6+3E4+SC24+SC28+SC6+SC9	chr6	3.0	minor share 0.234 (0.046-0.470)
+   	2D6+2E6+3E4+SC24+SC28+SC6+SC9	chr4	2.5	minor share 0.000 (0.000-0.000)
+   	2D6+2E6+3E4+SC14+SC24+SC28+SC6	chr8	2.5	minor share 0.000 (0.000-0.000)
+   	2D6+2E6+3E4+SC14+SC24+SC28+SC6	chr9	2.5	minor share 0.000 (0.000-0.000)
+   	SC6	chr12	2.5	minor share 0.492 (0.460-0.499)
+   	2D6+2E6+3E4+SC14+SC24+SC28+SC6	chr17	2.5	minor share 0.000 (0.000-0.000)
+   	2D6+2E6+3E4+SC14+SC24+SC28+SC6	chr18	2.5	minor share 0.000 (0.000-0.000)
+   	2D6	chr12	2.0	minor share 0.498 (0.490-0.500)
+   	2D6+2E6+3E4+SC14+SC24+SC28+SC6	chr12	2.0	minor share 0.000 (0.000-0.000)
+runs of >= 4 windows (2 Mb) away from the benchmark copy numbers (expected share from hap1:hap2, difference > 0.03)
+   	chr7:66.0-73.6	hap1:hap2	('1', '0')	hap2 share 0.051	windows 11	lost in clones: 2D6+2E6+SC14+SC24+SC28+SC6+SC9
+   	chr9:39.0-41.6	hap1:hap2	('0', '1')	hap2 share 0.319	windows 4	lost in clones: 2D6+2E6+3E4+SC14+SC24+SC28+SC6+SC9
+   	chr15:20.5-23.1	hap1:hap2	('1', '1')	hap2 share 0.257	windows 4	lost in clones: none
+   	chr15:53.5-56.1	hap1:hap2	('1', '1')	hap2 share 0.547	windows 5	lost in clones: none
+   	chr15:89.5-92.6	hap1:hap2	('1', '1')	hap2 share 0.554	windows 6	lost in clones: none
+   	chr18:0.5-2.1	hap1:hap2	('1', '1')	hap2 share 0.443	windows 4	lost in clones: none
+   	chr18:3.0-13.6	hap1:hap2	('1', '1')	hap2 share 0.441	windows 20	lost in clones: none
+   	chrX:31.0-32.6	hap1:hap2	('1', '1')	hap2 share 0.449	windows 4	lost in clones: SC6
+   	chrX:91.0-95.1	hap1:hap2	('2', '1')	hap2 share 0.404	windows 6	lost in clones: none
+   	chrX:96.0-97.6	hap1:hap2	('1', '1')	hap2 share 0.455	windows 4	lost in clones: none
+   	chrX:99.0-102.6	hap1:hap2	('1', '1')	hap2 share 0.435	windows 5	lost in clones: none
+   	chrX:108.0-110.1	hap1:hap2	('1', '1')	hap2 share 0.444	windows 5	lost in clones: none
+   	chrX:119.0-127.6	hap1:hap2	('1', '1')	hap2 share 0.430	windows 13	lost in clones: none
+   	chrX:131.0-140.6	hap1:hap2	('1', '1')	hap2 share 0.426	windows 11	lost in clones: none
+   	chrX:142.0-143.6	hap1:hap2	('1', '1')	hap2 share 0.439	windows 4	lost in clones: none
+   	chrX:146.0-153.6	hap1:hap2	('1', '1')	hap2 share 0.430	windows 13	lost in clones: none

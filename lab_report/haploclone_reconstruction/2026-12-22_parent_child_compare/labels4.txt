@@ -1,0 +1,10 @@
+draw 0 Python: fitted parent 0.433 (true 0.470) child 0.367 (true 0.379); parent SNVs in parent cluster 62/91, child SNVs in child cluster 281/409, mean of the two rates 0.68 (0.5 = guessing)
+draw 0 Rust: fitted parent 0.502 (true 0.470) child 0.387 (true 0.379); parent SNVs in parent cluster 3/91, child SNVs in child cluster 409/409, mean of the two rates 0.52 (0.5 = guessing)
+draw 1 Python: fitted parent 0.520 (true 0.470) child 0.375 (true 0.379); parent SNVs in parent cluster 20/91, child SNVs in child cluster 395/409, mean of the two rates 0.59 (0.5 = guessing)
+draw 1 Rust: fitted parent 0.520 (true 0.470) child 0.375 (true 0.379); parent SNVs in parent cluster 20/91, child SNVs in child cluster 395/409, mean of the two rates 0.59 (0.5 = guessing)
+draw 2 Python: 2 clusters
+draw 2 Rust: 2 clusters
+draw 3 Python: fitted parent 0.435 (true 0.470) child 0.363 (true 0.379); parent SNVs in parent cluster 66/91, child SNVs in child cluster 232/406, mean of the two rates 0.65 (0.5 = guessing)
+draw 3 Rust: fitted parent 0.435 (true 0.470) child 0.363 (true 0.379); parent SNVs in parent cluster 66/91, child SNVs in child cluster 232/406, mean of the two rates 0.65 (0.5 = guessing)
+draw 4 Python: fitted parent 0.574 (true 0.470) child 0.383 (true 0.379); parent SNVs in parent cluster 4/91, child SNVs in child cluster 406/409, mean of the two rates 0.52 (0.5 = guessing)
+draw 4 Rust: fitted parent 0.574 (true 0.470) child 0.383 (true 0.379); parent SNVs in parent cluster 4/91, child SNVs in child cluster 406/409, mean of the two rates 0.52 (0.5 = guessing)

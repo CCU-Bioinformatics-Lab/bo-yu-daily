@@ -1,0 +1,33 @@
+L30	right	4 -> 33 of 60 | trees up 21, down 1 | p 6.68e-06
+L30	tree	9 -> 36 of 60 | trees up 20, down 1 | p 1.34e-05
+L30	over	0 -> 3 of 60 | trees up 3, down 0 | p 0.25
+L30	under	50 -> 21 of 60 | trees up 1, down 21 | p 6.68e-06
+M30	right	46 -> 54 of 60 | trees up 7, down 0 | p 0.0156
+M30	tree	46 -> 54 of 60 | trees up 7, down 0 | p 0.0156
+M30	over	13 -> 6 of 60 | trees up 0, down 6 | p 0.0312
+M30	under	1 -> 0 of 60 | trees up 0, down 1 | p 1
+L10	right	0 -> 6 of 30 | trees up 6, down 0 | p 0.0312
+L10	tree	6 -> 13 of 30 | trees up 8, down 1 | p 0.0391
+L10	over	1 -> 1 of 30 | trees up 0, down 0 | p 1
+L10	under	23 -> 16 of 30 | trees up 1, down 8 | p 0.0391
+P30	right	1 -> 1 of 30 | trees up 0, down 0 | p 1
+P30	tree	8 -> 5 of 30 | trees up 1, down 4 | p 0.375
+P30	over	0 -> 0 of 30 | trees up 0, down 0 | p 1
+P30	under	22 -> 24 of 30 | trees up 3, down 1 | p 0.625
+L30e	right	1 -> 4 of 30 | trees up 4, down 1 | p 0.375
+L30e	tree	9 -> 6 of 30 | trees up 3, down 6 | p 0.508
+L30e	over	1 -> 0 of 30 | trees up 0, down 1 | p 1
+L30e	under	20 -> 24 of 30 | trees up 6, down 2 | p 0.289
+M30e	right	15 -> 28 of 30 | trees up 15, down 2 | p 0.00235
+M30e	tree	15 -> 28 of 30 | trees up 15, down 2 | p 0.00235
+M30e	over	14 -> 2 of 30 | trees up 2, down 14 | p 0.00418
+M30e	under	1 -> 0 of 30 | trees up 0, down 1 | p 1
+
+L30	parent SNVs seen on the lost HP 0: draws 3, right without 0, with 0
+L30	parent SNVs seen on the lost HP 1-2: draws 9, right without 1, with 0
+L30	parent SNVs seen on the lost HP 3-5: draws 16, right without 1, with 7
+L30	parent SNVs seen on the lost HP >= 6: draws 32, right without 2, with 26
+L10	parent SNVs seen on the lost HP 0: draws 7, right without 0, with 0
+L10	parent SNVs seen on the lost HP 1-2: draws 9, right without 0, with 1
+L10	parent SNVs seen on the lost HP 3-5: draws 12, right without 0, with 4
+L10	parent SNVs seen on the lost HP >= 6: draws 2, right without 0, with 1

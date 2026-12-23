@@ -1,0 +1,34 @@
+--- /bip8_disk/boyu114/autoexp_runs/src/haploclone_loss/src/data/precluster/joint.rs	2026-12-22 19:53:42.368932912 +0800
++++ /tmp/claude-1024/s/014075007456/scratchpad/dbgsrc/src/data/precluster/joint.rs	2026-12-22 21:18:10.812566991 +0800
+@@ -1826,7 +1826,12 @@
+     if var <= 0.0 {
+         return p;
+     }
+-    pos.len() as f64 / nul.len() as f64 * gamma_sf(mean * mean / var, t * mean / var)
++    let sf = |t: f64| pos.len() as f64 / nul.len() as f64 * gamma_sf(mean * mean / var, t * mean / var);
++    if std::env::var("HC_TRUTH").is_ok() {
++        let need = (1..2000).map(|i| i as f64 * 0.1).find(|&x| sf(x) <= ALPHA).unwrap_or(f64::NAN);
++        eprintln!("DIAGNULL\tk\t{}\tn\t{}\tmean\t{mean:.2}\tmax\t{:.1}\tneed\t{need:.1}", fit.par.len(), nul.len(), nul.iter().copied().fold(0.0, f64::max));
++    }
++    sf(t)
+ }
+ 
+ /// Fewest clusters allowed by the hard rule: the trunk (no SNV with a ref read) plus enough
+@@ -2255,7 +2260,17 @@
+             let k = fit.par.len();
+             let next = fit_next(&d, &fit, &mut rng);
+             let lr = (2.0 * (next.f - fit.f)).max(0.0);
++            if k == 2 {
++                if let Ok(t) = std::env::var("HC_TRUTH") {
++                    let v: Vec<f64> = t.split(',').map(|x| x.parse().unwrap()).collect();
++                    let st = Start::Params(vec![1.0, v[0], v[1]], vec![v[2], v[3], v[4]]);
++                    let tr = em(&d, &[ROOT, 0, 1], &st, MAXIT);
++                    let near = em(&d, &[ROOT, 0, 1], &st, 1);
++                    eprintln!("DIAG\tlr_found\t{:.2}\tpar\t{:?}\tc\t{:.3?}\tw\t{:.3?}\tlr_truth_em\t{:.2}\tc\t{:.3?}\tw\t{:.3?}\tlr_truth_1step\t{:.2}", lr, next.par.iter().map(|&x| if x == ROOT { -1 } else { x as i64 }).collect::<Vec<_>>(), next.c, next.w, 2.0 * (tr.f - fit.f), tr.c, tr.w, 2.0 * (near.f - fit.f));
++                }
++            }
+             let p = if lr > SURE { 0.0 } else { boot_p(&d, &fit, lr, seed, threads, &cache) };
++            if k == 2 && std::env::var("HC_TRUTH").is_ok() { eprintln!("DIAGP\t{p:.3e}"); std::process::exit(0); }
+             if p <= ALPHA {
+                 steps.push(Step { k, lr, p, outcome: "test" });
+                 fit = next;

@@ -1,0 +1,3 @@
+20 kb, 40x | runs 50 missing 0 | 3 clusters 8 | more than 3 0 | whole tree right 8 | both CCFs within 0.05 4 | no spanning pair 28 | mean 10 reads 0.40 | 3 clusters by 10 reads {'0': '2/40', '1': '1/5', '>=2': '5/5'}
+100 kb, 40x | runs 50 missing 0 | 3 clusters 27 | more than 3 1 | whole tree right 27 | both CCFs within 0.05 7 | no spanning pair 4 | mean 10 reads 2.54 | 3 clusters by 10 reads {'0': '0/15', '1': '1/7', '>=2': '26/28'}
+20 kb, 120x | runs 50 missing 0 | 3 clusters 19 | more than 3 0 | whole tree right 18 | both CCFs within 0.05 13 | no spanning pair 25 | mean 10 reads 1.48 | 3 clusters by 10 reads {'0': '2/31', '1': '1/2', '>=2': '16/17'}

@@ -45,3 +45,6 @@ autoexp/**/__pycache__/
 
 # Python wheel files (third-party packages)
 *.whl
+
+# Rust build output (autoexp/<date>/exp/target and others)
+target/

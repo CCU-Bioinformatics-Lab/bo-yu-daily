@@ -1,0 +1,6 @@
+errors [((5, 40, 702032), 'error: duplicate CHR/POS drawn (CONIPHER asserts here, conversion.py:42); try another seed\n'), ((10, 40, 702032), 'error: duplicate CHR/POS drawn (CONIPHER asserts here, conversion.py:42); try another seed\n')]
+expected VAF on the lost HP 0.158 | elsewhere 0.573
+loss of 2 Mb: draws 50 | parent SNVs on the lost HP, mean 2.0 | alt reads mean 4.1, VAF 0.191, HP depth 10.8 | draws with >= 2 proof reads 34 | with >= 1 SNV that has >= 3 alt reads 23 | mean number of such SNVs 0.6
+loss of 5 Mb: draws 49 | parent SNVs on the lost HP, mean 5.0 | alt reads mean 10.1, VAF 0.192, HP depth 10.6 | draws with >= 2 proof reads 49 | with >= 1 SNV that has >= 3 alt reads 43 | mean number of such SNVs 1.5
+loss of 10 Mb: draws 49 | parent SNVs on the lost HP, mean 10.0 | alt reads mean 19.4, VAF 0.184, HP depth 10.5 | draws with >= 2 proof reads 49 | with >= 1 SNV that has >= 3 alt reads 46 | mean number of such SNVs 2.4
+loss of 20 Mb: draws 50 | parent SNVs on the lost HP, mean 20.6 | alt reads mean 41.3, VAF 0.188, HP depth 10.7 | draws with >= 2 proof reads 50 | with >= 1 SNV that has >= 3 alt reads 50 | mean number of such SNVs 5.4

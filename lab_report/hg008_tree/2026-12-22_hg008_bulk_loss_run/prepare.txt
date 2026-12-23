@@ -1,0 +1,19 @@
+usable 25 Mb windows 34 | used 31
+PacBio d0 call: 847 SNVs {'all8': 635, 'A7': 16, 'none': 88, 'other': 102, '3E4_only': 6}, 117 pairs (60 cut in groups above 6), trunk SNVs on the lost haplotype 6, all SNVs there 6
+PacBio d0 known: 856 SNVs {'all8': 635, 'A7': 16, 'none': 88, 'other': 102, '3E4_only': 15}, 117 pairs (60 cut in groups above 6), trunk SNVs on the lost haplotype 15, all SNVs there 15
+PacBio d1 call: 908 SNVs {'all8': 788, 'none': 69, 'A7': 23, 'other': 22, '3E4_only': 6}, 154 pairs (54 cut in groups above 6), trunk SNVs on the lost haplotype 6, all SNVs there 6
+PacBio d1 known: 917 SNVs {'all8': 788, 'none': 69, 'A7': 23, 'other': 22, '3E4_only': 15}, 154 pairs (54 cut in groups above 6), trunk SNVs on the lost haplotype 15, all SNVs there 15
+PacBio d2 call: 909 SNVs {'A7': 57, 'other': 8, 'all8': 777, 'none': 61, '3E4_only': 6}, 165 pairs (66 cut in groups above 6), trunk SNVs on the lost haplotype 6, all SNVs there 6
+PacBio d2 known: 918 SNVs {'A7': 57, 'other': 8, 'all8': 777, 'none': 61, '3E4_only': 15}, 165 pairs (66 cut in groups above 6), trunk SNVs on the lost haplotype 15, all SNVs there 15
+PacBio40 d0 call: 796 SNVs {'all8': 598, 'A7': 14, 'none': 79, 'other': 99, '3E4_only': 6}, 102 pairs (60 cut in groups above 6), trunk SNVs on the lost haplotype 6, all SNVs there 6
+PacBio40 d0 known: 799 SNVs {'all8': 598, 'A7': 14, 'none': 79, 'other': 99, '3E4_only': 9}, 102 pairs (60 cut in groups above 6), trunk SNVs on the lost haplotype 9, all SNVs there 9
+PacBio40 d1 call: 829 SNVs {'all8': 726, 'none': 57, 'A7': 21, 'other': 19, '3E4_only': 6}, 115 pairs (12 cut in groups above 6), trunk SNVs on the lost haplotype 6, all SNVs there 6
+PacBio40 d1 known: 832 SNVs {'all8': 726, 'none': 57, 'A7': 21, 'other': 19, '3E4_only': 9}, 115 pairs (12 cut in groups above 6), trunk SNVs on the lost haplotype 9, all SNVs there 9
+PacBio40 d2 call: 845 SNVs {'A7': 55, 'other': 8, 'all8': 722, 'none': 54, '3E4_only': 6}, 127 pairs (48 cut in groups above 6), trunk SNVs on the lost haplotype 6, all SNVs there 6
+PacBio40 d2 known: 848 SNVs {'A7': 55, 'other': 8, 'all8': 722, 'none': 54, '3E4_only': 9}, 127 pairs (48 cut in groups above 6), trunk SNVs on the lost haplotype 9, all SNVs there 9
+ONT d0 call: 920 SNVs {'all8': 689, 'A7': 18, 'none': 101, 'other': 111, '3E4_only': 1}, 224 pairs (180 cut in groups above 6), trunk SNVs on the lost haplotype 1, all SNVs there 2
+ONT d0 known: 928 SNVs {'all8': 689, 'A7': 18, 'none': 101, 'other': 111, '3E4_only': 9}, 224 pairs (180 cut in groups above 6), trunk SNVs on the lost haplotype 7, all SNVs there 8
+ONT d1 call: 944 SNVs {'all8': 835, 'none': 59, 'A7': 25, 'other': 24, '3E4_only': 1}, 183 pairs (12 cut in groups above 6), trunk SNVs on the lost haplotype 1, all SNVs there 2
+ONT d1 known: 952 SNVs {'all8': 835, 'none': 59, 'A7': 25, 'other': 24, '3E4_only': 9}, 183 pairs (12 cut in groups above 6), trunk SNVs on the lost haplotype 7, all SNVs there 8
+ONT d2 call: 981 SNVs {'A7': 62, 'all8': 828, 'none': 83, 'other': 7, '3E4_only': 1}, 257 pairs (213 cut in groups above 6), trunk SNVs on the lost haplotype 1, all SNVs there 2
+ONT d2 known: 989 SNVs {'A7': 62, 'all8': 828, 'none': 83, 'other': 7, '3E4_only': 9}, 257 pairs (213 cut in groups above 6), trunk SNVs on the lost haplotype 7, all SNVs there 8

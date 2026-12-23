@@ -1,0 +1,9 @@
+10 reads 0: SNV numbers of tree 4 1/13, of tree 28 3/71, Fisher p 0.5
+10 reads 1: SNV numbers of tree 4 5/15, of tree 28 3/14, Fisher p 0.68
+10 reads >=2: SNV numbers of tree 4 72/72, of tree 28 15/15, Fisher p 1
+Mantel-Haenszel over the three strata: chi2 0.77 p 0.38
+ccf4_n4: parent x child SNVs 37219; mean pairs 3.58 (9.6 per 100,000 combinations); spanning reads per pair 11.1; share of 10 0.095 (CCF gap 0.0912); mean 10 reads 3.80, spanning x gap 3.63
+ccf4_n28: parent x child SNVs 7744; mean pairs 0.74 (9.6 per 100,000 combinations); spanning reads per pair 9.8; share of 10 0.085 (CCF gap 0.0912); mean 10 reads 0.62, spanning x gap 0.66
+ccf28_n4: parent x child SNVs 37219; mean pairs 3.56 (9.6 per 100,000 combinations); spanning reads per pair 11.0; share of 10 0.077 (CCF gap 0.0804); mean 10 reads 3.04, spanning x gap 3.16
+ccf28_n28: parent x child SNVs 7744; mean pairs 0.62 (8.0 per 100,000 combinations); spanning reads per pair 10.4; share of 10 0.062 (CCF gap 0.0804); mean 10 reads 0.40, spanning x gap 0.52
+K=3 runs 99 smaller subclone cluster size: median 11 <=10 in 49 ; both CCFs within 0.05 in 64

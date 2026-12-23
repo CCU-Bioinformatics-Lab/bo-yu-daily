@@ -1,0 +1,41 @@
+S1  hap2 reads / phased reads (95% CI, bootstrap over windows)
+    PacBio	lost7: 0.0525 (0.0473-0.0579), 28 windows, median 0.0498	lost8: 0.0003 (0.0000-0.0006), 146 windows, median 0.0000	one_one: 0.4992 (0.4958-0.5030), 140 windows, median 0.4965
+    ONT	lost7: 0.0523 (0.0375-0.0741), 28 windows, median 0.0459	lost8: 0.0014 (0.0006-0.0023), 146 windows, median 0.0000	one_one: 0.5088 (0.5017-0.5160), 140 windows, median 0.5105
+    UL	lost7: 0.0802 (0.0411-0.1395), 28 windows, median 0.0536	lost8: 0.0015 (0.0006-0.0025), 144 windows, median 0.0000	one_one: 0.5002 (0.4918-0.5090), 140 windows, median 0.5040
+S2  reads at SNVs, pooled: alt / all on each haplotype
+    3E4_only in lost7: 27 SNVs | PacBio hap1 0/721, hap2 48/60, no HP 23/696 | ONT hap1 5/453, hap2 17/25, no HP 15/293 | UL hap1 2/514, hap2 15/22, no HP 6/143
+    all8 in lost7: 22 SNVs | PacBio hap1 736/736, hap2 0/39, no HP 249/266 | ONT hap1 493/501, hap2 0/20, no HP 101/114 | UL hap1 424/435, hap2 0/16, no HP 45/51
+    A7 in lost7: 3 SNVs | PacBio hap1 113/118, hap2 0/9, no HP 2/17 | ONT hap1 55/57, hap2 0/3, no HP 2/3 | UL hap1 59/59, hap2 0/1, no HP 4/8
+    3E4_only in lost8: 14 SNVs | PacBio hap1 4/447, hap2 0/0, no HP 3/315 | ONT hap1 1/239, hap2 0/0, no HP 2/154 | UL hap1 4/295, hap2 0/0, no HP 0/69
+    A7 in lost8: 4 SNVs | PacBio hap1 103/107, hap2 0/0, no HP 112/116 | ONT hap1 56/60, hap2 0/0, no HP 63/69 | UL hap1 80/85, hap2 0/0, no HP 31/33
+    3E4_only in one_one: 12 SNVs | PacBio hap1 2/600, hap2 1/606, no HP 1/132 | ONT hap1 0/304, hap2 1/362, no HP 0/55 | UL hap1 0/252, hap2 2/280, no HP 0/24
+    A7 in one_one: 3 SNVs | PacBio hap1 0/126, hap2 117/126, no HP 58/116 | ONT hap1 0/43, hap2 58/59, no HP 13/52 | UL hap1 14/70, hap2 35/51, no HP 13/41
+    each 3E4-only SNV in lost7: PacBio, ONT, UL as hap1 alt/all, hap2 alt/all
+    63233124 C>A VAF in 3E4 0.578947 | 0/23 3/3 | 0/22 2/2 | 0/21 0/0 | seen
+    63250480 C>A VAF in 3E4 0.569444 | 0/45 6/6 | 0/21 2/2 | 0/23 0/0 | seen
+    63696499 T>C VAF in 3E4 0.54 | 0/50 0/0 | 1/32 2/2 | 0/26 0/0 | 
+    63947904 G>A VAF in 3E4 0.45 | 0/0 0/0 | 0/2 0/0 | 1/24 0/0 | 
+    64193692 C>G VAF in 3E4 0.448276 | 0/51 0/2 | 0/32 0/3 | 0/24 0/6 | 
+    64353843 C>T VAF in 3E4 0.410256 | 0/0 0/0 | 0/0 0/0 | 0/8 0/0 | 
+    64452714 G>A VAF in 3E4 0.438356 | 0/0 0/0 | 0/1 0/0 | 0/14 1/1 | 
+    65281890 A>T VAF in 3E4 0.52459 | 0/27 1/1 | 0/23 1/1 | 0/21 1/1 | 
+    66314045 C>A VAF in 3E4 0.421053 | 0/3 0/3 | 0/4 0/1 | 0/17 1/1 | 
+    67748929 C>A VAF in 3E4 0.491525 | 0/48 4/4 | 0/27 0/0 | 0/23 0/1 | 
+    68022420 C>T VAF in 3E4 0.54386 | 0/39 0/3 | 1/25 0/2 | 0/13 0/0 | 
+    68333592 C>T VAF in 3E4 0.416667 | 0/5 1/1 | 0/11 0/0 | 0/19 1/1 | 
+    68615119 G>T VAF in 3E4 0.482143 | 0/2 0/0 | 0/15 0/0 | 0/21 1/1 | 
+    68701082 T>A VAF in 3E4 0.396226 | 0/0 0/0 | 0/0 0/0 | 0/8 2/2 | 
+    69224609 C>T VAF in 3E4 0.477273 | 0/57 5/5 | 1/27 0/0 | 0/22 1/1 | seen
+    69406476 C>T VAF in 3E4 0.561404 | 0/3 0/0 | 0/1 0/1 | 0/10 1/1 | 
+    69441601 G>A VAF in 3E4 0.42623 | 0/16 5/5 | 0/7 2/2 | 0/9 1/1 | seen
+    69618079 G>T VAF in 3E4 0.426471 | 0/1 0/0 | 0/12 0/0 | 0/17 1/1 | 
+    70372672 T>A VAF in 3E4 0.5 | 0/71 3/7 | 1/19 1/2 | 0/29 0/0 | seen
+    71083898 C>G VAF in 3E4 0.446154 | 0/55 2/2 | 0/23 0/0 | 0/22 0/0 | 
+    71493187 T>C VAF in 3E4 0.518519 | 0/36 6/6 | 0/21 0/0 | 0/17 1/1 | seen
+    71825681 G>A VAF in 3E4 0.464286 | 0/9 3/3 | 0/24 1/1 | 0/17 0/0 | seen
+    71971235 C>T VAF in 3E4 0.56338 | 0/24 2/2 | 0/9 0/0 | 0/14 0/0 | 
+    72311579 G>A VAF in 3E4 0.508772 | 0/52 2/2 | 1/38 1/1 | 1/35 0/0 | seen
+    72477375 G>T VAF in 3E4 0.410959 | 0/54 4/4 | 0/19 0/0 | 0/13 2/2 | seen
+    73569970 A>G VAF in 3E4 0.484848 | 0/50 1/1 | 0/28 5/5 | 0/27 1/1 | 
+    74243137 C>A VAF in 3E4 0.463768 | 0/0 0/0 | 0/10 0/0 | 0/20 0/0 | 
+    SNVs with >= 2 PacBio and >= 1 ONT / UL alt reads on hap2: 9/27

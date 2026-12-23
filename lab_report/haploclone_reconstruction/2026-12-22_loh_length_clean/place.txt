@@ -1,0 +1,4 @@
+cond	arm	right	right with a clone given < 5 SNVs	parent SNVs placed right (median)	child SNVs placed right (median)	both (median)	all in the bigger clone (median)	parent SNVs seen on the lost HP (median, min; all trees)
+L0	o	11	1	0.46	0.81	0.58	0.70	NaN, inf
+L30	l	27	7	0.18	0.98	0.64	0.79	6.5, 0
+L95	l	28	5	0.27	0.99	0.77	0.81	17.5, 1

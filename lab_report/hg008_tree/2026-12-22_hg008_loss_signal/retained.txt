@@ -1,0 +1,11 @@
+chr18q: 157 bulk calls, 51.5 Mb; haplotype lost in most cells = h1
+    too few phased reads: 157 (3.05 per Mb) | in clones: {'all8': 121, 'A7': 1, 'none': 34, 'other': 1} | PacBio lost HP 0/0, kept HP 5915/6724 | ONT lost HP 1/1, kept HP 3043/3428 | UL lost HP 0/0, kept HP 2748/3155
+chr7 lost in 7 clones: 52 bulk calls, 11.3 Mb; haplotype lost in most cells = h2
+    on kept HP, VAF >= 0.8, none on lost HP: 20 (1.76 per Mb) | in clones: {'all8': 12, 'none': 7, 'A7': 1} | PacBio lost HP 0/69, kept HP 613/614 | ONT lost HP 0/27, kept HP 429/435 | UL lost HP 0/16, kept HP 414/417
+    only on lost HP, VAF 0.2-0.8: 1 (0.09 per Mb) | in clones: {'none': 1} | PacBio lost HP 3/5, kept HP 0/48 | ONT lost HP 4/6, kept HP 0/25 | UL lost HP 1/2, kept HP 0/29
+    only on lost HP, VAF >= 0.8: 6 (0.53 per Mb) | in clones: {'3E4_only': 6} | PacBio lost HP 27/27, kept HP 0/177 | ONT lost HP 7/7, kept HP 0/122 | UL lost HP 2/3, kept HP 0/110
+    other: 9 (0.79 per Mb) | in clones: {'none': 9} | PacBio lost HP 0/28, kept HP 8/158 | ONT lost HP 0/22, kept HP 11/129 | UL lost HP 0/3, kept HP 24/165
+    too few phased reads: 16 (1.41 per Mb) | in clones: {'all8': 10, 'none': 4, 'A7': 1, '3E4_only': 1} | PacBio lost HP 0/7, kept HP 309/386 | ONT lost HP 0/3, kept HP 201/243 | UL lost HP 1/12, kept HP 202/267
+chr7 lost in all 8: 250 bulk calls, 81.4 Mb; haplotype lost in most cells = h2
+    other: 1 (0.01 per Mb) | in clones: {'none': 1} | PacBio lost HP 0/2, kept HP 1/18 | ONT lost HP 0/1, kept HP 0/0 | UL lost HP 0/0, kept HP 0/1
+    too few phased reads: 249 (3.06 per Mb) | in clones: {'all8': 157, 'none': 85, 'A7': 4, 'other': 2, '3E4_only': 1} | PacBio lost HP 20/20, kept HP 5342/6526 | ONT lost HP 27/28, kept HP 3138/3786 | UL lost HP 3/3, kept HP 3421/4135

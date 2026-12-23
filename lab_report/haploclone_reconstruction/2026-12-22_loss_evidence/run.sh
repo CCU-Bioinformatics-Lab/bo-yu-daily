@@ -1,0 +1,10 @@
+#!/bin/bash
+# usage: bash run.sh <set> "<levels>" "<conds>" "<arms>" "<draws>" [parallel]   -> $D/<set>/<level>/<cond>/s*/r*/<arm>/{map.tsv,tree.nwk}
+# arm = <binary>_<options>: o = no loss evidence, l = loss evidence, a = fake-SNV component, b = bad-site share estimated, n = lost-HP SNVs removed (ablation)
+export HERE=$(dirname $(readlink -f $0)) D=/bip8_disk/boyu114/autoexp_runs/data/loss_evidence_20261222 AX=/bip8_disk/boyu114/main_work/autoexp/20261221/arms OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1
+one(){ A=$1 W=$2 L=$3; I=$W/in O=$W/$A; [ -s $O/tree.nwk ] && return; mkdir -p $O; ulimit -v 8000000; X=$D/bin/hp_${A%%_*} F=${A#*_}; E=ont; [ $L = clean ] && E=clean
+  J="--precluster-joint --joint-errors $E --own-hp-counts"; CN=0; head -1 $I/data_hp.tsv | grep -q cnm_hp1 && CN=1
+  [ $CN = 1 ] && J="$J --joint-cn --joint-cn-sub-m1 --joint-cn-mean"; [[ $F == *l* && $CN = 1 ]] && J="$J --joint-loss"; [[ $F == *a* ]] && J="$J --joint-artefact"; [[ $F == *b* ]] && J="$J --joint-bad-site-est"
+  awk -F'\t' -v drop=$([[ $F == *n* ]] && echo 1 || echo 0) 'NR==1{for(i=1;i<=NF;i++){if($i=="snv_hp")h=i;if($i=="alt_hp1")x=i;if($i=="alt_hp2")y=i;if($i=="alt_counts")a=i;if($i=="cnm_hp1")p=i;if($i=="cnm_hp2")q=i};print;next} {v=($h=="HP1")?$x:($h=="HP2")?$y:$a; m=($h=="HP1"&&p)?$p:($h=="HP2"&&q)?$q:1} v>=1 && !(drop && m<0.95)' $I/data_hp.tsv > $O/a1.tsv
+  { timeout 1500 $X --pairs $I/pairs.tsv --hp-data $O/a1.tsv --segments $I/segments.tsv run -i $O/a1.tsv -o $O/run $J -d binomial -b 5 -n 5 --num-chains 1 --seed 1 && python3 -I $AX/jt2map.py $O/run $O; } > $O/arm.log 2>&1 || echo "FAIL $A $W"; }
+export -f one; for a in $4; do for l in $2; do for c in $3; do for s in $(tail -n +2 $HERE/$1.tsv | cut -f1); do for r in $5; do echo $a $D/$1/$l/$c/s$s/r$r $l; done; done; done; done; done | xargs -P ${6:-28} -n 3 bash -c 'one "$@"' _; echo "DONE $* $(date +%T)"

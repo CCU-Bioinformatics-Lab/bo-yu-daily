@@ -1,0 +1,11 @@
+draws: A-labelled SNVs, where 3E4 lost a haplotype / elsewhere: count, pooled own-haplotype VAF, SNVs with VAF 1
+  PacBio d0 {'A7 elsewhere': (11, 0.953, 1, {'chr11': 5, 'chr12': 1, 'chr13': 1, 'chr2': 2, 'chr3': 1, 'chr8': 1}), 'A7 3E4 lost': (3, 1.0, 3, {'chr11': 3}), 'all8 elsewhere': (612, 0.996, 573, ''), 'all8 3E4 lost': (5, 1.0, 5, '')}
+  PacBio d1 {'A7 elsewhere': (21, 0.947, 2, {'chr14': 5, 'chr2': 2, 'chr3': 2, 'chr5': 5, 'chr7': 2, 'chr8': 3, 'chrX': 2}), 'all8 elsewhere': (770, 0.996, 721, '')}
+  PacBio d2 {'A7 elsewhere': (15, 0.952, 3, {'chr11': 1, 'chr15': 4, 'chr2': 1, 'chr3': 1, 'chr6': 2, 'chr8': 6}), 'A7 3E4 lost': (40, 0.998, 36, {'chr11': 40}), 'all8 elsewhere': (715, 0.997, 668, ''), 'all8 3E4 lost': (44, 0.989, 36, '')}
+  ONT d0 {'A7 elsewhere': (12, 0.966, 7, {'chr11': 5, 'chr12': 1, 'chr13': 1, 'chr2': 3, 'chr3': 1, 'chr8': 1}), 'A7 3E4 lost': (4, 1.0, 4, {'chr11': 4}), 'all8 elsewhere': (664, 0.989, 569, ''), 'all8 3E4 lost': (5, 1.0, 5, '')}
+  ONT d1 {'A7 elsewhere': (23, 0.936, 7, {'chr14': 5, 'chr2': 2, 'chr3': 3, 'chr5': 5, 'chr7': 2, 'chr8': 3, 'chrX': 3}), 'all8 elsewhere': (815, 0.984, 674, '')}
+  ONT d2 {'A7 elsewhere': (18, 0.963, 11, {'chr11': 1, 'chr15': 5, 'chr2': 1, 'chr3': 1, 'chr6': 3, 'chr8': 7}), 'A7 3E4 lost': (42, 0.989, 34, {'chr11': 42}), 'all8 elsewhere': (763, 0.994, 670, ''), 'all8 3E4 lost': (45, 0.985, 35, '')}
+previous report (S3), A_not3E4 SNVs: own-haplotype VAF where 3E4 lost a haplotype / elsewhere
+  PacBio {'elsewhere': (66, 0.951, 'median', 0.9516129032258065)}
+  ONT {'elsewhere': (72, 0.951, 'median', 0.9583333333333334)}
+  UL {'elsewhere': (83, 0.941, 'median', 0.95)}

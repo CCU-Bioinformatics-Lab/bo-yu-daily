@@ -1,0 +1,21 @@
+tumours with >= 2 regions of purity >= 0.2: 335; tree edges 3379, can be tested 508 (in 215 tumours)
+
+child lost it, parent kept it (main, total length)                 >=10 Mb 253/508 = 50% (45-54)    >=30 Mb 204/508 = 40% (36-44)
+  longest single stretch                                           >=10 Mb 246/508 = 48% (44-53)    >=30 Mb 183/508 = 36% (32-40)
+  1+1 -> 0+1 only                                                  >=10 Mb 64/508 = 13% (10-16)     >=30 Mb 40/508 = 8% (6-11)
+  1+1 -> 0+2 only                                                  >=10 Mb 51/508 = 10% (8-13)      >=30 Mb 40/508 = 8% (6-11)
+  1+1 -> 0+1 or 0+2, the longer one                                >=10 Mb 100/508 = 20% (16-23)    >=30 Mb 73/508 = 14% (12-18)
+  parent is the trunk                                              >=10 Mb 172/327 = 53% (47-58)    >=30 Mb 140/327 = 43% (38-48)
+  parent is below the trunk                                        >=10 Mb 81/181 = 45% (38-52)     >=30 Mb 64/181 = 35% (29-43)
+  a child region without a further clone at >= 90%                 >=10 Mb 179/389 = 46% (41-51)    >=30 Mb 143/389 = 37% (32-42)
+  CCF within 10 points where the child is at 10-90%                >=10 Mb 15/32 = 47% (31-64)      >=30 Mb 14/32 = 44% (28-61)
+  CCF within 10 points, parent below the trunk                     >=10 Mb 8/17 = 47% (26-69)       >=30 Mb 7/17 = 41% (22-64)
+  >= 2 regions on each side                                        >=10 Mb 33/59 = 56% (43-68)      >=30 Mb 30/59 = 51% (38-63)
+one region each: child lost it, parent kept it                     >=10 Mb 293/508 = 58% (53-62)    >=30 Mb 247/508 = 49% (44-53)
+one region each, reversed: parent-only region lost it              >=10 Mb 289/508 = 57% (53-61)    >=30 Mb 242/508 = 48% (43-52)
+control: two regions with the same clones, each direction          >=10 Mb 133/946 = 14% (12-16)    >=30 Mb 103/946 = 11% (9-13)
+  control, 1+1 -> 0+1 only                                         >=10 Mb 40/946 = 4% (3-6)        >=30 Mb 27/946 = 3% (2-4)
+  control, 1+1 -> 0+2 only                                         >=10 Mb 35/946 = 4% (3-5)        >=30 Mb 32/946 = 3% (2-5)
+tumours with at least one such child                               >=10 Mb 147/215 = 68% (62-74)    >=30 Mb 127/215 = 59% (52-65)
+
+edges with >= 30 Mb: median 99 Mb
