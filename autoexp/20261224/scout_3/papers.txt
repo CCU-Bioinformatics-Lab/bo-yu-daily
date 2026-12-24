@@ -1,0 +1,12 @@
+（子代理交回，摘要；行號指各論文的 fulltext.md。主代理核對過 S43:13、S43:60、T63:69 原文相符）
+S43 Minussi 2021（TNBC 單細胞 CNA）
+- 8 個腫瘤各 7–22 個 subclone，歸成 3–5 個 superclone（:11、:28）；TN1 17 個歸 4 個，TN2 15 個歸 4 個（:13）
+- 每群自己的 CNA 很少：TN1 20 個 uCNA 分給 17 群（:13）
+- 用 10X 平台做的驗證把參數調到「match the original number of subclonal populations」（:60），所以不能驗證群數；superclone 的 k 也是每個腫瘤各設（:58）
+- 各 subclone 的細胞比例正文沒有數字
+T63 Zhai 2017（肝癌多區域）
+- 47 份 WGS（37×）＋13 份 WES（85×）（:33）；沒有 CCF 也沒有 SNV 分群；同一樣本幾個 clone 找不到
+- 樹只看突變有無，「only utilized a portion of the available genetic information」（:69）；樹形隨取樣位置改變（:53、:67）
+TRACERx 補算（子代理用 awk，與主代理的 Rust `realgap` 相符：3–5 群 793 個區域）
+- 任兩群 CCF 差 < 0.10：81%；兩個非主幹群差 < 0.10：48%
+順手發現（沒有改）：S43 summary.md 把 16,178 顆細胞寫成都是腫瘤，其中腫瘤 9,765 顆（:11）；T63 summary.md 寫「多區域 WES」，實際以 WGS 為主

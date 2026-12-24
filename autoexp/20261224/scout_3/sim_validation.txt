@@ -1,0 +1,5 @@
+（子代理交回，摘要；V/ = research/literature/surveys/sim_validation_methods_2026-11-18/）
+- 模擬的 truncal 比例固定 50%，HG008 是 0.62（V/subagent_reports/C_bio_evidence.md:20、:52）；HG008 末端枝長 CV 0.383 落在模擬分布第 1.2 百分位（V/summary.md:11）→ 不要把「主幹一半」「各 clone SNV 數分布」寫進先驗
+- 模擬沒有低 VAF 的中性尾巴（C_bio_evidence.md:62）
+- HG008 ONT 讀數波動（深度變異／平均）：全部 5,816 個 SNV 4.66；選殖株確認過的 4,170 個 1.59；沒有標籤的 1,646 個 11.67（後者 47.4% 在 1 kb 內有同 HP 鄰居、T>C 30.2%，像比對假象）
+- 預設模擬裡最小 CCF 差 < 0.05 的樹：3／4／5 群 16%／33%／51%

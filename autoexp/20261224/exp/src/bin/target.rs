@@ -1,46 +1,20 @@
 //! target <發現用的組> <很深的組> <輸出組> [最少幾條突變 read 才算發現] [只做前 N 棵]
 //! 兩段定序：第一段（例如 40×）找 SNV，第二段只對找到的 SNV 加深。兩組必須是同一批樹（同樣的 seed 與改法，只有深度不同）。
 //! 只留第一段在自己 HP 上看到 ≥ N 條突變 read 的 SNV；`found.tsv` 記第一段的深度，讓似然知道「被看到」發生在第一段。
+use exp::mix::*;
 use exp::sets::*;
 use exp::*;
 use std::collections::HashMap;
 use std::fs;
-
-/// 留下指定欄在名單裡的列。
-fn keep(text: &str, col: usize, ok: &dyn Fn(&str) -> bool) -> String {
-    let mut o = String::new();
-    for (i, l) in text.lines().enumerate() {
-        if i == 0 || ok(l.split('\t').nth(col).unwrap_or("").trim()) {
-            o += l;
-            o.push('\n');
-        }
-    }
-    o
-}
-
-/// reads.tsv 逐條 read 去掉不在名單的 SNV；只剩一個的仍算在 data_hp 的讀數裡，不必列。
-fn trim_reads(text: &str, ok: &dyn Fn(&str) -> bool) -> String {
-    let mut o = String::new();
-    for (i, l) in text.lines().enumerate() {
-        if i == 0 {
-            o += &format!("{l}\n");
-            continue;
-        }
-        let f: Vec<&str> = l.split('\t').collect();
-        let v: Vec<&str> = f[2].trim().split(',').filter(|x| ok(x.split_once(':').unwrap().0)).collect();
-        if v.len() > 1 {
-            o += &format!("{}\t{}\t{}\n", f[0], f[1], v.join(","));
-        }
-    }
-    o
-}
 
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let min: usize = a.get(3).map_or(1, |x| x.parse().unwrap());
     let first: usize = a.get(4).map_or(usize::MAX, |x| x.parse().unwrap());
     let l = fs::read_to_string(format!("{DATA}/{}/list.tsv", a[0])).unwrap();
-    let seed: Vec<u64> = l.lines().skip(1).take(first).map(|x| x.split('\t').next().unwrap().parse().unwrap()).collect();
+    // 兩組拒絕的 seed 可能不同，只留兩邊都有的
+    let deep = seeds(&a[1]).unwrap();
+    let seed: Vec<u64> = seeds(&a[0]).unwrap().into_iter().filter(|s| deep.contains(s)).take(first).collect();
     let lost = parallel(&seed, 16, |&s| {
         let (x, y, z) = (format!("{}/in", dir(&a[0], s)), format!("{}/in", dir(&a[1], s)), format!("{}/in", dir(&a[2], s)));
         let read = |f: &str| fs::read_to_string(format!("{y}/{f}")).unwrap();
@@ -73,7 +47,7 @@ fn main() {
         fs::write(format!("{z}/found.tsv"), format!("mutation_id\tdepth\n{}\n", t.join("\n"))).unwrap();
         (all - found.len()) as f64
     });
-    let list: String = l.lines().take(seed.len() + 1).map(|x| format!("{x}\n")).collect();
+    let list: String = l.lines().enumerate().filter(|(i, x)| *i == 0 || seed.contains(&x.split('\t').next().unwrap().parse().unwrap())).map(|x| format!("{}\n", x.1)).collect();
     fs::write(format!("{DATA}/{}/list.tsv", a[2]), list).unwrap();
     println!("{} trees; SNVs not found in the first pass: {:.1} per tree", seed.len(), lost.iter().sum::<f64>() / seed.len() as f64);
 }

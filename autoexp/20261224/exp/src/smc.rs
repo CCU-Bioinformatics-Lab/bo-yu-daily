@@ -381,10 +381,11 @@ impl Fit {
 /// 後驗抽一次標籤，哪些群有 ≥ `min` 個 SNV（只用各 SNV 自己的讀數；相連的 read 不影響個數多少）。
 fn visible(d: &Data, t: &Theta, min: usize, r: &mut Rng) -> Vec<bool> {
     let (k, v) = (t.pi.len(), t.vaf());
+    let w = d.share(t, &v);
     let mut n = vec![0; k];
     let mut p = vec![0.0; k];
     for i in 0..d.len() {
-        (0..k).for_each(|j| p[j] = t.w[j] * d.fits(i, v[j]));
+        (0..k).for_each(|j| p[j] = w[j] * d.fits(i, v[j]));
         let mut u = r.unit() * p.iter().sum::<f64>();
         let j = (0..k - 1).find(|&j| { u -= p[j]; u < 0.0 }).unwrap_or(k - 1);
         n[j] += 1;

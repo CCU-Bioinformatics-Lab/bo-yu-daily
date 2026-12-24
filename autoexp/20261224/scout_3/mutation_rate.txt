@@ -1,0 +1,5 @@
+（子代理交回，摘要；M/ = research/literature/surveys/mutation_rate_detection_2026-11-10/）
+- 單一 bulk 量速率只有 VAF 1/f 尾巴與拷貝數增加前後的突變份數（M/summary.md:46）；1/f 法把 53.5% 非中性腫瘤誤判成中性（M/williams_verification.md:29）
+- 突變會爆發：同一株兩個後代同天數各得 21,246 和 5,014 個突變（M/summary.md:17、:72）
+- 突變特徵只能分主幹和後來的突變（KL 0.22／SNV），分不開兩個 subclone（不超過小樣本偏差）
+- HG008 選殖株：100 bp 內相鄰的 private SNV 57／57 同一株；101 bp–1 kb 14／23；1–10 kb 16／63（≤ 10 bp 那 49 對可能是雙鹼基突變或比對假象）

@@ -64,3 +64,22 @@
 2026-12-25 00:54:46	gate close	「升級」只給探索線；主線有效就用「採用」
 2026-12-25 00:54:46	gate new	主線與第二線還有 3 個嘗試沒有結案（D1、D2、M1）→ 先 gate close
 2026-12-25 00:55:09	gate close	中間量沒有動，不能判瓶頸判斷錯；用「機制錯」
+2026-12-25 01:23:30	hook 背景執行	cd /bip8_disk/boyu114/main_work; cat > autoexp/20261224/restart_1/REPORT.md <<'EOF' > 子代理原文（2026-12-25 01:18 交回），未改寫。 **做法**：精確貝氏模型。沒有讀錯，所以每條 read 的樣式就是某個細胞帶的 S
+2026-12-25 01:25:33	gate new	元件「群數決定」會變成 4/6 個沒有進步的嘗試（超過 3 個時不得過半）→ 改別的元件，或 flow outer 換方向
+2026-12-25 01:25:33	gate check	M3 沒有登記 → 嘗試先 gate new；基線、診斷、對照、稽核用 pre-／diag-／ctl-／aud- 開頭
+2026-12-25 01:27:54	hook 沒登記的實驗	W=/bip8_disk/boyu114/main_work/autoexp/20261224/scout_3/experiment/work; mkdir -p $W/src/bin; cd $W cat > Cargo.toml <<'E' [package] name = "scout3_exp" version
+2026-12-25 01:29:03	gate scout	--obs 要寫實際看到的東西，並且有數字
+2026-12-25 01:29:21	gate scout	這個證據檔已經給別的來源用過
+2026-12-25 01:31:13	hook 沒登記的實驗	cd /bip8_disk/boyu114/main_work/autoexp/20261224/scout_3/data/work cat > src/bin/liu.rs <<'E' //! Liu 2020 補充表：相鄰群 CCF 差、換演算法的群數一致率、多區域對單一區域的群數。 use std::collec
+2026-12-25 01:38:16	hook 沒登記的實驗	D=/bip8_disk/boyu114/main_work/autoexp/20261224/outer_2/c/work; mkdir -p $D/src/bin; cd $D cat > Cargo.toml <<'E' [package] name = "o2c" version = "0.1.0" editi
+2026-12-25 01:38:20	hook 沒登記的實驗	W=/bip8_disk/boyu114/main_work/autoexp/20261224/outer_2/a/work; S=/bip8_disk/boyu114/main_work/autoexp/20261224/exp; mkdir -p $W/exp/src/bin; cp $S/Cargo.toml $
+2026-12-25 01:41:02	hook 沒登記的實驗	cd /bip8_disk/boyu114/main_work/autoexp/20261224/outer_2/b/work/anchor; sed -i 's/ pub fn with(&self, t: &Theta, tables: &Tables) -> f64 {/ pub fn with(\&self, 
+2026-12-25 02:00:37	gate outer	C5 的 decision 只能是 做／排後／去掉／併入
+2026-12-25 02:00:55	gate new	--parent 要是 base 或已結案的嘗試（E4 不是）
+2026-12-25 02:00:55	gate check	E5 沒有登記 → 嘗試先 gate new；基線、診斷、對照、稽核用 pre-／diag-／ctl-／aud- 開頭
+2026-12-25 02:00:55	gate check	E5 沒有登記 → 嘗試先 gate new；基線、診斷、對照、稽核用 pre-／diag-／ctl-／aud- 開頭
+2026-12-25 02:00:55	gate check	E5 沒有登記 → 嘗試先 gate new；基線、診斷、對照、稽核用 pre-／diag-／ctl-／aud- 開頭
+2026-12-25 02:01:03	gate new	E4 沒有進步，也不在雜訊內，不能當親代 → 用 base 或 T1
+2026-12-25 02:01:03	gate check	E5 沒有登記 → 嘗試先 gate new；基線、診斷、對照、稽核用 pre-／diag-／ctl-／aud- 開頭
+2026-12-25 02:01:04	gate check	E5 沒有登記 → 嘗試先 gate new；基線、診斷、對照、稽核用 pre-／diag-／ctl-／aud- 開頭
+2026-12-25 02:01:04	gate check	E5 沒有登記 → 嘗試先 gate new；基線、診斷、對照、稽核用 pre-／diag-／ctl-／aud- 開頭

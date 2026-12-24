@@ -1,0 +1,4 @@
+（子代理交回，摘要；/big8_disk/boyu114/benchmark_data/Liu2020_pipeline_variability，293 個前列腺癌，short read，沒有真值）
+- 相鄰兩群 CCF 差 < 0.10 的比例：PyClone 41–44%、DPClust 0–0.3%、sciClone 0%（最小差 0.023–0.025／0.093–0.130／0.115–0.128）
+- 同一份輸入只換演算法：PyClone 對 DPClust 群數完全相同 28.5–39.3%，差 ≤ 1 群 56.1–72.1%
+- 單一區域比多區域少看到幾群：PhyloWGS 169 次比較中 139 次（82%）較少

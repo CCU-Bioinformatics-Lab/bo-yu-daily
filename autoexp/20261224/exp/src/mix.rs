@@ -55,6 +55,12 @@ pub struct Data {
     pub comps: Vec<Comp>,
     /// 每個樣式組要帶的「一起被看到」修正：(組內位置 a, b, 讀數)
     fix: Vec<Vec<(usize, usize, (f64, f64, f64))>>,
+    /// 每個格點：一個 SNV 至少看到一條突變 read 的機率（對各 SNV 的深度平均）
+    det: Vec<f64>,
+    /// 群大小的先驗放在「被看到之前」（預設關）
+    pub raw: bool,
+    /// 平均漏讀率（細胞有突變、read 沒讀到）；0 = 不考慮
+    pub drop: f64,
     /// 修正項裡最大的讀數
     most: usize,
     /// 開啟修正（預設關，保留 T1 的行為）
@@ -80,6 +86,35 @@ fn together(la: f64, lb: f64, lu: f64, (na, nb, nab): (f64, f64, f64)) -> f64 {
     let z = nab * (lu - la - lb);
     let more = if z > 1.0 { (x + y + z).exp() - (x + y).exp() } else { (x + y).exp() * z.exp_m1() };
     -(1.0 + more / (x.exp_m1() * y.exp_m1())).max(1e-300).ln()
+}
+
+/// 漏讀率 δ 的先驗：Beta（給定平均與標準差）離散成幾個點，回傳 (δ, 權重)。平均 0 就只有 δ = 0。
+pub fn dropout_points(mean: f64, sd: f64) -> Vec<(f64, f64)> {
+    if mean <= 0.0 {
+        return vec![(0.0, 1.0)];
+    }
+    let s = (mean * (1.0 - mean) / (sd * sd) - 1.0).max(0.1);
+    let (a, b) = (mean * s, (1.0 - mean) * s);
+    // 變數換成 δ = u³，讓靠近 0 的地方點比較密
+    let v: Vec<(f64, f64)> = (0..60)
+        .map(|j| {
+            let u = (j as f64 + 0.5) / 60.0;
+            let x = u * u * u;
+            (x, ((a - 1.0) * x.ln() + (b - 1.0) * (-x).ln_1p()).exp() * 3.0 * u * u)
+        })
+        .collect();
+    let z: f64 = v.iter().map(|x| x.1).sum();
+    v.into_iter().map(|(x, w)| (x, w / z)).filter(|x| x.1 > 1e-9).collect()
+}
+
+/// 從讀數估漏讀率的平均與標準差（動差法）：只看自己 HP 上突變比例 ≥ 0.8 的 SNV（幾乎都是主幹）。
+/// 只適用 purity 接近 1 的樣本；purity 低時主幹的正常 read 來自正常細胞。輸入是每個 SNV 的 (突變, 總數)。
+pub fn dropout_from(own: &[(usize, usize)]) -> (f64, f64) {
+    let v: Vec<(f64, f64)> = own.iter().filter(|x| x.1 >= 10 && x.0 as f64 >= 0.8 * x.1 as f64).map(|x| ((x.1 - x.0) as f64, x.1 as f64)).collect();
+    let n: f64 = v.iter().map(|x| x.1).sum();
+    let m = v.iter().map(|x| x.0).sum::<f64>() / n.max(1.0);
+    let extra = v.iter().map(|x| (x.0 - x.1 * m).powi(2) - x.1 * m * (1.0 - m)).sum::<f64>() / v.iter().map(|x| x.1 * (x.1 - 1.0)).sum::<f64>().max(1.0);
+    (m, extra.max(0.0).sqrt())
 }
 
 impl Data {
@@ -118,6 +153,9 @@ impl Data {
             }
         }
         let base = row_of.iter().map(|&r| top[r]).sum();
+        let mut depth: BTreeMap<usize, f64> = BTreeMap::new();
+        key.iter().for_each(|k| *depth.entry(k.2).or_default() += 1.0 / m as f64);
+        let det = (0..=GRID).map(|g| depth.iter().map(|(n, x)| x * -(*n as f64 * (-(g as f64 / GRID as f64).min(1.0 - 1e-9)).ln_1p()).exp_m1()).sum()).collect();
         let mut bits: Vec<Vec<usize>> = vec![vec![]; 12];
         for g in &groups {
             for &(b, _) in &g.count {
@@ -161,7 +199,41 @@ impl Data {
         let (comps, single) = link(m, &groups, order);
         let mut mult = vec![0.0; rows];
         single.iter().for_each(|&i| mult[row_of[i]] += 1.0);
-        Data { names, purity, purity_sd: 0.0, key, short, row_of, tab, rows, mult, groups, plans: (0..=KMAX).map(|_| Default::default()).collect(), bits, comps, most: fix.iter().flatten().map(|f: &(usize, usize, (f64, f64, f64))| f.2 .0.max(f.2 .1) as usize).max().unwrap_or(0), fix, joint: false, pre: None, split: 0.0, base, eps }
+        Data { names, purity, purity_sd: 0.0, key, short, row_of, tab, rows, mult, groups, plans: (0..=KMAX).map(|_| Default::default()).collect(), bits, comps, most: fix.iter().flatten().map(|f: &(usize, usize, (f64, f64, f64))| f.2 .0.max(f.2 .1) as usize).max().unwrap_or(0), fix, joint: false, det, raw: false, drop: 0.0, pre: None, split: 0.0, base, eps }
+    }
+
+    /// 改用「每個 SNV 有自己的漏讀率」：單獨的讀數對 δ 積分，相連的 read 用平均值。
+    pub fn set_dropout(&mut self, mean: f64, sd: f64) {
+        if let Some(p) = self.pre.as_mut() {
+            p.set_dropout(mean, sd);
+        }
+        self.drop = mean;
+        let pts = dropout_points(mean, sd);
+        let mut uniq = vec![((0, 0, 0), (0, 0)); self.rows];
+        self.row_of.iter().enumerate().for_each(|(i, &r)| uniq[r] = (self.key[i], self.short[i]));
+        let mut top = vec![f64::NEG_INFINITY; self.rows];
+        for g in 1..=GRID {
+            let c = (g as f64 / GRID as f64).min(1.0 - 1e-9);
+            let (sp, sq) = ((c / 2.0).ln(), (-c / 2.0).ln_1p());
+            let ln: Vec<(f64, f64, f64)> = pts.iter().map(|(d, w)| ((c * (1.0 - d)).ln(), (-c * (1.0 - d)).ln_1p(), w.ln())).collect();
+            for (r, ((a, n, all), (x, t))) in uniq.iter().enumerate() {
+                let v: Vec<f64> = ln.iter().map(|(p, q, w)| w + *a as f64 * p + (n - a) as f64 * q).collect();
+                let m = v.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+                let seen: f64 = ln.iter().map(|(_, q, w)| w.exp() * -(*all as f64 * q).exp_m1()).sum();
+                let mut l = m + v.iter().map(|x| (x - m).exp()).sum::<f64>().ln() - seen.max(1e-300).ln();
+                if *t > 0 {
+                    l += *x as f64 * sp + (t - x) as f64 * sq;
+                }
+                self.tab[g * self.rows + r] = l;
+                top[r] = top[r].max(l);
+            }
+        }
+        for g in 1..=GRID {
+            for r in 0..self.rows {
+                self.tab[g * self.rows + r] = (self.tab[g * self.rows + r] - top[r]).exp();
+            }
+        }
+        self.base = self.row_of.iter().map(|&r| top[r]).sum();
     }
 
     pub fn len(&self) -> usize {
@@ -179,14 +251,28 @@ impl Data {
         self.tab[grid(c) * self.rows + self.row_of[i]]
     }
 
+    /// 看得到的 SNV 裡每群的比例。`raw` 開啟時 `t.w` 是「被看到之前」的比例，要乘上那個 CCF 看得到的機率：
+    /// 小 clone 本來就會少看到 SNV。
+    pub fn share(&self, t: &Theta, c: &[f64]) -> [f64; KMAX] {
+        let mut o = [0.0; KMAX];
+        o.iter_mut().zip(&t.w).for_each(|(a, b)| *a = *b);
+        if self.raw {
+            o.iter_mut().zip(c).for_each(|(a, c)| *a *= self.det[grid(*c)]);
+            let s: f64 = o.iter().sum();
+            o.iter_mut().for_each(|a| *a /= s);
+        }
+        o
+    }
+
     /// 對數似然（不含 `base`）。
     pub fn lnl(&self, t: &Theta) -> f64 {
         let k = t.pi.len();
         let c = t.vaf();
+        let w0 = self.share(t, &c);
         let mut s = vec![1e-300; self.rows];
         for j in 0..k {
             let g = grid(c[j]) * self.rows;
-            let w = t.w[j];
+            let w = w0[j];
             for (x, y) in s.iter_mut().zip(&self.tab[g..g + self.rows]) {
                 *x += w * y;
             }
@@ -211,10 +297,11 @@ impl Data {
     pub fn with(&self, t: &Theta, tables: &Tables) -> f64 {
         let k = t.pi.len();
         let c = t.vaf();
+        let w0 = self.share(t, &c);
         let mut s = vec![1e-300; self.rows];
         for j in 0..k {
             let g = grid(c[j]) * self.rows;
-            let w = t.w[j];
+            let w = w0[j];
             for (x, y) in s.iter_mut().zip(&self.tab[g..g + self.rows]) {
                 *x += w * y;
             }
@@ -233,12 +320,12 @@ impl Data {
                 let f = &f[g];
                 let mut ea = [0.0; KMAX];
                 for j in 0..k {
-                    ea[j] = t.w[j] * self.tab[at[j] + self.row_of[*a]];
+                    ea[j] = w0[j] * self.tab[at[j] + self.row_of[*a]];
                 }
                 let mut sum = 0.0;
                 for jb in 0..k {
                     let y: f64 = ea[..k].iter().zip(&f[jb * k..(jb + 1) * k]).map(|(x, y)| x * y).sum();
-                    sum += t.w[jb] * self.tab[at[jb] + self.row_of[*b]] * y;
+                    sum += w0[jb] * self.tab[at[jb] + self.row_of[*b]] * y;
                 }
                 l += if sum > 1e-250 { sum.ln() } else { self.slow(q, t, &c, &q.groups()) };
                 continue;
@@ -249,7 +336,7 @@ impl Data {
             for (st, (step, &i)) in q.steps.iter().zip(&q.snv).enumerate() {
                 x.clear();
                 for j in 0..k {
-                    let e = t.w[j] * self.cell(i, c[j]);
+                    let e = w0[j] * self.cell(i, c[j]);
                     x.extend(v.iter().map(|o: &f64| o * e));
                 }
                 for (gi, (g, _)) in step.groups.iter().enumerate() {
@@ -364,6 +451,20 @@ impl Data {
         }
         let has: Vec<usize> = t.ancestors().iter().map(|a| a.iter().enumerate().map(|(i, x)| (*x as usize) << i).sum()).collect();
         let pow = if self.joint { self.powers(&has, &self.none(&share, t.rho)) } else { (vec![], vec![]) };
+        if self.drop > 0.0 {
+            // 有漏讀率時樣式不再對應單一細胞集合，改用逐樣式的對數版
+            let mut off = 0.0;
+            let mut out = self.logs(t, false);
+            for (gi, y) in out.iter_mut().enumerate() {
+                let top = y.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+                off += top;
+                y.iter_mut().for_each(|a| *a = (*a - top).exp());
+                if self.joint {
+                    self.mul_fix(gi, k, &pow, y);
+                }
+            }
+            return (out, off);
+        }
         let full = (1 << k) - 1;
         let mut ln: Vec<[Vec<f64>; 2]> = vec![[vec![], vec![]]; self.bits.len()];
         let mut off = 0.0;
@@ -479,6 +580,14 @@ impl Data {
                             }
                             row[bits] += share * t.rho;
                         }
+                        if self.drop > 0.0 {
+                            for s in 0..m {
+                                for b in (0..1usize << m).filter(|b| b >> s & 1 == 1) {
+                                    row[b ^ (1 << s)] += row[b] * self.drop;
+                                    row[b] *= 1.0 - self.drop;
+                                }
+                            }
+                        }
                         for &b in &self.bits[m] {
                             row[b] = (row[b] * (1.0 - self.eps) + self.eps / (1 << m) as f64).ln();
                         }
@@ -496,6 +605,7 @@ impl Data {
 
     /// 一組相連 SNV 的對數似然；`keep` 給標籤時，回傳該組標籤（加上權重）的對數似然。
     fn comp(&self, q: &Comp, t: &Theta, c: &[f64], f: &[Vec<f64>], keep: Option<&[usize]>) -> f64 {
+        let w0 = self.share(t, c);
         let k = t.pi.len();
         let mut v = vec![1.0f64];
         let mut log = 0.0;
@@ -506,7 +616,7 @@ impl Data {
                 if keep.is_some_and(|z| z[i] != j) {
                     continue;
                 }
-                let e = t.w[j] * self.cell(i, c[j]);
+                let e = w0[j] * self.cell(i, c[j]);
                 for o in 0..old {
                     x[j * old + o] = v[o] * e;
                 }
@@ -557,7 +667,8 @@ impl Data {
         let c = t.vaf();
         // 起點用全部讀數：read 全都跨多個 SNV 時，單獨的讀數是空的，會從最小的群起步而卡住
         let full = self.pre.as_deref().unwrap_or(self);
-        let best = |i: usize| (0..k).max_by(|&a, &b| (t.w[a] * full.cell(i, c[a])).total_cmp(&(t.w[b] * full.cell(i, c[b])))).unwrap();
+        let w0 = self.share(t, &c);
+        let best = |i: usize| (0..k).max_by(|&a, &b| (w0[a] * full.cell(i, c[a])).total_cmp(&(w0[b] * full.cell(i, c[b])))).unwrap();
         let mut z: Vec<usize> = (0..self.len()).map(best).collect();
         let f = self.factors(t);
         for q in &self.comps {
@@ -1027,5 +1138,87 @@ mod joint_tests {
             assert!((new - 1.0).abs() < 1e-6, "{new}");
             assert!(old > 1.5, "{old}");
         }
+    }
+}
+
+#[cfg(test)]
+mod share_tests {
+    use super::*;
+    #[test]
+    fn small_clones_show_fewer_snvs() {
+        // 每個 SNV 都是 2 條 read：CCF 1 一定看到，CCF 0.5 看到的機率 1 − 0.5² = 0.75
+        let mut d = Data::new(vec!["a".into(), "b".into()], 1.0, vec![(1, 2, 2), (2, 2, 2)], vec![(0, 0); 2], vec![], &[0, 1], 1e-6);
+        let t = Theta { pi: vec![0.5, 0.5], w: vec![0.5, 0.5], par: vec![ROOT, 0], rho: 1.0 };
+        assert_eq!(d.share(&t, &[1.0, 0.5])[..2], [0.5, 0.5]);
+        d.raw = true;
+        let w = d.share(&t, &[1.0, 0.5]);
+        assert!((w[0] - 1.0 / 1.75).abs() < 1e-6 && (w[1] - 0.75 / 1.75).abs() < 1e-6, "{w:?}");
+    }
+}
+
+/// 表格留下指定欄在名單裡的列（標題列一定留）。
+pub fn keep(text: &str, col: usize, ok: &dyn Fn(&str) -> bool) -> String {
+    let mut o = String::new();
+    for (i, l) in text.lines().enumerate() {
+        if i == 0 || ok(l.split('\t').nth(col).unwrap_or("").trim()) {
+            o += l;
+            o.push('\n');
+        }
+    }
+    o
+}
+
+/// reads.tsv 逐條 read 去掉不在名單的 SNV；只剩一個的仍算在 data_hp 的讀數裡，不必列。
+pub fn trim_reads(text: &str, ok: &dyn Fn(&str) -> bool) -> String {
+    let mut o = String::new();
+    for (i, l) in text.lines().enumerate() {
+        if i == 0 {
+            o += &format!("{l}\n");
+            continue;
+        }
+        let f: Vec<&str> = l.split('\t').collect();
+        let v: Vec<&str> = f[2].trim().split(',').filter(|x| ok(x.split_once(':').unwrap().0)).collect();
+        if v.len() > 1 {
+            o += &format!("{}\t{}\t{}\n", f[0], f[1], v.join(","));
+        }
+    }
+    o
+}
+
+#[cfg(test)]
+mod dropout_tests {
+    use super::*;
+
+    #[test]
+    fn points_have_the_right_mean_and_spread() {
+        let v = dropout_points(0.027, 0.026);
+        let m: f64 = v.iter().map(|x| x.0 * x.1).sum();
+        let s: f64 = v.iter().map(|x| (x.0 - m).powi(2) * x.1).sum::<f64>().sqrt();
+        assert!((m - 0.027).abs() < 0.001 && (s - 0.026).abs() < 0.001, "{m} {s}");
+        // 3 個位點各 20 條，少 0、2、4 條：平均 0.1；超出二項的變異 = [(4+0+4) − 3×20×0.09] / (3×20×19) = 2.6 / 1140
+        let (m, s) = dropout_from(&[(20, 20), (18, 20), (16, 20), (3, 20)]);
+        assert!((m - 0.1).abs() < 1e-12 && (s * s - 2.6 / 1140.0).abs() < 1e-9, "{m} {s}");
+    }
+
+    /// 單一 SNV（5 條 read）與相連的一對（3 條）：所有看得到的讀數機率總和仍是 1。
+    #[test]
+    fn probabilities_still_sum_to_one() {
+        let t = Theta { pi: vec![0.7, 0.3], w: vec![0.6, 0.4], par: vec![ROOT, 0], rho: 1.0 - 1e-9 };
+        let mut sum = 0.0;
+        for a in 1..=5usize {
+            let mut d = Data::new(vec!["a".into()], 1.0, vec![(a, 5, 5)], vec![(0, 0)], vec![], &[0], 1e-12);
+            d.set_dropout(0.05, 0.04);
+            let ways = (0..a).fold(1.0, |x, i| x * (5 - i) as f64 / (i + 1) as f64);
+            sum += ways * (d.lnl(&t) + d.base).exp();
+        }
+        assert!((sum - 1.0).abs() < 1e-6, "{sum}");
+        // 相連的一對：不看「被看到」的條件時，每條 read 的四種樣式機率總和是 1
+        let g = vec![Group { snv: vec![0, 1], count: (0..4).map(|b| (b, 1.0)).collect() }];
+        let mut d = Data::new(vec!["a".into(), "b".into()], 1.0, vec![(1, 1, 5), (1, 1, 5)], vec![(0, 0); 2], g, &[0, 1], 1e-12);
+        d.set_dropout(0.05, 0.04);
+        assert!((d.lnl(&t) - d.fast(&t)).abs() < 1e-8);
+        // 兩個都是主幹（標籤 0,0）：11、10、01、00 = 0.95²、0.95×0.05、…、0.05²
+        let f = d.logs(&t, false)[0][0];
+        assert!((f - (0.95f64.powi(4) * 0.05f64.powi(4)).ln()).abs() < 1e-6, "{f}");
     }
 }

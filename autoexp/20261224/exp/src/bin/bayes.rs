@@ -1,5 +1,9 @@
-//! bayes <set,… 或資料夾的絕對路徑> <arm> [jobs] [--particles N] [--sweeps N] [--reps N] [--kmax N] [--short] [--singles] [--trunk-free] [--sim-prior] [--eps X] [--first N] [--purity-sd X] [--min-snvs N] [--median] [--joint-seen]
+//! bayes <set,… 或資料夾的絕對路徑> <arm> [jobs] [--particles N] [--sweeps N] [--reps N] [--kmax N] [--short] [--singles] [--trunk-free] [--sim-prior] [--eps X] [--first N] [--purity-sd X] [--min-snvs N] [--median] [--joint-seen] [--raw-share] [--near X] [--dropout] [--drop-mean X --drop-sd Y]
 //! 對每個群數積分掉樹、CCF、群大小，選後驗最大的群數。寫 `<arm>/clusters.tsv`、`tree.tsv`、`post.tsv`。
+//! `--drop-mean X --drop-sd Y`：漏讀率用外部量到的值（hgdrop 從生殖系 het 量），取代 `--dropout`。
+//! `--dropout`：每個 SNV 有自己的漏讀率（細胞有突變、read 沒讀到），分布從同一份讀數估；只適用 purity 接近 1 的樣本。
+//! `--raw-share`：群大小的先驗放在「被看到之前」，再乘上看得到的機率。
+//! `--near X`：選「剛好這個群數的機率 ＋ X ×（差一群以內的機率）」最大的群數。
 //! `--joint-seen`：相連的 SNV「一起被看到」的機率用聯合機率，不逐個相乘。
 //! `--median`：答後驗的中位數，不是機率最大的群數（要配 `--min-snvs`）。
 //! 上限：`--kmin 3 --kmax 5 --sim-prior`（群數範圍、主幹 SNV 數、clone 比例的 α 都照模擬設定；只供量上限）。
@@ -20,6 +24,10 @@ struct Args {
     sim: bool,
     median: bool,
     joint: bool,
+    dropout: bool,
+    drop: (f64, f64),
+    raw: bool,
+    near: f64,
 }
 
 /// 累積機率第一次到一半的位置。
@@ -44,8 +52,15 @@ fn one(set: &str, seed: u64, arm: &str, a: &Args) -> Res<f64> {
     let mut d = load(&format!("{w}/in"), a.short, a.eps, a.singles)?;
     d.purity_sd = a.purity_sd;
     d.joint = a.joint;
+    d.raw = a.raw;
+    let own: Vec<(usize, usize)> = d.pre.as_deref().unwrap_or(&d).key.iter().map(|x| (x.0, x.1)).collect();
+    let drop = if a.drop.0 > 0.0 { a.drop } else if a.dropout && d.purity >= 0.95 { dropout_from(&own) } else { (0.0, 0.0) };
+    if drop.0 > 0.0 {
+        d.set_dropout(drop.0, drop.1);
+    }
     if let Some(p) = d.pre.as_mut() {
         p.purity_sd = a.purity_sd;
+        p.raw = a.raw;
     }
     let mut o2 = Opt { seed, ..a.o };
     if a.sim {
@@ -64,7 +79,9 @@ fn one(set: &str, seed: u64, arm: &str, a: &Args) -> Res<f64> {
     // --min-snvs：答「有 ≥ N 個 SNV 的群有幾個」，不是模型的群數
     let mut seen = if a.min_snvs > 0 { f.seen(&d, a.min_snvs, seed) } else { vec![] };
     seen.sort_by_key(|x| x.0);
-    let pick = if a.median { median(&seen.iter().map(|x| x.1).collect::<Vec<_>>()) } else { (0..seen.len()).max_by(|&x, &y| seen[x].1.total_cmp(&seen[y].1)) };
+    // 沒開 `--near` 時 X = 0，就是機率最大的群數
+    let gain = |i: usize| seen[i].1 + a.near * seen.iter().filter(|x| x.0.abs_diff(seen[i].0) <= 1).map(|x| x.1).sum::<f64>();
+    let pick = if a.median { median(&seen.iter().map(|x| x.1).collect::<Vec<_>>()) } else { (0..seen.len()).max_by(|&x, &y| gain(x).total_cmp(&gain(y))) };
     let (k, t) = match pick.map(|i| &seen[i]) {
         Some((k, _, t)) => (*k, t.clone()),
         None => (k, f.best(k).0.clone()),
@@ -80,12 +97,13 @@ fn one(set: &str, seed: u64, arm: &str, a: &Args) -> Res<f64> {
             z[i] = j;
         }
     }
-    s += &format!("# split\t{}\n", d.split);
+    s += &format!("# split\t{}\n# dropout\t{:.4}\t{:.4}\n", d.split, drop.0, drop.1);
     s += &format!("# purity\t{:.4}\t{:.4}\n", d.purity, t.rho);
     s += &format!("# secs\t{:.1}\n", t0.elapsed().as_secs_f64());
     fs::write(format!("{o}/post.tsv"), s).map_err(|e| e.to_string())?;
     let ccf = t.ccf();
-    let rows: String = (0..k).map(|j| format!("{j}\t{}\t{:.4}\t{:.4}\n", if t.par[j] == ROOT { "root".into() } else { t.par[j].to_string() }, ccf[j], t.w[j])).collect();
+    let w = d.share(t, &t.vaf());
+    let rows: String = (0..k).map(|j| format!("{j}\t{}\t{:.4}\t{:.4}\n", if t.par[j] == ROOT { "root".into() } else { t.par[j].to_string() }, ccf[j], w[j])).collect();
     fs::write(format!("{o}/tree.tsv"), format!("clone\tparent\tccf\tshare\n{rows}")).map_err(|e| e.to_string())?;
     let rows: String = d.names.iter().zip(&z).map(|(m, j)| format!("{m}\t{j}\n")).collect();
     fs::write(format!("{o}/clusters.tsv"), format!("mutation_id\tcluster_id\n{rows}")).map_err(|e| e.to_string())?;
@@ -94,14 +112,14 @@ fn one(set: &str, seed: u64, arm: &str, a: &Args) -> Res<f64> {
 
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
-    const KNOWN: [&str; 16] = ["--joint-seen", "--particles", "--sweeps", "--reps", "--kmin", "--kmax", "--short", "--singles", "--trunk-free", "--sim-prior", "--eps", "--first", "--purity-sd", "--min-snvs", "--median", "--help"];
+    const KNOWN: [&str; 21] = ["--drop-mean", "--drop-sd", "--dropout", "--raw-share", "--near", "--joint-seen", "--particles", "--sweeps", "--reps", "--kmin", "--kmax", "--short", "--singles", "--trunk-free", "--sim-prior", "--eps", "--first", "--purity-sd", "--min-snvs", "--median", "--help"];
     if let Some(x) = a.iter().find(|x| x.starts_with("--") && !KNOWN.contains(&x.as_str())) {
         panic!("unknown option {x}");
     }
     let val = |n: &str, d: f64| a.iter().position(|x| x == n).map_or(d, |i| a[i + 1].parse().unwrap());
     let has = |n: &str| a.iter().any(|x| x == n);
     let o = Opt { particles: val("--particles", 200.0) as usize, sweeps: val("--sweeps", 2.0) as usize, kmin: val("--kmin", 1.0) as usize, kmax: val("--kmax", 7.0) as usize, reps: val("--reps", 2.0) as usize, seed: 0, trunk: if has("--trunk-free") { Trunk::Free } else { Trunk::Same }, alpha: 1.0 };
-    let g = Args { o, short: has("--short"), eps: val("--eps", 1e-6), first: val("--first", 1e9) as usize, purity_sd: val("--purity-sd", PURITY_SD), min_snvs: val("--min-snvs", 0.0) as usize, singles: has("--singles"), sim: has("--sim-prior"), median: has("--median"), joint: has("--joint-seen") };
+    let g = Args { o, short: has("--short"), eps: val("--eps", 1e-6), first: val("--first", 1e9) as usize, purity_sd: val("--purity-sd", PURITY_SD), min_snvs: val("--min-snvs", 0.0) as usize, singles: has("--singles"), sim: has("--sim-prior"), median: has("--median"), joint: has("--joint-seen"), dropout: has("--dropout"), drop: (val("--drop-mean", 0.0), val("--drop-sd", 0.0)), raw: has("--raw-share"), near: val("--near", 0.0) };
     let jobs: usize = a.get(2).and_then(|x| x.parse().ok()).unwrap_or(40);
     for set in a[0].split(',') {
         let mut s = if set.starts_with('/') { vec![1] } else { seeds(set).unwrap() };
