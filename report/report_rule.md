@@ -35,6 +35,5 @@
 - **F-2【必要】** 一張主圖約 80%；圖示只用 `ICONS.md`，都有標籤或圖例；座標軸有名稱與單位。
 - **F-3【必要】** 固定配色：HP1 `#2C5F9E`、HP1-1 `#8FB3E0`、HP2 `#D9772B`、HP2-1 `#F2B880`、somatic SNV `#D23A2E`、unphased `#9AA3AE`。
 - **F-4** 比較左右並排，基準在左，結果用 ✓／✗ 加字。
-- **F-IDX** 畫 read、IGV、演化樹、copy number 時，先讀 `BIO_DRAWING_RULES.md` A–D 節。
 
 舊版全文與舊代號對照：`report/report_rule_history.md`。

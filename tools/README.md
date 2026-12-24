@@ -88,7 +88,7 @@ HG008 的 bulk 資料用共用副本 `/big8_disk/yungjen114/data/HG008/`（`docs
 | `plot_hg008_hp_label_origin.py` | 11-25 Q1 圖：HP 原始編號 vs 轉成 GIAB 組裝座標後的一致率（55.3％／97.7％／隨機 6.6％），附轉座標示意（`lab_report/hg008_hap_inheritance/2026-11-25_hp_label_origin/`） |
 | `diplosim_hg008_like_pick.py` | 從 diplosim 多個 seed 的真值樹中，挑直線且 subclone CCF 最接近 HG008（0.93／0.40／0.13）的一棵，輸出每段樹枝 SNV 數與 HP1／HP2（`lab_report/sim_vs_real/2026-11-24_diplosim_hg008_like/`） |
 | `diplosim_tree_shape_census.py` | 用同一組 diplosim 參數重跑一段 seed，只讀真值樹分類樹形（直線／main clone 下分兩支／下一層才分兩支），輸出讀完即刪（`lab_report/sim_vs_real/2026-11-23_hg008_params_diplosim/select/shapes_10000.tsv`） |
-| `hg008_example_pair_hap.py` | 一對主幹 SNV 在 8 株 clone 各落在 hap1 還是 hap2（用同區塊其他主幹 SNV 的 GIAB 標籤定方向）；`report/simple_truth_tree/gen.py` 讀它的輸出 |
+| `hg008_example_pair_hap.py` | 一對主幹 SNV 在 8 株 clone 各落在 hap1 還是 hap2（用同區塊其他主幹 SNV 的 GIAB 標籤定方向） |
 | `hg008_sc_tree_check.py` | 用 119 顆 PTA 單細胞檢查 clone 樹 |
 | `draw_hg008_clone_tree.py` | 畫 clone 樹與事件 |
 | `download_hg008_clones_sc.py` | 下載 8 株 clone 分析結果和 119 個單細胞 VCF，可續傳，連線太慢會換新連線 |
