@@ -1,0 +1,53 @@
+2026-12-24 22:02:43	hook 沒登記的實驗	mkdir -p /bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224/scratch_p1/methpilot/src && cd /bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224/scratch_p1/m
+2026-12-24 22:02:47	hook 沒登記的實驗	cd /bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224/scratch_p2/kpost cat > Cargo.toml <<'E' [package] name = "kpost" version = "0.1.0" edition = "2021" [pr
+2026-12-24 22:03:18	hook 背景執行	W=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224/scratch_scout_data; mkdir -p $W/src/bin && cd $W && cat > Cargo.toml <<'E' [package] name = "scout" vers
+2026-12-24 22:05:23	hook 沒登記的實驗	cd /bip8_disk/boyu114/main_work/autoexp/20261224/exp; V=/bip8_disk/boyu114/autoexp_runs/data/validation_20261223; awk -F'\t' '$6 ~ /,/' $V/base/s41002/sim/diplo
+2026-12-24 22:07:14	hook 用字串比對程序	P=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224/scratch_p3; sleep 100; pgrep -fa "xargs -a jobs.txt" ; wc -l $P/ceil.tsv; cut -f1 $P/ceil.tsv | cut -d: 
+2026-12-24 22:08:04	hook 沒登記的實驗	cd /bip8_disk/boyu114/main_work; until [ -e autoexp/20261224/jobs/diag-p2-sim-d160r100.exit ]; do sleep 5; done; P=/bip8_disk/boyu114/autoexp_runs/data/autoexp_
+2026-12-24 22:08:28	hook 不是 Rust	cd /bip8_disk/boyu114/main_work/autoexp/20261224/exp # 轉檔多輸出 SNV 位置（方法看得到的資訊，用來排 read 連起來的 SNV） perl -0pi -e 's/let mut pairs = String::from/let mut pos = Strin
+2026-12-24 22:08:45	hook 背景執行	cd /bip8_disk/boyu114/main_work; P=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224/scratch_p2; J=.claude/skills/autoexp/scripts/job; timeout 590 $J run -w
+2026-12-24 22:10:11	hook 不是 Rust	cd /bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224/scratch_p1/methpilot && cp src/main.rs main_v1.rs.txt && python3 -I - <<'E' p='src/main.rs'; s=open(p).
+2026-12-24 22:10:29	hook 背景執行	cd /bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224/scratch_p1/methpilot && sed -i 's/let me: Vec<&Read> = rd.iter()/let (mut seen, mut proof) = (0usize, 0
+2026-12-24 22:11:59	hook 背景執行	cd /bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224/scratch_p4; until ! pgrep -u boyu114 -f 'dense4/s46001' >/dev/null; do sleep 5; done; head -1 dense4/s4
+2026-12-24 22:12:14	hook 用字串比對程序	cd /bip8_disk/boyu114/main_work; pgrep -u boyu114 -af 'scratch_p4|dense.sh' | cut -c1-160; W=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224/scratch_p4; .
+2026-12-24 22:17:10	gate input	輸入核對沒過：pairs bad 12 of 188 differ
+2026-12-24 22:19:32	hook 背景執行	W=/bip8_disk/boyu114/autoexp_runs/src/haploclone_ae1224; cd $W/src/data/precluster && cat > /tmp/claude-1024/s/502933171075/scratchpad/new_loop.txt <<'EOF' // M
+2026-12-24 22:23:12	gate check	每核負載 1.5（上限 1.5），自己還有 6 個工作在跑 → 等它們結束再啟動
+2026-12-24 22:23:35	gate check	每核負載 1.8（上限 1.5），自己還有 2 個工作在跑 → 等它們結束再啟動
+2026-12-24 22:24:21	flow measure	量測有問題： - base:r1：工作失敗 → job tail pre-m-base-r1-2cad7-A01；修好後 flow measure --redo base:r1 - base:r2：工作失敗 → job tail pre-m-base-r2-395da-A01；修好後 flow measure --re
+2026-12-24 22:25:02	flow measure	量測有問題： - base:r1：工作失敗 → job tail pre-m-base-r1-2cad7-A01；修好後 flow measure --redo base:r1 - base:r2：工作失敗 → job tail pre-m-base-r2-395da-A01；修好後 flow measure --re
+2026-12-24 22:25:39	gate scout	這個證據檔已經給別的來源用過
+2026-12-24 22:25:40	gate scout	這個證據檔已經給別的來源用過
+2026-12-24 22:25:40	gate scout	這個證據檔已經給別的來源用過
+2026-12-24 22:25:40	gate scout	--obs 要寫實際看到的東西，並且有數字
+2026-12-24 22:25:41	gate scout	--obs 要寫實際看到的東西，並且有數字
+2026-12-24 22:25:41	gate scout	這個證據檔已經給別的來源用過
+2026-12-24 22:25:41	gate scout	這個證據檔已經給別的來源用過
+2026-12-24 22:26:08	gate scout	/big8_disk/boyu114/benchmark_data/prcgap_sakamoto2026/extracted/H1437 這次已經探勘過
+2026-12-24 22:30:25	flow measure	量測有問題： - oracle：工作失敗 → job tail pre-m-oracle-43136-A01；修好後 flow measure --redo oracle - factor:clone數多：工作失敗 → job tail pre-m-factor-clone-2b460-A01；修好後 flow mea
+2026-12-24 22:31:30	flow measure	量測有問題： - oracle：工作失敗 → job tail pre-m-oracle-43136-A01；修好後 flow measure --redo oracle - factor:clone數多：工作失敗 → job tail pre-m-factor-clone-2b460-A01；修好後 flow mea
+2026-12-24 22:34:06	flow measure	量測有問題： - oracle：工作失敗 → job tail pre-m-oracle-43136-A01；修好後 flow measure --redo oracle - factor:clone數多：工作失敗 → job tail pre-m-factor-clone-2b460-A01；修好後 flow mea
+2026-12-24 22:37:55	flow measure	量測有問題： - oracle：工作失敗 → job tail pre-m-oracle-43136-A01；修好後 flow measure --redo oracle - factor:clone數多：工作失敗 → job tail pre-m-factor-clone-2b460-A01；修好後 flow mea
+2026-12-24 22:38:26	flow measure	量測有問題： - oracle：工作失敗 → job tail pre-m-oracle-43136-A01；修好後 flow measure --redo oracle - factor:clone數多：工作失敗 → job tail pre-m-factor-clone-2b460-A01；修好後 flow mea
+2026-12-24 22:40:05	flow measure	量測有問題： - oracle：工作失敗 → job tail pre-m-oracle-43136-A01；修好後 flow measure --redo oracle - factor:clone數多：工作失敗 → job tail pre-m-factor-clone-2b460-A01；修好後 flow mea
+2026-12-24 22:40:24	flow measure	量測有問題： - oracle：工作失敗 → job tail pre-m-oracle-43136-A01；修好後 flow measure --redo oracle - factor:clone數多：工作失敗 → job tail pre-m-factor-clone-2b460-A01；修好後 flow mea
+2026-12-24 22:41:16	flow measure	量測有問題： - oracle：工作失敗 → job tail pre-m-oracle-43136-A01；修好後 flow measure --redo oracle - factor:clone數多：工作失敗 → job tail pre-m-factor-clone-2b460-A01；修好後 flow mea
+2026-12-24 22:42:41	flow measure	量測有問題： - oracle：工作失敗 → job tail pre-m-oracle-43136-A01；修好後 flow measure --redo oracle - factor:clone數多：工作失敗 → job tail pre-m-factor-clone-2b460-A01；修好後 flow mea
+2026-12-24 22:44:38	flow measure	量測有問題： - oracle：工作失敗 → job tail pre-m-oracle-43136-A01；修好後 flow measure --redo oracle - factor:clone數多：工作失敗 → job tail pre-m-factor-clone-2b460-A01；修好後 flow mea
+2026-12-24 22:45:32	flow measure	量測有問題： - oracle：工作失敗 → job tail pre-m-oracle-43136-A01；修好後 flow measure --redo oracle - factor:clone數多：工作失敗 → job tail pre-m-factor-clone-2b460-A01；修好後 flow mea
+2026-12-24 22:46:37	flow measure	量測有問題： - oracle：工作失敗 → job tail pre-m-oracle-43136-A01；修好後 flow measure --redo oracle - factor:clone數多：工作失敗 → job tail pre-m-factor-clone-2b460-A01；修好後 flow mea
+2026-12-24 22:47:04	flow measure	量測有問題： - oracle：工作失敗 → job tail pre-m-oracle-43136-A01；修好後 flow measure --redo oracle - factor:clone數多：工作失敗 → job tail pre-m-factor-clone-2b460-A01；修好後 flow mea
+2026-12-24 22:47:50	flow measure	量測有問題： - oracle：工作失敗 → job tail pre-m-oracle-43136-A01；修好後 flow measure --redo oracle - factor:clone數多：工作失敗 → job tail pre-m-factor-clone-2b460-A01；修好後 flow mea
+2026-12-24 22:48:54	flow measure	量測有問題： - oracle：工作失敗 → job tail pre-m-oracle-43136-A01；修好後 flow measure --redo oracle - factor:clone數多：工作失敗 → job tail pre-m-factor-clone-2b460-A01；修好後 flow mea
+2026-12-24 22:49:31	flow measure	量測有問題： - oracle：工作失敗 → job tail pre-m-oracle-43136-A01；修好後 flow measure --redo oracle - factor:clone數多：工作失敗 → job tail pre-m-factor-clone-2b460-A01；修好後 flow mea
+2026-12-24 22:50:25	flow measure	量測有問題： - oracle：工作失敗 → job tail pre-m-oracle-43136-A01；修好後 flow measure --redo oracle - factor:clone數多：工作失敗 → job tail pre-m-factor-clone-2b460-A01；修好後 flow mea
+2026-12-24 22:52:13	flow measure	量測有問題： - factor:clone數多：工作失敗 → job tail pre-m-factor-clone-2b460-A01；修好後 flow measure --redo factor:clone數多 - factor:SNV少:oracle：工作失敗 → job tail pre-m-factor-SN
+2026-12-24 22:53:04	flow measure	量測有問題： - factor:clone數多：工作失敗 → job tail pre-m-factor-clone-2b460-A01；修好後 flow measure --redo factor:clone數多 - factor:SNV少:oracle：工作失敗 → job tail pre-m-factor-SN
+2026-12-24 22:54:53	flow measure	量測有問題： - factor:SNV少:oracle：工作失敗 → job tail pre-m-factor-SNV-oracle-9c066-A01；修好後 flow measure --redo factor:SNV少:oracle
+2026-12-24 22:55:57	flow measure	量測有問題： - factor:SNV少:oracle：工作失敗 → job tail pre-m-factor-SNV-oracle-9c066-A01；修好後 flow measure --redo factor:SNV少:oracle
+2026-12-24 22:57:17	flow measure	量測有問題： - factor:SNV少:oracle：工作失敗 → job tail pre-m-factor-SNV-oracle-9c066-A01；修好後 flow measure --redo factor:SNV少:oracle
+2026-12-24 22:58:47	flow measure	量測有問題： - factor:SNV少:oracle：工作失敗 → job tail pre-m-factor-SNV-oracle-9c066-A01；修好後 flow measure --redo factor:SNV少:oracle
+2026-12-24 23:00:39	flow measure	量測有問題： - factor:SNV少:oracle：工作失敗 → job tail pre-m-factor-SNV-oracle-9c066-A01；修好後 flow measure --redo factor:SNV少:oracle
+2026-12-24 23:20:56	gate check	每核負載 1.5（上限 1.5），自己還有 8 個工作在跑 → 等它們結束再啟動
+2026-12-24 23:53:59	flow start	開場還沒完成： - PROTOCOL.md 還有 7 處沒填（例如 <名稱>）
+2026-12-24 23:54:41	gate audit	稽核沒過： - 嘗試 T1 沒有結案 - 跨次點子 I2 排入了卻沒做，REVIEW 沒說明 - 跨次點子 I6 排入了卻沒做，REVIEW 沒說明 - 探勘過的 /big8_disk/boyu114/benchmark_data/prcgap_sakamoto2026/extracted/H1437 沒寫進 REVI

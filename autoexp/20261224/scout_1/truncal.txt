@@ -1,0 +1,2 @@
+summary.md 第 26 行
+| 單細胞衍生 | 轉移性大腸癌 tumoroid，58 個 tumoroid、6 位病人（Nat Commun 2026） | 6 | 摘要寫「224 (20%) were truncal events」，分母不明 | 未讀到全文（Nature 要登入） |

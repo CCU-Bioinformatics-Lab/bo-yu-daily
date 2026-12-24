@@ -1,0 +1,2 @@
+summary.md 第 3 行與數字行
+讀取層級：〔論文全文〕Europe PMC 全文 XML；Supplementary 沒看。行號指本目錄 `fulltext.md`。資料：13 個 HCC、235 區（平均每腫瘤 21 區），WES 98×＋RNA-seq（short read）；原始資料 GSA HRA002112（受控）。

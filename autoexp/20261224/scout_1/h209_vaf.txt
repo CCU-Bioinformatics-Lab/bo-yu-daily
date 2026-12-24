@@ -1,0 +1,4 @@
+取自 jobs/diag-scout-prcgap2-H209.log（單拷貝區 VAF 直方圖，每格 0.1）
+[CN 0.9-1.1, other haplotype LOST (<0.1), any kmer] 298 Mb, 933 SNVs, 3.13/Mb, depth 28.6; VAF bins 1.1 4.7 4.0 1.5 1.3 1.4 0.4 0.0 0.2 85.4; VAF 0.15-0.75: 100 = 10.7%, 0.34/Mb
+[CN 0.9-1.1, other haplotype PRESENT (>0.75), any kmer] 3517 Mb, 12776 SNVs, 3.63/Mb, depth 28.2; VAF bins 0.4 3.6 3.8 2.5 1.5 2.4 2.6 2.4 2.8 77.8; VAF 0.15-0.75: 2038 = 16.0%, 0.58/Mb
+0.6–0.9 三格相加：另一條 HP 已丟失 0.4+0.0+0.2 = 0.6%；還在 2.6+2.4+2.8 = 7.8%

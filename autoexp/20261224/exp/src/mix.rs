@@ -1,0 +1,856 @@
+//! 一個樣本的完整似然：給定 clone 樹、每個 clone 的細胞比例、每群的 SNV 比例，
+//! 所有 read 的機率（每個 SNV 屬於哪一群已經加總掉）。
+//!
+//! - 一條 read 只蓋到一個（看得到的、同 HP 的）SNV：二項，期望＝CCF × purity。
+//! - 一條 read 蓋到 ≥ 2 個：用整條 read 的樣式，機率＝基因型剛好是這個樣式的細胞比例。
+//!   10 和 01 都出現在同一群、或父子之間出現兩種不相容的樣式，機率就是 0（加一個很小的地板）。
+//! - 每個 SNV 都以「至少看到一條突變 read」為條件，因為沒看到的 SNV 不在輸入裡。
+use crate::*;
+
+/// 期望比例（CCF × purity）的格點：1/GRID、2/GRID、…、1
+pub const GRID: usize = 2000;
+pub const KMAX: usize = 8;
+
+/// 被 read 連在一起的一組 SNV。
+pub struct Comp {
+    /// SNV（照位置排）
+    pub snv: Vec<usize>,
+    /// 每步的程式：加入第 t 個 SNV 之後要乘的因子、以及之後要留下的 SNV
+    steps: Vec<StepC>,
+}
+struct StepC {
+    /// 加入後作用中的 SNV 數
+    n: usize,
+    /// (read 樣式組, 組內每個 SNV 在作用中清單的位置)
+    groups: Vec<(usize, Vec<usize>)>,
+    /// 用完可以加總掉的位置（由大到小）
+    drop: Vec<usize>,
+}
+/// 蓋到同一組 SNV 的 read：每種樣式的條數（樣式的第 s 位＝組內第 s 個 SNV 有沒有突變）。
+pub struct Group {
+    pub snv: Vec<usize>,
+    pub count: Vec<(usize, f64)>,
+}
+
+pub struct Data {
+    pub names: Vec<String>,
+    /// 給定的 purity 與它的誤差（標準差；0＝當成完全準）
+    pub purity: f64,
+    pub purity_sd: f64,
+    /// 每個 SNV：單獨的突變 read、單獨的 read、自己 HP 的總 read
+    pub key: Vec<(usize, usize, usize)>,
+    /// short read（突變、總數），沒有就是 (0, 0)
+    pub short: Vec<(usize, usize)>,
+    row_of: Vec<usize>,
+    /// [格點][列] 的似然，每列除以自己的最大值
+    tab: Vec<f64>,
+    rows: usize,
+    /// 每列在「只屬於單獨 SNV」時的個數
+    mult: Vec<f64>,
+    pub groups: Vec<Group>,
+    /// 每個群數各一份，第一次用到時才建
+    plans: Vec<std::sync::OnceLock<Plan>>,
+    /// 每種組大小實際出現過的 read 樣式（只算這些的對數，其他不會用到）
+    bits: Vec<Vec<usize>>,
+    pub comps: Vec<Comp>,
+    /// 同一份資料、不看整條 read 樣式的版本：給抽樣先收斂用，不影響答案
+    pub pre: Option<Box<Data>>,
+    /// 為了控制計算量，被拆成單 SNV 讀數的 read 條數
+    pub split: f64,
+    /// 被除掉的最大值總和（各群數共用的常數）
+    pub base: f64,
+    pub eps: f64,
+}
+
+fn log1m_exp(x: f64) -> f64 {
+    // ln(1 - e^x)，x < 0
+    if x > -1e-300 { f64::NEG_INFINITY } else { (-x.exp_m1()).ln() }
+}
+
+impl Data {
+    /// 每個 SNV 的 (單獨突變, 單獨總數, 自己 HP 總數)、short read、read 樣式組。`order`＝SNV 的位置序。
+    pub fn new(names: Vec<String>, purity: f64, key: Vec<(usize, usize, usize)>, short: Vec<(usize, usize)>, groups: Vec<Group>, order: &[usize], eps: f64) -> Data {
+        let m = key.len();
+        let mut idx: HashMap<((usize, usize, usize), (usize, usize)), usize> = HashMap::new();
+        let mut uniq = vec![];
+        let row_of: Vec<usize> = (0..m)
+            .map(|i| {
+                *idx.entry((key[i], short[i])).or_insert_with(|| {
+                    uniq.push((key[i], short[i]));
+                    uniq.len() - 1
+                })
+            })
+            .collect();
+        let rows = uniq.len();
+        let mut tab = vec![0.0; (GRID + 1) * rows];
+        let mut top = vec![f64::NEG_INFINITY; rows];
+        for g in 1..=GRID {
+            let c = (g as f64 / GRID as f64).min(1.0 - 1e-9);
+            let (lp, lq) = (c.ln(), (-c).ln_1p());
+            let (sp, sq) = ((c / 2.0).ln(), (-c / 2.0).ln_1p());
+            for (r, ((a, n, all), (x, t))) in uniq.iter().enumerate() {
+                let mut l = *a as f64 * lp + (n - a) as f64 * lq - log1m_exp(*all as f64 * lq);
+                if *t > 0 {
+                    l += *x as f64 * sp + (t - x) as f64 * sq;
+                }
+                tab[g * rows + r] = l;
+                top[r] = top[r].max(l);
+            }
+        }
+        for g in 1..=GRID {
+            for r in 0..rows {
+                tab[g * rows + r] = (tab[g * rows + r] - top[r]).exp();
+            }
+        }
+        let base = row_of.iter().map(|&r| top[r]).sum();
+        let mut bits: Vec<Vec<usize>> = vec![vec![]; 12];
+        for g in &groups {
+            for &(b, _) in &g.count {
+                if !bits[g.snv.len()].contains(&b) {
+                    bits[g.snv.len()].push(b);
+                }
+            }
+        }
+        let (comps, single) = link(m, &groups, order);
+        let mut mult = vec![0.0; rows];
+        single.iter().for_each(|&i| mult[row_of[i]] += 1.0);
+        Data { names, purity, purity_sd: 0.0, key, short, row_of, tab, rows, mult, groups, plans: (0..=KMAX).map(|_| Default::default()).collect(), bits, comps, pre: None, split: 0.0, base, eps }
+    }
+
+    pub fn len(&self) -> usize {
+        self.key.len()
+    }
+    pub fn is_empty(&self) -> bool {
+        self.key.is_empty()
+    }
+
+    /// SNV i 由期望比例 c（CCF × purity）的群產生的相對似然（除以它自己的最大值；不含多 SNV 的 read）。
+    pub fn fits(&self, i: usize, c: f64) -> f64 {
+        self.cell(i, c)
+    }
+    fn cell(&self, i: usize, c: f64) -> f64 {
+        self.tab[grid(c) * self.rows + self.row_of[i]]
+    }
+
+    /// 對數似然（不含 `base`）。
+    pub fn lnl(&self, t: &Theta) -> f64 {
+        let k = t.pi.len();
+        let c = t.vaf();
+        let mut s = vec![1e-300; self.rows];
+        for j in 0..k {
+            let g = grid(c[j]) * self.rows;
+            let w = t.w[j];
+            for (x, y) in s.iter_mut().zip(&self.tab[g..g + self.rows]) {
+                *x += w * y;
+            }
+        }
+        let mut l: f64 = s.iter().zip(&self.mult).map(|(x, m)| if *m > 0.0 { m * x.ln() } else { 0.0 }).sum();
+        if !self.comps.is_empty() {
+            let f = self.factors(t);
+            for q in &self.comps {
+                l += self.comp(q, t, &c, &f, None);
+            }
+        }
+        l
+    }
+
+
+    /// 和 `lnl` 相同的值，算得快：樣式機率用「細胞集合 → 比例總和」查表，狀態索引事先排好。
+    pub fn fast(&self, t: &Theta) -> f64 {
+        self.with(t, &self.tables(t))
+    }
+
+    /// 給定樣式表的似然。只換群大小（w）時，樣式表不變，可以重用。
+    pub fn with(&self, t: &Theta, tables: &Tables) -> f64 {
+        let k = t.pi.len();
+        let c = t.vaf();
+        let mut s = vec![1e-300; self.rows];
+        for j in 0..k {
+            let g = grid(c[j]) * self.rows;
+            let w = t.w[j];
+            for (x, y) in s.iter_mut().zip(&self.tab[g..g + self.rows]) {
+                *x += w * y;
+            }
+        }
+        let mut l: f64 = s.iter().zip(&self.mult).map(|(x, m)| if *m > 0.0 { m * x.ln() } else { 0.0 }).sum();
+        if self.comps.is_empty() {
+            return l;
+        }
+        let (f, off) = (&tables.0, tables.1);
+        let at: Vec<usize> = c.iter().map(|x| grid(*x) * self.rows).collect();
+        l += off;
+        let plan = self.plans[k].get_or_init(|| self.plan(k));
+        let (mut v, mut x) = (Vec::with_capacity(256), Vec::with_capacity(256));
+        for (ci, q) in self.comps.iter().enumerate() {
+            if let ([a, b], Some(g)) = (q.snv.as_slice(), plan.pair[ci]) {
+                let f = &f[g];
+                let mut ea = [0.0; KMAX];
+                for j in 0..k {
+                    ea[j] = t.w[j] * self.tab[at[j] + self.row_of[*a]];
+                }
+                let mut sum = 0.0;
+                for jb in 0..k {
+                    let y: f64 = ea[..k].iter().zip(&f[jb * k..(jb + 1) * k]).map(|(x, y)| x * y).sum();
+                    sum += t.w[jb] * self.tab[at[jb] + self.row_of[*b]] * y;
+                }
+                l += if sum > 1e-250 { sum.ln() } else { self.slow(q, t, &c, &q.groups()) };
+                continue;
+            }
+            v.clear();
+            v.push(1.0);
+            let (mut log, mut ok) = (0.0, true);
+            for (st, (step, &i)) in q.steps.iter().zip(&q.snv).enumerate() {
+                x.clear();
+                for j in 0..k {
+                    let e = t.w[j] * self.cell(i, c[j]);
+                    x.extend(v.iter().map(|o: &f64| o * e));
+                }
+                for (gi, (g, _)) in step.groups.iter().enumerate() {
+                    let f = &f[*g];
+                    for (y, z) in x.iter_mut().zip(&plan.maps[ci][st][gi]) {
+                        *y *= f[*z as usize];
+                    }
+                }
+                for &d in &step.drop {
+                    let p = k.pow(d as u32);
+                    let n = x.len() / k;
+                    v.clear();
+                    v.resize(n, 0.0);
+                    for (hi, block) in x.chunks_exact(p * k).enumerate() {
+                        for part in block.chunks_exact(p) {
+                            for (y, z) in v[hi * p..(hi + 1) * p].iter_mut().zip(part) {
+                                *y += z;
+                            }
+                        }
+                    }
+                    std::mem::swap(&mut v, &mut x);
+                }
+                let s: f64 = x.iter().sum();
+                if s <= 1e-250 {
+                    ok = false;
+                    break;
+                }
+                log += s.ln();
+                x.iter_mut().for_each(|a| *a /= s);
+                std::mem::swap(&mut v, &mut x);
+            }
+            l += if ok { log + v.iter().sum::<f64>().ln() } else { self.slow(q, t, &c, &q.groups()) };
+        }
+        l
+    }
+
+    /// 快速版算到太小時，改用對數版；減掉已經加進 `off` 的常數。
+    fn slow(&self, q: &Comp, t: &Theta, c: &[f64], groups: &[usize]) -> f64 {
+        let f = self.factors(t);
+        let off: f64 = groups.iter().map(|&g| f[g].iter().copied().fold(f64::NEG_INFINITY, f64::max)).sum();
+        self.comp(q, t, c, &f, None) - off
+    }
+
+    /// 每個樣式組在每種標籤組合下的似然，除以組內最大值；第二個回傳值是所有最大值的對數和。
+    pub fn tables(&self, t: &Theta) -> Tables {
+        let k = t.pi.len();
+        // share[集合] = 這些 clone 的細胞比例總和
+        let mut share = vec![0.0; 1 << k];
+        for m in 1..1usize << k {
+            let b = m.trailing_zeros() as usize;
+            share[m] = share[m & (m - 1)] + t.pi[b];
+        }
+        let has: Vec<usize> = t.ancestors().iter().map(|a| a.iter().enumerate().map(|(i, x)| (*x as usize) << i).sum()).collect();
+        let full = (1 << k) - 1;
+        let mut ln: Vec<[Vec<f64>; 2]> = vec![[vec![], vec![]]; self.bits.len()];
+        let mut off = 0.0;
+        let mut out = Vec::with_capacity(self.groups.len());
+        for g in &self.groups {
+            let m = g.snv.len();
+            if ln[m][0].is_empty() {
+                let add = self.eps / (1 << m) as f64;
+                ln[m] = [0.0, 1.0 - t.rho].map(|z| share.iter().map(|s| ((s * t.rho + z) * (1.0 - self.eps) + add).ln()).collect());
+            }
+            let mut y = vec![0.0; k.pow(m as u32)];
+            if m == 2 {
+                // 最常見的情形：直接查四種樣式，不建暫存表
+                let mut n = [0.0; 4];
+                g.count.iter().for_each(|&(b, x)| n[b] = x);
+                let (zero, some) = (&ln[2][1], &ln[2][0]);
+                let mut top = f64::NEG_INFINITY;
+                let mut i = 0;
+                for &hb in &has {
+                    for &ha in &has {
+                        let a = n[3] * some[ha & hb] + n[1] * some[ha & !hb] + n[2] * some[!ha & hb] + n[0] * zero[full & !(ha | hb)];
+                        y[i] = a;
+                        top = top.max(a);
+                        i += 1;
+                    }
+                }
+                off += top;
+                y.iter_mut().for_each(|a| *a = if *a - top < -700.0 { 0.0 } else { (*a - top).exp() });
+                out.push(y);
+                continue;
+            }
+            // sets[z]＝符合前幾個 SNV 樣式的細胞集合
+            for &(b, n) in &g.count {
+                let tab = &ln[m][(b == 0) as usize];
+                let mut sets = vec![full];
+                for s in 0..m {
+                    let one = b >> s & 1 == 1;
+                    let mut next = Vec::with_capacity(sets.len() * k);
+                    for h in &has {
+                        let h = if one { *h } else { full & !h };
+                        next.extend(sets.iter().map(|x| x & h));
+                    }
+                    sets = next;
+                }
+                y.iter_mut().zip(&sets).for_each(|(a, s)| *a += n * tab[*s]);
+            }
+            let top = y.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+            off += top;
+            y.iter_mut().for_each(|a| *a = (*a - top).exp());
+            out.push(y);
+        }
+        (out, off)
+    }
+
+    fn plan(&self, k: usize) -> Plan {
+        let mut maps = vec![];
+        let mut pair = vec![];
+        for q in &self.comps {
+            pair.push(match (q.snv.len(), q.steps.last().map(|s| s.groups.as_slice())) {
+                (2, Some([(g, at)])) if at == &[0, 1] => Some(*g),
+                _ => None,
+            });
+            maps.push(
+                q.steps
+                    .iter()
+                    .map(|st| {
+                        st.groups
+                            .iter()
+                            .map(|(_, at)| {
+                                let pw: Vec<usize> = at.iter().map(|&a| k.pow(a as u32)).collect();
+                                (0..k.pow(st.n as u32)).map(|s| pw.iter().rev().fold(0, |z, p| z * k + s / p % k) as u32).collect()
+                            })
+                            .collect()
+                    })
+                    .collect(),
+            );
+        }
+        Plan { maps, pair }
+    }
+    /// 每個樣式組在每種標籤組合下的似然（組內 SNV 的標籤是 k 進位的一位）。
+    fn factors(&self, t: &Theta) -> Vec<Vec<f64>> {
+        let k = t.pi.len();
+        let anc = t.ancestors();
+        let mut cache: Vec<Option<Vec<f64>>> = vec![None; 12];
+        self.groups
+            .iter()
+            .map(|g| {
+                let m = g.snv.len();
+                let size = k.pow(m as u32);
+                let lnp = cache[m].get_or_insert_with(|| {
+                    let mut p = vec![0.0; size << m];
+                    for z in 0..size {
+                        let row = &mut p[z << m..(z + 1) << m];
+                        row[0] += 1.0 - t.rho;
+                        for (cl, share) in t.pi.iter().enumerate() {
+                            let (mut y, mut bits) = (z, 0);
+                            for s in 0..m {
+                                bits |= (anc[y % k][cl] as usize) << s;
+                                y /= k;
+                            }
+                            row[bits] += share * t.rho;
+                        }
+                        for &b in &self.bits[m] {
+                            row[b] = (row[b] * (1.0 - self.eps) + self.eps / (1 << m) as f64).ln();
+                        }
+                    }
+                    p
+                });
+                (0..size).map(|z| g.count.iter().map(|&(b, n)| n * lnp[(z << m) + b]).sum::<f64>()).collect()
+            })
+            .collect()
+    }
+
+    /// 一組相連 SNV 的對數似然；`keep` 給標籤時，回傳該組標籤（加上權重）的對數似然。
+    fn comp(&self, q: &Comp, t: &Theta, c: &[f64], f: &[Vec<f64>], keep: Option<&[usize]>) -> f64 {
+        let k = t.pi.len();
+        let mut v = vec![1.0f64];
+        let mut log = 0.0;
+        for (step, &i) in q.steps.iter().zip(&q.snv) {
+            let old = v.len();
+            let mut x = vec![0.0; old * k];
+            for j in 0..k {
+                if keep.is_some_and(|z| z[i] != j) {
+                    continue;
+                }
+                let e = t.w[j] * self.cell(i, c[j]);
+                for o in 0..old {
+                    x[j * old + o] = v[o] * e;
+                }
+            }
+            if !step.groups.is_empty() {
+                let mut l = vec![0.0; x.len()];
+                for (g, at) in &step.groups {
+                    let pw: Vec<usize> = at.iter().map(|&a| k.pow(a as u32)).collect();
+                    for (s, y) in l.iter_mut().enumerate() {
+                        let mut z = 0;
+                        for p in pw.iter().rev() {
+                            z = z * k + s / p % k;
+                        }
+                        *y += f[*g][z];
+                    }
+                }
+                let top = l.iter().zip(&x).filter(|y| *y.1 > 0.0).map(|y| *y.0).fold(f64::NEG_INFINITY, f64::max);
+                if top == f64::NEG_INFINITY {
+                    return -1e9;
+                }
+                log += top;
+                // 機率已經是 0 的狀態不能再乘（0 × 無限大會變成無效數字）
+                x.iter_mut().zip(&l).filter(|z| *z.0 > 0.0).for_each(|(a, b)| *a *= (b - top).exp());
+            }
+            for &d in &step.drop {
+                let p = k.pow(d as u32);
+                let mut y = vec![0.0; x.len() / k];
+                for (s, a) in x.iter().enumerate() {
+                    y[s / (p * k) * p + s % p] += a;
+                }
+                x = y;
+            }
+            let s: f64 = x.iter().sum();
+            if s <= 0.0 {
+                return -1e9;
+            }
+            log += s.ln();
+            x.iter_mut().for_each(|a| *a /= s);
+            v = x;
+            debug_assert!(v.len() <= k.pow(step.n as u32));
+        }
+        log + v.iter().sum::<f64>().ln()
+    }
+
+    /// 最可能的標籤：單獨的 SNV 直接取最大；相連的逐個改到不再變好。
+    pub fn labels(&self, t: &Theta) -> Vec<usize> {
+        let k = t.pi.len();
+        let c = t.vaf();
+        let best = |i: usize| (0..k).max_by(|&a, &b| (t.w[a] * self.cell(i, c[a])).total_cmp(&(t.w[b] * self.cell(i, c[b])))).unwrap();
+        let mut z: Vec<usize> = (0..self.len()).map(best).collect();
+        let f = self.factors(t);
+        for q in &self.comps {
+            let mut now = self.comp(q, t, &c, &f, Some(&z));
+            for _ in 0..10 {
+                let mut moved = false;
+                for &i in &q.snv {
+                    let was = z[i];
+                    let mut top = (now, was);
+                    for j in 0..k {
+                        z[i] = j;
+                        let l = self.comp(q, t, &c, &f, Some(&z));
+                        if l > top.0 + 1e-9 {
+                            top = (l, j);
+                        }
+                    }
+                    z[i] = top.1;
+                    now = top.0;
+                    moved |= top.1 != was;
+                }
+                if !moved {
+                    break;
+                }
+            }
+        }
+        z
+    }
+}
+
+/// 每個樣式組在每種標籤組合下的似然（除以最大值），與最大值的對數和。
+pub type Tables = (Vec<Vec<f64>>, f64);
+
+/// 狀態索引 → 樣式組標籤索引，依群數事先算好。
+struct Plan {
+    maps: Vec<Vec<Vec<Vec<u32>>>>,
+    /// 只有 2 個 SNV、1 組 read 的連通塊：那一組的編號
+    pair: Vec<Option<usize>>,
+}
+
+impl Comp {
+    /// 用到的樣式組編號
+    fn groups(&self) -> Vec<usize> {
+        self.steps.iter().flat_map(|s| s.groups.iter().map(|g| g.0)).collect()
+    }
+}
+
+fn grid(c: f64) -> usize {
+    ((c * GRID as f64).round() as usize).clamp(1, GRID)
+}
+
+/// 同時要追蹤的 SNV 最多幾個。超過時精確加總的組合數（群數的這個次方）會爆掉。
+pub const FRONT: usize = 5;
+
+/// 拆掉一些連結，讓每一步同時追蹤的 SNV ≤ `max`：每次在超過的那一步，拿掉跨過它、read 最少的那一組。回傳 (留下, 拆掉)。
+fn thin(mut groups: Vec<Group>, order: &[usize], max: usize) -> (Vec<Group>, Vec<Group>) {
+    let mut rank = vec![0; order.len()];
+    order.iter().enumerate().for_each(|(r, &i)| rank[i] = r);
+    let size = |g: &Group| g.count.iter().map(|x| x.1).sum::<f64>();
+    let ends = |g: &Group| (g.snv.iter().map(|&i| rank[i]).min().unwrap(), g.snv.iter().map(|&i| rank[i]).max().unwrap());
+    let mut out = vec![];
+    loop {
+        // 每個 SNV 最後一次被用到的位置；第 t 步作用中＝位置 ≤ t 而且還會用到（或就是 t）
+        let mut end: HashMap<usize, usize> = HashMap::new();
+        for g in &groups {
+            let e = ends(g).1;
+            g.snv.iter().for_each(|&i| {
+                let x = end.entry(rank[i]).or_insert(e);
+                *x = (*x).max(e);
+            });
+        }
+        let mut diff = vec![0i64; order.len() + 1];
+        for (s, e) in &end {
+            diff[*s] += 1;
+            diff[*e + 1] -= 1;
+        }
+        let mut n = 0;
+        let over = diff.iter().position(|d| {
+            n += d;
+            n > max as i64
+        });
+        let Some(t) = over else { return (groups, out) };
+        let cross: Vec<usize> = (0..groups.len()).filter(|&i| ends(&groups[i]).0 <= t && t <= ends(&groups[i]).1).collect();
+        let x = cross.into_iter().min_by(|&a, &b| size(&groups[a]).total_cmp(&size(&groups[b])).then(b.cmp(&a))).unwrap();
+        out.push(groups.remove(x));
+    }
+}
+
+/// 用 read 樣式組把 SNV 連成組；回傳各組與沒有相連的 SNV。
+fn link(m: usize, groups: &[Group], order: &[usize]) -> (Vec<Comp>, Vec<usize>) {
+    let mut up: Vec<usize> = (0..m).collect();
+    fn find(up: &mut [usize], mut x: usize) -> usize {
+        while up[x] != x {
+            up[x] = up[up[x]];
+            x = up[x];
+        }
+        x
+    }
+    let mut linked = vec![false; m];
+    for g in groups {
+        for w in g.snv.windows(2) {
+            let (a, b) = (find(&mut up, w[0]), find(&mut up, w[1]));
+            up[a] = b;
+        }
+        g.snv.iter().for_each(|&i| linked[i] = true);
+    }
+    let mut rank = vec![0; m];
+    order.iter().enumerate().for_each(|(r, &i)| rank[i] = r);
+    let mut by: BTreeMap<usize, Vec<usize>> = BTreeMap::new();
+    for &i in order {
+        if linked[i] {
+            by.entry(find(&mut up, i)).or_default().push(i);
+        }
+    }
+    let mut of: HashMap<usize, Vec<usize>> = HashMap::new();
+    for (x, g) in groups.iter().enumerate() {
+        of.entry(find(&mut up, g.snv[0])).or_default().push(x);
+    }
+    let comps = by
+        .into_iter()
+        .map(|(root, snv)| {
+            let at: HashMap<usize, usize> = snv.iter().enumerate().map(|(t, &i)| (i, t)).collect();
+            let mine = &of[&root];
+            let last = |x: usize| groups[x].snv.iter().map(|i| at[i]).max().unwrap();
+            // 每個 SNV 最後一次被用到是哪一步
+            let mut end: Vec<usize> = (0..snv.len()).collect();
+            for &x in mine {
+                for i in &groups[x].snv {
+                    end[at[i]] = end[at[i]].max(last(x));
+                }
+            }
+            let mut active: Vec<usize> = vec![];
+            let steps = (0..snv.len())
+                .map(|t| {
+                    active.push(t);
+                    let n = active.len();
+                    let gs = mine.iter().filter(|&&x| last(x) == t).map(|&x| (x, groups[x].snv.iter().map(|i| active.iter().position(|a| *a == at[i]).unwrap()).collect())).collect();
+                    let drop: Vec<usize> = (0..n).rev().filter(|&p| end[active[p]] <= t).collect();
+                    drop.iter().for_each(|&p| {
+                        active.remove(p);
+                    });
+                    StepC { n, groups: gs, drop }
+                })
+                .collect();
+            Comp { snv, steps }
+        })
+        .collect();
+    (comps, (0..m).filter(|&i| !linked[i]).collect())
+}
+
+/// 參數。第 0 群是主幹（CCF 1）。
+#[derive(Clone, Debug)]
+pub struct Theta {
+    /// 每個 clone 的細胞比例（加總 1，只算腫瘤細胞）
+    pub pi: Vec<f64>,
+    /// 每群的 SNV 比例（加總 1）
+    pub w: Vec<f64>,
+    /// 親代；主幹是 usize::MAX
+    pub par: Vec<usize>,
+    /// 腫瘤純度
+    pub rho: f64,
+}
+pub const ROOT: usize = usize::MAX;
+
+impl Theta {
+    /// anc[x][k]：k 這個 clone 的細胞帶有第 x 群的 SNV。
+    pub fn ancestors(&self) -> Vec<Vec<bool>> {
+        let n = self.pi.len();
+        let mut a = vec![vec![false; n]; n];
+        for k in 0..n {
+            let mut x = k;
+            while x != ROOT {
+                a[x][k] = true;
+                x = self.par[x];
+            }
+        }
+        a
+    }
+    /// 每群在自己 HP 上的期望突變比例
+    pub fn vaf(&self) -> Vec<f64> {
+        self.ccf().iter().map(|c| c * self.rho).collect()
+    }
+    pub fn ccf(&self) -> Vec<f64> {
+        let n = self.pi.len();
+        let mut c = vec![0.0; n];
+        for k in 0..n {
+            let mut x = k;
+            while x != ROOT {
+                c[x] += self.pi[k];
+                x = self.par[x];
+            }
+        }
+        c
+    }
+    /// 只留 `keep` 為真的群（主幹一定留）：拿掉的群，細胞算給最近的留下來的祖先，SNV 比例重新正規化。
+    pub fn reduce(&self, keep: &[bool]) -> Theta {
+        let id: Vec<usize> = (0..self.pi.len()).filter(|&j| j == 0 || keep[j]).collect();
+        let up = |mut x: usize| {
+            while !id.contains(&x) {
+                x = self.par[x];
+            }
+            id.iter().position(|y| *y == x).unwrap()
+        };
+        let mut pi = vec![0.0; id.len()];
+        for (j, p) in self.pi.iter().enumerate() {
+            pi[up(j)] += p;
+        }
+        let s: f64 = id.iter().map(|&j| self.w[j]).sum();
+        Theta { pi, w: id.iter().map(|&j| self.w[j] / s).collect(), par: id.iter().map(|&j| if j == 0 { ROOT } else { up(self.par[j]) }).collect(), rho: self.rho }
+    }
+    /// 有根、不看標籤的樹形。
+    pub fn shape(&self) -> String {
+        let p: Parents = self.par.iter().enumerate().map(|(k, &p)| (k.to_string(), if p == ROOT { "root".into() } else { p.to_string() })).collect();
+        shape(&p)
+    }
+}
+
+/// 讀一棵樹的輸入（data_hp.tsv、reads.tsv、pos.tsv，有 short.tsv 且 `short` 為真時也讀）。不讀任何真值檔。
+/// `singles`＝不用「一條 read 蓋到多個 SNV」的樣式，每個 SNV 只看自己的讀數（消融用）。
+pub fn load(d: &str, short: bool, eps: f64, singles: bool) -> Res<Data> {
+    let t = table(&format!("{d}/data_hp.tsv"))?;
+    let num = |r: &Rec, c: &str| -> usize { r[c].parse::<f64>().unwrap() as usize };
+    let mut names = vec![];
+    let mut own = vec![];
+    for r in &t {
+        let h = match r["snv_hp"].as_str() {
+            "HP1" => (num(r, "alt_hp1"), num(r, "alt_hp1") + num(r, "ref_hp1")),
+            "HP2" => (num(r, "alt_hp2"), num(r, "alt_hp2") + num(r, "ref_hp2")),
+            _ => (0, 0),
+        };
+        if h.0 > 0 {
+            names.push(r["mutation_id"].clone());
+            own.push(h);
+        }
+    }
+    let at: HashMap<&str, usize> = names.iter().enumerate().map(|(i, m)| (m.as_str(), i)).collect();
+    let purity: f64 = t.first().ok_or("no SNV")?["tumour_content"].parse().map_err(|e| format!("{e}"))?;
+    let mut pos: HashMap<usize, (String, u64)> = HashMap::new();
+    for r in table(&format!("{d}/pos.tsv"))? {
+        if let Some(&i) = at.get(r["mutation_id"].as_str()) {
+            pos.insert(i, (r["chr"].clone(), r["pos"].parse().unwrap()));
+        }
+    }
+    let mut order: Vec<usize> = (0..names.len()).collect();
+    order.sort_by(|a, b| pos[a].cmp(&pos[b]));
+    let mut rank = vec![0; names.len()];
+    order.iter().enumerate().for_each(|(r, &i)| rank[i] = r);
+    let mut by: BTreeMap<Vec<usize>, BTreeMap<usize, f64>> = BTreeMap::new();
+    let mut multi = vec![(0, 0); names.len()];
+    for r in table(&format!("{d}/reads.tsv"))? {
+        let mut v: Vec<(usize, bool)> = r["snvs"].split(',').filter_map(|x| x.split_once(':')).filter_map(|(m, a)| at.get(m).map(|&i| (i, a == "1"))).collect();
+        if v.len() < 2 || singles {
+            continue;
+        }
+        v.sort_by_key(|x| rank[x.0]);
+        for &(i, a) in &v {
+            multi[i].0 += a as usize;
+            multi[i].1 += 1;
+        }
+        // 很長的 read 切成最多 5 個 SNV 一段，避免組合數爆掉
+        for part in v.chunks(5) {
+            let bits = part.iter().enumerate().map(|(s, x)| (x.1 as usize) << s).sum();
+            *by.entry(part.iter().map(|x| x.0).collect()).or_default().entry(bits).or_default() += 1.0;
+        }
+    }
+    let groups: Vec<Group> = by.into_iter().map(|(snv, c)| Group { snv, count: c.into_iter().collect() }).collect();
+    let (groups, cut) = thin(groups, &order, FRONT);
+    let mut split = 0.0;
+    for g in &cut {
+        for &(b, n) in &g.count {
+            split += n;
+            // 拆掉的 read 改當成單 SNV 的讀數
+            g.snv.iter().enumerate().for_each(|(s, &i)| {
+                multi[i].0 -= (b >> s & 1) * n as usize;
+                multi[i].1 -= n as usize;
+            });
+        }
+    }
+    let key = own.iter().zip(&multi).map(|(&(a, n), &(x, y))| {
+        assert!(x <= a && y <= n, "reads.tsv 和 data_hp.tsv 對不上");
+        (a - x, n - y, n)
+    });
+    let key = key.collect();
+    let mut sr = vec![(0, 0); names.len()];
+    if short {
+        for r in table(&format!("{d}/short.tsv"))? {
+            if let Some(&i) = at.get(r["mutation_id"].as_str()) {
+                sr[i] = (num(&r, "alt"), num(&r, "alt") + num(&r, "ref"));
+            }
+        }
+    }
+    let pre = (!groups.is_empty()).then(|| Box::new(Data::new(names.clone(), purity, own.iter().map(|&(a, n)| (a, n, n)).collect(), sr.clone(), vec![], &order, eps)));
+    let mut d = Data::new(names, purity, key, sr, groups, &order, eps);
+    d.pre = pre;
+    d.split = split;
+    Ok(d)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn thinning_drops_the_weakest_link() {
+        // 0-1-2 全部互連（同時追蹤 3 個），上限 2：拿掉跨過第 2 步、read 最少的 (0,2)
+        let g = |v: Vec<usize>, n: f64| Group { snv: v, count: vec![(3, n)] };
+        let all = || vec![g(vec![0, 1], 5.0), g(vec![0, 2], 1.0), g(vec![1, 2], 4.0)];
+        let (a, b) = thin(all(), &[0, 1, 2], 2);
+        assert_eq!((a.len(), b.len()), (2, 1));
+        assert_eq!(b[0].snv, vec![0, 2]);
+        let (a, b) = thin(all(), &[0, 1, 2], 3);
+        assert_eq!((a.len(), b.len()), (3, 0));
+    }
+
+    fn toy(eps: f64) -> Data {
+        let g = vec![
+            Group { snv: vec![0, 1], count: vec![(3, 2.0), (1, 1.0), (0, 4.0)] },
+            Group { snv: vec![1, 2, 3], count: vec![(7, 1.0), (1, 2.0), (0, 1.0)] },
+        ];
+        let key = vec![(3, 10, 17), (5, 9, 20), (2, 11, 15), (4, 8, 12), (9, 20, 20)];
+        Data::new((0..5).map(|i| format!("m{i}")).collect(), 0.8, key, vec![(0, 0), (0, 0), (30, 100), (0, 0), (0, 0)], g, &[0, 1, 2, 3, 4], eps)
+    }
+
+    /// 和「把每種標籤組合逐一列出來加總」的定義比對。
+    #[test]
+    fn likelihood_matches_enumeration() {
+        let d = toy(1e-3);
+        let t = Theta { pi: vec![0.4, 0.35, 0.25], w: vec![0.5, 0.2, 0.3], par: vec![ROOT, 0, 1], rho: 0.8 };
+        let c = t.ccf();
+        assert!((c[1] - 0.6).abs() < 1e-12 && (c[2] - 0.25).abs() < 1e-12);
+        let ln = |a: usize, n: usize, p: f64| a as f64 * p.ln() + (n - a) as f64 * (1.0 - p).ln();
+        let anc = t.ancestors();
+        let read = |snv: &[usize], z: &[usize], bits: usize| -> f64 {
+            let m = snv.len();
+            let mut p = if bits == 0 { 0.2 } else { 0.0 };
+            for cl in 0..3 {
+                if (0..m).all(|s| anc[z[snv[s]]][cl] == (bits >> s & 1 == 1)) {
+                    p += t.pi[cl] * 0.8;
+                }
+            }
+            (p * (1.0 - 1e-3) + 1e-3 / (1 << m) as f64).ln()
+        };
+        let mut all = 0.0;
+        let mut top: (f64, Vec<usize>) = (0.0, vec![]);
+        for x in 0..243usize {
+            let z = [x % 3, x / 3 % 3, x / 9 % 3, x / 27 % 3, x / 81];
+            let mut l = 0.0;
+            for i in 0..5 {
+                let ((a, n, tot), (sa, sn)) = (d.key[i], d.short[i]);
+                let p = c[z[i]] * 0.8;
+                l += t.w[z[i]].ln() + ln(a, n, p) - (1.0 - (1.0 - p).powi(tot as i32)).ln();
+                if sn > 0 {
+                    l += ln(sa, sn, p / 2.0);
+                }
+            }
+            for g in &d.groups {
+                l += g.count.iter().map(|&(b, n)| n * read(&g.snv, &z, b)).sum::<f64>();
+            }
+            all += l.exp();
+            if l.exp() > top.0 {
+                top = (l.exp(), z.to_vec());
+            }
+        }
+        assert!((d.lnl(&t) + d.base - all.ln()).abs() < 1e-9, "{} {}", d.lnl(&t) + d.base, all.ln());
+        assert_eq!(d.labels(&t), top.1);
+    }
+
+    #[test]
+    fn contradicting_reads_rule_out_one_cluster() {
+        // 同一條 read 上一個有突變、一個沒有：兩個 SNV 不能同群
+        let g = vec![Group { snv: vec![0, 1], count: vec![(1, 3.0)] }];
+        let d = Data::new(vec!["a".into(), "b".into()], 1.0, vec![(5, 9, 12), (5, 9, 12)], vec![(0, 0); 2], g, &[0, 1], 1e-6);
+        let z = d.labels(&Theta { pi: vec![0.2, 0.3, 0.5], w: vec![0.1, 0.45, 0.45], par: vec![ROOT, 0, 1], rho: 1.0 });
+        assert_ne!(z[0], z[1]);
+    }
+}
+
+#[cfg(test)]
+mod fast_tests {
+    use super::*;
+
+    /// 隨機的 read 樣式與參數：快速版要和逐一列舉驗證過的對數版相同。
+    #[test]
+    fn fast_equals_slow() {
+        let mut r = Rng::new(9);
+        for round in 0..60 {
+            let m = 12;
+            let key: Vec<(usize, usize, usize)> = (0..m).map(|_| { let n = 5 + r.below(20); (1 + r.below(n), n, n + r.below(10)) }).collect();
+            let mut groups = vec![];
+            let mut at = 0;
+            while at + 4 < m {
+                let n = 2 + r.below(3);
+                let big = if round % 3 == 0 { 400.0 } else { 6.0 };
+                let mut count: Vec<(usize, f64)> = (0..1usize << n).map(|b| (b, (r.unit() * big).floor())).filter(|x| x.1 > 0.0).collect();
+                if count.is_empty() {
+                    count.push((0, 1.0));
+                }
+                groups.push(Group { snv: (at..at + n).collect(), count });
+                at += 1 + r.below(3);
+            }
+            let k = 2 + round % 5;
+            let d = Data::new((0..m).map(|i| i.to_string()).collect(), 0.7, key, vec![(0, 0); m], groups, &(0..m).collect::<Vec<_>>(), 1e-6);
+            let norm = |v: Vec<f64>| { let s: f64 = v.iter().sum(); v.into_iter().map(|x| x / s).collect::<Vec<_>>() };
+            let t = Theta { pi: norm((0..k).map(|_| r.exp()).collect()), w: norm((0..k).map(|_| r.exp()).collect()), par: (0..k).map(|i| if i == 0 { ROOT } else { r.below(i) }).collect(), rho: 0.7 };
+            let (a, b) = (d.lnl(&t), d.fast(&t));
+            assert!(a.is_finite(), "round {round} {t:?} {:?} {:?}", d.key, d.groups.iter().map(|g| (&g.snv, &g.count)).collect::<Vec<_>>());
+            assert!((a - b).abs() < 1e-8 * a.abs().max(1.0), "round {round}: {a} {b}");
+        }
+    }
+}
+
+#[cfg(test)]
+mod reduce_tests {
+    use super::*;
+    #[test]
+    fn dropping_a_cluster_keeps_cells_and_tree() {
+        // 0 → 1 → 2 → 3；拿掉 1、2：3 接到 0，1、2 的細胞算給 0
+        let t = Theta { pi: vec![0.1, 0.2, 0.3, 0.4], w: vec![0.5, 0.1, 0.1, 0.3], par: vec![ROOT, 0, 1, 2], rho: 0.9 };
+        let q = t.reduce(&[true, false, false, true]);
+        assert_eq!(q.par, vec![ROOT, 0]);
+        assert!((q.pi[0] - 0.6).abs() < 1e-12 && (q.pi[1] - 0.4).abs() < 1e-12 && (q.w[1] - 0.375).abs() < 1e-12);
+        assert_eq!(t.reduce(&[true; 4]).par, t.par);
+    }
+}

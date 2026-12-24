@@ -1,0 +1,6 @@
+lab_report/hg008_hap_inheritance/2026-11-23…/tables/summary.tsv
+group	filter	snvs	k_ge2	consistent	discordant
+branch	all	288	151	150	1
+branch	purple_1p1	271	143	142	1
+truncal	all	3963	2482	2433	49
+truncal	purple_1p1	3391	2195	2150	45

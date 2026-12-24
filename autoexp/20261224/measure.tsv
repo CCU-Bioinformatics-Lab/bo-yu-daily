@@ -1,0 +1,32 @@
+# 名稱<TAB>指令。{out} 會換成結果表路徑（表頭 unit outcome mid group，用 exp/src/lib.rs 的 write_trace 寫）。同一批評估單位。
+# 300 棵樹 seed 51001–51300（3、4、5 群各 100 棵），給方法的 purity 帶標準差 0.04 的誤差（.pe4）；outcome＝群數對；mid＝最難分那對真 clone 的分離度。
+# 第一次量測用的是完全準的 purity，被 gate 擋下（加誤差後 130 → 125），所以全部改用 .pe4 重量。
+# base：現有做法（HP＋read pair 聯合分群＋聯合排樹）
+base	B=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224/bin/v22; $B/now dev.pe4 now 10 && $B/score dev.pe4 now {out}
+# base:r1、base:r2：同一批樹、重抽 read
+base:r1	B=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224/bin/v22; $B/now dev.r1.pe4 now 10 && $B/score dev.r1.pe4 now {out}
+base:r2	B=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224/bin/v22; $B/now dev.r2.pe4 now 10 && $B/score dev.r2.pe4 now {out}
+# floor：不看讀數，每棵都答 4 群
+floor	B=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224/bin/v22; $B/score dev.pe4 guess4 {out}
+# oracle：知道群數一定在 3–5 的最佳貝氏答案（把樹、CCF、群大小、purity 誤差積分）；平均而言沒有方法能超過它
+oracle	B=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224/bin/v22; $B/bayes dev.pe4 ideal 20 --kmin 3 --kmax 5 && $B/score dev.pe4 ideal {out}
+# clone 數多：全部改成 3 群
+factor:clone數多	B=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224/bin/v22; $B/now dev.k3.pe4 now 10 && $B/score dev.k3.pe4 now {out}
+factor:clone數多:oracle	B=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224/bin/v22; $B/bayes dev.k3.pe4 ideal 20 --kmin 3 --kmax 5 && $B/score dev.k3.pe4 ideal {out}
+# purity 低：全部改成 purity 1（給的值仍帶誤差）
+factor:purity低	B=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224/bin/v22; $B/now dev.purity100.pe4 now 10 && $B/score dev.purity100.pe4 now {out}
+factor:purity低:oracle	B=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224/bin/v22; $B/bayes dev.purity100.pe4 ideal 20 --kmin 3 --kmax 5 && $B/score dev.purity100.pe4 ideal {out}
+# SNV 少：全部改成 1000 個
+factor:SNV少	B=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224/bin/v22; $B/now dev.snv1000.pe4 now 10 && $B/score dev.snv1000.pe4 now {out}
+factor:SNV少:oracle	B=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224/bin/v22; $B/bayes dev.snv1000.pe4 ideal 20 --kmin 3 --kmax 5 && $B/score dev.snv1000.pe4 ideal {out}
+# CCF 相近：只收任兩個 clone 的 CCF 差 ≥ 0.10 的樹
+factor:CCF相近	B=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224/bin/v22; $B/now dev.gap10.pe4 now 10 && $B/score dev.gap10.pe4 now {out}
+factor:CCF相近:oracle	B=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224/bin/v22; $B/bayes dev.gap10.pe4 ideal 20 --kmin 3 --kmax 5 && $B/score dev.gap10.pe4 ideal {out}
+# 群中心與歸屬：每個群數都從真值出發擬合，停止規則照基線
+stage:群中心與歸屬	B=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224/bin/v22; $B/now dev.pe4 sfit 10 --bin haploclone_stage --stage fit && $B/score dev.pe4 sfit {out}
+# 群數決定：一直加群到真值的群數才停
+stage:群數決定	B=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224/bin/v22; $B/now dev.pe4 sk 10 --bin haploclone_stage --stage k && $B/score dev.pe4 sk {out}
+# 排樹：在群數決定之後，不影響群數，所以直接用基線的答案
+stage:排樹	B=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224/bin/v22; $B/now dev.pe4 now 10 && $B/score dev.pe4 now {out}
+# purity 的真實誤差已經在輸入裡（.pe4），這一列就是同一份資料
+leak:tumour_content	B=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224/bin/v22; $B/now dev.pe4 now 10 && $B/score dev.pe4 now {out}

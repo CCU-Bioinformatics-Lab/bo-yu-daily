@@ -1,0 +1,3 @@
+summary.md 第 9、38 行
+- **HG008 是唯一值得往下走的來源。** 它有 8 株單細胞衍生 clone（PacBio）和 119 顆單細胞。〔repo〕
+- 8 株不等於 8 個遺傳 clone。〔repo〕`/big8_disk/yungjen114/data/HG008/USAGE_AND_LIMITATIONS.zh-TW.md`

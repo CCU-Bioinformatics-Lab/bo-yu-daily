@@ -1,0 +1,6 @@
+source	number	how	result
+HCC1395 ONT BAM (hcc1395_old_tagging.bam)	重複放入的 read	samtools view -F 0x900 chr6:30000000-30200000，依 read 名稱數次數	2792 條主要紀錄；416 個 read 名稱出現 2 次（兩個 read group 只差結尾 -683557E）；1960 個出現 1 次
+H1437 copynumber	hap2 的非整數拷貝	H1437.hap2.cbs.split.txt，index × 0.05 Mb；單拷貝水準 1.03（最多的一格 2.05 的一半）	chr6 0–42 Mb 0.4035、chr21 13–45 Mb 0.4031，除以 1.03 都約 0.39
+H209 point_mutation	單拷貝區 VAF 直方圖	看 jobs/diag-scout-prcgap2-H209.log 的 hist，把 0.6–0.9 三格相加	另一條 HP 還在：2.6+2.4+2.8 = 7.8%；另一條 HP 已丟失：0.4+0.0+0.2 = 0.6%
+truncal 調查 §2	「224 (20%)」	summary.md 第 26 行	我們的摘要寫「truncal events，分母不明」；subagent 說那是 L1 事件、SNV 是 56.0%，原文要登入，沒有重查
+M16 fastppm	多樹同分的相容集合	summary.md 第 36 行	摘要的建議確實是「用卡方門檻定相容集合」，不是積分
