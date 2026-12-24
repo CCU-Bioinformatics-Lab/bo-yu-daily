@@ -290,6 +290,15 @@ impl Data {
         self.zb[g].iter().zip(&self.lam).map(|(n, l)| if *n > 0.0 { n * ((none * rho * l + 1.0 - rho) * (1.0 - self.eps) + add).ln() } else { 0.0 }).sum()
     }
 
+    /// 樣式組 g「全部沒突變」的 read 對每個細胞集合的對數似然；`ln`＝[格 × 集合] 的對數，由 `tables` 算好。
+    fn dimmed(&self, g: usize, ln: &[f64], size: usize) -> Vec<f64> {
+        let mut y = vec![0.0; size];
+        for (n, l) in self.zb[g].iter().zip(ln.chunks(size)).filter(|x| *x.0 > 0.0) {
+            y.iter_mut().zip(l).for_each(|(a, b)| *a += n * b);
+        }
+        y
+    }
+
     pub fn len(&self) -> usize {
         self.key.len()
     }
@@ -524,6 +533,8 @@ impl Data {
         }
         let full = (1 << k) - 1;
         let mut ln: Vec<[Vec<f64>; 2]> = vec![[vec![], vec![]]; self.bits.len()];
+        // 有來源分數時「都沒突變」的對數似然：[SNV 數][格 × 集合]，每次只算一次
+        let mut dim: Vec<Vec<f64>> = vec![vec![]; self.bits.len()];
         let mut off = 0.0;
         let mut out = Vec::with_capacity(self.groups.len());
         for (gi, g) in self.groups.iter().enumerate() {
@@ -531,6 +542,7 @@ impl Data {
             if ln[m][0].is_empty() {
                 let add = self.eps / (1 << m) as f64;
                 ln[m] = [0.0, 1.0 - t.rho].map(|z| share.iter().map(|s| ((s * t.rho + z) * (1.0 - self.eps) + add).ln()).collect());
+                dim[m] = self.lam.iter().flat_map(|l| share.iter().map(move |s| ((s * t.rho * l + 1.0 - t.rho) * (1.0 - self.eps) + add).ln())).collect();
             }
             let mut y = vec![0.0; k.pow(m as u32)];
             if m == 2 {
@@ -539,7 +551,7 @@ impl Data {
                 g.count.iter().for_each(|&(b, x)| n[b] = x);
                 let (zero, some) = (&ln[2][1], &ln[2][0]);
                 // 有來源分數時，「都沒突變」的 read 改用逐格加總
-                let soft: Vec<f64> = if self.lam.is_empty() || n[0] == 0.0 { vec![] } else { share.iter().map(|s| self.blank(gi, 2, *s, t.rho)).collect() };
+                let soft: Vec<f64> = if self.lam.is_empty() || n[0] == 0.0 { vec![] } else { self.dimmed(gi, &dim[2], share.len()) };
                 let mut top = f64::NEG_INFINITY;
                 let mut i = 0;
                 for &hb in &has {
@@ -572,7 +584,7 @@ impl Data {
                     sets = next;
                 }
                 if b == 0 && !self.lam.is_empty() {
-                    let soft: Vec<f64> = share.iter().map(|s| self.blank(gi, m, *s, t.rho)).collect();
+                    let soft: Vec<f64> = self.dimmed(gi, &dim[m], share.len());
                     y.iter_mut().zip(&sets).for_each(|(a, s)| *a += soft[*s]);
                     continue;
                 }
