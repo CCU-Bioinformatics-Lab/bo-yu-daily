@@ -2,6 +2,7 @@
 //! 對每個群數積分掉樹、CCF、群大小，選後驗最大的群數。寫 `<arm>/clusters.tsv`、`tree.tsv`、`post.tsv`。
 //! `--drop-mean X --drop-sd Y`：漏讀率用外部量到的值（hgdrop 從生殖系 het 量），取代 `--dropout`。
 //! `--dropout`：每個 SNV 有自己的漏讀率（細胞有突變、read 沒讀到），分布從同一份讀數估；只適用 purity 接近 1 的樣本。
+//! `--retry N --from ARM`：先看 ARM 已算好的 post.tsv；第一名和第二名的對數證據差 ≥ 兩次重複的差就照抄，否則每個群數重複 N 次重算。
 //! `--raw-share`：群大小的先驗放在「被看到之前」，再乘上看得到的機率。
 //! `--near X`：選「剛好這個群數的機率 ＋ X ×（差一群以內的機率）」最大的群數。
 //! `--joint-seen`：相連的 SNV「一起被看到」的機率用聯合機率，不逐個相乘。
@@ -28,6 +29,15 @@ struct Args {
     drop: (f64, f64),
     raw: bool,
     near: f64,
+    retry: usize,
+    from: String,
+}
+
+/// 第一名和第二名的對數證據差，是否不小於這兩個群數各自「重複之間的差」。
+fn settled(post: &str) -> bool {
+    let mut v: Vec<(f64, f64)> = post.lines().skip(1).filter(|l| !l.starts_with('#')).map(|l| l.split('\t').collect::<Vec<_>>()).map(|f| (f[1].parse().unwrap(), f[2].parse().unwrap())).collect();
+    v.sort_by(|a, b| b.0.total_cmp(&a.0));
+    v.len() < 2 || v[0].0 - v[1].0 >= v[0].1.max(v[1].1)
 }
 
 /// 累積機率第一次到一半的位置。
@@ -49,6 +59,16 @@ fn one(set: &str, seed: u64, arm: &str, a: &Args) -> Res<f64> {
     }
     let t0 = std::time::Instant::now();
     fs::create_dir_all(&o).map_err(|e| e.to_string())?;
+    if a.retry > 0 {
+        let old = format!("{w}/{}", a.from);
+        let post = fs::read_to_string(format!("{old}/post.tsv")).map_err(|e| format!("{old}: {e}"))?;
+        if settled(&post) {
+            for f in ["post.tsv", "tree.tsv", "clusters.tsv"] {
+                fs::copy(format!("{old}/{f}"), format!("{o}/{f}")).map_err(|e| e.to_string())?;
+            }
+            return Ok(0.0);
+        }
+    }
     let mut d = load(&format!("{w}/in"), a.short, a.eps, a.singles)?;
     d.purity_sd = a.purity_sd;
     d.joint = a.joint;
@@ -63,6 +83,9 @@ fn one(set: &str, seed: u64, arm: &str, a: &Args) -> Res<f64> {
         p.raw = a.raw;
     }
     let mut o2 = Opt { seed, ..a.o };
+    if a.retry > 0 {
+        o2.reps = a.retry;
+    }
     if a.sim {
         // 主幹剛好一半的 SNV，除以看得到的 SNV 數
         let i = table(&format!("{DATA}/{set}/list.tsv"))?.into_iter().find(|r| r["seed"] == seed.to_string()).unwrap();
@@ -112,14 +135,14 @@ fn one(set: &str, seed: u64, arm: &str, a: &Args) -> Res<f64> {
 
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
-    const KNOWN: [&str; 21] = ["--drop-mean", "--drop-sd", "--dropout", "--raw-share", "--near", "--joint-seen", "--particles", "--sweeps", "--reps", "--kmin", "--kmax", "--short", "--singles", "--trunk-free", "--sim-prior", "--eps", "--first", "--purity-sd", "--min-snvs", "--median", "--help"];
+    const KNOWN: [&str; 23] = ["--retry", "--from", "--drop-mean", "--drop-sd", "--dropout", "--raw-share", "--near", "--joint-seen", "--particles", "--sweeps", "--reps", "--kmin", "--kmax", "--short", "--singles", "--trunk-free", "--sim-prior", "--eps", "--first", "--purity-sd", "--min-snvs", "--median", "--help"];
     if let Some(x) = a.iter().find(|x| x.starts_with("--") && !KNOWN.contains(&x.as_str())) {
         panic!("unknown option {x}");
     }
     let val = |n: &str, d: f64| a.iter().position(|x| x == n).map_or(d, |i| a[i + 1].parse().unwrap());
     let has = |n: &str| a.iter().any(|x| x == n);
     let o = Opt { particles: val("--particles", 200.0) as usize, sweeps: val("--sweeps", 2.0) as usize, kmin: val("--kmin", 1.0) as usize, kmax: val("--kmax", 7.0) as usize, reps: val("--reps", 2.0) as usize, seed: 0, trunk: if has("--trunk-free") { Trunk::Free } else { Trunk::Same }, alpha: 1.0 };
-    let g = Args { o, short: has("--short"), eps: val("--eps", 1e-6), first: val("--first", 1e9) as usize, purity_sd: val("--purity-sd", PURITY_SD), min_snvs: val("--min-snvs", 0.0) as usize, singles: has("--singles"), sim: has("--sim-prior"), median: has("--median"), joint: has("--joint-seen"), dropout: has("--dropout"), drop: (val("--drop-mean", 0.0), val("--drop-sd", 0.0)), raw: has("--raw-share"), near: val("--near", 0.0) };
+    let g = Args { o, short: has("--short"), eps: val("--eps", 1e-6), first: val("--first", 1e9) as usize, purity_sd: val("--purity-sd", PURITY_SD), min_snvs: val("--min-snvs", 0.0) as usize, singles: has("--singles"), sim: has("--sim-prior"), median: has("--median"), joint: has("--joint-seen"), dropout: has("--dropout"), drop: (val("--drop-mean", 0.0), val("--drop-sd", 0.0)), raw: has("--raw-share"), near: val("--near", 0.0), retry: val("--retry", 0.0) as usize, from: a.iter().position(|x| x == "--from").map_or(String::new(), |i| a[i + 1].clone()) };
     let jobs: usize = a.get(2).and_then(|x| x.parse().ok()).unwrap_or(40);
     for set in a[0].split(',') {
         let mut s = if set.starts_with('/') { vec![1] } else { seeds(set).unwrap() };
@@ -135,6 +158,12 @@ fn main() {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn settled_needs_a_margin_above_the_noise() {
+        let h = "k\tlnz\tspread\tpost\ttop\n";
+        assert!(super::settled(&format!("{h}1\t-50.0\t0.0\t0\t1\n2\t-10.0\t0.5\t0.9\t1\n3\t-12.0\t1.9\t0.1\t1\n# seen\t2\t0.9\n")));
+        assert!(!super::settled(&format!("{h}2\t-10.0\t0.5\t0.9\t1\n3\t-12.0\t2.1\t0.1\t1\n")));
+    }
     #[test]
     fn median_group_count() {
         // 0.4、0.25、0.35：最大的是第 0 個，中位數是第 1 個
