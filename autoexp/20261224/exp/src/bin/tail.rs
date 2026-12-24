@@ -1,4 +1,4 @@
-//! tail <θ> <最少幾條突變 read 才收> <前 N 棵> <輸出名> [jobs] [跳過幾棵]
+//! tail <θ> <最少幾條突變 read 才收> <前 N 棵> <輸出名> [jobs] [跳過幾棵] [第二段深度] [SNV 倍數]
 //! 在 dev 的樹上加「中性尾巴」：clone 擴張時一直產生的突變，每個 SNV 的 CCF 各自不同。CCF > x 的尾巴 SNV，每 1000 個 clone SNV 期望有 θ·Σπ_k/x 個（x < π_k）。
 //! 同一次模擬輸出兩組：`<輸出名>.on`（有尾巴）、`<輸出名>.off`（拿掉尾巴的 SNV，其他 read 完全相同）。
 //! 定序：100 kb、40× 找 SNV，再獨立抽 300×；purity 誤差沿用 dev.pe4。尾巴的 SNV 在真值裡歸給它所在的 clone，樹不變，所以不算新的 clone。
@@ -57,6 +57,9 @@ fn main() {
     let pool = Mutex::new((0..jobs).map(|i| format!("{DATA}/tmp/tail{i}")).collect::<Vec<_>>());
     // 第 6 個參數：跳過前幾棵
     let skip: usize = a.get(5).map_or(0, |x| x.parse().unwrap());
+    // 第 7、8 個參數：第二段深度、SNV 數的倍數（同一段基因組，密度也乘上去）
+    let deep: u32 = a.get(6).map_or(300, |x| x.parse().unwrap());
+    let times: usize = a.get(7).map_or(1, |x| x.parse().unwrap());
     let done = parallel(&info[skip..skip + first], jobs, |i| {
         let seed: u64 = i["seed"].parse().unwrap();
         let w = pool.lock().unwrap().pop().unwrap();
@@ -68,11 +71,11 @@ fn main() {
         // 模擬器不輸出完全沒看到的 SNV，所以用同一批樹的 1000× 那組數每個 clone 有幾個
         table(&format!("{}/in/truth.tsv", dir("dev.r1.d1000.l100.pe4", seed))).unwrap().iter().for_each(|t| *count.entry(t["clone"].clone()).or_default() += 1);
         let mut r = Rng::new(seed ^ 0x7A11);
-        let th = theta * i["snvs"].parse::<f64>().unwrap() / 1000.0;
+        let th = theta * times as f64 * i["snvs"].parse::<f64>().unwrap() / 1000.0;
         // 原本的 clone 寫在前面：模擬器依列的順序編號 1, 2, …；host[編號 − 1] = 原本的 clone
         let (mut rows, mut extra, mut host) = (String::new(), String::new(), vec![]);
         for (t, c) in tree.iter().zip(&ccf) {
-            rows += &format!("clone c{} {} {c} {}\n", t["clone"], if t["parent"] == "root" { "root".into() } else { format!("c{}", t["parent"]) }, count.get(&t["clone"]).copied().unwrap_or(0).max(1));
+            rows += &format!("clone c{} {} {c} {}\n", t["clone"], if t["parent"] == "root" { "root".into() } else { format!("c{}", t["parent"]) }, count.get(&t["clone"]).map_or(1, |n| (n * times).max(1)));
             host.push(t["clone"].clone());
         }
         for (t, c) in tree.iter().zip(&ccf) {
@@ -85,8 +88,8 @@ fn main() {
         }
         fs::write(format!("{w}/design.tsv"), rows + &extra).unwrap();
         let mut found: HashMap<String, usize> = HashMap::new();
-        for (depth, read_seed, out) in [(40, 0, "x"), (300, 1, "y")] {
-            let cmd = format!("--design {w}/design.tsv --seed {seed} --read-seed {} --coverage {depth} --min-tumour-purity {p} --max-tumour-purity {p} --read-length 100000 --snvs-per-mb 5 --read-patterns --bad-read-frac 0.000001 --bad-read-alt-to-ref 0 --bad-read-ref-to-alt 0 --out {w}/sim", 9_000_000 + seed + 1_000_000 * read_seed, p = i["purity"]);
+        for (depth, read_seed, out) in [(40, 0, "x"), (deep, 1, "y")] {
+            let cmd = format!("--design {w}/design.tsv --seed {seed} --read-seed {} --coverage {depth} --min-tumour-purity {p} --max-tumour-purity {p} --read-length 100000 --snvs-per-mb {} --read-patterns --bad-read-frac 0.000001 --bad-read-alt-to-ref 0 --bad-read-ref-to-alt 0 --out {w}/sim", 9_000_000 + seed + 1_000_000 * read_seed, 5 * times, p = i["purity"]);
             let o = Command::new(format!("{DATA}/bin/diplosim_rs")).args(cmd.split(' ')).output().unwrap();
             if !o.status.success() {
                 pool.lock().unwrap().push(w);

@@ -421,7 +421,7 @@ impl Data {
         (0..if o.is_empty() { 0 } else { self.len() }).map(|i| o[i..].iter().step_by(self.len()).sum()).collect()
     }
     /// 填上樣式組 g 所有「至少一個 SNV 是尾巴」的狀態。只有一個尾巴時，機率由細胞集合的現成表減去尾巴那一份；
-    /// 兩個以上才逐 clone 算（`tail_entry`）。`some`、`zero`＝細胞集合 → 對數機率（這條 read 有、沒有看到突變）。
+    /// 兩個尾巴時再用加減法；三個以上不考慮。`some`、`zero`＝細胞集合 → 對數機率（這條 read 有、沒有看到突變）。
     #[allow(clippy::too_many_arguments)]
     fn tail_fill(&self, g: &Group, y: &mut [f64], t: &Theta, has: &[usize], share: &[f64], some: &[f64], zero: &[f64], tl: &[f64]) {
         let (k, ks, m) = (t.pi.len(), 2 * t.pi.len(), g.snv.len());
@@ -460,19 +460,46 @@ impl Data {
                 }
             }
         }
-        // 兩個以上的尾巴：只列舉活著的狀態
-        let mut at: Vec<(usize, usize)> = vec![(0, 0)];
-        for (s, &w) in pw.iter().enumerate() {
-            at = at.iter().flat_map(|&(z, n)| (0..k).map(move |d| (z + d * w, n)).chain(live[s].iter().map(move |j| (z + (k + j) * w, n + 1))).collect::<Vec<_>>()).filter(|x| x.1 + (m - 1 - s) >= 2).collect();
-        }
-        for (z, _) in at.into_iter().filter(|x| x.1 >= 2) {
-            y[z] = self.tail_entry(g, z, t, has, tl);
+        // 剛好兩個尾巴。三個以上當成不可能（尾巴只占約 1%，同一組 read 上碰到三個的機會可以忽略）
+        for s in 0..m {
+            for q in s + 1..m {
+                let rest: Vec<usize> = (0..m).filter(|x| *x != s && *x != q).collect();
+                for (&j, &h) in live[s].iter().flat_map(|j| live[q].iter().map(move |h| (j, h))) {
+                    let ((fa, xa), (_, xb)) = (self.part(t, g.snv[s], j), self.part(t, g.snv[q], h));
+                    let both = if j == h { fa * xb } else { 0.0 };
+                    let (l11, l10, l01) = (ln(both), ln(xa - both), ln(xb - both));
+
+                    for mut c in 0..k.pow(rest.len() as u32) {
+                        let mut z = (k + j) * pw[s] + (k + h) * pw[q];
+                        let mut d = [0usize; 12];
+                        for &x in &rest {
+                            d[x] = has[c % k];
+                            z += c % k * pw[x];
+                            c /= k;
+                        }
+                        let mut v = 0.0;
+                        for &(b, n) in &g.count {
+                            let set = rest.iter().fold(full, |a, &x| a & if b >> x & 1 == 1 { d[x] } else { !d[x] });
+                            let (ia, ib) = (set >> j & 1 == 1, set >> h & 1 == 1);
+                            v += n * match (b >> s & 1 == 1, b >> q & 1 == 1) {
+                                (true, true) => if ia && ib { l11 } else { none },
+                                (true, false) => if ia { l10 } else { none },
+                                (false, true) => if ib { l01 } else { none },
+                                _ if !ia && !ib => if b == 0 { zero[set] } else { some[set] },
+                                _ => ln(share[set] * t.rho + if b == 0 { 1.0 - t.rho } else { 0.0 } - if ia { xa } else { 0.0 } - if ib { xb } else { 0.0 } + if ia && ib { both } else { 0.0 }),
+                            };
+                        }
+                        y[z] = v;
+                    }
+                }
+            }
         }
     }
     /// 樣式組 g 在狀態 z（至少一個 SNV 是尾巴）下的對數似然：逐 clone 算每種樣式的機率。`tl` 是 0 的狀態不用算。
     fn tail_entry(&self, g: &Group, mut z: usize, t: &Theta, has: &[usize], tl: &[f64]) -> f64 {
         let (k, ks, m) = (t.pi.len(), 2 * t.pi.len(), g.snv.len());
         let mut p = [[0.0; KMAX]; 12];
+        let mut tails = 0;
         for (s, p) in p.iter_mut().enumerate().take(m) {
             let d = z % ks;
             z /= ks;
@@ -482,8 +509,12 @@ impl Data {
                 if tl[(d - k) * self.len() + g.snv[s]] == 0.0 {
                     return f64::NEG_INFINITY;
                 }
+                tails += 1;
                 p[d - k] = self.part(t, g.snv[s], d - k).0 * (1.0 - self.drop);
             }
+        }
+        if tails > 2 {
+            return f64::NEG_INFINITY;
         }
         let add = self.eps / (1 << m) as f64;
         g.count
@@ -609,14 +640,20 @@ impl Data {
             let (mut log, mut ok) = (0.0, true);
             for (st, (step, &i)) in q.steps.iter().zip(&q.snv).enumerate() {
                 x.clear();
+                let mut on = [false; 2 * KMAX];
                 for j in 0..ks {
                     let e = one(j, i);
+                    on[j] = e != 0.0;
                     x.extend(v.iter().map(|o: &f64| o * e));
                 }
                 for (gi, (g, _)) in step.groups.iter().enumerate() {
                     let f = &f[*g];
-                    for (y, z) in x.iter_mut().zip(&plan.maps[ci][st][gi]) {
-                        *y *= f[*z as usize];
+                    // 整塊都是 0 的狀態不用乘
+                    let n = v.len();
+                    for ((y, z), _) in x.chunks_exact_mut(n).zip(plan.maps[ci][st][gi].chunks_exact(n)).zip(on).filter(|a| a.1) {
+                        for (y, z) in y.iter_mut().zip(z) {
+                            *y *= f[*z as usize];
+                        }
                     }
                 }
                 for &d in &step.drop {
@@ -649,8 +686,9 @@ impl Data {
 
     /// 快速版算到太小時，改用對數版；減掉已經加進 `off` 的常數。
     fn slow(&self, q: &Comp, t: &Theta, c: &[f64], groups: &[usize]) -> f64 {
-        let f = self.factors(t);
-        let raw = self.logs(t, false);
+        // 只算這一段用到的樣式組
+        let f = self.logs_of(t, self.joint, Some(groups));
+        let raw = if self.joint { self.logs_of(t, false, Some(groups)) } else { f.clone() };
         let off: f64 = groups.iter().map(|&g| raw[g].iter().copied().fold(f64::NEG_INFINITY, f64::max)).sum();
         self.comp(q, t, c, &f, None) - off
     }
@@ -711,7 +749,7 @@ impl Data {
                 continue;
             }
             let (pa, pb) = (ks.pow(a as u32), ks.pow(b as u32));
-            y.iter_mut().enumerate().for_each(|(z, y)| *y *= t[z / pa % ks * ks + z / pb % ks]);
+            y.iter_mut().enumerate().filter(|x| *x.1 != 0.0).for_each(|(z, y)| *y *= t[z / pa % ks * ks + z / pb % ks]);
         }
     }
 
@@ -818,7 +856,7 @@ impl Data {
             }
             let top = y.iter().copied().fold(f64::NEG_INFINITY, f64::max);
             off += top;
-            y.iter_mut().for_each(|a| *a = (*a - top).exp());
+            y.iter_mut().for_each(|a| *a = if *a == f64::NEG_INFINITY { 0.0 } else { (*a - top).exp() });
             if self.joint {
                 self.mul_fix(gi, k, ks, &pow, &mut y);
             }
@@ -857,6 +895,10 @@ impl Data {
         self.logs(t, self.joint)
     }
     fn logs(&self, t: &Theta, joint: bool) -> Vec<Vec<f64>> {
+        self.logs_of(t, joint, None)
+    }
+    /// `only`：只算這幾個樣式組，其他的留空。
+    fn logs_of(&self, t: &Theta, joint: bool, only: Option<&[usize]>) -> Vec<Vec<f64>> {
         let (k, ks) = (t.pi.len(), Self::states(t));
         let tl = self.tail_lik(t);
         let anc = t.ancestors();
@@ -868,6 +910,9 @@ impl Data {
             .iter()
             .enumerate()
             .map(|(gi, g)| {
+                if only.is_some_and(|v| !v.contains(&gi)) {
+                    return vec![];
+                }
                 let m = g.snv.len();
                 let size = ks.pow(m as u32);
                 let lnp = cache[m].get_or_insert_with(|| {
