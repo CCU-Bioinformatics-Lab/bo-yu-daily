@@ -1,0 +1,4 @@
+（子代理交回，摘要；research/literature/surveys/sim_standards_2026-11-19/subagent_reports，二手摘要）
+- PCAWG：最純的樣本，所有方法都無法穩定分開 CCF 差 < 0.07 的群（I L132，short read）
+- PCAWG 兩個 subclone 是兄弟的機會為親子的 3.11 倍（G L85，95% CI 1.71–7.50）；CONIPHER 式樹形 3 個 clone 時直線 66.1%、兄弟／親子 0.50（G L29）
+- 50× 通常最多分出 3 個 subclone（H L45）

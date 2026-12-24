@@ -81,11 +81,13 @@ fn log1m_exp(x: f64) -> f64 {
 
 /// 兩個相鄰 SNV「都被看到」的修正：ln [P(a) P(b) / P(a 且 b)]。同一條 read 會同時讓兩個都被看到，所以不能逐個相乘。
 /// `la`、`lb`、`lu`＝一條 read 沒有 a、沒有 b、兩個都沒有的對數機率；`na`、`nb`、`nab`＝蓋到 a、b、兩個都蓋到的 read 數。
-fn together(la: f64, lb: f64, lu: f64, (na, nb, nab): (f64, f64, f64)) -> f64 {
+/// `err`＝讀錯讓一條 read 看起來同時有 a、b 的機率：兄弟 clone 只有 1 條共同 read 時，「都被看到」只能靠它，不能是 0。
+fn together(la: f64, lb: f64, lu: f64, (na, nb, nab): (f64, f64, f64), err: f64) -> f64 {
     let (x, y) = (na * la, nb * lb);
     let z = nab * (lu - la - lb);
     let more = if z > 1.0 { (x + y + z).exp() - (x + y).exp() } else { (x + y).exp() * z.exp_m1() };
-    -(1.0 + more / (x.exp_m1() * y.exp_m1())).max(1e-300).ln()
+    let seen = x.exp_m1() * y.exp_m1();
+    -(1.0 + more / seen).max(nab * err / seen).max(1e-300).ln()
 }
 
 /// 漏讀率 δ 的先驗：Beta（給定平均與標準差）離散成幾個點，回傳 (δ, 權重)。平均 0 就只有 δ = 0。
@@ -387,7 +389,7 @@ impl Data {
             let mut t = [0.0; KMAX * KMAX];
             for (i, &ha) in has.iter().enumerate() {
                 for (j, &hb) in has.iter().enumerate() {
-                    t[i * k + j] = together(none[ha], none[hb], none[ha | hb], n);
+                    t[i * k + j] = together(none[ha], none[hb], none[ha | hb], n, self.eps / 4.0);
                 }
             }
             let (pa, pb) = (k.pow(a as u32), k.pow(b as u32));
@@ -424,7 +426,7 @@ impl Data {
                 for j in 0..k {
                     let (x, z) = (one[na * k + i], one[nb * k + j]);
                     let both = 1.0 - x - z + two[(nab * k + i) * k + j] * one[(na - nab) * k + i] * one[(nb - nab) * k + j];
-                    t[i * k + j] = (1.0 - x) * (1.0 - z) / both.max(1e-300);
+                    t[i * k + j] = (1.0 - x) * (1.0 - z) / both.max(nab as f64 * self.eps / 4.0).max(1e-300);
                 }
             }
             if y.len() == k * k {
@@ -946,10 +948,11 @@ pub fn load(d: &str, short: bool, eps: f64, singles: bool) -> Res<Data> {
             });
         }
     }
-    // 兩段定序：「被看到」發生在第一段，條件機率用第一段的深度
+    // 兩段定序：只有第二段的讀數「包含」第一段的 read 時，條件機率才用第一段的深度（found.tsv 要有 included 欄）。
+    // 第二段獨立抽時，讀數和第一段無關；留下的是第二段也看得到突變的 SNV，所以照單段處理（用第二段的深度）。
     let first: HashMap<String, usize> = match table(&format!("{d}/found.tsv")) {
-        Ok(t) => t.iter().map(|r| (r["mutation_id"].clone(), r["depth"].parse().unwrap())).collect(),
-        Err(_) => HashMap::new(),
+        Ok(t) if t.first().is_some_and(|r| r.contains_key("included")) => t.iter().map(|r| (r["mutation_id"].clone(), r["depth"].parse().unwrap())).collect(),
+        _ => HashMap::new(),
     };
     let own: Vec<(usize, usize, usize)> = own.iter().zip(&names).map(|(&(a, n), m)| (a, n, first.get(m).copied().unwrap_or(n))).collect();
     let key = own.iter().zip(&multi).map(|(&(a, n, all), &(x, y))| {
@@ -1220,5 +1223,55 @@ mod dropout_tests {
         // 兩個都是主幹（標籤 0,0）：11、10、01、00 = 0.95²、0.95×0.05、…、0.05²
         let f = d.logs(&t, false)[0][0];
         assert!((f - (0.95f64.powi(4) * 0.05f64.powi(4)).ln()).abs() < 1e-6, "{f}");
+    }
+}
+
+#[cfg(test)]
+mod one_read_tests {
+    use super::*;
+
+    /// 每個 SNV 只有 1 條 read、而且都在同一條上（樣式全是突變）；兄弟 clone 時只有讀錯能解釋。
+    /// 給定「都被看到」後唯一可能的觀測就是它自己，機率要是 1（對數 0），不能是無限大或 NaN。
+    #[test]
+    fn one_shared_read_in_sibling_clones_stays_finite() {
+        let t = Theta { pi: vec![0.4, 0.3, 0.3], w: vec![0.4, 0.3, 0.3], par: vec![ROOT, 0, 0], rho: 1.0 - 1e-9 };
+        for m in [2usize, 3, 4] {
+            let g = vec![Group { snv: (0..m).collect(), count: vec![((1 << m) - 1, 1.0)] }];
+            let names = (0..m).map(|i| i.to_string()).collect();
+            let mut d = Data::new(names, 1.0, vec![(0, 0, 1); m], vec![(0, 0); m], g, &(0..m).collect::<Vec<_>>(), 1e-6);
+            d.joint = true;
+            let (a, b) = (d.lnl(&t), d.fast(&t));
+            assert!(a.is_finite() && b.is_finite() && (a - b).abs() < 1e-6, "{m}: {a} {b}");
+            if m == 2 {
+                assert!((a + d.base).abs() < 0.02, "{}", a + d.base);
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod two_pass_tests {
+    use super::*;
+
+    /// 第二段（150 條）和第一段（20 條）獨立時，所有看得到的第二段讀數機率總和。
+    fn total(all: usize, ccf: f64) -> f64 {
+        let t = Theta { pi: vec![1.0 - ccf, ccf], w: vec![1e-12, 1.0 - 1e-12], par: vec![ROOT, 0], rho: 1.0 - 1e-9 };
+        let mut ways = 1.0;
+        (1..=150usize)
+            .map(|a| {
+                ways += ((151 - a) as f64 / a as f64).ln() - if a == 1 { 1.0 } else { 0.0 };
+                let d = Data::new(vec!["a".into()], 1.0, vec![(a, 150, all)], vec![(0, 0)], vec![], &[0], 1e-12);
+                (ways + d.lnl(&t) + d.base).exp()
+            })
+            .sum()
+    }
+
+    #[test]
+    fn an_independent_second_pass_is_conditioned_on_itself() {
+        for c in [0.001, 0.0285, 0.3] {
+            assert!((total(150, c) - 1.0).abs() < 1e-6, "{c}: {}", total(150, c));
+        }
+        // 舊做法（除以第一段看得到的機率）：CCF 越小總和越大於 1，等於獎勵 CCF 接近 0 的假群
+        assert!(total(20, 0.001) > 6.0 && total(20, 0.3) < 1.01);
     }
 }

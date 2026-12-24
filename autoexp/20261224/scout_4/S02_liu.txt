@@ -1,0 +1,5 @@
+（子代理交回，摘要；research/literature/papers/S02_liu_longread_melanoma_sublines_2026/fulltext.md）
+- 23 株 ONT，平均 69.77 Gbp，read N50 29.1 kb（L24）；建樹只用 10,862／277,818 個 SNV，89.00% 因和任一株的缺失重疊被刪（L33）
+- 上樹的 SNV：trunk 7.89%、內部枝 8.38%、private 83.73%（L44）；但 L33 說 61.75% 出現在 2 株以上，兩者對不上，內文沒解釋
+- 紅色 clade 根枝 300 個 DMR，中位長 1,081 bp（L83）
+- 近交小鼠沒有 germline het，不能分 HP；資料要下載（SRA PRJNA1307171），本機沒有

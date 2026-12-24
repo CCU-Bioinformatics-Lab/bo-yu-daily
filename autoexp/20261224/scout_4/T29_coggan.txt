@@ -1,0 +1,4 @@
+（子代理交回，摘要；research/literature/papers/T29_coggan_lung_abm_competition_2025/fulltext.md，預印本）
+- 三個模型的 TMB 都像真實（L43），只看突變總數分不出好壞模型，要靠多區域取樣（L109）
+- 區域內固定但非全腫瘤的突變：Model 1、2 平均 < 10 個（L59），Model 3 < 100 個，仍低於真實中位數（L63）
+- 模擬 400×、purity 80%（L145），只有 SNV（L121）；作者刻意不用 CCF 分布形狀（L153）

@@ -1,0 +1,4 @@
+（子代理交回，摘要；research/literature/surveys/slide_figure_refs_2026-11-22）
+- SciClone 單拷貝擴增區兩群中心 VAF 31%、62%（A_vaf_to_tree.md L11）；SMC-Het 30 種樹形（B L11）；Pairtree 576 份模擬（B L12）
+- A L19 把 57.8% 記成「兩峰重疊」，原文是一個 ATM 突變屬於第二群的機率（T28 fulltext L67）；作者說兩群分開可能只是 SNV 太少
+- Tomlinson：淺而寬的樹較好重建（C L17）
