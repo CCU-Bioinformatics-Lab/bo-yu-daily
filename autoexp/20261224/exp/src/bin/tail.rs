@@ -1,4 +1,4 @@
-//! tail <θ> <最少幾條突變 read 才收> <前 N 棵> <輸出名> [jobs]
+//! tail <θ> <最少幾條突變 read 才收> <前 N 棵> <輸出名> [jobs] [跳過幾棵]
 //! 在 dev 的樹上加「中性尾巴」：clone 擴張時一直產生的突變，每個 SNV 的 CCF 各自不同。CCF > x 的尾巴 SNV，每 1000 個 clone SNV 期望有 θ·Σπ_k/x 個（x < π_k）。
 //! 同一次模擬輸出兩組：`<輸出名>.on`（有尾巴）、`<輸出名>.off`（拿掉尾巴的 SNV，其他 read 完全相同）。
 //! 定序：100 kb、40× 找 SNV，再獨立抽 300×；purity 誤差沿用 dev.pe4。尾巴的 SNV 在真值裡歸給它所在的 clone，樹不變，所以不算新的 clone。
@@ -55,7 +55,9 @@ fn main() {
     let list = fs::read_to_string(format!("{DATA}/{src}/list.tsv")).unwrap();
     let info = table(&format!("{DATA}/{src}/list.tsv")).unwrap();
     let pool = Mutex::new((0..jobs).map(|i| format!("{DATA}/tmp/tail{i}")).collect::<Vec<_>>());
-    let done = parallel(&info[..first], jobs, |i| {
+    // 第 6 個參數：跳過前幾棵
+    let skip: usize = a.get(5).map_or(0, |x| x.parse().unwrap());
+    let done = parallel(&info[skip..skip + first], jobs, |i| {
         let seed: u64 = i["seed"].parse().unwrap();
         let w = pool.lock().unwrap().pop().unwrap();
         fs::create_dir_all(&w).unwrap();

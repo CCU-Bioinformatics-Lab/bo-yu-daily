@@ -387,7 +387,7 @@ fn visible(d: &Data, t: &Theta, min: usize, r: &mut Rng) -> Vec<bool> {
     // 有尾巴時兩邊要用同一份讀數（含相連的 read）才能比
     let d = if m > k { d.pre.as_deref().unwrap_or(d) } else { d };
     let w = d.share(t, &v);
-    let tail = d.tail_lik(t);
+    let tail = d.tail_all(t);
     let mut n = vec![0; m];
     let mut p = vec![0.0; m];
     for i in 0..d.len() {
