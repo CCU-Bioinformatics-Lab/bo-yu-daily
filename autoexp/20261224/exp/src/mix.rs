@@ -55,6 +55,8 @@ pub struct Data {
     pub comps: Vec<Comp>,
     /// 每個樣式組要帶的「一起被看到」修正：(組內位置 a, b, 讀數)
     fix: Vec<Vec<(usize, usize, (f64, f64, f64))>>,
+    /// 修正項裡最大的讀數
+    most: usize,
     /// 開啟修正（預設關，保留 T1 的行為）
     pub joint: bool,
     /// 同一份資料、不看整條 read 樣式的版本：給抽樣先收斂用，不影響答案
@@ -152,14 +154,14 @@ impl Data {
             }
             // 「被看到」發生在第一段定序時，共同讀數照深度比例換算
             let (na, nb) = (key[a].2 as f64, key[b].2 as f64);
-            let nab = (n * (na / deep[a]).min(nb / deep[b])).min(na).min(nb);
+            let nab = (n * (na / deep[a]).min(nb / deep[b])).round().min(na).min(nb);
             let at = |i: usize| groups[gi].snv.iter().position(|&x| x == i).unwrap();
             fix[gi].push((at(a), at(b), (na, nb, nab)));
         }
         let (comps, single) = link(m, &groups, order);
         let mut mult = vec![0.0; rows];
         single.iter().for_each(|&i| mult[row_of[i]] += 1.0);
-        Data { names, purity, purity_sd: 0.0, key, short, row_of, tab, rows, mult, groups, plans: (0..=KMAX).map(|_| Default::default()).collect(), bits, comps, fix, joint: false, pre: None, split: 0.0, base, eps }
+        Data { names, purity, purity_sd: 0.0, key, short, row_of, tab, rows, mult, groups, plans: (0..=KMAX).map(|_| Default::default()).collect(), bits, comps, most: fix.iter().flatten().map(|f: &(usize, usize, (f64, f64, f64))| f.2 .0.max(f.2 .1) as usize).max().unwrap_or(0), fix, joint: false, pre: None, split: 0.0, base, eps }
     }
 
     pub fn len(&self) -> usize {
@@ -287,7 +289,8 @@ impl Data {
     /// 快速版算到太小時，改用對數版；減掉已經加進 `off` 的常數。
     fn slow(&self, q: &Comp, t: &Theta, c: &[f64], groups: &[usize]) -> f64 {
         let f = self.factors(t);
-        let off: f64 = groups.iter().map(|&g| f[g].iter().copied().fold(f64::NEG_INFINITY, f64::max)).sum();
+        let raw = self.logs(t, false);
+        let off: f64 = groups.iter().map(|&g| raw[g].iter().copied().fold(f64::NEG_INFINITY, f64::max)).sum();
         self.comp(q, t, c, &f, None) - off
     }
 
@@ -309,6 +312,47 @@ impl Data {
         share.iter().map(|s| (-(s * rho).clamp(1.0 / GRID as f64, 1.0 - 1e-9)).ln_1p()).collect()
     }
 
+    /// 修正項的快速版：0…最大讀數的次方先乘好，之後只查表。`one[n]`＝clone 群 i 的 SNV 在 n 條 read 都沒被看到，`two[n]`＝i、j 都沒有。
+    fn powers(&self, has: &[usize], none: &[f64]) -> (Vec<f64>, Vec<f64>) {
+        let k = has.len();
+        let q1: Vec<f64> = has.iter().map(|h| none[*h].exp()).collect();
+        let q2: Vec<f64> = has.iter().flat_map(|a| has.iter().map(move |b| none[a | b].exp())).collect();
+        let (mut one, mut two) = (vec![1.0; k], vec![1.0; k * k]);
+        for n in 0..self.most {
+            for i in 0..k {
+                one.push(one[n * k + i] * q1[i]);
+            }
+            for i in 0..k * k {
+                two.push(two[n * k * k + i] * q2[i]);
+            }
+        }
+        (one, two)
+    }
+    /// 和 `add_fix` 相同，但直接乘在機率上。
+    fn mul_fix(&self, g: usize, k: usize, (one, two): &(Vec<f64>, Vec<f64>), y: &mut [f64]) {
+        for &(a, b, (na, nb, nab)) in &self.fix[g] {
+            let (na, nb, nab) = (na as usize, nb as usize, nab as usize);
+            let mut t = [0.0; KMAX * KMAX];
+            for i in 0..k {
+                for j in 0..k {
+                    let (x, z) = (one[na * k + i], one[nb * k + j]);
+                    let both = 1.0 - x - z + two[(nab * k + i) * k + j] * one[(na - nab) * k + i] * one[(nb - nab) * k + j];
+                    t[i * k + j] = (1.0 - x) * (1.0 - z) / both.max(1e-300);
+                }
+            }
+            if y.len() == k * k {
+                for j in 0..k {
+                    for i in 0..k {
+                        y[j * k + i] *= t[i * k + j];
+                    }
+                }
+                continue;
+            }
+            let (pa, pb) = (k.pow(a as u32), k.pow(b as u32));
+            y.iter_mut().enumerate().for_each(|(z, y)| *y *= t[z / pa % k * k + z / pb % k]);
+        }
+    }
+
     /// 每個樣式組在每種標籤組合下的似然，除以組內最大值；第二個回傳值是所有最大值的對數和。
     pub fn tables(&self, t: &Theta) -> Tables {
         let k = t.pi.len();
@@ -319,7 +363,7 @@ impl Data {
             share[m] = share[m & (m - 1)] + t.pi[b];
         }
         let has: Vec<usize> = t.ancestors().iter().map(|a| a.iter().enumerate().map(|(i, x)| (*x as usize) << i).sum()).collect();
-        let none = if self.joint { self.none(&share, t.rho) } else { vec![] };
+        let pow = if self.joint { self.powers(&has, &self.none(&share, t.rho)) } else { (vec![], vec![]) };
         let full = (1 << k) - 1;
         let mut ln: Vec<[Vec<f64>; 2]> = vec![[vec![], vec![]]; self.bits.len()];
         let mut off = 0.0;
@@ -346,12 +390,11 @@ impl Data {
                         i += 1;
                     }
                 }
-                if self.joint && !self.fix[gi].is_empty() {
-                    self.add_fix(gi, k, &has, &none, &mut y);
-                    top = y.iter().copied().fold(f64::NEG_INFINITY, f64::max);
-                }
                 off += top;
                 y.iter_mut().for_each(|a| *a = if *a - top < -700.0 { 0.0 } else { (*a - top).exp() });
+                if self.joint {
+                    self.mul_fix(gi, k, &pow, &mut y);
+                }
                 out.push(y);
                 continue;
             }
@@ -370,12 +413,12 @@ impl Data {
                 }
                 y.iter_mut().zip(&sets).for_each(|(a, s)| *a += n * tab[*s]);
             }
-            if self.joint {
-                self.add_fix(gi, k, &has, &none, &mut y);
-            }
             let top = y.iter().copied().fold(f64::NEG_INFINITY, f64::max);
             off += top;
             y.iter_mut().for_each(|a| *a = (*a - top).exp());
+            if self.joint {
+                self.mul_fix(gi, k, &pow, &mut y);
+            }
             out.push(y);
         }
         (out, off)
@@ -408,6 +451,9 @@ impl Data {
     }
     /// 每個樣式組在每種標籤組合下的似然（組內 SNV 的標籤是 k 進位的一位）。
     fn factors(&self, t: &Theta) -> Vec<Vec<f64>> {
+        self.logs(t, self.joint)
+    }
+    fn logs(&self, t: &Theta, joint: bool) -> Vec<Vec<f64>> {
         let k = t.pi.len();
         let anc = t.ancestors();
         let has: Vec<usize> = anc.iter().map(|a| a.iter().enumerate().map(|(i, x)| (*x as usize) << i).sum()).collect();
@@ -440,7 +486,7 @@ impl Data {
                     p
                 });
                 let mut y: Vec<f64> = (0..size).map(|z| g.count.iter().map(|&(b, n)| n * lnp[(z << m) + b]).sum::<f64>()).collect();
-                if self.joint {
+                if joint {
                     self.add_fix(gi, k, &has, &none, &mut y);
                 }
                 y
@@ -918,7 +964,8 @@ mod fast_tests {
                 at += 1 + r.below(3);
             }
             let k = 2 + round % 5;
-            let d = Data::new((0..m).map(|i| i.to_string()).collect(), 0.7, key, vec![(0, 0); m], groups, &(0..m).collect::<Vec<_>>(), 1e-6);
+            let mut d = Data::new((0..m).map(|i| i.to_string()).collect(), 0.7, key, vec![(0, 0); m], groups, &(0..m).collect::<Vec<_>>(), 1e-6);
+            d.joint = round % 2 == 1;
             let norm = |v: Vec<f64>| { let s: f64 = v.iter().sum(); v.into_iter().map(|x| x / s).collect::<Vec<_>>() };
             let t = Theta { pi: norm((0..k).map(|_| r.exp()).collect()), w: norm((0..k).map(|_| r.exp()).collect()), par: (0..k).map(|i| if i == 0 { ROOT } else { r.below(i) }).collect(), rho: 0.7 };
             let (a, b) = (d.lnl(&t), d.fast(&t));
