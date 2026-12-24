@@ -1,5 +1,6 @@
-//! bayes <set,… 或資料夾的絕對路徑> <arm> [jobs] [--particles N] [--sweeps N] [--reps N] [--kmax N] [--short] [--singles] [--trunk-free] [--sim-prior] [--eps X] [--first N] [--purity-sd X] [--min-snvs N] [--median]
+//! bayes <set,… 或資料夾的絕對路徑> <arm> [jobs] [--particles N] [--sweeps N] [--reps N] [--kmax N] [--short] [--singles] [--trunk-free] [--sim-prior] [--eps X] [--first N] [--purity-sd X] [--min-snvs N] [--median] [--joint-seen]
 //! 對每個群數積分掉樹、CCF、群大小，選後驗最大的群數。寫 `<arm>/clusters.tsv`、`tree.tsv`、`post.tsv`。
+//! `--joint-seen`：相連的 SNV「一起被看到」的機率用聯合機率，不逐個相乘。
 //! `--median`：答後驗的中位數，不是機率最大的群數（要配 `--min-snvs`）。
 //! 上限：`--kmin 3 --kmax 5 --sim-prior`（群數範圍、主幹 SNV 數、clone 比例的 α 都照模擬設定；只供量上限）。
 use exp::mix::*;
@@ -18,6 +19,7 @@ struct Args {
     singles: bool,
     sim: bool,
     median: bool,
+    joint: bool,
 }
 
 /// 累積機率第一次到一半的位置。
@@ -41,6 +43,7 @@ fn one(set: &str, seed: u64, arm: &str, a: &Args) -> Res<f64> {
     fs::create_dir_all(&o).map_err(|e| e.to_string())?;
     let mut d = load(&format!("{w}/in"), a.short, a.eps, a.singles)?;
     d.purity_sd = a.purity_sd;
+    d.joint = a.joint;
     if let Some(p) = d.pre.as_mut() {
         p.purity_sd = a.purity_sd;
     }
@@ -91,14 +94,14 @@ fn one(set: &str, seed: u64, arm: &str, a: &Args) -> Res<f64> {
 
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
-    const KNOWN: [&str; 15] = ["--particles", "--sweeps", "--reps", "--kmin", "--kmax", "--short", "--singles", "--trunk-free", "--sim-prior", "--eps", "--first", "--purity-sd", "--min-snvs", "--median", "--help"];
+    const KNOWN: [&str; 16] = ["--joint-seen", "--particles", "--sweeps", "--reps", "--kmin", "--kmax", "--short", "--singles", "--trunk-free", "--sim-prior", "--eps", "--first", "--purity-sd", "--min-snvs", "--median", "--help"];
     if let Some(x) = a.iter().find(|x| x.starts_with("--") && !KNOWN.contains(&x.as_str())) {
         panic!("unknown option {x}");
     }
     let val = |n: &str, d: f64| a.iter().position(|x| x == n).map_or(d, |i| a[i + 1].parse().unwrap());
     let has = |n: &str| a.iter().any(|x| x == n);
     let o = Opt { particles: val("--particles", 200.0) as usize, sweeps: val("--sweeps", 2.0) as usize, kmin: val("--kmin", 1.0) as usize, kmax: val("--kmax", 7.0) as usize, reps: val("--reps", 2.0) as usize, seed: 0, trunk: if has("--trunk-free") { Trunk::Free } else { Trunk::Same }, alpha: 1.0 };
-    let g = Args { o, short: has("--short"), eps: val("--eps", 1e-6), first: val("--first", 1e9) as usize, purity_sd: val("--purity-sd", PURITY_SD), min_snvs: val("--min-snvs", 0.0) as usize, singles: has("--singles"), sim: has("--sim-prior"), median: has("--median") };
+    let g = Args { o, short: has("--short"), eps: val("--eps", 1e-6), first: val("--first", 1e9) as usize, purity_sd: val("--purity-sd", PURITY_SD), min_snvs: val("--min-snvs", 0.0) as usize, singles: has("--singles"), sim: has("--sim-prior"), median: has("--median"), joint: has("--joint-seen") };
     let jobs: usize = a.get(2).and_then(|x| x.parse().ok()).unwrap_or(40);
     for set in a[0].split(',') {
         let mut s = if set.starts_with('/') { vec![1] } else { seeds(set).unwrap() };

@@ -1,4 +1,4 @@
-//! truthfit <set> <arm> [同時幾個] [只看前 N 棵]：把真值參數代進同一個似然，和方法選的答案比。
+//! truthfit <set> <arm> [同時幾個] [只看前 N 棵] [--joint-seen]：把真值參數代進同一個似然，和方法選的答案比。
 //! 真值的對數似然遠高於答案（差 > 每多一群約 10 的代價），表示抽樣沒找到，不是資料不夠。只供診斷，會讀真值。
 use exp::mix::*;
 use exp::sets::*;
@@ -19,6 +19,7 @@ fn theta(rows: &[(String, String, f64)], n: &HashMap<String, f64>, rho: f64) -> 
 
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
+    let joint = a.iter().any(|x| x == "--joint-seen");
     let (set, arm) = (&a[0], &a[1]);
     let jobs = a.get(2).map_or(8, |x| x.parse().unwrap());
     let first = a.get(3).map_or(usize::MAX, |x| x.parse().unwrap());
@@ -27,7 +28,8 @@ fn main() {
     let l: Vec<Rec> = l.into_iter().filter(|r| std::path::Path::new(&format!("{}/{arm}/clusters.tsv", dir(set, r["seed"].parse().unwrap()))).exists()).collect();
     let r: Vec<(String, bool, f64, usize, usize)> = parallel(&l, jobs, |r| {
         let d = dir(set, r["seed"].parse().unwrap());
-        let x = load(&format!("{d}/in"), false, 1e-6, false).unwrap();
+        let mut x = load(&format!("{d}/in"), false, 1e-6, false).unwrap();
+        x.joint = joint;
         let mut n: HashMap<String, f64> = HashMap::new();
         for t in table(&format!("{d}/in/truth.tsv")).unwrap() {
             if x.names.contains(&t["mutation_id"]) {

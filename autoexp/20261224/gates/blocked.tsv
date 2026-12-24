@@ -57,3 +57,10 @@
 2026-12-25 00:23:01	gate new	元件「甲基化標記」沒有宣告；目前有 群中心與歸屬、群數決定、排樹、輸入、模擬器、評分 → 選機制實際改到的那一個；真的都不是，才 gate components --add
 2026-12-25 00:29:56	hook 不是 Rust	python3 - <<'E' import math # VAF scale: two clusters CCF f, f+d ; VAF=CCF/2 ; depth D ; binomial var def need(d,D,f=0.5,w=0.5,z=2): v=(f/2)*(1-f/2)/D # var of 
 2026-12-25 00:35:48	gate close	還不能採用： - 還沒量輸入欄位加上真實誤差後的分數：leak:tumour_content@T1 → 加進 measure.tsv 後 flow measure
+2026-12-25 00:40:34	hook 不是 Rust	cd /bip8_disk/boyu114/main_work/autoexp/20261224/exp; cat > src/bin/target.rs <<'EOF' //! target <發現用的組> <很深的組> <輸出組> [最少幾條突變 read 才算發現] [只做前 N 棵] //! 兩段定序：第一段（
+2026-12-25 00:48:48	gate outer	cand 用不重複的英數代號，例如 C1
+2026-12-25 00:54:12	gate new	主線與第二線還有 3 個嘗試沒有結案（D1、D2、M1）→ 先 gate close
+2026-12-25 00:54:46	gate close	「升級」只給探索線；主線有效就用「採用」
+2026-12-25 00:54:46	gate close	「升級」只給探索線；主線有效就用「採用」
+2026-12-25 00:54:46	gate new	主線與第二線還有 3 個嘗試沒有結案（D1、D2、M1）→ 先 gate close
+2026-12-25 00:55:09	gate close	中間量沒有動，不能判瓶頸判斷錯；用「機制錯」
