@@ -116,3 +116,4 @@
 2026-12-25 06:08:33	gate close	這次只跑了 296/300 個單位。小組只能用來淘汰；「資訊上限」要跑全集
 2026-12-25 06:09:14	hook 背景執行	cd /bip8_disk/boyu114/main_work; O=autoexp/20261224; S=.claude/skills/autoexp/scripts; D=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224 $S/job run -w dia
 2026-12-25 06:48:46	gate close	這次只跑了 100/300 個單位。小組只能用來淘汰；「資訊上限」要跑全集
+2026-12-25 07:22:23	hook 用字串比對程序	pgrep -u boyu114 -af "scout_6/data/work/a|release/oracle" | grep -v pgrep; du -sh /bip8_disk/boyu114/main_work/autoexp/20261224/scout_6/data/work/a; ls /bip8_di

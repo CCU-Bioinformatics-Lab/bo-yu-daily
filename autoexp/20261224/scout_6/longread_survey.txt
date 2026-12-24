@@ -1,0 +1,5 @@
+調查 truncal_vs_subclones_longread_2026-11-30（子代理只核對 L01 ROCIT、L02 Diaz）
+- ROCIT 分腫瘤／正常 read 的 AUC：150 bp 0.64、15 kb 0.92（L01 L39）；換癌別掉 0.22，同癌別只掉 0.02（L01 L43）
+- 能直接標來源的 read 平均只有 1.42%（L01 L27）
+- SNV 與 SV 定出的 clone 組成相關只有 R 0.31（L02 L69）；調查漏寫，也漏寫 ROCIT 的 SNV 還要通過 short read 的 SAGE（L01 L127）
+可以試：無
