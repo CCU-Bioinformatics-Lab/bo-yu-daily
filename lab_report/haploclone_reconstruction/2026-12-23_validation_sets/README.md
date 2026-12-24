@@ -112,4 +112,4 @@ diplosim 每種設定各產生 300 棵樹（seed 1–300），看參數改變的
 
 ## 檔案
 `src/main.rs`（模擬、執行、計分）、`run.sh`、`run_phy1.sh`、`frozen.sha256`、各組的樹清單 `*.tsv`、`score*.txt`；`partial*.txt` 是 PhyClone 跑完前的計分，haploclone 的數字和 `score.txt` 相同。
-資料：`/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/`、`validation_20261223_phy1/`（連結到前者，只多 `phy1` 的結果）。
+資料：`/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/`、`validation_20261223_phy1/`（連結到前者，只多 `phy1` 的結果）。 PhyClone 和 PyClone-VI 的抽樣過程（`trace.h5`、`vi.h5`，20 GB）在 2026-12-24 刪除；刪除後重新計分，結果逐字相同。要看抽樣過程得重跑（約 3 小時）。
