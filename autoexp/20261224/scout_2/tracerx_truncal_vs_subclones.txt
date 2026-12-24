@@ -1,0 +1,42 @@
+n=401 rho(nsub,truncal)=-0.571 rho(nsub,clonal_n)=0.132 rho(nsub,TMB)=0.437
+TMB tertile cuts 444 834
+TMB low	n=134	rho(nsub,clonal_n)=-0.156	rho(nsub,truncal)=-0.712	rho(nsub,TMB)=0.394
+TMB mid	n=133	rho(nsub,clonal_n)=-0.360	rho(nsub,truncal)=-0.515	rho(nsub,TMB)=0.114
+TMB high	n=134	rho(nsub,clonal_n)=-0.383	rho(nsub,truncal)=-0.638	rho(nsub,TMB)=0.183
+
+# rho(branching_index, truncal) by subclone bin
+0-2	n=31	rho=-0.498
+3-5	n=83	rho=0.036
+6-9	n=123	rho=0.145
+10-14	n=88	rho=0.261
+15-1000000	n=76	rho=0.353
+
+## clones with region CCF >= 0.95 folded into the trunk: false
+
+# regions with a tree: 1426; clones counted when region CCF >= 0.05 (trunk included, CCF capped at 1)
+K	regions	tumours	min_gap_median	gap<0.05	gap<0.10	nontrunk_CCF>=0.95	merged(<0.10)_K_right	off_by_1	off_by_2+	merged(<0.05)_right	off1	off2+
+1	29
+2	133	88	0.200	0.256	0.383	0.203	0.617	0.383	0.000	0.744	0.256	0.000
+3	257	174	0.060	0.428	0.673	0.377	0.327	0.553	0.121	0.572	0.370	0.058
+4	287	192	0.020	0.676	0.864	0.544	0.136	0.533	0.331	0.324	0.481	0.195
+5	249	172	0.020	0.787	0.952	0.550	0.048	0.297	0.655	0.213	0.378	0.410
+6	203	154	0.010	0.872	0.985	0.562	0.015	0.177	0.808	0.128	0.384	0.488
+7	128	89	0.010	0.945	1.000	0.672	0.000	0.047	0.953	0.055	0.273	0.672
+8	82	57	0.005	0.976	1.000	0.610	0.000	0.012	0.988	0.024	0.122	0.854
+9+	58	35	0.000	0.983	1.000	0.724	0.000	0.000	1.000	0.017	0.017	0.966
+3-5	793	340	0.030	0.631	0.830	0.492	0.170	0.465	0.364	0.369	0.412	0.218
+
+## clones with region CCF >= 0.95 folded into the trunk: true
+
+# regions with a tree: 1426; clones counted when region CCF >= 0.05 (trunk included, CCF capped at 1)
+K	regions	tumours	min_gap_median	gap<0.05	gap<0.10	nontrunk_CCF>=0.95	merged(<0.10)_K_right	off_by_1	off_by_2+	merged(<0.05)_right	off1	off2+
+1	69
+2	241	162	0.440	0.033	0.170	0.000	0.830	0.170	0.000	0.967	0.033	0.000
+3	347	222	0.130	0.104	0.363	0.000	0.637	0.329	0.035	0.896	0.095	0.009
+4	256	177	0.070	0.312	0.641	0.000	0.359	0.469	0.172	0.688	0.273	0.039
+5	216	153	0.040	0.505	0.833	0.000	0.167	0.440	0.394	0.495	0.389	0.116
+6	162	124	0.030	0.642	0.944	0.000	0.056	0.296	0.648	0.358	0.444	0.198
+7	70	60	0.020	0.771	0.971	0.000	0.029	0.086	0.886	0.229	0.286	0.486
+8	46	39	0.010	0.957	1.000	0.000	0.000	0.000	1.000	0.043	0.217	0.739
+9+	19	12	0.000	0.947	1.000	0.000	0.000	0.000	1.000	0.053	0.053	0.895
+3-5	819	349	0.080	0.275	0.574	0.000	0.426	0.402	0.172	0.725	0.228	0.046

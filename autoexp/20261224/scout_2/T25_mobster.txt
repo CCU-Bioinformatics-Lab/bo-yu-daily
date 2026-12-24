@@ -1,0 +1,14 @@
+來源：research/literature/papers/T25_caravagna_mobster_2020/fulltext.md（全文；Supplementary Note 與補充圖沒有，Fig. 沒看）。數字後面是行號。
+〔論文〕
+- 訊號／假設：clone 內部的中性突變在 VAF 上是 1/f^2 冪律（L27-28）。混合模型＝1 個 Pareto tail ＋ k 個 Beta，有 tail 與無 tail 兩種都比（L30-32、L194）。
+- 模擬：150 個腫瘤（30 個中性、120 個只有 1 個 subclone），120x、purity 100%（L41）。沒有 3 個以上 clone 的主測試；複雜結構只在 Supplementary Fig. 8、9（L43，沒讀到）。
+- 不處理 tail，clone 數最多高估到 4 倍；約 100x 才能穩定找到 tail（L43）。低於 60x 不足以可靠偵測 tail（L19）；低於 90x/100x 不能可靠重建（L23）；purity < 75% 要更深（L79）。
+- PCAWG 中位 45x、purity 65%，作者說不適合（L59）；298 個 tail >= 10% 的二倍體樣本只有 9 個（3%）有 subclonal 選擇（L65）。
+- PD1420a（188x）：原分析 3 個 subclone，MOBSTER 剩 2 個；被判成 tail 的那群，在原論文 phasing 後落在樹上多個位置（L49）。
+- 選 k 的準則 reICL ＝ BIC ＋ 非 tail 突變的 entropy，重疊的群會被多罰（L200-205）。初始 peak 只在 VAF 0.1-1 找（L188）。
+- 自承：tail 和 clone 重疊時推論困難（L211）；多區域的三個干擾只有一個 MOBSTER 能解（L213）；單點估計，沒有不確定性（L164）。
+〔檢查〕diplosim/src/evolution.rs 的 snv_assignment（約 L273-285）把每個 SNV 都放在 clone 的邊上；diplosim/src 與 DECISIONS.md 搜 neutral / power law / pareto / 1/f 沒有命中 → 目前模擬沒有 clone 內 tail。
+〔推論〕
+- reICL 的方向和目標相反：它罰重疊，CCF 差 < 0.10 的兩群更容易被併。
+- tail 是多系的，群內 read pair 會同時出現互斥（10＋01、無 11）和共現；真 clone 不會。可當「這群不是一個 clone」的判準。
+手上資料：HG008 PacBio 116x（docs/tumor_sample.md L131；L133 註明 116x 是二倍體區推算值，平均 79x）過 90-100x 門檻；ONT 63x、ONT-UL 54x 單獨都不過。

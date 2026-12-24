@@ -1,0 +1,13 @@
+來源：research/literature/papers/M26_refphase_2023/fulltext.md（全文；S1-S11 補充圖只有圖說）。數字後面是行號。
+〔論文〕
+- 訊號／假設：同一病人各樣本 germline 相位相同；allelic imbalance 的段裡，SNP 的 BAF 高於段平均＝在拷貝數多的那條（L183、L191）。跨段用「斷點最少」接相位（L215）。
+- 偵測下限：CNLOH，200x、125 個段，ASCAT 要 CCF >= 15% 才全測到，Refphase >= 4%（L85；模擬設定 L275-279）。
+- 334 份樣本有 256 份（77%）找到 ASCAT 漏掉的 allelic imbalance；最高 MET019 M3（purity 21%）占基因組 66%（L79、L83）。
+- 定相後整體 SCNA 異質性反而下降（p < 0.05，L97）。
+- 樣本內 subclonal 段，三個工具 total CN 只有 38.4% 一致；clonal 段 90.2%（L121、L123）。
+- 特異度 99.4%：12,778 段誤報 71 段，其中 24 段在 chr7（L131）。
+- 自承：不找單一樣本內的 subclonal SCNA；依賴輸入的 purity、ploidy、分段；沒有把 purity、定相、建樹聯合做（L145）；同一條 haplotype 上的平行事件看不到（L147）；switch error 無法估（L139）。
+〔推論與計算〕
+- 它要多樣本才有的相位，long read 單一樣本就有。CNLOH（1+1 → 2+0）時 HP1 比例＝(1+c)/2，SE(c)=1/sqrt(read 數)。40x、20 kb read：30 Mb 有 60,000 條 → SE 0.004；1 Mb 2,000 條 → SE 0.022。對照：100 個 CCF 0.5 的 SNV（1+1、40x）平均 SE 0.0137。沒算 HP mapping bias、switch error、未定相 read，所以是上限。
+- 意思：一段 30 Mb 的 subclonal CNLOH 給出的 CCF 約比 100 個 SNV 準 3 倍，可當 clone 的第二把尺；沒有這種事件的樹沒有幫助。
+手上資料：HG008 ONT（63x）＋ normal；NIST CNV v0.6 PASS bed 有 total、CN_HAP1、CN_HAP2 欄（README L41），1+1 段 1,084.7 Mb、LOH（1+0 與 0+1）1,289.4 Mb、2+0 75.0 Mb（只列 > 20 Mb 的狀態）。這個 bed 沒標 subclonal。

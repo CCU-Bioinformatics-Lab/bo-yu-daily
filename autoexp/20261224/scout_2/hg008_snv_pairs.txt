@@ -1,0 +1,90 @@
+group	pairs	AA	first_only	second_only	RR	discord	viol3(AA,AR,RA>=2)	viol_frac	exclusive(AA=0)
+L111xL111 na	2	36	1	1	61	0.0526	0	0.000	0
+L111xL111 same	6	94	4	1	137	0.0505	0	0.000	0
+L111xnone diff	1	0	18	15	3	1.0000	0	0.000	1
+L111xnone na	1	0	1	0	0	1.0000	0	0.000	0
+L111xnone same	2	4	2	0	20	0.3333	0	0.000	0
+L48xL48 same	1	5	1	0	28	0.1667	0	0.000	0
+nonexL111 same	1	14	2	0	19	0.1250	0	0.000	0
+nonexnone diff	2347	8362	4665	5349	29190	0.5449	7	0.003	370
+nonexnone na	9512	66202	15568	13953	172466	0.3084	137	0.014	684
+nonexnone same	45297	537181	18933	22053	925667	0.0709	296	0.007	42
+nonexother_clade diff	2	0	16	17	3	1.0000	0	0.000	2
+nonexother_clade na	7	13	71	41	40	0.8960	0	0.000	4
+nonexother_clade same	1	10	1	1	9	0.1667	0	0.000	0
+other_cladexnone diff	3	0	17	20	0	1.0000	0	0.000	1
+other_cladexnone same	1	3	0	0	3	0.0000	0	0.000	0
+other_cladexother_clade diff	1	0	1	2	3	1.0000	0	0.000	0
+other_cladexother_clade na	9	158	4	1	199	0.0307	0	0.000	0
+other_cladexother_clade same	19	218	9	6	264	0.0644	1	0.053	0
+truncalxL111 diff	34	6	321	342	30	0.9910	1	0.029	16
+truncalxL111 na	18	107	63	47	129	0.5069	0	0.000	3
+truncalxL111 same	37	330	38	3	442	0.1105	0	0.000	0
+truncalxL16 same	1	3	7	0	5	0.7000	0	0.000	0
+truncalxnone diff	85	1	644	463	239	0.9991	0	0.000	49
+truncalxnone na	112	90	863	608	1232	0.9423	0	0.000	68
+truncalxnone same	113	977	415	129	1462	0.3577	2	0.018	9
+truncalxother_clade diff	22	1	206	265	26	0.9979	0	0.000	14
+truncalxother_clade na	12	0	76	62	9	1.0000	0	0.000	6
+truncalxother_clade same	5	43	18	2	51	0.3175	0	0.000	0
+truncalxtruncal diff	342	18	3126	3096	159	0.9971	1	0.003	227
+truncalxtruncal na	151	916	611	617	969	0.5728	0	0.000	51
+truncalxtruncal same	810	14370	335	387	15426	0.0478	9	0.011	1
+
+# truncal x truncal, same HP, by distance
+1-10	90	2354	15	29	2607	0.0183	0	0.000	0
+11-1000	197	4723	123	126	5632	0.0501	5	0.025	0
+1001-5000	140	3738	85	111	3528	0.0498	2	0.014	0
+5001-20000	156	2716	96	88	2735	0.0634	2	0.013	1
+20001-50000	203	819	16	33	905	0.0565	0	0.000	0
+50001-100000	24	20	0	0	19	0.0000	0	0.000	0
+
+# none x none, same HP, by distance
+1-10	105	1775	53	46	2644	0.0528	1	0.010	0
+11-1000	7082	108605	3783	3965	167473	0.0666	82	0.012	0
+1001-5000	21041	277572	9469	10091	453021	0.0658	182	0.009	6
+5001-20000	16849	148836	5170	7301	301046	0.0773	28	0.002	15
+20001-50000	206	391	456	650	1472	0.7388	3	0.015	21
+50001-100000	14	2	2	0	11	0.5000	0	0.000	0
+
+# de-duplicated: each SNV used once, pairs with most reads first (dist > 10 bp, same HP)
+truncalxtruncal	356	4741	149	143	5143	0.0580	3	0.008	1
+  pairs with any discordant read 151/356; top-5 pairs hold 51 discordant reads
+truncalxL111	19	143	8	2	167	0.0654	0	0.000	0
+  pairs with any discordant read 7/19; top-5 pairs hold 8 discordant reads
+truncalxother_clade	4	38	18	2	50	0.3448	0	0.000	0
+  pairs with any discordant read 3/4; top-5 pairs hold 20 discordant reads
+nonexnone	427	6544	364	411	10669	0.1059	10	0.023	6
+  pairs with any discordant read 268/427; top-5 pairs hold 115 discordant reads
+
+# none x none same HP by 100 kb window (top 8)
+chr16:558	24531	284568	7970	10309	540289	0.0604	118	0.005	0
+chr15:1018	12786	104434	3936	3920	194414	0.0700	9	0.001	0
+chr15:824	5151	99481	2948	2965	93966	0.0561	49	0.010	0
+chr20:266	630	6575	377	456	18099	0.1124	0	0.000	0
+chr20:285	561	17894	1440	459	44968	0.0959	9	0.016	0
+chr12:0	325	14273	504	554	8702	0.0690	82	0.252	0
+chr15:752	246	3285	266	313	9357	0.1498	3	0.012	0
+chr16:557	222	0	0	2136	1801	1.0000	0	0.000	0
+
+# truncal-only rate vs truncal x truncal background (de-duplicated, one direction)
+one pair per SNV: 8/151 = 0.053; background 0.030; expected 4.5; P(>= 8) = 0.084
+README table (one pair per L111 SNV): 10/160 = 0.062; background 0.030; expected 4.8; P(>= 10) = 0.023
+asymmetry truncal-only vs L111-only, P under 50:50: 8 vs 2 0.055; 10 vs 2 0.019
+own-HP alt fraction ~truncal (rest): mean 0.9718 SE 0.0009 n 3422
+own-HP alt fraction ~L111 (rest): mean 0.9487 SE 0.0055 n 115
+L111 deficit 0.0231 +- 0.0055 (SE); single cells say 1 - 111/119 = 0.0672
+
+# counts per SNV group	SNVs	median_depth	median_VAF	VAF_p10	VAF_p90	median_HP_depth_ratio(max/min)	median_unphased_frac	SNVs_with_HP	own_HP_alt_median	own_HP_alt_mean
+chr12:0	30	79	0.608	0.568	0.624	1.38	0.77	26	0.818	0.860
+chr15:1018	173	30	0.379	0.217	0.444	1.90	0.00	172	1.000	0.937
+chr15:824	102	48	0.532	0.479	0.560	1.17	0.02	102	1.000	0.978
+chr16:558	222	43	0.385	0.333	0.468	1.56	0.00	222	1.000	0.978
+chr20:266	36	19	0.406	0.379	0.526	14.00	0.30	36	0.583	0.615
+chr20:285	37	125	0.290	0.236	0.360	66.00	0.48	34	0.164	0.160
+~L111 (rest)	136	57	0.465	0.359	0.585	1.22	0.04	115	0.955	0.949
+~L16 (rest)	2	60	0.121	0.103	0.140	1.23	0.25	2	0.170	0.170
+~L48 (rest)	5	51	0.216	0.153	0.254	1.78	0.00	5	0.360	0.392
+~none (rest)	1046	44	0.360	0.153	0.633	1.19	0.40	576	0.702	0.666
+~other_clade (rest)	182	55	0.477	0.364	0.568	1.19	0.05	148	1.000	0.958
+~truncal (rest)	3845	56	0.482	0.381	0.586	1.23	0.03	3422	1.000	0.972

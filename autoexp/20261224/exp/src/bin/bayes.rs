@@ -1,5 +1,6 @@
-//! bayes <set,… 或資料夾的絕對路徑> <arm> [jobs] [--particles N] [--sweeps N] [--reps N] [--kmax N] [--short] [--singles] [--trunk-free] [--sim-prior] [--eps X] [--first N] [--purity-sd X] [--min-snvs N]
+//! bayes <set,… 或資料夾的絕對路徑> <arm> [jobs] [--particles N] [--sweeps N] [--reps N] [--kmax N] [--short] [--singles] [--trunk-free] [--sim-prior] [--eps X] [--first N] [--purity-sd X] [--min-snvs N] [--median]
 //! 對每個群數積分掉樹、CCF、群大小，選後驗最大的群數。寫 `<arm>/clusters.tsv`、`tree.tsv`、`post.tsv`。
+//! `--median`：答後驗的中位數，不是機率最大的群數（要配 `--min-snvs`）。
 //! 上限：`--kmin 3 --kmax 5 --sim-prior`（群數範圍、主幹 SNV 數、clone 比例的 α 都照模擬設定；只供量上限）。
 use exp::mix::*;
 use exp::sets::*;
@@ -16,6 +17,17 @@ struct Args {
     min_snvs: usize,
     singles: bool,
     sim: bool,
+    median: bool,
+}
+
+/// 累積機率第一次到一半的位置。
+fn median(p: &[f64]) -> Option<usize> {
+    let half = p.iter().sum::<f64>() / 2.0;
+    let mut s = 0.0;
+    p.iter().position(|x| {
+        s += x;
+        s >= half
+    })
 }
 
 fn one(set: &str, seed: u64, arm: &str, a: &Args) -> Res<f64> {
@@ -47,8 +59,10 @@ fn one(set: &str, seed: u64, arm: &str, a: &Args) -> Res<f64> {
         s += &format!("{q}\t{z:.3}\t{sp:.3}\t{p:.4}\t{:.3}\n", f.best(*q).1);
     }
     // --min-snvs：答「有 ≥ N 個 SNV 的群有幾個」，不是模型的群數
-    let seen = if a.min_snvs > 0 { f.seen(&d, a.min_snvs, seed) } else { vec![] };
-    let (k, t) = match seen.iter().max_by(|x, y| x.1.total_cmp(&y.1)) {
+    let mut seen = if a.min_snvs > 0 { f.seen(&d, a.min_snvs, seed) } else { vec![] };
+    seen.sort_by_key(|x| x.0);
+    let pick = if a.median { median(&seen.iter().map(|x| x.1).collect::<Vec<_>>()) } else { (0..seen.len()).max_by(|&x, &y| seen[x].1.total_cmp(&seen[y].1)) };
+    let (k, t) = match pick.map(|i| &seen[i]) {
         Some((k, _, t)) => (*k, t.clone()),
         None => (k, f.best(k).0.clone()),
     };
@@ -77,10 +91,14 @@ fn one(set: &str, seed: u64, arm: &str, a: &Args) -> Res<f64> {
 
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
+    const KNOWN: [&str; 15] = ["--particles", "--sweeps", "--reps", "--kmin", "--kmax", "--short", "--singles", "--trunk-free", "--sim-prior", "--eps", "--first", "--purity-sd", "--min-snvs", "--median", "--help"];
+    if let Some(x) = a.iter().find(|x| x.starts_with("--") && !KNOWN.contains(&x.as_str())) {
+        panic!("unknown option {x}");
+    }
     let val = |n: &str, d: f64| a.iter().position(|x| x == n).map_or(d, |i| a[i + 1].parse().unwrap());
     let has = |n: &str| a.iter().any(|x| x == n);
     let o = Opt { particles: val("--particles", 200.0) as usize, sweeps: val("--sweeps", 2.0) as usize, kmin: val("--kmin", 1.0) as usize, kmax: val("--kmax", 7.0) as usize, reps: val("--reps", 2.0) as usize, seed: 0, trunk: if has("--trunk-free") { Trunk::Free } else { Trunk::Same }, alpha: 1.0 };
-    let g = Args { o, short: has("--short"), eps: val("--eps", 1e-6), first: val("--first", 1e9) as usize, purity_sd: val("--purity-sd", PURITY_SD), min_snvs: val("--min-snvs", 0.0) as usize, singles: has("--singles"), sim: has("--sim-prior") };
+    let g = Args { o, short: has("--short"), eps: val("--eps", 1e-6), first: val("--first", 1e9) as usize, purity_sd: val("--purity-sd", PURITY_SD), min_snvs: val("--min-snvs", 0.0) as usize, singles: has("--singles"), sim: has("--sim-prior"), median: has("--median") };
     let jobs: usize = a.get(2).and_then(|x| x.parse().ok()).unwrap_or(40);
     for set in a[0].split(',') {
         let mut s = if set.starts_with('/') { vec![1] } else { seeds(set).unwrap() };
@@ -91,5 +109,16 @@ fn main() {
         let mut sec: Vec<f64> = r.iter().filter_map(|x| x.as_ref().ok()).copied().collect();
         sec.sort_by(f64::total_cmp);
         println!("{set} {}: {} trees, {} failed {bad:?}, {:.0} s; per tree median {:.1} s, max {:.1} s", a[1], s.len(), bad.len(), t.elapsed().as_secs_f64(), sec[sec.len() / 2], sec[sec.len() - 1]);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn median_group_count() {
+        // 0.4、0.25、0.35：最大的是第 0 個，中位數是第 1 個
+        assert_eq!(super::median(&[0.4, 0.25, 0.35]), Some(1));
+        assert_eq!(super::median(&[0.6, 0.4]), Some(0));
+        assert_eq!(super::median(&[]), None);
     }
 }

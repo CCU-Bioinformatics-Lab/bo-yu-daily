@@ -1,0 +1,10 @@
+來源：research/literature/surveys/longread_tree_search_2026-10-19/fulltext.md（二手整理，截至 2026-10-19；subagent 原始報告已刪，數字沒回論文核對，B04、M08 除外：只看了卡片 summary.md）。
+〔檔案內容〕
+- 4 個 subagent 都沒找到把 HP/PS 或同 read 共現放進 tree likelihood 或 prior 的已發表方法（L16）。這是搜尋範圍內沒找到，不是證明沒有。
+- 有建樹且 long read 有角色的只列 4 項（L22-27）；真的靠 long read 選樹的只有 B04 的 1 個病人 S14（L24），做法是在 ClonEvol 的候選中人工選 linear。
+- B04 卡片（papers/B04_lung_longread_phasing_2022/summary.md L22）：20 個病例平均 69 對可排序 pair，範圍 0-649；44 對被 bulk 分到不同 clone。
+- 別人沒用的訊號：一條 read 的整組狀態當一次抽樣（BitPhylogeny 式，L72，只有提案）；每條 read 的 PCDH CpG 甲基化建樹（Hackett 2026，L26），血液樣本，topology 相近、branch length 不符。
+- 自承未解：無 11 read 的稀疏 pair 不能硬判分支，只能用 C_h=1、無 CN 斷點的區段（L71）；Wakhan 摘要 403、SPLONGGET 是否建樹沒確認（L83-84）。
+〔檢查〕這份檔沒提到 Dentro 2021（grep 0 次），它用 short read 的 SNV pair 判親子／兄弟（見 truncal_rate_timing.txt）。所以 pair 判序本身不是 long read 獨有。
+〔推論〕M08 卡片 L115 提醒多數 ONT read 只蓋到 0 或 1 個 SNV，整條 read 模型的增益要先量「蓋到 >= 3 個 SNV 的 read」有多少；只蓋 2 個時和 pair 計數沒有差別。
+手上資料：HG008 ONT／ONT-UL BAM（檔名標 5mC/5hmC）；8 株 clone 只能當驗證。

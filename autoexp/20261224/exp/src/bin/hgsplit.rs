@@ -76,6 +76,7 @@ fn block(k: &[(i64, Call)]) -> Vec<(usize, bool)> {
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let (perms, jobs) = (a[4].parse::<usize>().unwrap(), a[5].parse::<usize>().unwrap());
+    let strict = a.last().unwrap() == "strict";
     let het = bam::het(&a[1]);
     let mut w = vec![];
     for r in table(&a[2]).unwrap() {
@@ -89,7 +90,10 @@ fn main() {
         }
     }
     let rows = parallel(&w, jobs, |(id, c, p, rf, al, own)| {
-        let v: Vec<bam::Read> = a[0].split(',').flat_map(|b| bam::region(b, c, p - WIN, p + WIN, &het)).collect();
+        let mut v: Vec<bam::Read> = a[0].split(',').flat_map(|b| bam::region(b, c, p - WIN, p + WIN, &het)).collect();
+        if strict {
+            bam::strict(&mut v);
+        }
         let mut m: BTreeMap<i64, Call> = BTreeMap::new();
         let mut other: BTreeMap<i64, (usize, usize)> = BTreeMap::new();
         for (i, x) in v.iter().enumerate().filter(|x| x.1.hp > 0) {
@@ -142,7 +146,8 @@ fn main() {
         let t = tab(&snv);
         let mut g = Rng::new(*p as u64);
         let mut l = snv.clone();
-        let mut null = 0;
+        let clash = |t: [usize; 4]| t.iter().all(|x| *x >= 2);
+        let (mut null, mut null4) = (0, 0);
         for _ in 0..perms {
             for a in (1..l.len()).rev() {
                 let b = g.below(a + 1);
@@ -150,11 +155,13 @@ fn main() {
                 l[a].1 = l[b].1;
                 l[b].1 = y;
             }
-            null += fit(tab(&l)) as usize;
+            let t = tab(&l);
+            null += fit(t) as usize;
+            null4 += clash(t) as usize;
         }
         let n = side.len().max(1) as f64;
         format!(
-            "{id}\t{}\t{}\t{:.3}\t{}\t{}\t{}\t{}\t{:.2e}\t{}\t{:.4}\t{:.2}",
+            "{id}\t{}\t{}\t{:.3}\t{}\t{}\t{}\t{}\t{:.2e}\t{}\t{:.4}\t{:.2}\t{}\t{:.4}",
             k.len(),
             b.len(),
             side.values().filter(|x| **x).count() as f64 / n,
@@ -165,17 +172,21 @@ fn main() {
             fisher(t),
             fit(t) as u8,
             null as f64 / perms as f64,
-            if told < 5 { -1.0 } else { like[0].max(like[1]) as f64 / told as f64 }
+            if told < 5 { -1.0 } else { like[0].max(like[1]) as f64 / told as f64 },
+            clash(t) as u8,
+            null4 as f64 / perms as f64
         )
     });
-    std::fs::write(&a[3], format!("mutation_id\tcpg_two_state\tblock_cpgs\tshare_a\talt_a\talt_b\tref_a\tref_b\tp\tfits\tnull\tlike_other_hp\n{}\n", rows.join("\n"))).unwrap();
+    std::fs::write(&a[3], format!("mutation_id\tcpg_two_state\tblock_cpgs\tshare_a\talt_a\talt_b\tref_a\tref_b\tp\tfits\tnull\tlike_other_hp\tclash\tclash_null\n{}\n", rows.join("\n"))).unwrap();
     let f: Vec<Vec<f64>> = rows.iter().map(|r| r.split('\t').skip(1).map(|x| x.parse().unwrap()).collect()).collect();
     let has: Vec<&Vec<f64>> = f.iter().filter(|x| x[1] >= 3.0 && x[3] + x[4] + x[5] + x[6] >= 10.0).collect();
     let sum = |v: &[&Vec<f64>], i: usize| v.iter().map(|x| x[i]).sum::<f64>();
     println!("{} subclonal SNVs with the other haplotype present; {} have a methylation split (>= 3 CpGs over >= 2 kb) covered by >= 10 of the SNV's reads", f.len(), has.len());
     println!("split fits the SNV (a zero cell and p < 0.01): {} ; expected after shuffling {:.1}", sum(&has, 8), sum(&has, 9));
+    println!("split contradicts the SNV (all four cells >= 2): {} ; expected after shuffling {:.1}", sum(&has, 11), sum(&has, 12));
     let clean: Vec<&Vec<f64>> = has.iter().filter(|x| x[10] >= 0.0 && x[10] < 0.8).copied().collect();
     println!("of those, splits that do NOT look like the other haplotype: {} ; fit {} ; shuffled {:.1}", clean.len(), sum(&clean, 8), sum(&clean, 9));
+    println!("    contradict {} ; shuffled {:.1}", sum(&clean, 11), sum(&clean, 12));
 }
 
 #[cfg(test)]

@@ -1,0 +1,13 @@
+來源：research/literature/surveys/truncal_rate_timing_2026-11-26/（summary.md 與 6 個 check 檔）。這是二手整理，原論文沒有重讀。
+〔檔案內容〕
+- dentro2021_check.md L25：8 個 melanoma 依 CCF 判為只有 clonal，SNV pair phasing 卻顯示還有 1-2 個 subclone（可能被大量 clonal 突變遮住）。
+- 同檔 L16：兩個 subclone 是兄弟的機會是親子的 3.11 倍（95% CI 1.71-7.50）；TRACERx 2.86。
+- 同檔 L22：找到幾個 subclone 由 nrpcc 決定，SNV 總數不影響。
+- summary.md L118：PCAWG nrpcc >= 10，subclone 0/1/2/3 個的 clonal 比例中位數 1.000/0.748/0.533/0.350。四組樣本數加起來 1,900，文中寫 1,901（差 1，沒解釋）。
+- truncal_flow_check.md L47：BayClone-C 把 CCF > 0.9 的群全併成 clonal；PhyloWGS 也有合併 superclonal 群的規則。
+- 同檔 L46：單樣本漏掉 44% 變異，26% 的 subclonal 突變看似 clonal（5 個多區域前列腺腫瘤）。
+- summary.md L23-25：truncal 比例＝N_t/(N_t+(1/b)(1/f_min-1/f_max))，突變速率抵消，偵測下限 f_min 留著。
+- 自承：建立在中性生長模型上，有爭議（L17）；沒找到用 long read 量 truncal 比例的研究（L59）；Tomasetti 補充資料、Williams 全文沒讀。
+〔計算〕f_max 0.5、f_min 0.10 時比例 0.69；同一個腫瘤 f_min 降到 0.05，clone 內 tail 變 2.25 倍，比例變 0.50；0.025 變 0.32。
+〔推論〕真實資料加深會多出 clone 內 tail SNV；模擬沒有 tail，所以「加深就能分對更多樹」可能偏樂觀。
+手上資料：HG008（ONT 63x 對 PacBio 116x）可比加深後低 VAF SNV 的增加量；兩平台不同，要用同平台 subsample 比。模擬樹可查兄弟／親子比例是否接近 3.11。

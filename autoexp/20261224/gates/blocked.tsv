@@ -51,3 +51,9 @@
 2026-12-24 23:20:56	gate check	每核負載 1.5（上限 1.5），自己還有 8 個工作在跑 → 等它們結束再啟動
 2026-12-24 23:53:59	flow start	開場還沒完成： - PROTOCOL.md 還有 7 處沒填（例如 <名稱>）
 2026-12-24 23:54:41	gate audit	稽核沒過： - 嘗試 T1 沒有結案 - 跨次點子 I2 排入了卻沒做，REVIEW 沒說明 - 跨次點子 I6 排入了卻沒做，REVIEW 沒說明 - 探勘過的 /big8_disk/boyu114/benchmark_data/prcgap_sakamoto2026/extracted/H1437 沒寫進 REVI
+2026-12-25 00:13:37	gate new	累積 6 條新意外，主線先停 → flow outer（探索線不受限）
+2026-12-25 00:13:37	gate check	T3 沒有登記 → 嘗試先 gate new；基線、診斷、對照、稽核用 pre-／diag-／ctl-／aud- 開頭
+2026-12-25 00:18:18	hook 背景執行	cd /bip8_disk/boyu114/main_work; J=.claude/skills/autoexp/scripts/job; W=autoexp/20261224/scout_2/data/work/target/release; $J run -w diag-scout2-data-hg008-A01
+2026-12-25 00:23:01	gate new	元件「甲基化標記」沒有宣告；目前有 群中心與歸屬、群數決定、排樹、輸入、模擬器、評分 → 選機制實際改到的那一個；真的都不是，才 gate components --add
+2026-12-25 00:29:56	hook 不是 Rust	python3 - <<'E' import math # VAF scale: two clusters CCF f, f+d ; VAF=CCF/2 ; depth D ; binomial var def need(d,D,f=0.5,w=0.5,z=2): v=(f/2)*(1-f/2)/D # var of 
+2026-12-25 00:35:48	gate close	還不能採用： - 還沒量輸入欄位加上真實誤差後的分數：leak:tumour_content@T1 → 加進 measure.tsv 後 flow measure

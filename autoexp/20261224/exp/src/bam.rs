@@ -23,6 +23,9 @@ pub struct Read {
     pub end: i64,
     /// 0 = 判不出
     pub hp: u8,
+    /// 蓋到幾個能判 HP 的 het、支持多數那條的比例
+    pub hets: u32,
+    pub agree: f64,
     /// 正股 C 的位置 → 被修飾的機率
     pub cpg: BTreeMap<i64, f32>,
     /// 參考位置 → 鹼基
@@ -104,7 +107,12 @@ pub fn region(bam: &str, chr: &str, from: i64, to: i64, het: &Het) -> Vec<Read> 
         let hp = if t < 2 { 0 } else if v1 as f64 >= 0.7 * t as f64 { 1 } else if v2 as f64 >= 0.7 * t as f64 { 2 } else { 0 };
         let tag = |k: &str| f[11..].iter().find_map(|t| t.strip_prefix(k)).unwrap_or("");
         let cpg = methyl(seq, f[1].parse::<u32>().unwrap() & 16 != 0, &at, tag("MM:Z:"), tag("ML:B:C,"));
-        v.push(Read { name: f[0].into(), start, end, hp, cpg, base });
+        v.push(Read { name: f[0].into(), start, end, hp, hets: t, agree: v1.max(v2) as f64 / t.max(1) as f64, cpg, base });
     }
     v
+}
+
+/// 嚴格的 HP：≥ 10 個 het、≥ 95% 一致；不夠的改成判不出。排除「HP 分錯的 read 假造出兩群」。
+pub fn strict(v: &mut [Read]) {
+    v.iter_mut().filter(|x| x.hets < 10 || x.agree < 0.95).for_each(|x| x.hp = 0);
 }

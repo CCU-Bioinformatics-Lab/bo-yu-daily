@@ -30,3 +30,4 @@ stage:群數決定	B=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224/bin/v
 stage:排樹	B=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224/bin/v22; $B/now dev.pe4 now 10 && $B/score dev.pe4 now {out}
 # purity 的真實誤差已經在輸入裡（.pe4），這一列就是同一份資料
 leak:tumour_content	B=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224/bin/v22; $B/now dev.pe4 now 10 && $B/score dev.pe4 now {out}
+leak:tumour_content@T1	/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224/bin/v27/score dev.pe4 T1 {out}

@@ -69,6 +69,22 @@ fn one(set: &str, arm: &str, first: usize) {
         let n = v.len().max(1) as f64;
         println!("範圍機率 ≥ {goal}：{} 棵裡 {hit} 棵涵蓋真群數（{:.0}%），平均寬 {:.2} 個群數，寬度 1–2 的 {two} 棵", v.len(), 100.0 * hit as f64 / n, size as f64 / n);
     }
+    // 換答法：同一份後驗，挑「前後各一群加起來最大」的中心，或中位數；看「對」和「最多差一群」怎麼換
+    for (name, pick) in [("機率最大", 0), ("前後各一群加起來最大", 1), ("中位數", 2)] {
+        let (mut hit, mut near) = (0, 0);
+        for (k5, k1, z, _) in &v {
+            let p = norm(z, &|_| true);
+            let b = match pick {
+                0 => best(&p),
+                1 => best(&(0..p.len()).map(|i| p[i.saturating_sub(1)..=(i + 1).min(p.len() - 1)].iter().sum::<f64>() + 1e-6 * p[i]).collect::<Vec<_>>()),
+                _ => (0..p.len()).find(|&i| p[..=i].iter().sum::<f64>() >= 0.5).unwrap(),
+            } as i64
+                + 1;
+            hit += (b == *k5 as i64 || b == *k1 as i64) as usize;
+            near += ((b - *k5 as i64).abs() <= 1 || (b - *k1 as i64).abs() <= 1) as usize;
+        }
+        println!("答法「{name}」：對 {hit}，最多差一群 {near}／{}", v.len());
+    }
     // 真群數和各鄰近群數的後驗平均
     for k in 3..=5 {
         let q: Vec<_> = v.iter().filter(|x| x.0 == k).collect();
