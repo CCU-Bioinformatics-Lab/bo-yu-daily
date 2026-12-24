@@ -10,5 +10,64 @@
       "Edit(/.claude/skills/autoexp/**)",
       "Bash(git commit *--no-verify*)"
     ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "h=\"$CLAUDE_PROJECT_DIR/.claude/skills/autoexp/scripts/hook\"; [ ! -x \"$h\" ] || \"$h\" pre",
+            "timeout": 180
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "ScheduleWakeup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "h=\"$CLAUDE_PROJECT_DIR/.claude/skills/autoexp/scripts/hook\"; [ ! -x \"$h\" ] || \"$h\" post",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "h=\"$CLAUDE_PROJECT_DIR/.claude/skills/autoexp/scripts/hook\"; [ ! -x \"$h\" ] || \"$h\" start",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "h=\"$CLAUDE_PROJECT_DIR/.claude/skills/autoexp/scripts/hook\"; [ ! -x \"$h\" ] || \"$h\" prompt",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "h=\"$CLAUDE_PROJECT_DIR/.claude/skills/autoexp/scripts/hook\"; [ ! -x \"$h\" ] || \"$h\" stop",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
   }
 }

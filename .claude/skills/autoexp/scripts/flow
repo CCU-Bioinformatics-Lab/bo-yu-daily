@@ -1,0 +1,283 @@
+#!/usr/bin/env python3
+"""autoexp 的自動流程：能由程式做的步驟都在這裡，agent 只負責判斷。隨時下 flow next 看現在該做什麼。
+
+  flow open <YYYYMMDD[b…]>          開場：建資料夾與 Rust 專案骨架、綁定這個 session，列出要先看的更正、舊點子、上次待決定
+  flow next                          現在在哪個階段、下一步的指令
+  flow measure --template            依宣告的因素、元件、輸入欄位，產生要量的表格 measure.tsv（每列：名稱<TAB>指令，結果表寫到 {out}）
+  flow measure [--redo <名稱…>]      把還沒量的列排進背景，跑完的自動登記；重複執行到全部完成
+  flow start --until '<截止時間>' [--allow-dirty]   開場結束：檢查文件與測試、開 branch 與 tag、鎖定 PROTOCOL、進入無人看管
+  flow outer                         外圈：抽探勘來源，產生方向 subagent 的提示（含禁用清單）、方向卡與候選表
+  flow brief proposer|scout|restart|review|verify <嘗試ID>   產生不帶 context 的 subagent 提示
+  flow log '<標題>'                  在 LOG 加一個時間正確的標題
+  flow tree | flow metrics           嘗試的親代樹；REVIEW 要的探索與規則數字
+  flow close                         收尾：稽核、雜湊、列出可刪的中間檔，解除綁定
+  flow attach                        換一個 session 接手進行中的執行
+  flow off | flow resume             （只給使用者）中途停用、恢復 hook
+"""
+import sys
+sys.dont_write_bytecode = True
+import argparse, glob, os, re, shutil, subprocess, time
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+from rules import *
+
+SKILL = os.path.dirname(HERE)
+sh = lambda *c, **k: subprocess.run(c, capture_output=True, text=True, **k)
+read = lambda p: open(p, errors="replace").read() if os.path.isfile(p) else ""
+
+
+def write(p, t, keep=True):
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    if keep and os.path.exists(p): return
+    open(p, "w").write(t)
+
+
+def section(t, title):
+    """Markdown 裡某個標題底下、到下一個同級或更高標題為止的內容。"""
+    m = re.search(rf"^(#+) *{re.escape(title)}[^\n]*\n(.*?)(?=^#{{1,6}} |\Z)", t, re.M | re.S)
+    return m[2].strip() if m else ""
+
+
+def set_active(run, session): open(ACTIVE, "w").write(json.dumps({"run": run, "session": session, "t": int(time.time())}) + "\n")
+
+
+def cmd_open(a, s):
+    if active(): raise Stop(f"{active()['run']} 還在進行 → flow next；換 session 接手用 flow attach")
+    if not re.fullmatch(r"\d{8}[a-z]?", a.name): raise Stop("名稱用 YYYYMMDD，同一天第二次加 b")
+    run = f"autoexp/{a.name}"
+    if os.path.exists(run): raise Stop(f"{run} 已經存在；同一天再跑用 {a.name[:8]}b、c…")
+    ig = read(".gitignore"); miss = [x for x in ("autoexp/.active", "autoexp/.unattended_until", "target/") if x not in ig]
+    if miss: raise Stop(f".gitignore 少了 {'、'.join(miss)} → 先補上")
+    if not os.path.isfile(CONF): raise Stop(f"沒有 {CONF}")
+    os.makedirs(run)
+    for f in glob.glob(f"{SKILL}/templates/*.md"): write(f"{run}/{os.path.basename(f)}", read(f).replace("<YYYYMMDD>", a.name))
+    shutil.copytree(f"{SKILL}/templates/exp", f"{run}/exp"); log(run, e="open", session=os.environ.get("CLAUDE_CODE_SESSION_ID", ""))
+    set_active(run, os.environ.get("CLAUDE_CODE_SESSION_ID", ""))
+    print(f"已建立 {run}，hook 從現在開始生效（只管這個 session）。\n")
+    idx = read(L["index"][0]) if L.get("index") else ""
+    print("== 已更正的錯誤（不要沿用舊設定；blocked_params.conf 會自動擋）\n" + (next((section(idx, t) for t in ("已更正的錯誤",) if section(idx, t)), "無")))
+    rows = [l for l in section(idx, "每次的題目與結論").splitlines() if re.match(r"\|\s*\d{8}", l)][-5:]
+    print("\n== 最近 5 次的題目（連續做同一塊時，這次的探索線要離開它）\n" + "\n".join("|".join(l.split("|")[1:4]) for l in rows))
+    last = [f for f in sorted(glob.glob("autoexp/2*/REVIEW.md")) if not f.startswith(run)]
+    if last: print(f"\n== 上次 {last[-1]}：需要使用者決定的事\n" + section(read(last[-1]), "需要使用者決定的事"))
+    todo = [r for r in read_ideas() if r["status"] == "待做"]; print(f"\n== 跨次點子 {len(todo)} 條待處理（gate ideas）\n" + "\n".join(f"{r['id']}（延後 {r['deferred']} 次）{r['idea']}" for r in todo))
+    print("\n接著：照 SKILL「開場」讀知識庫、擬 README 與 PROTOCOL；每一步做完下 flow next。")
+
+
+def show_next(s):
+    stage, todo = next_step(s); left = f"，剩 {s.left():.1f} 小時" if s.start else ""
+    out = [f"[autoexp {os.path.basename(s.run)}] 階段：{stage}{left}"]
+    if s.start and "base" in s.meas: b = s.best(); m = s.meas["base"] if b == "base" else s.att[b]["closed"]; out.append(f"目前最好：{b} {m['ok']}/{m['n']}；採用門檻 +{s.adopt()}；嘗試 {len(s.att)} 個（探索線 {sum(x['line'] == '探索' for x in s.att.values())}）；外圈 {len(s.outers)} 次")
+    return "\n".join(out + [f"現在做：{todo[0]}"] + [f"之後：{x}" for x in todo[1:6]])
+
+
+def cmd_next(a, s):
+    act = active()
+    if not act: return print("沒有進行中的 autoexp。開場：flow open <YYYYMMDD>")
+    me = os.environ.get("CLAUDE_CODE_SESSION_ID", "")
+    if act["session"] and me and act["session"] != me: return print(f"{act['run']} 由另一個 session 進行中。要由這個 session 接手 → flow attach（先確認那個 session 已經停了）")
+    print(show_next(s))
+
+
+def cmd_attach(a, s):
+    act = active()
+    if not act: raise Stop("沒有進行中的 autoexp")
+    set_active(act["run"], os.environ.get("CLAUDE_CODE_SESSION_ID", "")); print(f"{act['run']} 改由這個 session 接手\n" + show_next(State(act["run"])))
+
+
+def cmd_off(a, s):
+    open(ACTIVE, "w").close(); print("hook 已停用；紀錄都還在。要恢復：flow resume")
+
+
+def cmd_resume(a, s):
+    set_active(s.run, os.environ.get("CLAUDE_CODE_SESSION_ID", "")); print(f"{s.run} 恢復，hook 生效")
+
+
+# ---------- 量測 ----------
+def what_is(w):
+    k, _, x = w.partition(":")
+    x, _, who = x.partition("@")
+    return {"base": "基線" if not x else "基線重跑一次（重抽或換 seed），量雜訊", "floor": "不看讀數的簡單基線（例如固定群數、全部猜最常見的樹形）", "oracle": "全開條件下，輸入真值能做到的上限",
+            "factor": f"只拿掉「{x.replace(':oracle', '')}」這個困難：" + ("真值上限" if x.endswith(":oracle") else "基線"), "stage": f"只把「{x}」這一段換成真值，其他照基線",
+            "leak": f"輸入欄位 {x} 加上真實資料會有的誤差，" + (f"跑 {who}" if who else "跑基線")}.get(k, "")
+
+
+def table(run):
+    out = {}
+    for l in read(f"{run}/measure.tsv").splitlines():
+        if l.strip() and not l.startswith("#"):
+            w, _, c = l.partition("\t"); out[w.strip()] = c.strip()
+    return out
+
+
+def cmd_measure(a, s):
+    p = f"{s.run}/measure.tsv"; rows = table(s.run)
+    if a.template:
+        if not (s.pipe and s.factors and s.fields): raise Stop("先做完 gate input、gate components、gate factors，才知道要量哪些列")
+        new = [w for w in s.required() if w not in rows]
+        with open(p, "a") as f:
+            if not rows: f.write("# 名稱<TAB>指令。{out} 會換成結果表路徑（表頭 unit outcome mid group，用 exp/src/lib.rs 的 write_trace 寫）。同一批評估單位。\n")
+            for w in new: f.write(f"# {w}：{what_is(w)}\n{w}\t\n")
+        return print(f"{p}：新增 {len(new)} 列。填好指令後 flow measure")
+    if s.input_problem(): raise Stop(s.input_problem())
+    if not s.mid: raise Stop("先定中間量 → gate mid <名稱> --better high|low")
+    if not rows: raise Stop("還沒有 measure.tsv → flow measure --template")
+    empty = [w for w, c in rows.items() if "{out}" not in c]
+    if empty: raise Stop(f"這些列還沒填指令，或指令沒有 {{out}}：{'、'.join(empty[:8])}")
+    names = set(s.required()); bad = [w for w in rows if w not in names and not ("@" in w and w.split("@")[1] in s.att and w.split("@")[0] in names | {f"leak:{f}" for f in s.fields})]
+    if bad: raise Stop(f"不認得的名稱：{'、'.join(bad)}（可用：{'、'.join(sorted(names))}，或 leak:<欄位>@<嘗試ID>）")
+    redo = set(a.redo or []) if a.redo != [] else set(rows); wait, todo, fail = [], [], []; j = s.jobs()
+    for w, c in rows.items():
+        q = s.mjobs.get(w); cur = q and q["iv"] == s.iv and q["mid"] == s.mid["name"] and w not in redo
+        if cur and w in s.meas and s.meas[w].get("job") == q["job"]: continue
+        if not cur: todo.append((w, c)); continue
+        st = j.get(q["job"], "fail")
+        if st == "run": wait.append(w); continue
+        try:
+            if st == "fail": raise Stop(f"工作失敗 → job tail {q['job']}")
+            t = read_trace(q["out"])
+            if w != "base" and not w.startswith("factor:") and "base" in s.meas and set(t) != set(s.trace("base")): raise Stop("評估單位和 base 不同")
+        except Stop as x: fail.append(f"{w}：{x}；修好後 flow measure --redo {w}"); continue
+        f = f"m-{q['job']}.tsv"; os.makedirs(f"{s.run}/gates/trace", exist_ok=True); shutil.copyfile(q["out"], f"{s.run}/gates/trace/{f}")
+        log(s.run, e="measure", what=w, job=q["job"], iv=s.iv, ok=n_ok(t), n=len(t), mid=mean_mid(t), mid_name=s.mid["name"], file=f, sha=sha(q["out"])); s = State(s.run); print(f"登記 {w}：{n_ok(t)}/{len(t)}，中間量 {mean_mid(t):.4g}")
+    for w, c in todo[:max(0, int(L["measure_parallel"]) - len(wait))]:
+        slug = (re.sub(r"[^A-Za-z0-9.]+", "-", w).strip("-") + "-" + hashlib.sha1(w.encode()).hexdigest()[:5]).lstrip("-"); n = 1
+        while os.path.exists(f"{s.run}/jobs/pre-m-{slug}-A{n:02d}.start"): n += 1
+        job, out = f"pre-m-{slug}-A{n:02d}", f"{s.run}/measures/{slug}-A{n:02d}.tsv"; os.makedirs(f"{s.run}/measures", exist_ok=True)
+        r = sh(f"{HERE}/job", "run", job, "--", "bash", "-c", c.replace("{out}", shlex.quote(out)))
+        if r.returncode: raise Stop(f"{w} 沒有啟動：{r.stderr.strip()}")
+        log(s.run, e="mjob", what=w, job=job, out=out, iv=s.iv, mid=s.mid["name"]); wait.append(w)
+    left = [w for w, _ in todo if w not in wait]
+    if wait: print(f"在跑：{'、'.join(wait)}")
+    if left: print(f"排隊：{'、'.join(left)}（同時最多 {num(L['measure_parallel'])} 個）")
+    if fail: raise Stop("量測有問題：\n  - " + "\n  - ".join(fail))
+    if not wait and not left:
+        print(f"都量完了。基線 {s.meas['base']['ok']}/{s.meas['base']['n']}，重跑 SD {s.spread()[0]:.2g}，採用門檻 +{s.adopt()}"); print("損失最大的一段：" + "、".join(f"{c} +{d}" for d, c in s.losses()))
+        if s.leaks(): print("注意，輸入太準：" + "、".join(s.leaks()))
+    else: print("跑完後再下一次 flow measure")
+
+
+# ---------- 開場結束 ----------
+def cmd_start(a, s):
+    if not active(): raise Stop("先 flow open")
+    if s.start: raise Stop("已經開始了")
+    p = s.problems() + [x for x in [s.scout_problem()] if x]
+    for f in ("README.md", "PROTOCOL.md"):
+        h = re.findall(r"<(?=\S)(?:[^<>\n]*[\u4e00-\u9fff…][^<>\n]*(?<=\S)|N[^<>\n]*|YYYYMMDD)>", read(f"{s.run}/{f}"))
+        if h: p.append(f"{f} 還有 {len(h)} 處沒填（例如 {h[0][:40]}）")
+    for t in ("目標", "硬限制", "資料摘要", "現有做法"):
+        if not section(read(f"{s.run}/README.md"), t): p.append(f"README 的「{t}」是空的（subagent 的提示會用到）")
+    if not os.path.isfile(f"{s.run}/protected.sha256"): p.append(f"沒有 protected.sha256 → sha256sum <評估程式的原始碼、Cargo.lock、執行檔、評估資料、真值> > {s.run}/protected.sha256")
+    elif sh("sha256sum", "-c", "--quiet", f"{s.run}/protected.sha256").returncode: p.append("protected.sha256 對不上")
+    r = sh("date", "-d", a.until, "+%s"); until = int(r.stdout) if r.returncode == 0 else 0
+    if until <= time.time(): p.append(f"截止時間看不懂或已經過去：{a.until}")
+    dirty = [l for l in sh("git", "status", "--porcelain", "-uno").stdout.splitlines() if s.run not in l]
+    if dirty and not a.allow_dirty: p.append(f"有 {len(dirty)} 個已追蹤的檔案沒 commit（{dirty[0][3:]}…）→ 問使用者怎麼處理；要原樣帶著就加 --allow-dirty")
+    if not p and glob.glob(f"{s.run}/exp/src/**/*.rs", recursive=True):
+        r = sh("cargo", "test", "--release", "--quiet", cwd=f"{s.run}/exp")
+        if r.returncode: p.append("exp/ 的 cargo test 沒過：" + (r.stdout + r.stderr)[-400:])
+    if p: raise Stop("開場還沒完成：\n  - " + "\n  - ".join(p))
+    name = os.path.basename(s.run)
+    for c in (["git", "switch", "-c", f"autoexp/{name}"], ["git", "tag", f"autoexp-start-{name}"]):
+        r = sh(*c)
+        if r.returncode: raise Stop(f"{' '.join(c)} 失敗：{r.stderr.strip()}")
+    open("autoexp/.unattended_until", "w").write(f"{until}\n"); log(s.run, e="start", until=until, surprises=len(s.surprises()), protocol=sha(f"{s.run}/PROTOCOL.md"))
+    print(f"開場完成：branch autoexp/{name}、tag autoexp-start-{name}，截止 {time.strftime('%F %H:%M', time.localtime(until))}。PROTOCOL 從現在起只能在檔尾追加。\n現在用 Skill 工具呼叫 loop，參數 /autoexp")
+
+
+# ---------- subagent 提示 ----------
+def common(s):
+    r = read(f"{s.run}/README.md"); return f"## 目標\n{section(r, '目標')}\n\n## 硬限制\n{section(r, '硬限制')}\n\n## 資料摘要\n{section(r, '資料摘要')}\n"
+
+
+def src_list(s): return "\n".join(f"- [{v[0]}] {f}：{v[2]}" for f, v in sorted(sources(s.run).items(), key=lambda x: (x[1][0], x[0])))
+
+
+NO_LOOK = "你沒有看過這個專案先前的紀錄，這是刻意的。不要讀 `autoexp/` 底下的 LOG、REVIEW、PROTOCOL，也不要讀 `research/findings.md`。程式一律用 Rust。不要寫報告檔，把答案當最後回覆的文字交回。\n"
+
+
+def banned(s):
+    g = [(c, v) for c, v in s.groups() if len(v) >= 2][:3]
+    if g: return "\n".join(f"{i + 1}. {c}：{'；'.join(dict.fromkeys(a['mech'] for a in v))[:300]}" for i, (c, v) in enumerate(g))
+    return section(read(f"{s.run}/README.md"), "主流做法") or "（還沒有）"
+
+
+def cmd_brief(a, s):
+    k, d = a.kind, f"{s.run}/briefs"; n = len(glob.glob(f"{d}/{k}-*.md")) + 1
+    if k == "proposer": t = f"# 對下面的目標提一個做法\n\n{NO_LOOK}\n{common(s)}\n## 交回\n一個你認為最好的做法：機制（一句話）、為什麼會有效、用到資料裡的什麼訊號、最便宜的測試、什麼結果代表它沒用。\n\n（主代理：派 5 個一樣的 subagent，依機制分群，最大一群寫進 README「主流做法」。）"
+    elif k == "restart": t = f"# 從頭解決下面的問題\n\n{NO_LOOK}\n{common(s)}\n## 評估\n{section(read(f'{s.run}/PROTOCOL.md'), '評估指令')}\n\n## 交回\n你的做法、逐單位結果表的路徑、分數、你認為的上限在哪裡。算力上限和主線最近一段相同。"
+    elif k == "scout":
+        r = sh(f"{HERE}/gate", "sources", "--pick", "2").stdout
+        t = f"# 打開沒看過的東西\n\n（主代理：每一類派 1 個 subagent，只給它分到的那幾行。）\n\n{NO_LOOK}\n## 目標（一句話；不必只找和它有關的）\n{section(read(f'{s.run}/README.md'), '目標')}\n\n## 硬限制\n{section(read(f'{s.run}/README.md'), '硬限制')}\n\n## 分到的來源\n{r}\n## 要做的\n- 資料：打開原始檔（大檔只取一小段或前幾萬列），列出欄位，挑 2 個沒人算過的量用 Rust 實際算出來，和模擬或另一份資料比。\n- 論文、調查：讀全文的方法與限制（只有摘要就照實寫）。它用了哪個別人沒用的訊號或假設？自己承認解不了什麼？手上哪份資料可以直接測？\n- 舊實驗：找當時沒解釋的數字、「限制」裡寫著沒測的條件、前提後來改變而該重測的結論。\n\n## 交回\n每個來源：至少 2 個帶數字的觀察（檔案、行或欄）、最讓人意外的一個、可以試什麼（沒有就寫「無」）。外部資料唯讀，只寫摘要數字。"
+    elif k == "review": t = f"# 對下面的結果提 3～5 個質疑\n\n你是嚴格的審查者。每個質疑要寫成一個能實際跑的補充實驗（換參數範圍、換錯誤或雜訊設定、換評估單位、換成真實資料、邊界條件）。不要寫報告檔，把答案當最後回覆交回。\n\n{common(s)}\n## 結果\n" + "\n".join(tree(s)[:1] + [x for x in tree(s)[1:] if "採用" in x or "升級" in x]) + "\n\n## 消融\n" + (section(read(f"{s.run}/REVIEW.md"), "結果") or "（主代理：把消融表貼在這裡）")
+    elif k == "verify":
+        if a.id not in s.att: raise Stop("用法：flow brief verify <嘗試ID>")
+        v = s.att[a.id]; t = f"# 獨立重算並找反例\n\n不要相信任何摘要，從檔案重算。不要讀 LOG。不要寫報告檔，把答案當最後回覆交回，第一行寫「子代理原文」。\n\n{common(s)}\n## 要驗的主張\n{v['mech']}。預期：{v['expect']}\n\n## 材料\n- 對照的逐單位結果：{s.run}/gates/trace/{(s.meas['base'] if s.best() == 'base' else s.att[s.best()]['closed'])['file']}\n- 評估方式：{s.run}/PROTOCOL.md\n- 執行的指令：{s.run}/jobs/{a.id}-A*.cmd\n\n## 要做的\n1. 用 Rust 從原始輸出重算分數與逐單位差異，和主張比。\n2. 找反例：增益集中在哪幾個單位？拿掉最極端的 1～3 個還在嗎？\n3. 找捷徑：做法有沒有讀到真值、依賴模擬才精確的輸入、或寫死評估資料的特徵？\n4. 結論：成立／不成立／無法判定，附數字與檔案。"
+    write(f"{d}/{k}-{n}.md", t + "\n"); print(f"{d}/{k}-{n}.md")
+
+
+def cmd_outer(a, s):
+    if not s.start: raise Stop("還在開場 → flow next")
+    k = len(s.outers) + 1; d = f"{s.run}/outer_{k}"; b = s.best(); now = section(read(f"{s.run}/README.md"), "現有做法") if b == "base" else s.att[b]["mech"]
+    write(f"{d}/direction.md", f"# 決定下一個研究方向\n\n{NO_LOOK}也不要上網。\n\n{common(s)}\n## 手邊有的資料、論文、舊實驗\n{src_list(s)}\n\n## 現有做法（一句話）\n{now}\n\n## 意外：預期落空、或現有做法解釋不了的現象\n{read(f'{s.run}/SURPRISES.md')}\n\n## 不要提以下機制，也不要提行為等價的變體\n{banned(s)}\n換參數、加門檻、加權重、加特例都不算不同的做法。請提一個真正不同的做法。\n\n## 交回（只交 1 個候選）\n從四種動作選一種：深入（現有方向的機制還沒釐清）、換表示（換一種資料表示或統計量）、相鄰問題（改解一個相鄰的問題）、換方向（關鍵假設被推翻）。然後寫：連回哪個意外（S 編號）、可核對的觀測（檔案）、機制、競爭解釋、兩者在哪個評估單位做出不同預測、最便宜的區分測試、判敗條件、估計成本。提不出不同預測時，寫明缺少哪個觀測。\n", keep=False)
+    write(f"{d}/cands.tsv", "cand\tmech\tsurprise\tdecision\treason\n")
+    write(f"{d}/card.md", f"# 方向卡（外圈 {k}，{time.strftime('%F %H:%M')}）\n\n- 觸發原因：{s.outer_due() or '主動'}\n- 探勘看到什麼、哪些寫進 SURPRISES：\n- 候選與取捨理由（每個查過知識庫：路徑，或「知識庫無」）：\n- 動作（深入／換表示／相鄰問題／換方向）與理由：\n- 多樣性：{'、'.join(f'{c} {len(v)}' for c, v in s.groups()) or '還沒有嘗試'}；結果距離（和同群、最近幾群的增量相關）：\n- 禁用清單：\n{banned(s)}\n")
+    print(f"外圈 {k}（{d}/）\n1. 探勘：依下面抽到的來源派 subagent（flow brief scout 給提示），收回後各 gate scout 一次，意外寫進 SURPRISES\n" + sh(f"{HERE}/gate", "sources", "--pick", "2").stdout +
+          f"2. 重跑一次 flow outer，讓提示帶到新的意外；再派 {num(L['proposers'])} 個互不相通的 subagent，提示都用 {d}/direction.md 全文\n3. 每次執行至少一次：flow brief restart（從頭做）、以及一個可上網找其他領域同類問題的 subagent\n4. 候選逐列寫進 {d}/cands.tsv，填好 {d}/card.md\n5. gate outer --action <動作> --card {d}/card.md --cands {d}/cands.tsv")
+
+
+# ---------- 紀錄與收尾 ----------
+def cmd_log(a, s):
+    p = f"{s.run}/LOG.md"; t = read(p); day = time.strftime("## %F")
+    with open(p, "a") as f: f.write(("" if t.endswith("\n") else "\n") + (f"\n{day}\n" if day not in t else "") + f"\n### {time.strftime('%H:%M')} {a.title}\n")
+    print(f"{p}：### {time.strftime('%H:%M')} {a.title}")
+
+
+def cmd_tree(a, s): print("\n".join(tree(s)))
+
+
+def cmd_metrics(a, s):
+    att = list(s.att.values()); ex = [x for x in att if x["line"] == "探索"]; end = min(time.time(), s.start["until"]) if s.start else time.time()
+    ts = [s.start["t"] if s.start else s.t0, *(x["t"] for x in ex), end]; gap = max(b - c for c, b in zip(ts, ts[1:])) / 3600
+    n_line = lambda l: sum(x['line'] == l for x in att); c = {}
+    for x in att: c[x.get("closed", {}).get("type", "進行中")] = c.get(x.get("closed", {}).get("type", "進行中"), 0) + 1
+    blk = {}
+    for l in read(f"{s.run}/gates/blocked.tsv").splitlines(): blk[l.split("\t")[1]] = blk.get(l.split("\t")[1], 0) + 1
+    print(f"- 嘗試 {len(att)} 個：{'、'.join(f'{l} {n_line(l)}' for l in LINES)}；結果：{'、'.join(f'{k} {v}' for k, v in c.items())}")
+    print(f"- 元件分布：{'、'.join(f'{k} {len(v)}' for k, v in s.groups())}；最大一群占 {100 * len(s.groups()[0][1]) / len(att):.0f}%" if att else "- 元件分布：無")
+    print(f"- 探索線：{len(ex)} 個，最長 {gap:.1f} 小時沒有新試探；升級 {c.get('升級', 0)} 個，沒接手 {len(s.waiting())} 個")
+    print(f"- 外圈 {len(s.outers)} 次：{'、'.join(o['action'] for o in s.outers) or '無'}；探勘 {len(s.scouts)} 個來源；意外 {len(s.surprises())} 條")
+    print(f"- 中間量有進步但沒採用：{sum(bool(x.get('closed', {}).get('progress')) and x['closed']['type'] != '採用' for x in att)} 個")
+    print(f"- 被規則擋下：{'、'.join(f'{k} {v}' for k, v in sorted(blk.items(), key=lambda x: -x[1])) or '無'}（明細 gates/blocked.tsv）"); print("- 親代樹：\n```\n" + "\n".join(tree(s)) + "\n```")
+
+
+def cmd_close(a, s):
+    r = sh(f"{HERE}/gate", "audit"); print(r.stdout, end="")
+    if r.returncode: raise Stop("還不能收尾\n" + r.stderr.strip())
+    if sh("sha256sum", "-c", "--quiet", f"{s.run}/protected.sha256").returncode: raise Stop("評估檔雜湊不符 → 還原後重跑受影響的嘗試，REVIEW 標 invalid")
+    if "run" in s.jobs().values(): raise Stop("還有工作在跑：" + "、".join(k for k, v in s.jobs().items() if v == "run"))
+    name = os.path.basename(s.run); big = [l[3:] for l in sh("git", "status", "--ignored", "--porcelain", "--", s.run).stdout.splitlines() if l.startswith("!!")]
+    big += glob.glob(f"{L['data_root'][0]}/*{name}*") if L.get("data_root") else []
+    print("可刪的中間檔（刪除由使用者執行；貼進 REVIEW「需要使用者決定的事」）：\n" + "".join(sh("du", "-sh", *big).stdout if big else "無\n") + (f"rm -r {' '.join(shlex.quote(x) for x in big)}" if big else ""))
+    open("autoexp/.unattended_until", "w").write("0\n"); open(ACTIVE, "w").close(); log(s.run, e="end")
+    print("已收尾：解除 hook，恢復需要確認的模式。停止 /loop（ScheduleWakeup stop），commit；不 push、不合併。")
+
+
+def main():
+    if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"): return print(__doc__)
+    ap = argparse.ArgumentParser(prog="flow"); sp = ap.add_subparsers(dest="c", required=True)
+    for c in ("next", "attach", "off", "resume", "outer", "tree", "metrics", "close"): sp.add_parser(c)
+    sp.add_parser("open").add_argument("name"); sp.add_parser("log").add_argument("title")
+    x = sp.add_parser("measure"); x.add_argument("--template", action="store_true"); x.add_argument("--redo", nargs="*")
+    x = sp.add_parser("start"); x.add_argument("--until", required=True); x.add_argument("--allow-dirty", action="store_true")
+    x = sp.add_parser("brief"); x.add_argument("kind", choices=["proposer", "scout", "restart", "review", "verify"]); x.add_argument("id", nargs="?")
+    a = ap.parse_args(); to_root(); run = None
+    try:
+        s = None
+        if a.c not in ("open", "off") and (active() or a.c not in ("next", "attach")): run = run_dir(); s = State(run)
+        globals()["cmd_" + a.c](a, s)
+    except Stop as x:
+        if run: note_block(run, f"flow {a.c}", str(x))
+        sys.exit(f"[FLOW] {x}")
+
+
+main()

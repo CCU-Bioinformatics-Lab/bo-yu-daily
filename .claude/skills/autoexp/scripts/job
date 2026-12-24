@@ -8,10 +8,12 @@ STALE_MIN=${JOB_STALE_MIN:-30}   # log 超過幾分鐘沒更新就標 STALE?
 
 jobs_dir() {
   if [[ -n ${AUTOEXP_JOBS:-} ]]; then echo "$AUTOEXP_JOBS"; return; fi
+  if [[ -n ${AUTOEXP_RUN:-} ]]; then echo "${AUTOEXP_RUN%/}/jobs"; return; fi
   local run
-  run=$(ls -d autoexp/*/ 2>/dev/null | sort | tail -1)
+  run=$(sed -n 's/.*"run": "\([^"]*\)".*/\1/p' autoexp/.active 2>/dev/null)
+  [[ -n $run ]] || run=$(ls -d autoexp/*/ 2>/dev/null | sort | tail -1)
   [[ -n $run ]] || { echo "找不到 autoexp/<日期>/（請在專案根目錄執行，或設 AUTOEXP_JOBS）" >&2; exit 2; }
-  echo "${run}jobs"
+  echo "${run%/}/jobs"
 }
 
 alive() { [[ -s $1.pid ]] && kill -0 "$(cat "$1.pid")" 2>/dev/null; }
@@ -30,8 +32,9 @@ next_name() {  # 去掉結尾的 -A<數字>，找第一個沒用過的 -A02、-A
 }
 
 cmd_run() {
+  local wait=0; [[ ${1:-} == -w ]] && { wait=1; shift; }
   local name=${1:-}; shift || true
-  [[ -n $name && ${1:-} == -- ]] || { echo "用法：job run <名稱> -- <指令...>" >&2; exit 2; }
+  [[ -n $name && ${1:-} == -- ]] || { echo "用法：job run [-w] <名稱> -- <指令...>" >&2; exit 2; }
   shift
   (( $# )) || { echo "缺少指令" >&2; exit 2; }
   [[ $name =~ ^[A-Za-z0-9._-]+$ ]] || { echo "名稱只能用英數字與 . _ -" >&2; exit 2; }
@@ -44,9 +47,13 @@ cmd_run() {
     echo "$name 已用過（紀錄保留不覆蓋）；重試請用新名稱，例如：$(next_name "$d" "$name")" >&2; exit 1
   fi
   printf '%q ' "$@" > "$b.cmd"; echo >> "$b.cmd"
-  setsid bash -c 'echo $$ > "$0.pid"; "$@"; c=$?; date +%s > "$0.end"; echo $c > "$0.exit"' "$b" "$@" > "$b.log" 2>&1 < /dev/null &
+  local mem=${JOB_MEM_GB:-$(sed -n 's/^job_mem_gb *= *\([0-9]*\).*/\1/p' "$(dirname "$(readlink -f "$0")")/../limits.conf")}
+  MEM_KB=$(( ${mem:-0} * 1048576 )) setsid bash -c 'echo $$ > "$0.pid"; (( MEM_KB )) && ulimit -v "$MEM_KB"; "$@"; c=$?; date +%s > "$0.end"; echo $c > "$0.exit"' "$b" "$@" > "$b.log" 2>&1 < /dev/null &
   for _ in 1 2 3 4 5 6 7 8 9 10; do [[ -s $b.pid ]] && break; sleep 0.1; done
   echo "已啟動 $name（pid $(cat "$b.pid" 2>/dev/null)），log：$b.log"
+  (( wait )) || return 0
+  while [[ ! -e $b.exit ]] && alive "$b"; do sleep 0.2; done; sleep 0.1   # -w：短工作等它跑完，直接印結果
+  tail -n 60 "$b.log"; exit "$(cat "$b.exit" 2>/dev/null || echo 1)"
 }
 
 cmd_status() {
@@ -86,7 +93,7 @@ cmd_tail() {
 cmd_kill() {
   local d; d=$(jobs_dir); local b=$d/${1:?用法：job kill <名稱>}
   alive "$b" || { echo "$1 沒有在執行" >&2; exit 1; }
-  kill -- -"$(cat "$b.pid")" 2>/dev/null || kill "$(cat "$b.pid")"
+  pkill -TERM -s "$(cat "$b.pid")" || kill "$(cat "$b.pid")"   # 整個 session，連子程序一起停
   date +%s > "$b.end"; echo killed > "$b.exit"
   echo "已停止 $1"
 }
@@ -97,5 +104,5 @@ case ${1:-} in
   next) shift; d=$(jobs_dir); next_name "$d" "${1:?用法：job next <名稱>}"; echo ;;
   tail) shift; cmd_tail "$@" ;;
   kill) shift; cmd_kill "$@" ;;
-  *) sed -n '2,3p' "$0"; echo "用法：job {run <名稱> -- <指令...>|status|tail <名稱> [行數]|kill <名稱>|next <名稱>}"; exit 2 ;;
+  *) sed -n '2,3p' "$0"; echo "用法：job {run [-w] <名稱> -- <指令...>|status|tail <名稱> [行數]|kill <名稱>|next <名稱>}"; exit 2 ;;
 esac

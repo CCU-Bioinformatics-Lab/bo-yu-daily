@@ -1,165 +1,137 @@
 #!/usr/bin/env python3
-"""autoexp 的強制關卡。`job run` 會先呼叫 `gate check`，沒過就不啟動實驗。從專案根目錄執行。
-紀錄只追加在 autoexp/<日期>/gates/events.jsonl（用 AUTOEXP_RUN 可指定執行資料夾）。
+"""autoexp 的登記與判定。`job run` 會先呼叫 `gate check`，沒過就不啟動。規則在 rules.py，數字門檻在 limits.conf。
+分數、門檻、p 值都由 gate 從逐單位結果表算，不接受手填。結果表的格式：unit outcome(ok|wrong) mid [group]；嘗試另外要 evidence where。
 
+開場
   gate input --files <轉檔程式…> --bad '<指令>' -- <檢查指令…>   輸入逐欄核對；--bad 是同一個檢查跑在故意弄壞的輸入上，必須失敗
-  gate factors <因素…>                                          宣告評估資料裡同時存在的困難因素（只能增加）
-  gate factor <因素|all-on> --base <分數> --oracle <分數> --evidence <檔案>   只拿掉這一項時，基線與真值上限的分數
-  gate issue open <ID> --file <出錯的檔案> --desc <說明>        輸入或工具有錯：修好前不能跑新嘗試
-  gate issue close <ID>                                         檔案要真的改過，而且之後重跑過 gate input
-  gate issue waive <ID> --reason <理由>                         只有修正超出授權時用；REVIEW 必須寫出這個 ID
-  gate sources [--pick <每類幾個>] [--type <類>] [--all]        探勘來源（autoexp/sources.conf）用過幾次；--pick 從最少用過的抽
-  gate scout <來源路徑> --obs <看到什麼，含數字> --lead <可以試什麼，或「無」> --evidence <執行資料夾裡的檔案>   登記一次探勘
-  gate new <嘗試ID> --line <主線|第二線|探索> [--source <探勘過的來源，探索線必填>] --component <改動的元件> --mech <機制> --expect <預期> --trigger <觸發量的定義> --kill <放棄條件>
-  gate merge <元件> <併入的元件>                                外圈的分群 subagent 判定兩個元件其實同機制時合併（不能拆回）
-  gate close <嘗試ID> --score <分數> --trigger-n <次數> --type <結果類型> [--trace <證據去向.tsv>]
-  gate lang <第三方工具的路徑或名稱> --reason <理由>            實驗與測試一律用 Rust；只有不能改寫的第三方工具可以登記例外，REVIEW 必須寫出它
+  gate exact <欄位> --reason <理由>                             這個輸入欄位在真實資料裡也沒有誤差（例如讀數本身），不用做加誤差的測試
+  gate components --pipeline <流程的每一段…> --other <…>        宣告元件；pipeline 的每一段都要量「只把這一段換成真值」
+  gate components --add <元件> [--in-pipeline] --reason <理由>   第一個嘗試之後，每做一次外圈才能加一個
+  gate factors <因素…>                                          評估資料裡同時存在的困難因素（只能增加）
+  gate mid <名稱> --better high|low                             中間量：連續、每個單位都有、比總分靈敏
+  gate ideas                                                    跨次點子清單（autoexp/ideas.tsv）
+  gate idea <ID…> --decide 排入|延後|不做 --reason <理由>       開場逐條處理
+  gate idea --add '<點子>' --mech <機制> [--reason <出處>]
+  （量測用 flow measure，不在這裡填分數）
+探勘與外圈
+  gate sources [--pick <每類幾個>] [--type <類>] [--all]        探勘來源用過幾次；--pick 從最少用過的抽
+  gate scout <來源路徑> --obs <看到什麼，含數字> --lead <可以試什麼，或「無」> --evidence <執行資料夾裡的檔案>
+  gate outer --action 深入|換表示|相鄰問題|換方向 --card <方向卡.md> --cands <候選.tsv>   候選表頭 cand mech surprise decision reason；decision 是 做／排後／去掉／併入
+嘗試
+  gate new <ID> --line 主線|第二線|探索 --component <元件> --parent base|<嘗試ID> --mech <機制> --expect <預期> --trigger <觸發量的定義> --kill <放棄條件>
+           [--source <探勘路徑|S<意外>|O<外圈>.<候選>|I<點子>>（探索線必填）] [--why <主線不打損失最大那一段的理由>]
+  gate close <ID> --type <類型> --trigger-n <次數> --trace <逐單位結果表.tsv>    採用另需 --verify <獨立驗證報告>；探索線可用 --evidence <檔案> 代替 --trace
+  gate merge <元件> <併入的元件>                                兩個元件其實同機制時合併（不能拆回）
+  gate issue open <ID> --file <出錯的檔案> --desc <說明> | close <ID> | waive <ID> --reason <理由>
+  gate lang <第三方工具> --reason <理由>                        只有不能改寫成 Rust 的第三方工具可以登記
   gate status | gate check <工作名稱> [-- <指令…>] | gate audit [執行資料夾]
 
-結果類型：採用、機制錯、瓶頸判斷錯、證據沒用到、未觸發、資訊上限、實作或資源、只量了上限
-證據去向.tsv：表頭 unit evidence outcome where；每個評估單位一列（能支持正解的證據有幾筆、ok 或 wrong、證據最後被放到哪裡）
-工作名稱：嘗試用 <嘗試ID>-A01；不算嘗試的用開頭 pre-（基線、因素、輸入檢查）、diag-（診斷）、ctl-（對照）、aud-（稽核、保留組）
+類型：採用、升級（探索線試探成功，交給主線接手）、機制錯、瓶頸判斷錯、證據沒用到、未觸發、資訊上限、實作或資源、只量了上限
+工作名稱：嘗試用 <ID>-A01；不算嘗試的用開頭 pre-（基線、量測）、diag-（診斷）、ctl-neg-／ctl-pos-（陰性／陽性對照）、aud-（稽核）、aud-hold-<保留組>-（保留組）
 """
-import argparse, csv, glob, hashlib, json, os, random, re, shlex, subprocess, sys, time
-
-FREE = ("pre-", "diag-", "ctl-", "aud-")
-TYPES = ["採用", "機制錯", "瓶頸判斷錯", "證據沒用到", "未觸發", "資訊上限", "實作或資源", "只量了上限"]
-MAX_SAME, MAX_SHARE, MAX_OPEN = 3, 0.5, 3
-CONF, SCOUT_H, EXPLORE = "autoexp/sources.conf", 3, 4   # 探勘清單；最久幾小時要探勘一次；每幾個嘗試至少 1 個屬於探索線
-LANG_FROM = 1797940800   # 2026-12-22 20:00；更早開始的執行不檢查資料夾裡的程式語言
-EXT = r"\.(?:py|R|r|ipynb|pl|jl)"
-INTERP = re.compile(r"(?<![^\s\"'`(|;&=])(?:[^\s\"'`(|;&=]*/)?(?:python[\d.]*|pypy[\d.]*|ipython[\d.]*|jupyter|Rscript|R|perl|julia)(?=$|[\s\"'`);|&])")
-SCRIPT = re.compile(r"[^\s\"'`(|;&=]+" + EXT + r"(?=$|[\s\"'`);|&])")
-PLOT = re.compile(r"(?:^|/)plot_[^/\s]*" + EXT + "$")
-
-
-def die(msg):
-    sys.exit(f"[GATE] {msg}")
-
-
-def run_dir():
-    if os.environ.get("AUTOEXP_RUN"):
-        return os.environ["AUTOEXP_RUN"].rstrip("/")
-    if os.environ.get("AUTOEXP_JOBS"):
-        return os.path.dirname(os.environ["AUTOEXP_JOBS"].rstrip("/")) or "."
-    d = sorted(glob.glob("autoexp/*/"))
-    return d[-1].rstrip("/") if d else die("找不到 autoexp/<日期>/（請在專案根目錄執行）")
-
-
-def sha(p):
-    return hashlib.sha256(open(p, "rb").read()).hexdigest() if os.path.isfile(p) else None
-
-
-def lang_hits(text, allowed, here=".", seen=None):
-    """Command lines, also inside shell scripts they start, that run something not written in Rust or shell."""
-    seen, out = set() if seen is None else seen, []
-    for line in re.sub(r"\\\n", " ", text).splitlines():
-        if line.lstrip().startswith("#"): continue
-        for part in re.split(r"&&|\|\||[;|]", line):
-            code = SCRIPT.findall(part)
-            if (code or INTERP.search(part)) and not (code and all(PLOT.search(x) for x in code)) and not any(t in part for t in allowed): out.append(part.strip()[:120])
-            for w in re.findall(r"[^\s\"'`(|;&=<>]+", part):
-                v = r"\$(?:\{[^}]*\}|\w+)"   # $HERE/arms/$A.sh: a leading variable is taken as this script's folder, others match anything
-                files = [w, os.path.join(here, w)] if "$" not in w else glob.glob(re.sub(v, "*", re.sub("^" + v + "/", lambda _: glob.escape(here) + "/", w))) if w.endswith(".sh") else []
-                for f in files:
-                    if not os.path.isfile(f) or os.path.realpath(f) in seen: continue
-                    seen.add(os.path.realpath(f)); head = open(f, "rb").readline(200).decode("latin-1")
-                    if head.startswith("#!") and INTERP.search(head[2:]) and not code and not any(t in part for t in allowed): out.append(part.strip()[:120])
-                    elif f.endswith(".sh") or re.match(r"#!.*\b(?:ba|z|k|da)?sh\b", head): out += [f"{os.path.basename(f)}: {x}" for x in lang_hits(open(f, errors="replace").read(), allowed, os.path.dirname(f) or ".", seen)]
-                    if "$" not in w: break
-    return list(dict.fromkeys(out))
+import sys
+sys.dont_write_bytecode = True
+import argparse, csv, glob, os, re, shlex, shutil, subprocess, time
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+from rules import *
 
 
 def lang_stop(cmds, s):
     hits = [h for c in cmds for h in lang_hits(c, s.tools)]
-    if hits: die("實驗與測試一律用 Rust，這些不是：\n  - " + "\n  - ".join(hits[:8]) + "\n改寫成 Rust 執行檔；畫圖用 plot_ 開頭的檔名；不能改寫的第三方工具用 gate lang 登記")
+    if hits: raise Stop("實驗與測試一律用 Rust，這些不是：\n  - " + "\n  - ".join(hits[:8]) + "\n→ 改寫成 Rust 執行檔；畫圖用 plot_ 開頭的檔名；不能改寫的第三方工具用 gate lang 登記")
 
 
-def sources(run):
-    """{path: [type, earlier runs that opened it, first line of its description]}; opened = scouted, or named in a run's records."""
-    if not os.path.isfile(CONF): die(f"沒有 {CONF}。每行一個來源：<類別><TAB><路徑，可用 *>，例如 data、paper、experiment")
-    out, texts = {}, []
-    for d in sorted(glob.glob("autoexp/*/")):
-        if os.path.realpath(d) == os.path.realpath(run): continue
-        ev = f"{d}gates/events.jsonl"
-        texts.append("\n".join(open(f, errors="replace").read() for f in [*glob.glob(d + "*.md"), *([ev] if os.path.exists(ev) else [])]).lower())
-    for l in open(CONF):
-        if l.strip() and not l.startswith("#"):
-            k, pat = l.split("#")[0].split(None, 1)
-            for f in sorted(glob.glob(pat.strip())):
-                if os.path.basename(f) in ("README.md", "index.md", "INDEX.md"): continue
-                f = f.rstrip("/")
-                if os.path.realpath(f).startswith(os.path.realpath(run) + "/"): continue
-                head = next((x for x in [f + "/README.md", f + "/summary.md", f] if os.path.isfile(x)), None)
-                txt = next((x.strip("# \n") for x in open(head, errors="replace") if x.strip("#= \n")), "") if head and head.endswith((".md", ".txt")) else "、".join(sorted(os.listdir(f))[:6]) if os.path.isdir(f) else ""
-                out[f] = [k, 0, txt[:110]]
-    parts = {f: set(f.lower().split("/")) for f in out}
-    for f, v in out.items():   # a name that also occurs in another source's path counts only together with its parent folder
-        up, name = f.lower().split("/")[-2:] if "/" in f else ("", f.lower())
-        key = f"{up}/{name}" if any(name in q for g, q in parts.items() if g != f and not g.startswith(f + "/")) else name
-        v[1] = sum(key in x for x in texts)
-    return out
+def bullets(head, p):
+    if p: raise Stop(head + "：\n  - " + "\n  - ".join(p))
 
 
-def log(run, **e):
-    os.makedirs(f"{run}/gates", exist_ok=True)
-    with open(f"{run}/gates/events.jsonl", "a") as f:
-        f.write(json.dumps({"t": time.time(), **e}, ensure_ascii=False) + "\n")
+# ---------- 開場 ----------
+def cmd_input(a, s):
+    if not a.cmd: raise Stop("缺少檢查指令（-- 之後）")
+    for p in a.files:
+        if not os.path.isfile(p): raise Stop(f"沒有檔案 {p}")
+    lang_stop([shlex.join(a.cmd), a.bad], s)
+    r = subprocess.run(a.cmd, capture_output=True, text=True)
+    rows = [l.split(None, 3)[1:] for l in r.stdout.splitlines() if l.startswith("FIELD ") and len(l.split()) >= 3]
+    bad = [" ".join(x) for x in rows if x[1] != "ok"]
+    if not rows: bad.append("檢查沒有輸出任何 FIELD <欄位> <ok|bad> <說明>")
+    if r.returncode and not bad: bad.append(f"檢查指令失敗（{r.returncode}）{r.stderr[-300:]}")
+    lost = s.fields - {x[0] for x in rows}
+    if lost: bad.append("這次少核對了之前有的欄位：" + "、".join(sorted(lost)))
+    b = subprocess.run(a.bad, shell=True, capture_output=True, text=True)
+    if not re.search(r"^FIELD \S+ bad", b.stdout, re.M): bad.append("故意弄壞的輸入沒有被抓到（沒有任何 FIELD … bad）：這個檢查沒有鑑別力")
+    log(s.run, e="input", ok=not bad, bad=bad, fields=[x[0] for x in rows], files={p: sha(p) for p in a.files}, cmd=a.cmd, badcmd=a.bad)
+    print(r.stdout, end="")
+    if bad: raise Stop("輸入核對沒過：" + "；".join(bad))
+    print(f"輸入核對通過：{len(rows)} 個欄位；弄壞的輸入有被抓到")
 
 
-class State:
-    def __init__(self, run):
-        self.run, self.input, self.factors, self.done, self.issues, self.att, self.alias, self.fields = run, None, [], {}, {}, {}, {}, set()
-        self.tools, self.t0, self.scouts = {}, None, {}
-        p = f"{run}/gates/events.jsonl"
-        for e in map(json.loads, open(p)) if os.path.exists(p) else []:
-            k = e["e"]; self.t0 = self.t0 or e["t"]
-            if k == "input": self.input = e; self.fields |= set(e["fields"]) if e["ok"] else set()
-            elif k == "factors": self.factors += [f for f in e["names"] if f not in self.factors]
-            elif k == "factor": self.done[e["name"]] = e
-            elif k == "issue": self.issues[e["id"]] = {**self.issues.get(e["id"], {}), **e}
-            elif k == "new": self.att[e["id"]] = e
-            elif k == "scout": self.scouts[e["path"]] = e
-            elif k == "lang": self.tools[e["tool"]] = e["reason"]
-            elif k == "merge": self.alias[e["a"]] = e["b"]
-            elif k == "close": self.att[e["id"]]["closed"] = e
-
-    def input_problem(self):
-        if not self.input: return "還沒有做輸入逐欄核對（gate input）"
-        if not self.input["ok"]: return "最近一次輸入核對沒過：" + "；".join(self.input["bad"])
-        ch = [p for p, h in self.input["files"].items() if sha(p) != h]
-        return f"輸入核對過期，檔案在核對後改過：{'、'.join(ch)}；重跑 gate input" if ch else None
-
-    def problems(self):
-        out = [self.input_problem()]
-        for i, v in self.issues.items():
-            if v["state"] == "open": out.append(f"輸入錯誤 {i} 還沒從源頭修好（{v['file']}：{v['desc']}）")
-        if len(self.factors) < 2: out.append("還沒宣告評估資料的困難因素（gate factors，至少 2 項）")
-        miss = [f for f in ["all-on", *self.factors] if f not in self.done]
-        if miss: out.append("還沒量逐項拿掉的分數（gate factor）：" + "、".join(miss))
-        return [x for x in out if x]
-
-    def root(self, c):
-        while c in self.alias: c = self.alias[c]
-        return c
-
-    def share_problem(self, comp):
-        """Failed or running attempts on one component; adopted ones do not count as going in circles."""
-        comp = self.root(comp)
-        live = [a for a in self.att.values() if a.get("closed", {}).get("type") != "採用"]
-        n, tot = sum(self.root(a["component"]) == comp for a in live) + 1, len(live) + 1
-        if n > MAX_SAME and n / tot > MAX_SHARE:
-            return f"元件「{comp}」會變成 {n}/{tot} 個未成功的嘗試（上限：超過 {MAX_SAME} 個時不得過半）。先做別的元件，或做外圈換方向"
+def cmd_exact(a, s):
+    if a.field not in s.fields: raise Stop(f"沒有核對過欄位 {a.field}；目前有：{'、'.join(sorted(s.fields))}")
+    if f"leak:{a.field}" in s.meas and any(x.startswith(a.field + "（") for x in s.leaks()): raise Stop(f"{a.field} 加上誤差後分數會垮，不能改稱沒有誤差 → 把誤差加進轉檔")
+    log(s.run, e="exact", field=a.field, reason=a.reason)
 
 
-    def scout_problem(self):
-        src = sources(self.run); kinds = {v[0] for v in src.values()}; got = {e["type"] for e in self.scouts.values()}
-        if kinds - got: return f"這次還沒探勘過：{'、'.join(sorted(kinds - got))}。先 gate sources --pick 2，實際打開、算出數字後 gate scout"
-        if any(not v[1] for v in src.values()) and not any(e["before"] == 0 for e in self.scouts.values()): return "探勘的都是以前用過的來源；至少要有 1 個從沒用過的"
-        h = (time.time() - max(e["t"] for e in self.scouts.values())) / 3600
-        if h > SCOUT_H: return f"距離上次探勘已 {h:.1f} 小時（上限 {SCOUT_H}）。先探勘再開新嘗試"
+def cmd_components(a, s):
+    if a.add:
+        if s.att and s.comp_adds >= len(s.outers): raise Stop("開跑後要加元件，先做一次外圈（避免用新名字躲過同元件上限）→ flow outer")
+        if not a.reason: raise Stop("--add 需要 --reason（和現有元件的機制差在哪裡）")
+        if a.add in s.comps: raise Stop(f"{a.add} 已經有了")
+        return log(s.run, e="components", pipeline=[a.add] if a.in_pipeline else [], other=[] if a.in_pipeline else [a.add], reason=a.reason)
+    if s.comps: raise Stop(f"已宣告：{'、'.join(s.comps)}；要加用 --add")
+    if len(a.pipeline or []) < 2: raise Stop("--pipeline 至少 2 段（例如 分群似然 群數 排樹）")
+    log(s.run, e="components", pipeline=a.pipeline, other=a.other or [])
 
 
+def cmd_mid(a, s):
+    if s.open_att(): raise Stop(f"還有嘗試沒結案（{'、'.join(s.open_att())}），不能換中間量")
+    if s.meas: print("中間量換了：量測要重做（結果表的 mid 欄意義不同）→ 改 measure.tsv 的指令後 flow measure --redo")
+    log(s.run, e="mid", name=a.name, better=a.better)
+
+
+def cmd_ideas(a, s):
+    for r in read_ideas():
+        if a.all or r["status"] == "待做": print(f"{r['id']}\t{r['status']}\t延後 {r['deferred']} 次\t{'這次：' + s.ideas[r['id']]['decide'] if r['id'] in s.ideas else '這次還沒處理'}\t{r['idea']}（{r['mech']}）\t{r['note']}")
+
+
+def cmd_idea(a, s):
+    if a.add:
+        if not a.mech: raise Stop("--add 需要 --mech（一句話機制）")
+        return print("已加入", add_idea(s.run, a.add, a.mech, f"{os.path.basename(s.run)}：{a.reason or ''}"))
+    if not (a.ids and a.decide and a.reason): raise Stop("用法：gate idea <ID…> --decide 排入|延後|不做 --reason <理由>")
+    rows = read_ideas(); by = {r["id"]: r for r in rows}
+    for i in a.ids:
+        r = by.get(i)
+        if not r or r["status"] != "待做": raise Stop(f"{i} 不在待做清單")
+        if s.ideas.get(i, {}).get("decide") in ("延後", "不做"): raise Stop(f"{i} 這次已經處理過")
+        if a.decide == "延後":
+            if int(r["deferred"]) >= L["max_defer"]: raise Stop(f"{i} 已延後 {r['deferred']} 次，不能再延後 → 這次排一個便宜的試探（排入），或寫清楚為什麼不做（不做）")
+            r["deferred"] = int(r["deferred"]) + 1
+        if a.decide == "不做": r["status"] = "不做"
+        if a.decide != "排入": r["note"] = f"{r['note']}；{os.path.basename(s.run)} {a.decide}：{' '.join(a.reason.split())}"
+    write_ideas(rows)
+    for i in a.ids: log(s.run, e="idea", id=i, decide=a.decide, reason=a.reason)
+
+
+def cmd_factors(a, s): log(s.run, e="factors", names=a.names)
+
+
+def cmd_issue(a, s):
+    v = s.issues.get(a.id)
+    if a.action == "open":
+        if not (a.file and a.desc and os.path.isfile(a.file)): raise Stop("open 需要 --file（存在的檔案）與 --desc")
+        log(s.run, e="issue", id=a.id, state="open", file=a.file, desc=a.desc, sha=sha(a.file), opened=time.time())
+    elif not v or v["state"] != "open": raise Stop(f"沒有未解決的 {a.id}")
+    elif a.action == "close":
+        if sha(v["file"]) == v["sha"]: raise Stop(f"{v['file']} 沒有改過。在別處繞過不算修好")
+        if s.input_problem() or s.input["t"] < v["opened"]: raise Stop("修好後要先重跑 gate input 並通過")
+        log(s.run, e="issue", id=a.id, state="closed")
+    else:
+        if not a.reason: raise Stop("waive 需要 --reason（為什麼超出授權）")
+        log(s.run, e="issue", id=a.id, state="waived", reason=a.reason)
+
+
+# ---------- 探勘與外圈 ----------
 def cmd_sources(a, s):
     src = {f: v for f, v in sources(s.run).items() if a.type in (None, v[0])}
     show = lambda f: print(f"{src[f][0]}\t用過 {src[f][1]} 次{'，這次已探勘' if f in s.scouts else ''}\t{f}\t{src[f][2]}")
@@ -174,165 +146,228 @@ def cmd_sources(a, s):
     if a.all: [show(f) for f in sorted(src, key=lambda f: (src[f][0], src[f][1], f))]
 
 
+def in_run(s, p, what):
+    e = os.path.realpath(p)
+    if not os.path.isfile(e) or not os.path.getsize(e) or not e.startswith(os.path.realpath(s.run) + "/"): raise Stop(f"{what} 要是這次執行資料夾裡、非空的檔案")
+    return e
+
+
 def cmd_scout(a, s):
     src = sources(s.run); f = a.path.rstrip("/")
-    if f not in src: die(f"{f} 不在探勘清單；用 gate sources --all 看路徑，或加進 {CONF}")
-    if f in s.scouts: die(f"{f} 這次已經探勘過")
-    if not re.search(r"\d", a.obs) or len(a.obs) < 15: die("--obs 要寫實際看到的東西，並且有數字")
-    e = os.path.realpath(a.evidence)
-    if not os.path.isfile(e) or not os.path.getsize(e) or not e.startswith(os.path.realpath(s.run) + "/"): die("--evidence 要是這次執行資料夾裡、非空的檔案（算出來的表或摘錄）")
-    if e in [v["evidence"] for v in s.scouts.values()]: die("這個證據檔已經給別的來源用過")
+    if f not in src: raise Stop(f"{f} 不在探勘清單；用 gate sources --all 看路徑，或加進 {CONF}")
+    if f in s.scouts: raise Stop(f"{f} 這次已經探勘過")
+    if not re.search(r"\d", a.obs) or len(a.obs) < 15: raise Stop("--obs 要寫實際看到的東西，並且有數字")
+    e = in_run(s, a.evidence, "--evidence（算出來的表或摘錄）")
+    if e in [v["evidence"] for v in s.scouts.values()]: raise Stop("這個證據檔已經給別的來源用過")
     log(s.run, e="scout", path=f, type=src[f][0], before=src[f][1], obs=a.obs, lead=a.lead, evidence=e)
     print(f"已登記；這次探勘 {len(s.scouts) + 1} 個來源。把觀察寫進 SURPRISES")
 
 
-def cmd_input(a, s):
-    if not a.cmd: die("缺少檢查指令（-- 之後）")
-    for p in a.files:
-        if not os.path.isfile(p): die(f"沒有檔案 {p}")
-    lang_stop([shlex.join(a.cmd), a.bad], s)
-    r = subprocess.run(a.cmd, capture_output=True, text=True)
-    rows = [l.split(None, 3)[1:] for l in r.stdout.splitlines() if l.startswith("FIELD ") and len(l.split()) >= 3]
-    bad = [" ".join(x) for x in rows if x[1] != "ok"]
-    if not rows: bad.append("檢查沒有輸出任何 FIELD <欄位> <ok|bad> <說明>")
-    if r.returncode and not bad: bad.append(f"檢查指令失敗（{r.returncode}）{r.stderr[-300:]}")
-    lost = s.fields - {x[0] for x in rows}
-    if lost: bad.append("這次少核對了之前有的欄位：" + "、".join(sorted(lost)))
-    b = subprocess.run(a.bad, shell=True, capture_output=True, text=True)
-    caught = re.search(r"^FIELD \S+ bad", b.stdout, re.M)
-    if not caught: bad.append("故意弄壞的輸入沒有被抓到（沒有任何 FIELD … bad）：這個檢查沒有鑑別力")
-    log(s.run, e="input", ok=not bad, bad=bad, fields=[x[0] for x in rows], files={p: sha(p) for p in a.files}, cmd=a.cmd, badcmd=a.bad)
-    print(r.stdout, end="")
-    if bad: die("輸入核對沒過：" + "；".join(bad))
-    print(f"輸入核對通過：{len(rows)} 個欄位；弄壞的輸入有被抓到")
+def cmd_outer(a, s):
+    if not s.start: raise Stop("還在開場 → flow next")
+    last = s.outers[-1]["t"] if s.outers else s.start["t"]
+    if not any(e["t"] > last for e in s.scouts.values()): raise Stop("這次外圈還沒探勘新來源 → gate sources --pick 2，看完 gate scout")
+    in_run(s, a.card, "--card"); in_run(s, a.cands, "--cands")
+    rows = list(csv.DictReader(open(a.cands), delimiter="\t"))
+    if not rows or not {"cand", "mech", "surprise", "decision", "reason"} <= set(rows[0]): raise Stop("候選表頭要有 cand mech surprise decision reason")
+    if len(rows) < L["proposers"]: raise Stop(f"只有 {len(rows)} 個候選；每個獨立 subagent 交 1 個，至少 {num(L['proposers'])} 個（同機制的也各留一列，decision 寫「併入」）")
+    if len({r["cand"] for r in rows}) < len(rows) or not all(re.fullmatch(r"[A-Za-z0-9]+", r["cand"]) for r in rows): raise Stop("cand 用不重複的英數代號，例如 C1")
+    for r in rows:
+        if r["decision"] not in ("做", "排後", "去掉", "併入"): raise Stop(f"{r['cand']} 的 decision 只能是 做／排後／去掉／併入")
+        if r["decision"] != "做" and not (r["reason"] or "").strip(): raise Stop(f"{r['cand']} 要寫 reason")
+        if r["decision"] == "去掉" and re.search("效益|預估|預期.{0,6}(低|小)|應該沒|大概", r["reason"]): raise Stop(f"{r['cand']}：預估效益低不是去掉的理由 → 改成「排後」，或先做一次便宜的試探。能去掉的只有重複、超出硬限制、資料不存在、失敗過且條件沒變")
+    do = [r for r in rows if r["decision"] == "做"]
+    if not do: raise Stop("至少要有 1 個候選是「做」；全部不行就把理由回給同樣的 subagent 再要一輪")
+    if not any(re.search(r"S\d+", r["surprise"] or "") and set(re.findall(r"S\d+", r["surprise"])) <= s.surprises() for r in do): raise Stop(f"「做」的候選至少 1 個要連回 SURPRISES 裡的意外（目前有 {'、'.join(sorted(s.surprises())) or '無'}）")
+    if a.action == "深入":
+        g = s.groups()
+        if len(s.att) > L["same_component"] and len(g[0][1]) / len(s.att) > L["same_share"]: raise Stop(f"「{g[0][0]}」已占 {len(g[0][1])}/{len(s.att)} 個嘗試，這次不能再選「深入」")
+        if len(s.outers) >= 2 and all(o["action"] == "深入" for o in s.outers[-2:]): raise Stop("連續兩次外圈都選「深入」，這次要選別的動作")
+    o = f"O{len(s.outers) + 1}"; log(s.run, e="outer", id=o, action=a.action, card=a.card, cands=rows, surprises=len(s.surprises()))
+    for r in rows:
+        if r["decision"] == "排後": print(r["cand"], "排後 → 記進跨次點子", add_idea(s.run, r["mech"], r["mech"], os.path.basename(s.run) + f" {o}.{r['cand']}：" + r["reason"]))
+    print(f"已登記外圈 {o}；接著用 --source {o}.<候選> 開：{'、'.join(r['cand'] for r in do)}")
 
 
-def cmd_issue(a, s):
-    v = s.issues.get(a.id)
-    if a.action == "open":
-        if not (a.file and a.desc and os.path.isfile(a.file)): die("open 需要 --file（存在的檔案）與 --desc")
-        log(s.run, e="issue", id=a.id, state="open", file=a.file, desc=a.desc, sha=sha(a.file), opened=time.time())
-    elif not v or v["state"] != "open": die(f"沒有未解決的 {a.id}")
-    elif a.action == "close":
-        if sha(v["file"]) == v["sha"]: die(f"{v['file']} 沒有改過。在別處繞過不算修好")
-        if s.input_problem() or s.input["t"] < v["opened"]: die("修好後要先重跑 gate input 並通過")
-        log(s.run, e="issue", id=a.id, state="closed")
-    else:
-        if not a.reason: die("waive 需要 --reason（為什麼超出授權）")
-        log(s.run, e="issue", id=a.id, state="waived", reason=a.reason)
-
-
-def cmd_merge(a, s):
-    if s.root(a.a) == s.root(a.b): die("已經是同一個元件")
-    log(s.run, e="merge", a=s.root(a.a), b=s.root(a.b))
+# ---------- 嘗試 ----------
+def known_source(s, x):
+    """探索線的題目可以來自探勘、意外、外圈候選或跨次點子。"""
+    x = (x or "").rstrip("/")
+    if x in s.scouts or x in s.surprises() or s.ideas.get(x, {}).get("decide") in ("排入", "新增"): return True
+    return any(x == f"{o['id']}.{r['cand']}" and r["decision"] == "做" for o in s.outers for r in o["cands"])
 
 
 def cmd_new(a, s):
-    if not re.fullmatch(r"[A-Za-z0-9._]+", a.id) or a.id.startswith(tuple(x[:-1] for x in FREE)): die("嘗試 ID 只能用英數字、. 與 _，且不能用 pre／diag／ctl／aud 開頭")
-    if a.id in s.att: die(f"{a.id} 已登記過")
-    p = s.problems()
-    if p: die("不能開始新嘗試：\n  - " + "\n  - ".join(p))
-    op = [i for i, v in s.att.items() if "closed" not in v]
-    if len(op) >= MAX_OPEN: die(f"還有 {len(op)} 個嘗試沒有結案（{'、'.join(op)}）。先 gate close")
+    if not re.fullmatch(r"[A-Za-z0-9._]+", a.id) or a.id.startswith(tuple(x[:-1] for x in FREE)) or a.id in ("base", "floor", "oracle"): raise Stop("嘗試 ID 只能用英數字、. 與 _，且不能用 pre／diag／ctl／aud 開頭或 base／floor／oracle")
+    if a.id in s.att: raise Stop(f"{a.id} 已登記過")
+    bullets("不能開始新嘗試", s.problems())
+    if s.start and s.left() <= 0: raise Stop("已過截止時間 → 收尾：flow next")
+    ex = a.line == "探索"; op = [i for i in s.open_att() if (s.att[i]["line"] == "探索") == ex]; cap = L["max_open_explore" if ex else "max_open"]
+    if len(op) >= cap: raise Stop(f"{'探索線' if ex else '主線與第二線'}還有 {len(op)} 個嘗試沒有結案（{'、'.join(op)}）→ 先 gate close")
+    if a.component not in s.comps: raise Stop(f"元件「{a.component}」沒有宣告；目前有 {'、'.join(s.comps)} → 選機制實際改到的那一個；真的都不是，才 gate components --add")
     q = s.share_problem(a.component) or s.scout_problem()
-    if q: die(q)
-    if a.line == "探索" and (a.source or "").rstrip("/") not in s.scouts: die("探索線的嘗試要用 --source 連回這次探勘過的來源（gate scout）")
-    n, ex = len(s.att) + 1, sum(v.get("line") == "探索" for v in s.att.values())
-    if a.line != "探索" and ex < n // EXPLORE: die(f"探索線只有 {ex}/{n} 個嘗試（每 {EXPLORE} 個至少 1 個）。先做探索線")
-    log(s.run, e="new", id=a.id, line=a.line, source=a.source, component=a.component, mech=a.mech, expect=a.expect, trigger=a.trigger, kill=a.kill)
-    print(f"已登記 {a.id}；用 job run {a.id}-A01 -- … 啟動")
+    if not s.start: q = q or "開場還沒結束 → flow start --until '<截止時間>'"
+    if q: raise Stop(q)
+    if ex:
+        if not known_source(s, a.source): raise Stop("探索線的嘗試要用 --source 連回題目的來源：探勘過的路徑、SURPRISES 的 S<編號>、外圈候選 O<編號>.<候選>、或跨次點子 I<編號>")
+    else:
+        if s.outer_due(): raise Stop(f"{s.outer_due()}，主線先停 → flow outer（探索線不受限）")
+        if explore_due(s): raise Stop(explore_due(s))
+        w = s.waiting()
+        if w and a.parent not in w: raise Stop(f"試探 {'、'.join(w)} 已升級、還沒接手 → 這個嘗試的 --parent 要是它（把新機制接進目前最好的做法，用主指標評估）")
+        top = s.losses()
+        if top and top[0][0] > 0 and s.root(a.component) != s.root(top[0][1]) and a.line == "主線" and not a.why and not w: raise Stop(f"換成真值後多對最多的是「{top[0][1]}」（+{top[0][0]}；{'、'.join(f'{c} +{d}' for d, c in top[1:])}）→ 主線先打它，或用 --why 寫理由")
+    if a.parent != "base":
+        v = s.att.get(a.parent)
+        if not v or "closed" not in v: raise Stop(f"--parent 要是 base 或已結案的嘗試（{a.parent} 不是）")
+        c = v["closed"]
+        if not (s.good(v) or c.get("near")): raise Stop(f"{a.parent} 沒有進步，也不在雜訊內，不能當親代 → 用 base 或 {s.best()}")
+        if c.get("iv") and c["iv"] != s.iv: raise Stop(f"{a.parent} 是用舊的輸入跑的 → 先用新輸入重跑成一個新嘗試")
+    log(s.run, e="new", id=a.id, line=a.line, source=a.source, parent=a.parent, component=a.component, mech=a.mech, expect=a.expect, trigger=a.trigger, kill=a.kill, why=a.why)
+    print(f"已登記 {a.id}（從 {a.parent} 改）；用 job run {a.id}-A01 -- … 啟動")
 
 
 def cmd_close(a, s):
-    v = s.att.get(a.id) or die(f"沒有登記 {a.id}")
-    if "closed" in v: die(f"{a.id} 已結案")
-    ev = wrong = unused = 0
-    if a.trigger_n == 0 and a.type not in ("未觸發", "實作或資源"): die("觸發 0 次代表機制沒有被測到，類型只能是「未觸發」或「實作或資源」")
-    if a.trace and not os.path.isfile(a.trace): die(f"沒有檔案 {a.trace}")
-    if a.trace:
-        rows = list(csv.DictReader(open(a.trace), delimiter="\t"))
-        if not rows or not {"unit", "evidence", "outcome", "where"} <= set(rows[0]): die("trace 需要表頭 unit evidence outcome where，至少一列")
-        if any(r["outcome"] not in ("ok", "wrong") for r in rows): die("outcome 只能是 ok 或 wrong")
-        ev = sum(float(r["evidence"]) > 0 for r in rows); wrong = sum(r["outcome"] == "wrong" for r in rows)
-        bad = [r for r in rows if float(r["evidence"]) > 0 and r["outcome"] == "wrong"]; unused = len(bad)
-        if any(not (r["where"] or "").strip() for r in bad): die("有證據卻仍錯的單位，where 要寫出證據最後被放到哪裡")
-    elif a.type not in ("採用", "實作或資源"): die("沒成功的嘗試要附 --trace（逐單位的證據去向），不能只報總分")
-    if a.type == "資訊上限" and unused: die(f"{unused} 個單位有證據卻仍然錯（{'、'.join(r['unit'] for r in bad[:5])}…），不能判資訊上限；類型用「證據沒用到」")
-    if a.type == "資訊上限" and not wrong: die("trace 沒有任何 wrong 的單位，看不出是什麼的上限")
-    log(s.run, e="close", id=a.id, score=a.score, trigger_n=a.trigger_n, type=a.type, trace=a.trace, units_wrong=wrong, units_with_evidence=ev, units_unused=unused)
-    print(f"{a.id} 結案：{a.type}；錯 {wrong} 個單位，其中有證據卻沒用到 {unused}")
+    v = s.att.get(a.id)
+    if not v: raise Stop(f"沒有登記 {a.id}")
+    if "closed" in v: raise Stop(f"{a.id} 已結案")
+    ex = v["line"] == "探索"; e = dict(e="close", id=a.id, type=a.type, trigger_n=a.trigger_n, iv=s.iv, progress=False, units_unused=0)
+    if a.trigger_n == 0 and a.type not in ("未觸發", "實作或資源"): raise Stop("觸發 0 次代表機制沒有被測到，類型只能是「未觸發」或「實作或資源」")
+    if a.type == "升級" and not ex: raise Stop("「升級」只給探索線；主線有效就用「採用」")
+    if a.type == "採用" and ex: raise Stop("探索線的試探成功用「升級」，再由主線接手、用主指標判定")
+    if not a.trace:
+        if a.type == "實作或資源": pass
+        elif ex and a.type not in ("資訊上限", "證據沒用到") and a.evidence: e["evidence"] = in_run(s, a.evidence, "--evidence")
+        else: raise Stop("要附 --trace（逐單位結果表），不能只報總分" + ("；探索線沒有評估單位時可用 --evidence <檔案>" if ex else ""))
+        log(s.run, **e); return print(f"{a.id} 結案：{a.type}")
+
+    t = read_trace(a.trace, attempt=True); full = s.trace("base"); best, parent = s.best(), v["parent"]; better = s.mid["better"]
+    b, p = compare(t, s.trace(best), better), compare(t, s.trace(parent), better); whole = set(t) == set(full)
+    sd, sdm = s.spread(); bad = [u for u, r in t.items() if r["evidence"] > 0 and r["outcome"] == "wrong"]; wrong = len(t) - n_ok(t)
+    if any(not (t[u]["where"] or "").strip() for u in bad): raise Stop("有證據卻仍錯的單位，where 要寫出證據最後被放到哪裡")
+    prog = p["mid"] > 0 and p["mid"] >= L["mid_sd"] * sdm and p["p_mid"] < L["alpha"]
+    print(f"{a.id}：對 {n_ok(t)}/{len(t)}；和目前最好的 {best} 逐單位比 {b['d']:+d}（獨立單位 {b['up']} 好、{b['down']} 壞，p {b['p']:.3g}；採用門檻 +{s.adopt()}）")
+    print(f"中間量「{s.mid['name']}」和親代 {parent} 比：{p['mid']:+.4g}（要 ≥ {L['mid_sd'] * sdm:.4g} 且 p < {num(L['alpha'])}；p {p['p_mid']:.3g}）→ {'有進步' if prog else '沒有進步'}")
+    if a.type in ("採用", "資訊上限") and not whole: raise Stop(f"這次只跑了 {len(t)}/{len(full)} 個單位。小組只能用來淘汰；「{a.type}」要跑全集")
+    if a.type == "資訊上限" and bad: raise Stop(f"{len(bad)} 個單位有證據卻仍然錯（{'、'.join(bad[:5])}…），不能判資訊上限；類型用「證據沒用到」")
+    if a.type == "資訊上限" and not wrong: raise Stop("沒有任何 wrong 的單位，看不出是什麼的上限")
+    if a.type == "機制錯" and prog: raise Stop("中間量有照預期動，不是機制錯；總分沒動用「瓶頸判斷錯」")
+    if a.type == "瓶頸判斷錯" and not prog: raise Stop("中間量沒有動，不能判瓶頸判斷錯；用「機制錯」")
+    if a.type == "升級" and not (b["only"] or prog): raise Stop("升級要有新訊號：至少 1 個單位只有它修好，或中間量有進步")
+    if a.type == "採用":
+        need, j = [], s.jobs()
+        if b["d"] < s.adopt() or b["p"] >= L["alpha"]: need.append(f"比 {best} 要多對 ≥ {s.adopt()} 個且 p < {num(L['alpha'])}，現在 {b['d']:+d}、p {b['p']:.3g} → 照實用別的類型結案")
+        f = compare(t, s.trace("floor"), better)
+        if f["d"] <= 0: need.append(f"沒有贏過不看讀數的簡單基線（{f['d']:+d}）")
+        for k, n in (("ctl-neg-", "陰性"), ("ctl-pos-", "陽性")):
+            if not any(x.startswith(k) and r == "ok" for x, r in j.items()): need.append(f"還沒跑{n}對照 → job run {k}…-A01")
+        fl = sorted(s.fields - set(s.exact)); m = [f"leak:{x}@{a.id}" for x in fl if s.meas.get(f"leak:{x}@{a.id}", {}).get("iv") != s.iv]
+        if m: need.append(f"還沒量輸入欄位加上真實誤差後的分數：{'、'.join(m)} → 加進 measure.tsv 後 flow measure")
+        elif s.leaks(a.id, n_ok(t)): need.append(f"加上真實誤差後分數就垮：{'、'.join(s.leaks(a.id, n_ok(t)))}。增益來自輸入裡太準的欄位，不算")
+        if not a.verify or not os.path.isfile(a.verify) or os.path.getsize(a.verify) < 200: need.append("還沒有獨立驗證 → flow brief verify " + a.id + "，派不帶 context 的 subagent 重算，報告用 --verify 附上")
+        bullets("還不能採用", need); e["verify"] = a.verify
+    os.makedirs(f"{s.run}/gates/trace", exist_ok=True); shutil.copyfile(a.trace, f"{s.run}/gates/trace/{a.id}.tsv")
+    near = a.type not in ("採用", "升級") and b["d"] >= -max(sd, 1) and whole
+    log(s.run, **{**e, "file": f"{a.id}.tsv", "sha": sha(a.trace), "ok": n_ok(t), "n": len(t), "d": b["d"], "p": b["p"], "vs": best, "mid_d": p["mid"], "progress": prog, "near": near, "units_wrong": wrong, "units_unused": len(bad)})
+    if re.fullmatch(r"I\d+", v.get("source") or ""):
+        rows = read_ideas()
+        for r in rows:
+            if r["id"] == v["source"]: r["status"] = "做過"; r["note"] += f"；{os.path.basename(s.run)} {a.id}：{a.type}，{n_ok(t)}/{len(t)}"
+        write_ideas(rows)
+    print(f"{a.id} 結案：{a.type}；錯 {wrong} 個單位，其中有證據卻沒用到 {len(bad)}")
+    if len(bad): print("→ 先查這些單位的證據去了哪裡，再想新方向")
+
+
+def cmd_merge(a, s):
+    if {a.a, a.b} - set(s.comps): raise Stop("只能合併已宣告的元件")
+    if s.root(a.a) == s.root(a.b): raise Stop("已經是同一個元件")
+    log(s.run, e="merge", a=s.root(a.a), b=s.root(a.b))
 
 
 def cmd_lang(a, s):
     f = os.path.realpath(a.tool)
-    if INTERP.fullmatch(a.tool) or len(a.tool) < 3: die("登記工具本身，不是直譯器")
-    if os.path.exists(a.tool) and f.startswith(os.path.realpath(".") + "/"): die(f"{a.tool} 在專案裡，是可以改寫的程式；改寫成 Rust")
+    if INTERP.fullmatch(a.tool) or len(a.tool) < 3: raise Stop("登記工具本身，不是直譯器")
+    if os.path.exists(a.tool) and f.startswith(os.path.realpath(".") + "/"): raise Stop(f"{a.tool} 在專案裡，是可以改寫的程式；改寫成 Rust")
     log(s.run, e="lang", tool=a.tool, reason=a.reason)
 
 
+# ---------- 啟動前檢查、現況、稽核 ----------
 def cmd_check(a, s):
-    lang_stop([shlex.join(a.cmd)], s)
+    lang_stop([shlex.join(a.cmd)], s); j = s.jobs()
+    bullets("用到已更正的錯誤設定（autoexp/blocked_params.conf；真的要重現舊結果，在那一行加註 blocked-ok: 理由）", blocked_params(shlex.join(a.cmd), s.run))
+    load = os.getloadavg()[0] / os.cpu_count()
+    if load > L["load_per_core"] and "run" in j.values(): raise Stop(f"每核負載 {load:.1f}（上限 {num(L['load_per_core'])}），自己還有 {list(j.values()).count('run')} 個工作在跑 → 等它們結束再啟動")
+    h = re.match(r"(aud-hold-.+)-A\d+$", a.name)
+    if h and sum(re.sub(r"-A\d+$", "", k) == h[1] and v != "fail" for k, v in j.items()) >= L["holdout_uses"]: raise Stop(f"保留組 {h[1][9:]} 已經用過；每份最多 {num(L['holdout_uses'])} 次最終判定。沒通過就照實記「未通過」")
     if a.name.startswith(FREE): return
     i = re.sub(r"-A\d+$", "", a.name)
-    if i not in s.att: die(f"{i} 沒有登記。嘗試先 gate new；基線、診斷、對照、稽核用 pre-／diag-／ctl-／aud- 開頭")
-    if "closed" in s.att[i]: die(f"{i} 已結案；改過的做法要登記成新嘗試")
-    p = s.problems()
-    if p: die("不能啟動：\n  - " + "\n  - ".join(p))
+    if i not in s.att: raise Stop(f"{i} 沒有登記 → 嘗試先 gate new；基線、診斷、對照、稽核用 pre-／diag-／ctl-／aud- 開頭")
+    if "closed" in s.att[i]: raise Stop(f"{i} 已結案；改過的做法要登記成新嘗試")
+    bullets("不能啟動", s.problems())
 
 
 def cmd_status(a, s):
     print("輸入核對：", s.input_problem() or "通過")
-    print("因素：", "、".join(f"{f}（基線 {s.done[f]['base']}、上限 {s.done[f]['oracle']}）" if f in s.done else f"{f}（未量）" for f in ["all-on", *s.factors]))
+    if "base" in s.meas and s.mid: print(f"雜訊：基線重跑 SD {s.spread()[0]:.2g} 個單位；採用門檻 +{s.adopt()}；中間量「{s.mid['name']}」進步門檻 {L['mid_sd'] * s.spread()[1]:.3g}")
+    for w, m in s.meas.items(): print(f"  {w}\t{m['ok']}/{m['n']}\t中間量 {m['mid']:.4g}{'' if m['iv'] == s.iv else '（輸入改過，過期）'}")
     for i, v in s.issues.items(): print(f"輸入錯誤 {i}：{v['state']}，{v['file']}，{v['desc']}")
-    for i, v in s.att.items():
-        c = v.get("closed"); print(f"{i}\t{s.root(v['component'])}\t" + (f"{c['type']}\t分數 {c['score']}\t觸發 {c['trigger_n']}\t有證據沒用到 {c['units_unused']}" if c else "進行中"))
+    for o in s.outers: print(f"外圈 {o['id']}：{o['action']}；做 {'、'.join(r['cand'] for r in o['cands'] if r['decision'] == '做')}")
+    print("\n".join(tree(s)))
 
 
 def cmd_audit(a, s):
     run = a.run or s.run; s = State(run); p = s.problems()
-    p += [f"嘗試 {i} 沒有結案" for i, v in s.att.items() if "closed" not in v]
+    p += [f"嘗試 {i} 沒有結案" for i in s.open_att()]
     t = open(f"{run}/REVIEW.md").read() if os.path.exists(f"{run}/REVIEW.md") else p.append("沒有 REVIEW.md") or ""
-    p += [f"未修的輸入錯誤 {i} 沒有寫進 REVIEW" for i, v in s.issues.items() if v["state"] == "waived" and i not in t]
-    p += [f"嘗試 {i} 有 {v['closed']['units_unused']} 個單位「有證據沒用到」，REVIEW 沒提到 {i}" for i, v in s.att.items() if v.get("closed", {}).get("units_unused") and i not in t]
-    if re.search("資訊上限|資訊不足", t) and not any(v.get("closed", {}).get("type") == "資訊上限" for v in s.att.values()):
-        print("注意：REVIEW 提到資訊上限／資訊不足，但沒有嘗試以此結案；確認那句話有證據")
-    free = sorted({os.path.basename(x)[:-6] for x in glob.glob(f"{run}/jobs/*.start")} & {os.path.basename(x)[:-6] for k in FREE for x in glob.glob(f"{run}/jobs/{k}*.start")})
+    says = lambda x: re.search(rf"(?<![A-Za-z0-9]){re.escape(x)}(?![A-Za-z0-9])", t)
+    p += [f"未修的輸入錯誤 {i} 沒有寫進 REVIEW" for i, v in s.issues.items() if v["state"] == "waived" and not says(i)]
+    p += [f"嘗試 {i} 有 {v['closed']['units_unused']} 個單位「有證據沒用到」，REVIEW 沒提到 {i}" for i, v in s.att.items() if v.get("closed", {}).get("units_unused") and not says(i)]
+    p += [f"試探 {i} 升級了但沒人接手，REVIEW 沒說明" for i in s.waiting() if not says(i)]
+    p += [f"試探 {i} 差距在雜訊內、沒再改良，REVIEW 沒說明" for i in s.near() if not says(i)]
+    used = {v.get("source") for v in s.att.values()}
+    p += [f"外圈候選 {o['id']}.{r['cand']} 決定要做卻沒做 → REVIEW 說明，並 gate idea --add" for o in s.outers for r in o["cands"] if r["decision"] == "做" and f"{o['id']}.{r['cand']}" not in used and not says(f"{o['id']}.{r['cand']}")]
+    p += [f"跨次點子 {i} 排入了卻沒做，REVIEW 沒說明" for i, v in s.ideas.items() if v["decide"] == "排入" and i not in used and not says(i)]
+    p += [f"結果表 {x['file']} 登記後被改過" for x in [*s.meas.values(), *(v.get("closed", {}) for v in s.att.values())] if x.get("file") and sha(f"{run}/gates/trace/{x['file']}") != x["sha"]]
+    if re.search("資訊上限|資訊不足", t) and not any(v.get("closed", {}).get("type") == "資訊上限" for v in s.att.values()): print("注意：REVIEW 提到資訊上限／資訊不足，但沒有嘗試以此結案；確認那句話有證據")
+    free = sorted(k for k in s.jobs() if k.startswith(FREE) and not k.startswith("pre-m-"))
     if free: print("沒登記成嘗試的工作（確認裡面沒有藏嘗試）：", "、".join(free))
-    if s.t0 and s.t0 >= LANG_FROM:
-        code = [x for x in glob.glob(f"{run}/**/*", recursive=True) if re.search(EXT + "$", x) and not PLOT.search(x) and not re.search("/(work|target|jobs)/", x)]
-        if code: p.append(f"{len(code)} 個實驗程式不是 Rust：" + "、".join(sorted(code)[:8]))
+    code = [x for x in glob.glob(f"{run}/**/*", recursive=True) if re.search(EXT + "$", x) and not PLOT.search(x) and not re.search("/(work|target|jobs)/", x)]
+    if code: p.append(f"{len(code)} 個實驗程式不是 Rust：" + "、".join(sorted(code)[:8]))
     p += [f"用了非 Rust 的第三方工具 {i}，REVIEW 沒寫出來" for i in s.tools if i not in t]
-    if s.t0 and s.t0 >= LANG_FROM:
-        src = sources(run); new = [f for f, e in s.scouts.items() if not e["before"]]
-        print(f"探勘 {len(s.scouts)} 個來源，其中 {len(new)} 個以前從沒用過；清單裡還有 {sum(not v[1] and f not in s.scouts for f, v in src.items())}/{len(src)} 個從沒用過")
-        p += [f"探勘過的 {f} 沒寫進 REVIEW" for f in s.scouts if os.path.basename(f) not in t]
-    if p: die("稽核沒過：\n  - " + "\n  - ".join(p))
-    print("稽核通過")
+    ok = [f"{f}：{l.strip()[:80]}" for f in glob.glob(f"{run}/exp/src/**/*.rs", recursive=True) for l in open(f, errors="replace") if "blocked-ok:" in l]
+    if ok: print("放行的舊設定（REVIEW 要說明）：\n  " + "\n  ".join(ok))
+    src = sources(run); print(f"探勘 {len(s.scouts)} 個來源，其中 {sum(not e['before'] for e in s.scouts.values())} 個以前從沒用過；清單裡還有 {sum(not v[1] and f not in s.scouts for f, v in src.items())}/{len(src)} 個從沒用過")
+    p += [f"探勘過的 {f} 沒寫進 REVIEW" for f in s.scouts if os.path.basename(f) not in t]
+    bullets("稽核沒過", p); print("稽核通過")
 
 
 def main():
-    if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"): print(__doc__); return
+    if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"): return print(__doc__)
     argv, tail = sys.argv[1:], []
     if "--" in argv: k = argv.index("--"); argv, tail = argv[:k], argv[k + 1:]
     ap = argparse.ArgumentParser(prog="gate"); sp = ap.add_subparsers(dest="c", required=True)
-    x = sp.add_parser("input"); x.add_argument("--files", nargs="+", required=True); x.add_argument("--bad", required=True)
-    x = sp.add_parser("factors"); x.add_argument("names", nargs="+")
-    x = sp.add_parser("factor"); x.add_argument("name"); [x.add_argument(o, required=True) for o in ("--base", "--oracle", "--evidence")]
-    x = sp.add_parser("issue"); x.add_argument("action", choices=["open", "close", "waive"]); x.add_argument("id"); [x.add_argument(o) for o in ("--file", "--desc", "--reason")]
-    x = sp.add_parser("sources"); x.add_argument("--pick", type=int); x.add_argument("--type"); x.add_argument("--all", action="store_true")
-    x = sp.add_parser("scout"); x.add_argument("path"); [x.add_argument(o, required=True) for o in ("--obs", "--lead", "--evidence")]
-    x = sp.add_parser("new"); x.add_argument("id"); x.add_argument("--line", choices=["主線", "第二線", "探索"], required=True); x.add_argument("--source"); [x.add_argument(o, required=True) for o in ("--component", "--mech", "--expect", "--trigger", "--kill")]
-    x = sp.add_parser("close"); x.add_argument("id"); x.add_argument("--score", required=True); x.add_argument("--trigger-n", type=int, required=True); x.add_argument("--type", choices=TYPES, required=True); x.add_argument("--trace")
-    x = sp.add_parser("merge"); x.add_argument("a"); x.add_argument("b")
-    x = sp.add_parser("lang"); x.add_argument("tool"); x.add_argument("--reason", required=True)
-    sp.add_parser("status"); x = sp.add_parser("check"); x.add_argument("name"); x = sp.add_parser("audit"); x.add_argument("run", nargs="?")
-    a = ap.parse_args(argv); a.cmd = tail; s = State(run_dir())
-    if a.c == "factors": log(s.run, e="factors", names=a.names)
-    elif a.c == "factor":
-        if a.name not in ["all-on", *s.factors]: die(f"{a.name} 沒有宣告（gate factors）")
-        if not os.path.isfile(a.evidence): die(f"沒有檔案 {a.evidence}")
-        log(s.run, e="factor", name=a.name, base=a.base, oracle=a.oracle, evidence=a.evidence)
-    else: globals()["cmd_" + a.c](a, s)
+    def add(name, *pos, req=(), opt=(), **more):
+        x = sp.add_parser(name)
+        for q in pos: x.add_argument(q)
+        for o in req: x.add_argument("--" + o, required=True)
+        for o in opt: x.add_argument("--" + o)
+        for o, kw in more.items(): x.add_argument(("--" if not kw.pop("pos", 0) else "") + o.replace("_", "-"), **kw)
+    add("input", req=["bad"], files=dict(nargs="+", required=True)); add("exact", "field", req=["reason"])
+    add("components", opt=["add", "reason"], pipeline=dict(nargs="+"), other=dict(nargs="+"), in_pipeline=dict(action="store_true"))
+    add("factors", names=dict(pos=1, nargs="+")); add("mid", "name", better=dict(choices=["high", "low"], required=True))
+    add("ideas", all=dict(action="store_true")); add("idea", opt=["add", "mech", "reason"], ids=dict(pos=1, nargs="*"), decide=dict(choices=["排入", "延後", "不做"]))
+    add("issue", action=dict(pos=1, choices=["open", "close", "waive"]), id=dict(pos=1), file={}, desc={}, reason={})
+    add("sources", opt=["type"], pick=dict(type=int), all=dict(action="store_true")); add("scout", "path", req=["obs", "lead", "evidence"])
+    add("outer", req=["card", "cands"], action=dict(choices=ACTIONS, required=True))
+    add("new", "id", req=["component", "mech", "expect", "trigger", "kill", "parent"], opt=["source", "why"], line=dict(choices=LINES, required=True))
+    add("close", "id", opt=["trace", "evidence", "verify"], trigger_n=dict(type=int, required=True), type=dict(choices=TYPES, required=True))
+    add("merge", "a", "b"); add("lang", "tool", req=["reason"]); add("status"); add("check", "name"); add("audit", run=dict(pos=1, nargs="?"))
+    a = ap.parse_args(argv); a.cmd = tail; to_root(); run = None
+    try:
+        run = run_dir(); globals()["cmd_" + a.c](a, State(run))
+    except Stop as x:
+        if run: note_block(run, f"gate {a.c}", str(x))
+        sys.exit(f"[GATE] {x}")
 
 
 main()

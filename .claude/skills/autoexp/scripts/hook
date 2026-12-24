@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Claude Code hook 的入口：hook pre|post|stop|start|prompt。沒有進行中的 autoexp 時立刻結束，不影響平常的工作。
+[ -s "${CLAUDE_PROJECT_DIR:-.}/autoexp/.active" ] || exit 0
+exec python3 -B "$(dirname "$(readlink -f "$0")")/hook.py" "$1"

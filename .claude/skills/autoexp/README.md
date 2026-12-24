@@ -6,6 +6,7 @@
 - 開場前把評估規則寫定，之後不偷換指標
 - 區分「階段性限制」與「硬限制」，前者可以在條件達到時自己放寬
 - 重要結論交給不帶 context 的 subagent 獨立驗證（自評會偏向正面）
+- 規則、門檻由程式執行，不靠 agent 記得：`flow`（自動流程，`flow next` 告訴它下一步）、`gate`（登記與判定）、`hook`（工具執行前擋下走偏的動作）、`limits.conf`（所有數字門檻）
 - 背景工作用 `job` 指令管理，看得出卡住的工作，不用 ps 比對字串
 - 狀態都在檔案與 git，context 被壓縮也能接回來
 - 內圈沿瓶頸做深，外圈定期依資料裡的「意外」選方向；選方向交給不讀紀錄的新 subagent，避免接著自己的思路越走越窄（語意收斂，見 Kong et al. 2026, *Nature Machine Intelligence*, arXiv 2605.17193）
@@ -32,11 +33,21 @@
   - 2026-12-24：依 prompt 稽核精簡。中間檔改成只列清單、由使用者刪（專案權限擋下所有刪除指令）；刪掉容忍差距 T 與地形 r（20261212～20261221 的 8 份 REVIEW 都寫 T 沒用到，其中 4 份也寫地形沒用到），
     「不要一次就判死」改用 PROTOCOL 的雜訊判斷；寫明本專案的進度檔是哪幾份；`install.sh` 不再複製 `prompt.md`（最初的設計提示，已過時）。
 
+  - 2026-12-24：規則改由程式帶著走（使用者要求：照檢查出的 8 個問題修改、自動化、把限制與門檻做成 hook）。共用規則 `scripts/rules.py`，數字全在 `limits.conf`。
+    **廣度**：外圈由 `gate outer` 登記，連敗 3 次、滿 3 小時或 3 條新意外沒做就擋主線；元件清單開場宣告，開跑後做過外圈才能加；探索線另計名額，題目可來自探勘、意外、外圈候選、跨次點子，成功用「升級」結案且下一個主線必須接手；`autoexp/ideas.tsv` 跨次點子，最多延後 2 次。
+    **深度**：分數、採用門檻、p 值由逐單位結果表算，不手填；中間量必填，有進步的嘗試可以繼續往下挖、不計入同元件上限；`--parent` 記錄親代；小組單位只能淘汰；開場逐段換成真值，主線先打損失最大的一段。
+    **開場防錯**：`flow measure` 一次量齊；輸入欄位加上真實誤差後分數垮掉就擋；`autoexp/blocked_params.conf` 擋下已更正的錯誤設定；採用前要贏過不看讀數的基線、跑過兩種對照、附獨立驗證。
+    **hook**（`scripts/hook`，`install.sh` 寫進專案的 `.claude/settings.json`）：只在 `flow open` 到 `flow close` 之間、只對綁定的 session 生效；程式出錯時放行並記在 `gates/hook_errors.log`。
+    限制：擋的是疏漏，刻意繞過（例如把實驗包進名稱無關的執行檔）看不出來；中間量、誤差大小、元件怎麼分仍靠 agent 判斷，程式只查有沒有做、數字對不對得上。
+
 ## 安裝
 
 ```bash
-./install.sh <你的專案根目錄>   # 複製到 <專案>/.claude/skills/autoexp；不給參數就用腳本裡的預設專案
+./install.sh <你的專案根目錄>   # 複製到 <專案>/.claude/skills/autoexp，並把 hook 併進 .claude/settings.json；不給參數就用腳本裡的預設專案
+bash tests/test.sh             # 改過 scripts/ 就跑：在暫存的假專案裡從開場跑到收尾（約 15 秒）
 ```
+
+調整門檻：改 `limits.conf` 後重裝。執行中要停用 hook：在 Claude Code 輸入列打 `! .claude/skills/autoexp/scripts/flow off`（恢復用 `flow resume`）。
 
 ## 過夜執行的前提（skill 管不到，要先設好）
 
@@ -46,7 +57,8 @@
   U="$CLAUDE_PROJECT_DIR/autoexp/.unattended_until"
   [ -f "$U" ] && [ "$(date +%s)" -lt "$(tr -dc 0-9 < "$U")" ] && DECISION=deny
   ```
-  直接擋下（exit 2 或 deny）的 hook 不用改。把 `autoexp/.unattended_until` 加進 `.gitignore`
+  直接擋下（exit 2 或 deny）的 hook 不用改。把 `autoexp/.unattended_until`、`autoexp/.active` 加進 `.gitignore`
+- **專案端的清單**：`autoexp/blocked_params.conf`（已更正的錯誤設定，`正則<TAB>訊息`）、`autoexp/ideas.tsv`（跨次點子，由 `gate` 維護）
 - **探勘清單**：`autoexp/sources.conf`，每行 `<類別><TAB><路徑，可用 *>`；新增資料時補一行
 - **Rust 工具鏈**：`cargo --version` 要能跑；專案的 `.gitignore` 要有 `target/`
 - **會跳確認的工具加進 allow**：至少 `Monitor`、`ScheduleWakeup`
