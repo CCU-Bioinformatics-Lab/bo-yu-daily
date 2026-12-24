@@ -1,0 +1,15 @@
+== P
+C30: subclonal SNVs on the kept HP put into the trunk's cluster: l 491/789, k 36/789; trees higher 0, lower 25, p 6.0e-8
+C30: subclonal SNVs in the right cluster (27 trees with 3 clusters in both): median l 0.68, k 0.73; trees higher 23, lower 4, p 3.1e-4
+== P
+N30: subclonal SNVs on the kept HP put into the trunk's cluster: l 388/883, k 32/883; trees higher 0, lower 25, p 6.0e-8
+== S
+C30: subclonal SNVs on the kept HP put into the trunk's cluster: l 102/582, k 0/582; trees higher 0, lower 17, p 1.5e-5
+C30: subclonal SNVs in the right cluster (22 trees with 3 clusters in both): median l 0.69, k 0.73; trees higher 17, lower 2, p 7.3e-4
+== S
+N30: subclonal SNVs on the kept HP put into the trunk's cluster: l 178/627, k 0/627; trees higher 0, lower 21, p 9.5e-7
+== all
+C30: subclonal SNVs on the kept HP put into the trunk's cluster: l 593/1371, k 36/1371; trees higher 0, lower 42, p 4.5e-13
+C30: subclonal SNVs in the right cluster (49 trees with 3 clusters in both): median l 0.69, k 0.73; trees higher 40, lower 6, p 3.1e-7
+== all
+N30: subclonal SNVs on the kept HP put into the trunk's cluster: l 566/1510, k 32/1510; trees higher 0, lower 46, p 2.8e-14

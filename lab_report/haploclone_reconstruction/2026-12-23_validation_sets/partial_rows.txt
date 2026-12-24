@@ -1,0 +1,1420 @@
+set	arm	clusters right	clones right	tree right	strict	line	branch	tree right among clones right	missing	clusters found	clones in the tree
+base	h	38	38	20/50	20	17/25	3/25	20/38	0	2:11 3:38 4:1	2:11 3:38 4:1
+    41002	line	want 3	clusters 2	clones 2	tree 0
+    41003	line	want 3	clusters 3	clones 3	tree 1
+    41005	line	want 3	clusters 3	clones 3	tree 1
+    41006	line	want 3	clusters 3	clones 3	tree 1
+    41007	line	want 3	clusters 4	clones 4	tree 0
+    41008	line	want 3	clusters 3	clones 3	tree 1
+    41009	line	want 3	clusters 3	clones 3	tree 1
+    41012	line	want 3	clusters 3	clones 3	tree 1
+    41013	line	want 3	clusters 3	clones 3	tree 1
+    41015	line	want 3	clusters 2	clones 2	tree 0
+    41017	line	want 3	clusters 3	clones 3	tree 1
+    41018	line	want 3	clusters 3	clones 3	tree 1
+    41019	line	want 3	clusters 3	clones 3	tree 1
+    41024	line	want 3	clusters 3	clones 3	tree 1
+    41027	line	want 3	clusters 2	clones 2	tree 0
+    41028	line	want 3	clusters 3	clones 3	tree 1
+    41030	line	want 3	clusters 3	clones 3	tree 1
+    41031	line	want 3	clusters 2	clones 2	tree 0
+    41032	line	want 3	clusters 2	clones 2	tree 0
+    41033	line	want 3	clusters 3	clones 3	tree 1
+    41034	line	want 3	clusters 2	clones 2	tree 0
+    41035	line	want 3	clusters 3	clones 3	tree 1
+    41036	line	want 3	clusters 3	clones 3	tree 1
+    41037	line	want 3	clusters 3	clones 3	tree 1
+    41038	line	want 3	clusters 2	clones 2	tree 0
+    41001	branch	want 3	clusters 3	clones 3	tree 0
+    41004	branch	want 3	clusters 2	clones 2	tree 0
+    41010	branch	want 3	clusters 3	clones 3	tree 0
+    41011	branch	want 3	clusters 3	clones 3	tree 1
+    41014	branch	want 3	clusters 3	clones 3	tree 0
+    41016	branch	want 3	clusters 3	clones 3	tree 1
+    41020	branch	want 3	clusters 3	clones 3	tree 0
+    41021	branch	want 3	clusters 3	clones 3	tree 0
+    41022	branch	want 3	clusters 3	clones 3	tree 1
+    41023	branch	want 3	clusters 3	clones 3	tree 0
+    41025	branch	want 3	clusters 3	clones 3	tree 0
+    41026	branch	want 3	clusters 2	clones 2	tree 0
+    41029	branch	want 3	clusters 3	clones 3	tree 0
+    41039	branch	want 3	clusters 3	clones 3	tree 0
+    41042	branch	want 3	clusters 3	clones 3	tree 0
+    41043	branch	want 3	clusters 3	clones 3	tree 0
+    41046	branch	want 3	clusters 3	clones 3	tree 0
+    41048	branch	want 3	clusters 2	clones 2	tree 0
+    41049	branch	want 3	clusters 2	clones 2	tree 0
+    41054	branch	want 3	clusters 3	clones 3	tree 0
+    41061	branch	want 3	clusters 3	clones 3	tree 0
+    41065	branch	want 3	clusters 3	clones 3	tree 0
+    41068	branch	want 3	clusters 3	clones 3	tree 0
+    41070	branch	want 3	clusters 3	clones 3	tree 0
+    41077	branch	want 3	clusters 3	clones 3	tree 0
+base	old	38	35	31/50	31	14/25	17/25	31/35	0	2:11 3:38 4:1	2:14 3:35 4:1
+    41002	line	want 3	clusters 2	clones 2	tree 0
+    41003	line	want 3	clusters 3	clones 3	tree 1
+    41005	line	want 3	clusters 3	clones 3	tree 1
+    41006	line	want 3	clusters 3	clones 3	tree 1
+    41007	line	want 3	clusters 4	clones 4	tree 0
+    41008	line	want 3	clusters 3	clones 2	tree 0
+    41009	line	want 3	clusters 3	clones 3	tree 1
+    41012	line	want 3	clusters 3	clones 3	tree 1
+    41013	line	want 3	clusters 3	clones 3	tree 1
+    41015	line	want 3	clusters 2	clones 2	tree 0
+    41017	line	want 3	clusters 3	clones 3	tree 1
+    41018	line	want 3	clusters 3	clones 3	tree 1
+    41019	line	want 3	clusters 3	clones 3	tree 1
+    41024	line	want 3	clusters 3	clones 3	tree 1
+    41027	line	want 3	clusters 2	clones 2	tree 0
+    41028	line	want 3	clusters 3	clones 2	tree 0
+    41030	line	want 3	clusters 3	clones 3	tree 1
+    41031	line	want 3	clusters 2	clones 2	tree 0
+    41032	line	want 3	clusters 2	clones 2	tree 0
+    41033	line	want 3	clusters 3	clones 2	tree 0
+    41034	line	want 3	clusters 2	clones 2	tree 0
+    41035	line	want 3	clusters 3	clones 3	tree 1
+    41036	line	want 3	clusters 3	clones 3	tree 1
+    41037	line	want 3	clusters 3	clones 3	tree 1
+    41038	line	want 3	clusters 2	clones 2	tree 0
+    41001	branch	want 3	clusters 3	clones 3	tree 1
+    41004	branch	want 3	clusters 2	clones 2	tree 0
+    41010	branch	want 3	clusters 3	clones 3	tree 1
+    41011	branch	want 3	clusters 3	clones 3	tree 1
+    41014	branch	want 3	clusters 3	clones 3	tree 0
+    41016	branch	want 3	clusters 3	clones 3	tree 1
+    41020	branch	want 3	clusters 3	clones 3	tree 1
+    41021	branch	want 3	clusters 3	clones 3	tree 1
+    41022	branch	want 3	clusters 3	clones 3	tree 1
+    41023	branch	want 3	clusters 3	clones 3	tree 1
+    41025	branch	want 3	clusters 3	clones 3	tree 0
+    41026	branch	want 3	clusters 2	clones 2	tree 0
+    41029	branch	want 3	clusters 3	clones 3	tree 0
+    41039	branch	want 3	clusters 3	clones 3	tree 1
+    41042	branch	want 3	clusters 3	clones 3	tree 1
+    41043	branch	want 3	clusters 3	clones 3	tree 1
+    41046	branch	want 3	clusters 3	clones 3	tree 1
+    41048	branch	want 3	clusters 2	clones 2	tree 0
+    41049	branch	want 3	clusters 2	clones 2	tree 0
+    41054	branch	want 3	clusters 3	clones 3	tree 1
+    41061	branch	want 3	clusters 3	clones 3	tree 1
+    41065	branch	want 3	clusters 3	clones 3	tree 1
+    41068	branch	want 3	clusters 3	clones 3	tree 1
+    41070	branch	want 3	clusters 3	clones 3	tree 0
+    41077	branch	want 3	clusters 3	clones 3	tree 1
+base	new	44	42	39/50	39	17/25	22/25	39/42	0	2:6 3:44	2:8 3:42
+    41002	line	want 3	clusters 3	clones 3	tree 1
+    41003	line	want 3	clusters 3	clones 3	tree 1
+    41005	line	want 3	clusters 3	clones 3	tree 0
+    41006	line	want 3	clusters 3	clones 3	tree 1
+    41007	line	want 3	clusters 3	clones 3	tree 1
+    41008	line	want 3	clusters 3	clones 3	tree 1
+    41009	line	want 3	clusters 3	clones 3	tree 1
+    41012	line	want 3	clusters 3	clones 3	tree 1
+    41013	line	want 3	clusters 3	clones 3	tree 1
+    41015	line	want 3	clusters 3	clones 3	tree 1
+    41017	line	want 3	clusters 3	clones 3	tree 1
+    41018	line	want 3	clusters 3	clones 3	tree 1
+    41019	line	want 3	clusters 3	clones 3	tree 1
+    41024	line	want 3	clusters 3	clones 3	tree 1
+    41027	line	want 3	clusters 2	clones 2	tree 0
+    41028	line	want 3	clusters 2	clones 2	tree 0
+    41030	line	want 3	clusters 3	clones 3	tree 1
+    41031	line	want 3	clusters 2	clones 2	tree 0
+    41032	line	want 3	clusters 3	clones 3	tree 1
+    41033	line	want 3	clusters 3	clones 2	tree 0
+    41034	line	want 3	clusters 3	clones 2	tree 0
+    41035	line	want 3	clusters 2	clones 2	tree 0
+    41036	line	want 3	clusters 3	clones 3	tree 1
+    41037	line	want 3	clusters 3	clones 3	tree 1
+    41038	line	want 3	clusters 2	clones 2	tree 0
+    41001	branch	want 3	clusters 3	clones 3	tree 1
+    41004	branch	want 3	clusters 3	clones 3	tree 1
+    41010	branch	want 3	clusters 3	clones 3	tree 1
+    41011	branch	want 3	clusters 3	clones 3	tree 1
+    41014	branch	want 3	clusters 3	clones 3	tree 1
+    41016	branch	want 3	clusters 3	clones 3	tree 1
+    41020	branch	want 3	clusters 3	clones 3	tree 1
+    41021	branch	want 3	clusters 3	clones 3	tree 1
+    41022	branch	want 3	clusters 3	clones 3	tree 1
+    41023	branch	want 3	clusters 3	clones 3	tree 1
+    41025	branch	want 3	clusters 3	clones 3	tree 1
+    41026	branch	want 3	clusters 3	clones 3	tree 1
+    41029	branch	want 3	clusters 3	clones 3	tree 0
+    41039	branch	want 3	clusters 3	clones 3	tree 1
+    41042	branch	want 3	clusters 3	clones 3	tree 1
+    41043	branch	want 3	clusters 3	clones 3	tree 1
+    41046	branch	want 3	clusters 3	clones 3	tree 1
+    41048	branch	want 3	clusters 2	clones 2	tree 0
+    41049	branch	want 3	clusters 3	clones 3	tree 1
+    41054	branch	want 3	clusters 3	clones 3	tree 1
+    41061	branch	want 3	clusters 3	clones 3	tree 1
+    41065	branch	want 3	clusters 3	clones 3	tree 1
+    41068	branch	want 3	clusters 3	clones 3	tree 1
+    41070	branch	want 3	clusters 3	clones 3	tree 0
+    41077	branch	want 3	clusters 3	clones 3	tree 1
+base	now	44	44	41/50	41	19/25	22/25	41/44	0	2:6 3:44	2:6 3:44
+    41002	line	want 3	clusters 3	clones 3	tree 1
+    41003	line	want 3	clusters 3	clones 3	tree 1
+    41005	line	want 3	clusters 3	clones 3	tree 0
+    41006	line	want 3	clusters 3	clones 3	tree 1
+    41007	line	want 3	clusters 3	clones 3	tree 1
+    41008	line	want 3	clusters 3	clones 3	tree 1
+    41009	line	want 3	clusters 3	clones 3	tree 1
+    41012	line	want 3	clusters 3	clones 3	tree 1
+    41013	line	want 3	clusters 3	clones 3	tree 1
+    41015	line	want 3	clusters 3	clones 3	tree 1
+    41017	line	want 3	clusters 3	clones 3	tree 1
+    41018	line	want 3	clusters 3	clones 3	tree 1
+    41019	line	want 3	clusters 3	clones 3	tree 1
+    41024	line	want 3	clusters 3	clones 3	tree 1
+    41027	line	want 3	clusters 2	clones 2	tree 0
+    41028	line	want 3	clusters 2	clones 2	tree 0
+    41030	line	want 3	clusters 3	clones 3	tree 1
+    41031	line	want 3	clusters 2	clones 2	tree 0
+    41032	line	want 3	clusters 3	clones 3	tree 1
+    41033	line	want 3	clusters 3	clones 3	tree 1
+    41034	line	want 3	clusters 3	clones 3	tree 1
+    41035	line	want 3	clusters 2	clones 2	tree 0
+    41036	line	want 3	clusters 3	clones 3	tree 1
+    41037	line	want 3	clusters 3	clones 3	tree 1
+    41038	line	want 3	clusters 2	clones 2	tree 0
+    41001	branch	want 3	clusters 3	clones 3	tree 1
+    41004	branch	want 3	clusters 3	clones 3	tree 1
+    41010	branch	want 3	clusters 3	clones 3	tree 1
+    41011	branch	want 3	clusters 3	clones 3	tree 1
+    41014	branch	want 3	clusters 3	clones 3	tree 1
+    41016	branch	want 3	clusters 3	clones 3	tree 1
+    41020	branch	want 3	clusters 3	clones 3	tree 1
+    41021	branch	want 3	clusters 3	clones 3	tree 1
+    41022	branch	want 3	clusters 3	clones 3	tree 1
+    41023	branch	want 3	clusters 3	clones 3	tree 1
+    41025	branch	want 3	clusters 3	clones 3	tree 0
+    41026	branch	want 3	clusters 3	clones 3	tree 1
+    41029	branch	want 3	clusters 3	clones 3	tree 1
+    41039	branch	want 3	clusters 3	clones 3	tree 1
+    41042	branch	want 3	clusters 3	clones 3	tree 1
+    41043	branch	want 3	clusters 3	clones 3	tree 1
+    41046	branch	want 3	clusters 3	clones 3	tree 1
+    41048	branch	want 3	clusters 2	clones 2	tree 0
+    41049	branch	want 3	clusters 3	clones 3	tree 1
+    41054	branch	want 3	clusters 3	clones 3	tree 1
+    41061	branch	want 3	clusters 3	clones 3	tree 1
+    41065	branch	want 3	clusters 3	clones 3	tree 1
+    41068	branch	want 3	clusters 3	clones 3	tree 1
+    41070	branch	want 3	clusters 3	clones 3	tree 0
+    41077	branch	want 3	clusters 3	clones 3	tree 1
+base	phy	0	0	0/50	0	0/25	0/25	0/0	50		
+    41002	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41002/phy/clusters.tsv: No such file or directory (os error 2)
+    41003	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41003/phy/clusters.tsv: No such file or directory (os error 2)
+    41005	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41005/phy/clusters.tsv: No such file or directory (os error 2)
+    41006	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41006/phy/clusters.tsv: No such file or directory (os error 2)
+    41007	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41007/phy/clusters.tsv: No such file or directory (os error 2)
+    41008	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41008/phy/clusters.tsv: No such file or directory (os error 2)
+    41009	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41009/phy/clusters.tsv: No such file or directory (os error 2)
+    41012	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41012/phy/clusters.tsv: No such file or directory (os error 2)
+    41013	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41013/phy/clusters.tsv: No such file or directory (os error 2)
+    41015	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41015/phy/clusters.tsv: No such file or directory (os error 2)
+    41017	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41017/phy/clusters.tsv: No such file or directory (os error 2)
+    41018	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41018/phy/clusters.tsv: No such file or directory (os error 2)
+    41019	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41019/phy/clusters.tsv: No such file or directory (os error 2)
+    41024	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41024/phy/clusters.tsv: No such file or directory (os error 2)
+    41027	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41027/phy/clusters.tsv: No such file or directory (os error 2)
+    41028	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41028/phy/clusters.tsv: No such file or directory (os error 2)
+    41030	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41030/phy/clusters.tsv: No such file or directory (os error 2)
+    41031	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41031/phy/clusters.tsv: No such file or directory (os error 2)
+    41032	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41032/phy/clusters.tsv: No such file or directory (os error 2)
+    41033	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41033/phy/clusters.tsv: No such file or directory (os error 2)
+    41034	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41034/phy/clusters.tsv: No such file or directory (os error 2)
+    41035	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41035/phy/clusters.tsv: No such file or directory (os error 2)
+    41036	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41036/phy/clusters.tsv: No such file or directory (os error 2)
+    41037	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41037/phy/clusters.tsv: No such file or directory (os error 2)
+    41038	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41038/phy/clusters.tsv: No such file or directory (os error 2)
+    41001	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41001/phy/clusters.tsv: No such file or directory (os error 2)
+    41004	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41004/phy/clusters.tsv: No such file or directory (os error 2)
+    41010	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41010/phy/clusters.tsv: No such file or directory (os error 2)
+    41011	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41011/phy/clusters.tsv: No such file or directory (os error 2)
+    41014	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41014/phy/clusters.tsv: No such file or directory (os error 2)
+    41016	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41016/phy/clusters.tsv: No such file or directory (os error 2)
+    41020	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41020/phy/clusters.tsv: No such file or directory (os error 2)
+    41021	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41021/phy/clusters.tsv: No such file or directory (os error 2)
+    41022	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41022/phy/clusters.tsv: No such file or directory (os error 2)
+    41023	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41023/phy/clusters.tsv: No such file or directory (os error 2)
+    41025	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41025/phy/clusters.tsv: No such file or directory (os error 2)
+    41026	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41026/phy/clusters.tsv: No such file or directory (os error 2)
+    41029	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41029/phy/clusters.tsv: No such file or directory (os error 2)
+    41039	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41039/phy/clusters.tsv: No such file or directory (os error 2)
+    41042	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41042/phy/clusters.tsv: No such file or directory (os error 2)
+    41043	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41043/phy/clusters.tsv: No such file or directory (os error 2)
+    41046	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41046/phy/clusters.tsv: No such file or directory (os error 2)
+    41048	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41048/phy/clusters.tsv: No such file or directory (os error 2)
+    41049	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41049/phy/clusters.tsv: No such file or directory (os error 2)
+    41054	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41054/phy/clusters.tsv: No such file or directory (os error 2)
+    41061	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41061/phy/clusters.tsv: No such file or directory (os error 2)
+    41065	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41065/phy/clusters.tsv: No such file or directory (os error 2)
+    41068	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41068/phy/clusters.tsv: No such file or directory (os error 2)
+    41070	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41070/phy/clusters.tsv: No such file or directory (os error 2)
+    41077	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/base/s41077/phy/clusters.tsv: No such file or directory (os error 2)
+clone5	h	8	8	1/50	0	0/3	1/47	1/8	0	2:1 3:16 4:28 5:5	2:1 3:16 4:28 5:5
+    42001	branch	want 5	clusters 4	clones 4	tree 0
+    42002	branch	want 4	clusters 3	clones 3	tree 0
+    42003	line	want 5	clusters 3	clones 3	tree 0
+    42004	branch	want 5	clusters 4	clones 4	tree 0
+    42005	branch	want 5	clusters 3	clones 3	tree 0
+    42006	branch	want 5	clusters 4	clones 4	tree 0
+    42007	branch	want 5	clusters 4	clones 4	tree 0
+    42008	branch	want 5	clusters 4	clones 4	tree 0
+    42009	branch	want 5	clusters 3	clones 3	tree 0
+    42010	branch	want 5	clusters 4	clones 4	tree 0
+    42011	branch	want 5	clusters 3	clones 3	tree 0
+    42012	branch	want 5	clusters 4	clones 4	tree 0
+    42013	branch	want 5	clusters 5	clones 5	tree 0
+    42014	branch	want 5	clusters 4	clones 4	tree 0
+    42015	branch	want 5	clusters 4	clones 4	tree 0
+    42016	branch	want 5	clusters 4	clones 4	tree 0
+    42017	branch	want 5	clusters 4	clones 4	tree 0
+    42018	branch	want 5	clusters 4	clones 4	tree 0
+    42019	branch	want 5	clusters 4	clones 4	tree 0
+    42020	branch	want 5	clusters 4	clones 4	tree 0
+    42021	branch	want 5	clusters 4	clones 4	tree 0
+    42022	branch	want 5	clusters 5	clones 5	tree 0
+    42023	branch	want 5	clusters 3	clones 3	tree 0
+    42024	branch	want 5	clusters 5	clones 5	tree 0
+    42025	branch	want 4	clusters 3	clones 3	tree 0
+    42026	branch	want 4	clusters 4	clones 4	tree 1
+    42027	branch	want 5	clusters 3	clones 3	tree 0
+    42028	branch	want 5	clusters 4	clones 4	tree 0
+    42029	branch	want 5	clusters 3	clones 3	tree 0
+    42030	branch	want 3	clusters 3	clones 3	tree 0
+    42031	branch	want 5	clusters 3	clones 3	tree 0
+    42032	branch	want 4	clusters 4	clones 4	tree 0
+    42033	branch	want 5	clusters 4	clones 4	tree 0
+    42034	line	want 5	clusters 4	clones 4	tree 0
+    42035	branch	want 5	clusters 4	clones 4	tree 0
+    42036	branch	want 5	clusters 3	clones 3	tree 0
+    42037	branch	want 5	clusters 4	clones 4	tree 0
+    42038	branch	want 5	clusters 4	clones 4	tree 0
+    42039	branch	want 5	clusters 3	clones 3	tree 0
+    42040	branch	want 5	clusters 4	clones 4	tree 0
+    42041	branch	want 4	clusters 3	clones 3	tree 0
+    42042	branch	want 5	clusters 3	clones 3	tree 0
+    42043	branch	want 5	clusters 4	clones 4	tree 0
+    42044	branch	want 5	clusters 5	clones 5	tree 0
+    42045	branch	want 5	clusters 4	clones 4	tree 0
+    42046	branch	want 4	clusters 2	clones 2	tree 0
+    42047	branch	want 5	clusters 4	clones 4	tree 0
+    42048	branch	want 5	clusters 5	clones 5	tree 0
+    42049	line	want 5	clusters 3	clones 3	tree 0
+    42050	branch	want 3	clusters 4	clones 4	tree 0
+clone5	old	8	6	1/50	0	0/3	1/47	1/6	0	2:1 3:16 4:28 5:5	2:1 3:24 4:22 5:3
+    42001	branch	want 5	clusters 4	clones 4	tree 0
+    42002	branch	want 4	clusters 3	clones 3	tree 0
+    42003	line	want 5	clusters 3	clones 3	tree 0
+    42004	branch	want 5	clusters 4	clones 4	tree 0
+    42005	branch	want 5	clusters 3	clones 3	tree 0
+    42006	branch	want 5	clusters 4	clones 3	tree 0
+    42007	branch	want 5	clusters 4	clones 4	tree 0
+    42008	branch	want 5	clusters 4	clones 4	tree 0
+    42009	branch	want 5	clusters 3	clones 3	tree 0
+    42010	branch	want 5	clusters 4	clones 4	tree 0
+    42011	branch	want 5	clusters 3	clones 3	tree 0
+    42012	branch	want 5	clusters 4	clones 4	tree 0
+    42013	branch	want 5	clusters 5	clones 5	tree 0
+    42014	branch	want 5	clusters 4	clones 4	tree 0
+    42015	branch	want 5	clusters 4	clones 4	tree 0
+    42016	branch	want 5	clusters 4	clones 3	tree 0
+    42017	branch	want 5	clusters 4	clones 4	tree 0
+    42018	branch	want 5	clusters 4	clones 4	tree 0
+    42019	branch	want 5	clusters 4	clones 4	tree 0
+    42020	branch	want 5	clusters 4	clones 4	tree 0
+    42021	branch	want 5	clusters 4	clones 4	tree 0
+    42022	branch	want 5	clusters 5	clones 5	tree 0
+    42023	branch	want 5	clusters 3	clones 3	tree 0
+    42024	branch	want 5	clusters 5	clones 5	tree 0
+    42025	branch	want 4	clusters 3	clones 3	tree 0
+    42026	branch	want 4	clusters 4	clones 3	tree 0
+    42027	branch	want 5	clusters 3	clones 3	tree 0
+    42028	branch	want 5	clusters 4	clones 3	tree 0
+    42029	branch	want 5	clusters 3	clones 3	tree 0
+    42030	branch	want 3	clusters 3	clones 3	tree 1
+    42031	branch	want 5	clusters 3	clones 3	tree 0
+    42032	branch	want 4	clusters 4	clones 4	tree 0
+    42033	branch	want 5	clusters 4	clones 4	tree 0
+    42034	line	want 5	clusters 4	clones 4	tree 0
+    42035	branch	want 5	clusters 4	clones 4	tree 0
+    42036	branch	want 5	clusters 3	clones 3	tree 0
+    42037	branch	want 5	clusters 4	clones 4	tree 0
+    42038	branch	want 5	clusters 4	clones 4	tree 0
+    42039	branch	want 5	clusters 3	clones 3	tree 0
+    42040	branch	want 5	clusters 4	clones 3	tree 0
+    42041	branch	want 4	clusters 3	clones 3	tree 0
+    42042	branch	want 5	clusters 3	clones 3	tree 0
+    42043	branch	want 5	clusters 4	clones 4	tree 0
+    42044	branch	want 5	clusters 5	clones 4	tree 0
+    42045	branch	want 5	clusters 4	clones 4	tree 0
+    42046	branch	want 4	clusters 2	clones 2	tree 0
+    42047	branch	want 5	clusters 4	clones 3	tree 0
+    42048	branch	want 5	clusters 5	clones 3	tree 0
+    42049	line	want 5	clusters 3	clones 3	tree 0
+    42050	branch	want 3	clusters 4	clones 3	tree 0
+clone5	new	9	9	4/50	2	0/3	4/47	4/9	0	3:7 4:37 5:6	3:15 4:30 5:5
+    42001	branch	want 5	clusters 5	clones 5	tree 1
+    42002	branch	want 4	clusters 3	clones 3	tree 0
+    42003	line	want 5	clusters 3	clones 3	tree 0
+    42004	branch	want 5	clusters 4	clones 4	tree 0
+    42005	branch	want 5	clusters 4	clones 4	tree 0
+    42006	branch	want 5	clusters 4	clones 3	tree 0
+    42007	branch	want 5	clusters 4	clones 4	tree 0
+    42008	branch	want 5	clusters 4	clones 4	tree 0
+    42009	branch	want 5	clusters 4	clones 3	tree 0
+    42010	branch	want 5	clusters 4	clones 4	tree 0
+    42011	branch	want 5	clusters 3	clones 3	tree 0
+    42012	branch	want 5	clusters 4	clones 4	tree 0
+    42013	branch	want 5	clusters 5	clones 5	tree 0
+    42014	branch	want 5	clusters 4	clones 4	tree 0
+    42015	branch	want 5	clusters 4	clones 4	tree 0
+    42016	branch	want 5	clusters 4	clones 3	tree 0
+    42017	branch	want 5	clusters 4	clones 4	tree 0
+    42018	branch	want 5	clusters 4	clones 4	tree 0
+    42019	branch	want 5	clusters 4	clones 4	tree 0
+    42020	branch	want 5	clusters 4	clones 4	tree 0
+    42021	branch	want 5	clusters 4	clones 4	tree 0
+    42022	branch	want 5	clusters 5	clones 5	tree 1
+    42023	branch	want 5	clusters 4	clones 4	tree 0
+    42024	branch	want 5	clusters 4	clones 4	tree 0
+    42025	branch	want 4	clusters 4	clones 4	tree 0
+    42026	branch	want 4	clusters 3	clones 3	tree 0
+    42027	branch	want 5	clusters 4	clones 4	tree 0
+    42028	branch	want 5	clusters 4	clones 3	tree 0
+    42029	branch	want 5	clusters 4	clones 4	tree 0
+    42030	branch	want 3	clusters 3	clones 3	tree 1
+    42031	branch	want 5	clusters 4	clones 4	tree 0
+    42032	branch	want 4	clusters 4	clones 4	tree 0
+    42033	branch	want 5	clusters 4	clones 4	tree 0
+    42034	line	want 5	clusters 4	clones 4	tree 0
+    42035	branch	want 5	clusters 4	clones 4	tree 0
+    42036	branch	want 5	clusters 4	clones 4	tree 0
+    42037	branch	want 5	clusters 4	clones 4	tree 0
+    42038	branch	want 5	clusters 4	clones 4	tree 0
+    42039	branch	want 5	clusters 5	clones 5	tree 0
+    42040	branch	want 5	clusters 4	clones 4	tree 0
+    42041	branch	want 4	clusters 3	clones 3	tree 0
+    42042	branch	want 5	clusters 4	clones 4	tree 0
+    42043	branch	want 5	clusters 4	clones 4	tree 0
+    42044	branch	want 5	clusters 5	clones 4	tree 0
+    42045	branch	want 5	clusters 5	clones 5	tree 0
+    42046	branch	want 4	clusters 3	clones 3	tree 0
+    42047	branch	want 5	clusters 4	clones 3	tree 0
+    42048	branch	want 5	clusters 4	clones 3	tree 0
+    42049	line	want 5	clusters 4	clones 3	tree 0
+    42050	branch	want 3	clusters 4	clones 3	tree 1
+clone5	now	9	9	5/50	2	0/3	5/47	5/9	0	3:7 4:37 5:6	3:7 4:37 5:6
+    42001	branch	want 5	clusters 5	clones 5	tree 1
+    42002	branch	want 4	clusters 3	clones 3	tree 0
+    42003	line	want 5	clusters 3	clones 3	tree 0
+    42004	branch	want 5	clusters 4	clones 4	tree 0
+    42005	branch	want 5	clusters 4	clones 4	tree 0
+    42006	branch	want 5	clusters 4	clones 4	tree 0
+    42007	branch	want 5	clusters 4	clones 4	tree 0
+    42008	branch	want 5	clusters 4	clones 4	tree 0
+    42009	branch	want 5	clusters 4	clones 4	tree 0
+    42010	branch	want 5	clusters 4	clones 4	tree 0
+    42011	branch	want 5	clusters 3	clones 3	tree 0
+    42012	branch	want 5	clusters 4	clones 4	tree 0
+    42013	branch	want 5	clusters 5	clones 5	tree 0
+    42014	branch	want 5	clusters 4	clones 4	tree 0
+    42015	branch	want 5	clusters 4	clones 4	tree 0
+    42016	branch	want 5	clusters 4	clones 4	tree 0
+    42017	branch	want 5	clusters 4	clones 4	tree 0
+    42018	branch	want 5	clusters 4	clones 4	tree 0
+    42019	branch	want 5	clusters 4	clones 4	tree 0
+    42020	branch	want 5	clusters 4	clones 4	tree 0
+    42021	branch	want 5	clusters 4	clones 4	tree 0
+    42022	branch	want 5	clusters 5	clones 5	tree 1
+    42023	branch	want 5	clusters 4	clones 4	tree 0
+    42024	branch	want 5	clusters 4	clones 4	tree 0
+    42025	branch	want 4	clusters 4	clones 4	tree 1
+    42026	branch	want 4	clusters 3	clones 3	tree 0
+    42027	branch	want 5	clusters 4	clones 4	tree 0
+    42028	branch	want 5	clusters 4	clones 4	tree 0
+    42029	branch	want 5	clusters 4	clones 4	tree 0
+    42030	branch	want 3	clusters 3	clones 3	tree 1
+    42031	branch	want 5	clusters 4	clones 4	tree 0
+    42032	branch	want 4	clusters 4	clones 4	tree 1
+    42033	branch	want 5	clusters 4	clones 4	tree 0
+    42034	line	want 5	clusters 4	clones 4	tree 0
+    42035	branch	want 5	clusters 4	clones 4	tree 0
+    42036	branch	want 5	clusters 4	clones 4	tree 0
+    42037	branch	want 5	clusters 4	clones 4	tree 0
+    42038	branch	want 5	clusters 4	clones 4	tree 0
+    42039	branch	want 5	clusters 5	clones 5	tree 0
+    42040	branch	want 5	clusters 4	clones 4	tree 0
+    42041	branch	want 4	clusters 3	clones 3	tree 0
+    42042	branch	want 5	clusters 4	clones 4	tree 0
+    42043	branch	want 5	clusters 4	clones 4	tree 0
+    42044	branch	want 5	clusters 5	clones 5	tree 0
+    42045	branch	want 5	clusters 5	clones 5	tree 0
+    42046	branch	want 4	clusters 3	clones 3	tree 0
+    42047	branch	want 5	clusters 4	clones 4	tree 0
+    42048	branch	want 5	clusters 4	clones 4	tree 0
+    42049	line	want 5	clusters 4	clones 4	tree 0
+    42050	branch	want 3	clusters 4	clones 4	tree 0
+clone5	phy	0	0	0/50	0	0/3	0/47	0/0	50		
+    42001	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42001/phy/clusters.tsv: No such file or directory (os error 2)
+    42002	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42002/phy/clusters.tsv: No such file or directory (os error 2)
+    42003	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42003/phy/clusters.tsv: No such file or directory (os error 2)
+    42004	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42004/phy/clusters.tsv: No such file or directory (os error 2)
+    42005	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42005/phy/clusters.tsv: No such file or directory (os error 2)
+    42006	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42006/phy/clusters.tsv: No such file or directory (os error 2)
+    42007	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42007/phy/clusters.tsv: No such file or directory (os error 2)
+    42008	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42008/phy/clusters.tsv: No such file or directory (os error 2)
+    42009	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42009/phy/clusters.tsv: No such file or directory (os error 2)
+    42010	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42010/phy/clusters.tsv: No such file or directory (os error 2)
+    42011	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42011/phy/clusters.tsv: No such file or directory (os error 2)
+    42012	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42012/phy/clusters.tsv: No such file or directory (os error 2)
+    42013	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42013/phy/clusters.tsv: No such file or directory (os error 2)
+    42014	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42014/phy/clusters.tsv: No such file or directory (os error 2)
+    42015	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42015/phy/clusters.tsv: No such file or directory (os error 2)
+    42016	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42016/phy/clusters.tsv: No such file or directory (os error 2)
+    42017	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42017/phy/clusters.tsv: No such file or directory (os error 2)
+    42018	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42018/phy/clusters.tsv: No such file or directory (os error 2)
+    42019	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42019/phy/clusters.tsv: No such file or directory (os error 2)
+    42020	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42020/phy/clusters.tsv: No such file or directory (os error 2)
+    42021	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42021/phy/clusters.tsv: No such file or directory (os error 2)
+    42022	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42022/phy/clusters.tsv: No such file or directory (os error 2)
+    42023	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42023/phy/clusters.tsv: No such file or directory (os error 2)
+    42024	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42024/phy/clusters.tsv: No such file or directory (os error 2)
+    42025	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42025/phy/clusters.tsv: No such file or directory (os error 2)
+    42026	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42026/phy/clusters.tsv: No such file or directory (os error 2)
+    42027	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42027/phy/clusters.tsv: No such file or directory (os error 2)
+    42028	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42028/phy/clusters.tsv: No such file or directory (os error 2)
+    42029	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42029/phy/clusters.tsv: No such file or directory (os error 2)
+    42030	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42030/phy/clusters.tsv: No such file or directory (os error 2)
+    42031	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42031/phy/clusters.tsv: No such file or directory (os error 2)
+    42032	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42032/phy/clusters.tsv: No such file or directory (os error 2)
+    42033	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42033/phy/clusters.tsv: No such file or directory (os error 2)
+    42034	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42034/phy/clusters.tsv: No such file or directory (os error 2)
+    42035	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42035/phy/clusters.tsv: No such file or directory (os error 2)
+    42036	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42036/phy/clusters.tsv: No such file or directory (os error 2)
+    42037	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42037/phy/clusters.tsv: No such file or directory (os error 2)
+    42038	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42038/phy/clusters.tsv: No such file or directory (os error 2)
+    42039	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42039/phy/clusters.tsv: No such file or directory (os error 2)
+    42040	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42040/phy/clusters.tsv: No such file or directory (os error 2)
+    42041	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42041/phy/clusters.tsv: No such file or directory (os error 2)
+    42042	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42042/phy/clusters.tsv: No such file or directory (os error 2)
+    42043	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42043/phy/clusters.tsv: No such file or directory (os error 2)
+    42044	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42044/phy/clusters.tsv: No such file or directory (os error 2)
+    42045	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42045/phy/clusters.tsv: No such file or directory (os error 2)
+    42046	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42046/phy/clusters.tsv: No such file or directory (os error 2)
+    42047	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42047/phy/clusters.tsv: No such file or directory (os error 2)
+    42048	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42048/phy/clusters.tsv: No such file or directory (os error 2)
+    42049	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42049/phy/clusters.tsv: No such file or directory (os error 2)
+    42050	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/clone5/s42050/phy/clusters.tsv: No such file or directory (os error 2)
+uneven	h	39	39	23/50	21	16/25	7/25	23/39	0	2:12 3:37 4:1	2:12 3:37 4:1
+    43001	line	want 3	clusters 2	clones 2	tree 0
+    43003	line	want 3	clusters 3	clones 3	tree 0
+    43005	line	want 3	clusters 2	clones 2	tree 0
+    43007	line	want 3	clusters 2	clones 2	tree 0
+    43008	line	want 3	clusters 3	clones 3	tree 1
+    43009	line	want 3	clusters 3	clones 3	tree 1
+    43011	line	want 3	clusters 3	clones 3	tree 1
+    43012	line	want 3	clusters 3	clones 3	tree 1
+    43016	line	want 3	clusters 3	clones 3	tree 1
+    43017	line	want 3	clusters 3	clones 3	tree 1
+    43018	line	want 3	clusters 3	clones 3	tree 1
+    43019	line	want 3	clusters 3	clones 3	tree 1
+    43020	line	want 3	clusters 2	clones 2	tree 0
+    43022	line	want 3	clusters 4	clones 4	tree 0
+    43023	line	want 3	clusters 3	clones 3	tree 1
+    43024	line	want 3	clusters 2	clones 2	tree 0
+    43025	line	want 3	clusters 3	clones 3	tree 1
+    43027	line	want 3	clusters 3	clones 3	tree 1
+    43028	line	want 3	clusters 2	clones 2	tree 0
+    43029	line	want 3	clusters 3	clones 3	tree 1
+    43031	line	want 3	clusters 3	clones 3	tree 1
+    43035	line	want 3	clusters 3	clones 3	tree 1
+    43039	line	want 3	clusters 3	clones 3	tree 1
+    43041	line	want 3	clusters 2	clones 2	tree 0
+    43042	line	want 3	clusters 3	clones 3	tree 1
+    43002	branch	want 3	clusters 3	clones 3	tree 1
+    43004	branch	want 3	clusters 3	clones 3	tree 0
+    43006	branch	want 3	clusters 3	clones 3	tree 0
+    43010	branch	want 2	clusters 2	clones 2	tree 1
+    43013	branch	want 2	clusters 2	clones 2	tree 1
+    43014	branch	want 3	clusters 3	clones 3	tree 0
+    43015	branch	want 3	clusters 3	clones 3	tree 0
+    43021	branch	want 3	clusters 3	clones 3	tree 0
+    43026	branch	want 3	clusters 3	clones 3	tree 0
+    43030	branch	want 3	clusters 3	clones 3	tree 0
+    43032	branch	want 3	clusters 3	clones 3	tree 1
+    43033	branch	want 3	clusters 2	clones 2	tree 0
+    43034	branch	want 3	clusters 3	clones 3	tree 0
+    43036	branch	want 3	clusters 3	clones 3	tree 0
+    43037	branch	want 3	clusters 3	clones 3	tree 0
+    43038	branch	want 3	clusters 3	clones 3	tree 0
+    43040	branch	want 3	clusters 3	clones 3	tree 0
+    43043	branch	want 3	clusters 3	clones 3	tree 1
+    43045	branch	want 3	clusters 3	clones 3	tree 1
+    43048	branch	want 3	clusters 3	clones 3	tree 0
+    43065	branch	want 3	clusters 3	clones 3	tree 0
+    43068	branch	want 3	clusters 2	clones 2	tree 0
+    43073	branch	want 3	clusters 3	clones 3	tree 0
+    43074	branch	want 3	clusters 2	clones 2	tree 0
+    43083	branch	want 3	clusters 3	clones 3	tree 1
+uneven	old	39	35	29/50	27	13/25	16/25	29/35	0	2:12 3:37 4:1	2:16 3:33 4:1
+    43001	line	want 3	clusters 2	clones 2	tree 0
+    43003	line	want 3	clusters 3	clones 3	tree 1
+    43005	line	want 3	clusters 2	clones 2	tree 0
+    43007	line	want 3	clusters 2	clones 2	tree 0
+    43008	line	want 3	clusters 3	clones 3	tree 1
+    43009	line	want 3	clusters 3	clones 3	tree 1
+    43011	line	want 3	clusters 3	clones 3	tree 1
+    43012	line	want 3	clusters 3	clones 3	tree 1
+    43016	line	want 3	clusters 3	clones 3	tree 1
+    43017	line	want 3	clusters 3	clones 3	tree 1
+    43018	line	want 3	clusters 3	clones 3	tree 1
+    43019	line	want 3	clusters 3	clones 3	tree 1
+    43020	line	want 3	clusters 2	clones 2	tree 0
+    43022	line	want 3	clusters 4	clones 4	tree 0
+    43023	line	want 3	clusters 3	clones 3	tree 1
+    43024	line	want 3	clusters 2	clones 2	tree 0
+    43025	line	want 3	clusters 3	clones 3	tree 1
+    43027	line	want 3	clusters 3	clones 2	tree 0
+    43028	line	want 3	clusters 2	clones 2	tree 0
+    43029	line	want 3	clusters 3	clones 3	tree 1
+    43031	line	want 3	clusters 3	clones 3	tree 1
+    43035	line	want 3	clusters 3	clones 3	tree 0
+    43039	line	want 3	clusters 3	clones 2	tree 0
+    43041	line	want 3	clusters 2	clones 2	tree 0
+    43042	line	want 3	clusters 3	clones 2	tree 0
+    43002	branch	want 3	clusters 3	clones 3	tree 1
+    43004	branch	want 3	clusters 3	clones 3	tree 0
+    43006	branch	want 3	clusters 3	clones 3	tree 1
+    43010	branch	want 2	clusters 2	clones 2	tree 1
+    43013	branch	want 2	clusters 2	clones 2	tree 1
+    43014	branch	want 3	clusters 3	clones 3	tree 0
+    43015	branch	want 3	clusters 3	clones 3	tree 1
+    43021	branch	want 3	clusters 3	clones 3	tree 1
+    43026	branch	want 3	clusters 3	clones 2	tree 0
+    43030	branch	want 3	clusters 3	clones 3	tree 1
+    43032	branch	want 3	clusters 3	clones 3	tree 1
+    43033	branch	want 3	clusters 2	clones 2	tree 0
+    43034	branch	want 3	clusters 3	clones 3	tree 1
+    43036	branch	want 3	clusters 3	clones 3	tree 0
+    43037	branch	want 3	clusters 3	clones 3	tree 1
+    43038	branch	want 3	clusters 3	clones 3	tree 0
+    43040	branch	want 3	clusters 3	clones 3	tree 1
+    43043	branch	want 3	clusters 3	clones 3	tree 1
+    43045	branch	want 3	clusters 3	clones 3	tree 1
+    43048	branch	want 3	clusters 3	clones 3	tree 0
+    43065	branch	want 3	clusters 3	clones 3	tree 1
+    43068	branch	want 3	clusters 2	clones 2	tree 0
+    43073	branch	want 3	clusters 3	clones 3	tree 1
+    43074	branch	want 3	clusters 2	clones 2	tree 0
+    43083	branch	want 3	clusters 3	clones 3	tree 1
+uneven	new	44	39	34/50	32	15/25	19/25	34/39	0	2:8 3:42	2:13 3:37
+    43001	line	want 3	clusters 3	clones 3	tree 1
+    43003	line	want 3	clusters 3	clones 3	tree 1
+    43005	line	want 3	clusters 2	clones 2	tree 0
+    43007	line	want 3	clusters 3	clones 2	tree 0
+    43008	line	want 3	clusters 3	clones 3	tree 1
+    43009	line	want 3	clusters 3	clones 3	tree 1
+    43011	line	want 3	clusters 3	clones 3	tree 1
+    43012	line	want 3	clusters 3	clones 3	tree 1
+    43016	line	want 3	clusters 3	clones 3	tree 1
+    43017	line	want 3	clusters 3	clones 3	tree 1
+    43018	line	want 3	clusters 3	clones 3	tree 1
+    43019	line	want 3	clusters 3	clones 3	tree 1
+    43020	line	want 3	clusters 2	clones 2	tree 0
+    43022	line	want 3	clusters 3	clones 3	tree 1
+    43023	line	want 3	clusters 3	clones 3	tree 1
+    43024	line	want 3	clusters 2	clones 2	tree 0
+    43025	line	want 3	clusters 3	clones 3	tree 1
+    43027	line	want 3	clusters 3	clones 2	tree 0
+    43028	line	want 3	clusters 2	clones 2	tree 0
+    43029	line	want 3	clusters 3	clones 3	tree 1
+    43031	line	want 3	clusters 3	clones 3	tree 1
+    43035	line	want 3	clusters 3	clones 3	tree 0
+    43039	line	want 3	clusters 3	clones 2	tree 0
+    43041	line	want 3	clusters 2	clones 2	tree 0
+    43042	line	want 3	clusters 3	clones 2	tree 0
+    43002	branch	want 3	clusters 3	clones 3	tree 1
+    43004	branch	want 3	clusters 3	clones 3	tree 0
+    43006	branch	want 3	clusters 3	clones 3	tree 1
+    43010	branch	want 2	clusters 2	clones 2	tree 1
+    43013	branch	want 2	clusters 2	clones 2	tree 1
+    43014	branch	want 3	clusters 3	clones 3	tree 0
+    43015	branch	want 3	clusters 3	clones 3	tree 1
+    43021	branch	want 3	clusters 3	clones 3	tree 1
+    43026	branch	want 3	clusters 3	clones 3	tree 1
+    43030	branch	want 3	clusters 3	clones 3	tree 1
+    43032	branch	want 3	clusters 3	clones 3	tree 1
+    43033	branch	want 3	clusters 2	clones 2	tree 0
+    43034	branch	want 3	clusters 3	clones 3	tree 1
+    43036	branch	want 3	clusters 3	clones 3	tree 1
+    43037	branch	want 3	clusters 3	clones 3	tree 1
+    43038	branch	want 3	clusters 3	clones 3	tree 0
+    43040	branch	want 3	clusters 3	clones 3	tree 1
+    43043	branch	want 3	clusters 3	clones 3	tree 1
+    43045	branch	want 3	clusters 3	clones 3	tree 0
+    43048	branch	want 3	clusters 3	clones 2	tree 0
+    43065	branch	want 3	clusters 3	clones 3	tree 1
+    43068	branch	want 3	clusters 3	clones 3	tree 1
+    43073	branch	want 3	clusters 3	clones 3	tree 1
+    43074	branch	want 3	clusters 3	clones 3	tree 1
+    43083	branch	want 3	clusters 3	clones 3	tree 1
+uneven	now	44	44	39/50	37	20/25	19/25	39/44	0	2:8 3:42	2:8 3:42
+    43001	line	want 3	clusters 3	clones 3	tree 1
+    43003	line	want 3	clusters 3	clones 3	tree 1
+    43005	line	want 3	clusters 2	clones 2	tree 0
+    43007	line	want 3	clusters 3	clones 3	tree 1
+    43008	line	want 3	clusters 3	clones 3	tree 1
+    43009	line	want 3	clusters 3	clones 3	tree 1
+    43011	line	want 3	clusters 3	clones 3	tree 1
+    43012	line	want 3	clusters 3	clones 3	tree 1
+    43016	line	want 3	clusters 3	clones 3	tree 1
+    43017	line	want 3	clusters 3	clones 3	tree 1
+    43018	line	want 3	clusters 3	clones 3	tree 1
+    43019	line	want 3	clusters 3	clones 3	tree 1
+    43020	line	want 3	clusters 2	clones 2	tree 0
+    43022	line	want 3	clusters 3	clones 3	tree 1
+    43023	line	want 3	clusters 3	clones 3	tree 1
+    43024	line	want 3	clusters 2	clones 2	tree 0
+    43025	line	want 3	clusters 3	clones 3	tree 1
+    43027	line	want 3	clusters 3	clones 3	tree 1
+    43028	line	want 3	clusters 2	clones 2	tree 0
+    43029	line	want 3	clusters 3	clones 3	tree 1
+    43031	line	want 3	clusters 3	clones 3	tree 1
+    43035	line	want 3	clusters 3	clones 3	tree 1
+    43039	line	want 3	clusters 3	clones 3	tree 1
+    43041	line	want 3	clusters 2	clones 2	tree 0
+    43042	line	want 3	clusters 3	clones 3	tree 1
+    43002	branch	want 3	clusters 3	clones 3	tree 1
+    43004	branch	want 3	clusters 3	clones 3	tree 0
+    43006	branch	want 3	clusters 3	clones 3	tree 1
+    43010	branch	want 2	clusters 2	clones 2	tree 1
+    43013	branch	want 2	clusters 2	clones 2	tree 1
+    43014	branch	want 3	clusters 3	clones 3	tree 0
+    43015	branch	want 3	clusters 3	clones 3	tree 1
+    43021	branch	want 3	clusters 3	clones 3	tree 1
+    43026	branch	want 3	clusters 3	clones 3	tree 1
+    43030	branch	want 3	clusters 3	clones 3	tree 1
+    43032	branch	want 3	clusters 3	clones 3	tree 1
+    43033	branch	want 3	clusters 2	clones 2	tree 0
+    43034	branch	want 3	clusters 3	clones 3	tree 1
+    43036	branch	want 3	clusters 3	clones 3	tree 0
+    43037	branch	want 3	clusters 3	clones 3	tree 1
+    43038	branch	want 3	clusters 3	clones 3	tree 0
+    43040	branch	want 3	clusters 3	clones 3	tree 1
+    43043	branch	want 3	clusters 3	clones 3	tree 1
+    43045	branch	want 3	clusters 3	clones 3	tree 0
+    43048	branch	want 3	clusters 3	clones 3	tree 1
+    43065	branch	want 3	clusters 3	clones 3	tree 1
+    43068	branch	want 3	clusters 3	clones 3	tree 1
+    43073	branch	want 3	clusters 3	clones 3	tree 1
+    43074	branch	want 3	clusters 3	clones 3	tree 1
+    43083	branch	want 3	clusters 3	clones 3	tree 1
+uneven	phy	0	0	0/50	0	0/25	0/25	0/0	50		
+    43001	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43001/phy/clusters.tsv: No such file or directory (os error 2)
+    43003	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43003/phy/clusters.tsv: No such file or directory (os error 2)
+    43005	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43005/phy/clusters.tsv: No such file or directory (os error 2)
+    43007	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43007/phy/clusters.tsv: No such file or directory (os error 2)
+    43008	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43008/phy/clusters.tsv: No such file or directory (os error 2)
+    43009	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43009/phy/clusters.tsv: No such file or directory (os error 2)
+    43011	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43011/phy/clusters.tsv: No such file or directory (os error 2)
+    43012	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43012/phy/clusters.tsv: No such file or directory (os error 2)
+    43016	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43016/phy/clusters.tsv: No such file or directory (os error 2)
+    43017	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43017/phy/clusters.tsv: No such file or directory (os error 2)
+    43018	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43018/phy/clusters.tsv: No such file or directory (os error 2)
+    43019	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43019/phy/clusters.tsv: No such file or directory (os error 2)
+    43020	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43020/phy/clusters.tsv: No such file or directory (os error 2)
+    43022	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43022/phy/clusters.tsv: No such file or directory (os error 2)
+    43023	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43023/phy/clusters.tsv: No such file or directory (os error 2)
+    43024	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43024/phy/clusters.tsv: No such file or directory (os error 2)
+    43025	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43025/phy/clusters.tsv: No such file or directory (os error 2)
+    43027	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43027/phy/clusters.tsv: No such file or directory (os error 2)
+    43028	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43028/phy/clusters.tsv: No such file or directory (os error 2)
+    43029	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43029/phy/clusters.tsv: No such file or directory (os error 2)
+    43031	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43031/phy/clusters.tsv: No such file or directory (os error 2)
+    43035	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43035/phy/clusters.tsv: No such file or directory (os error 2)
+    43039	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43039/phy/clusters.tsv: No such file or directory (os error 2)
+    43041	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43041/phy/clusters.tsv: No such file or directory (os error 2)
+    43042	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43042/phy/clusters.tsv: No such file or directory (os error 2)
+    43002	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43002/phy/clusters.tsv: No such file or directory (os error 2)
+    43004	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43004/phy/clusters.tsv: No such file or directory (os error 2)
+    43006	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43006/phy/clusters.tsv: No such file or directory (os error 2)
+    43010	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43010/phy/clusters.tsv: No such file or directory (os error 2)
+    43013	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43013/phy/clusters.tsv: No such file or directory (os error 2)
+    43014	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43014/phy/clusters.tsv: No such file or directory (os error 2)
+    43015	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43015/phy/clusters.tsv: No such file or directory (os error 2)
+    43021	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43021/phy/clusters.tsv: No such file or directory (os error 2)
+    43026	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43026/phy/clusters.tsv: No such file or directory (os error 2)
+    43030	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43030/phy/clusters.tsv: No such file or directory (os error 2)
+    43032	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43032/phy/clusters.tsv: No such file or directory (os error 2)
+    43033	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43033/phy/clusters.tsv: No such file or directory (os error 2)
+    43034	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43034/phy/clusters.tsv: No such file or directory (os error 2)
+    43036	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43036/phy/clusters.tsv: No such file or directory (os error 2)
+    43037	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43037/phy/clusters.tsv: No such file or directory (os error 2)
+    43038	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43038/phy/clusters.tsv: No such file or directory (os error 2)
+    43040	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43040/phy/clusters.tsv: No such file or directory (os error 2)
+    43043	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43043/phy/clusters.tsv: No such file or directory (os error 2)
+    43045	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43045/phy/clusters.tsv: No such file or directory (os error 2)
+    43048	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43048/phy/clusters.tsv: No such file or directory (os error 2)
+    43065	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43065/phy/clusters.tsv: No such file or directory (os error 2)
+    43068	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43068/phy/clusters.tsv: No such file or directory (os error 2)
+    43073	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43073/phy/clusters.tsv: No such file or directory (os error 2)
+    43074	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43074/phy/clusters.tsv: No such file or directory (os error 2)
+    43083	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/uneven/s43083/phy/clusters.tsv: No such file or directory (os error 2)
+purity06	h	27	27	9/50	9	6/25	3/25	9/27	0	1:2 2:21 3:27	1:3 2:20 3:27
+    44001	line	want 3	clusters 2	clones 2	tree 0
+    44002	line	want 3	clusters 2	clones 2	tree 0
+    44003	line	want 3	clusters 2	clones 2	tree 0
+    44005	line	want 3	clusters 2	clones 2	tree 0
+    44007	line	want 3	clusters 3	clones 3	tree 1
+    44008	line	want 3	clusters 2	clones 2	tree 0
+    44009	line	want 3	clusters 3	clones 3	tree 1
+    44010	line	want 3	clusters 2	clones 2	tree 0
+    44011	line	want 3	clusters 2	clones 2	tree 0
+    44012	line	want 3	clusters 3	clones 3	tree 1
+    44013	line	want 3	clusters 2	clones 1	tree 0
+    44014	line	want 3	clusters 2	clones 2	tree 0
+    44016	line	want 3	clusters 2	clones 2	tree 0
+    44017	line	want 3	clusters 3	clones 3	tree 0
+    44018	line	want 3	clusters 3	clones 3	tree 1
+    44019	line	want 3	clusters 2	clones 2	tree 0
+    44021	line	want 3	clusters 3	clones 3	tree 0
+    44022	line	want 3	clusters 2	clones 2	tree 0
+    44023	line	want 3	clusters 3	clones 3	tree 1
+    44025	line	want 3	clusters 1	clones 1	tree 0
+    44026	line	want 3	clusters 2	clones 2	tree 0
+    44028	line	want 3	clusters 1	clones 1	tree 0
+    44029	line	want 3	clusters 2	clones 2	tree 0
+    44030	line	want 3	clusters 3	clones 3	tree 1
+    44031	line	want 3	clusters 2	clones 2	tree 0
+    44004	branch	want 3	clusters 3	clones 3	tree 0
+    44006	branch	want 3	clusters 3	clones 3	tree 0
+    44015	branch	want 3	clusters 3	clones 3	tree 0
+    44020	branch	want 3	clusters 3	clones 3	tree 0
+    44024	branch	want 3	clusters 3	clones 3	tree 0
+    44027	branch	want 3	clusters 2	clones 2	tree 0
+    44032	branch	want 3	clusters 3	clones 3	tree 1
+    44033	branch	want 3	clusters 3	clones 3	tree 0
+    44040	branch	want 3	clusters 3	clones 3	tree 0
+    44045	branch	want 3	clusters 2	clones 2	tree 0
+    44047	branch	want 3	clusters 3	clones 3	tree 0
+    44050	branch	want 3	clusters 3	clones 3	tree 1
+    44053	branch	want 3	clusters 3	clones 3	tree 0
+    44054	branch	want 3	clusters 2	clones 2	tree 0
+    44057	branch	want 3	clusters 2	clones 2	tree 0
+    44060	branch	want 3	clusters 3	clones 3	tree 0
+    44063	branch	want 3	clusters 3	clones 3	tree 0
+    44064	branch	want 3	clusters 3	clones 3	tree 0
+    44068	branch	want 3	clusters 3	clones 3	tree 0
+    44070	branch	want 3	clusters 3	clones 3	tree 0
+    44075	branch	want 3	clusters 2	clones 2	tree 0
+    44077	branch	want 3	clusters 3	clones 3	tree 0
+    44079	branch	want 3	clusters 2	clones 2	tree 0
+    44081	branch	want 3	clusters 3	clones 3	tree 0
+    44085	branch	want 3	clusters 3	clones 3	tree 1
+purity06	old	27	22	14/50	14	7/25	7/25	14/22	0	1:2 2:21 3:27	1:2 2:26 3:22
+    44001	line	want 3	clusters 2	clones 2	tree 0
+    44002	line	want 3	clusters 2	clones 2	tree 0
+    44003	line	want 3	clusters 2	clones 2	tree 0
+    44005	line	want 3	clusters 2	clones 2	tree 0
+    44007	line	want 3	clusters 3	clones 3	tree 1
+    44008	line	want 3	clusters 2	clones 2	tree 0
+    44009	line	want 3	clusters 3	clones 3	tree 1
+    44010	line	want 3	clusters 2	clones 2	tree 0
+    44011	line	want 3	clusters 2	clones 2	tree 0
+    44012	line	want 3	clusters 3	clones 3	tree 1
+    44013	line	want 3	clusters 2	clones 2	tree 0
+    44014	line	want 3	clusters 2	clones 2	tree 0
+    44016	line	want 3	clusters 2	clones 2	tree 0
+    44017	line	want 3	clusters 3	clones 3	tree 1
+    44018	line	want 3	clusters 3	clones 3	tree 1
+    44019	line	want 3	clusters 2	clones 2	tree 0
+    44021	line	want 3	clusters 3	clones 2	tree 0
+    44022	line	want 3	clusters 2	clones 2	tree 0
+    44023	line	want 3	clusters 3	clones 3	tree 1
+    44025	line	want 3	clusters 1	clones 1	tree 0
+    44026	line	want 3	clusters 2	clones 2	tree 0
+    44028	line	want 3	clusters 1	clones 1	tree 0
+    44029	line	want 3	clusters 2	clones 2	tree 0
+    44030	line	want 3	clusters 3	clones 3	tree 1
+    44031	line	want 3	clusters 2	clones 2	tree 0
+    44004	branch	want 3	clusters 3	clones 2	tree 0
+    44006	branch	want 3	clusters 3	clones 3	tree 0
+    44015	branch	want 3	clusters 3	clones 3	tree 1
+    44020	branch	want 3	clusters 3	clones 3	tree 1
+    44024	branch	want 3	clusters 3	clones 3	tree 1
+    44027	branch	want 3	clusters 2	clones 2	tree 0
+    44032	branch	want 3	clusters 3	clones 3	tree 0
+    44033	branch	want 3	clusters 3	clones 3	tree 0
+    44040	branch	want 3	clusters 3	clones 3	tree 1
+    44045	branch	want 3	clusters 2	clones 2	tree 0
+    44047	branch	want 3	clusters 3	clones 3	tree 0
+    44050	branch	want 3	clusters 3	clones 2	tree 0
+    44053	branch	want 3	clusters 3	clones 3	tree 0
+    44054	branch	want 3	clusters 2	clones 2	tree 0
+    44057	branch	want 3	clusters 2	clones 2	tree 0
+    44060	branch	want 3	clusters 3	clones 3	tree 0
+    44063	branch	want 3	clusters 3	clones 2	tree 0
+    44064	branch	want 3	clusters 3	clones 3	tree 0
+    44068	branch	want 3	clusters 3	clones 2	tree 0
+    44070	branch	want 3	clusters 3	clones 3	tree 1
+    44075	branch	want 3	clusters 2	clones 2	tree 0
+    44077	branch	want 3	clusters 3	clones 3	tree 0
+    44079	branch	want 3	clusters 2	clones 2	tree 0
+    44081	branch	want 3	clusters 3	clones 3	tree 1
+    44085	branch	want 3	clusters 3	clones 3	tree 1
+purity06	new	36	36	32/50	32	13/25	19/25	32/36	0	2:14 3:36	2:14 3:36
+    44001	line	want 3	clusters 2	clones 2	tree 0
+    44002	line	want 3	clusters 2	clones 2	tree 0
+    44003	line	want 3	clusters 3	clones 3	tree 1
+    44005	line	want 3	clusters 2	clones 2	tree 0
+    44007	line	want 3	clusters 3	clones 3	tree 1
+    44008	line	want 3	clusters 2	clones 2	tree 0
+    44009	line	want 3	clusters 3	clones 3	tree 1
+    44010	line	want 3	clusters 3	clones 3	tree 1
+    44011	line	want 3	clusters 2	clones 2	tree 0
+    44012	line	want 3	clusters 3	clones 3	tree 1
+    44013	line	want 3	clusters 2	clones 2	tree 0
+    44014	line	want 3	clusters 3	clones 3	tree 1
+    44016	line	want 3	clusters 3	clones 3	tree 1
+    44017	line	want 3	clusters 3	clones 3	tree 1
+    44018	line	want 3	clusters 3	clones 3	tree 1
+    44019	line	want 3	clusters 3	clones 3	tree 1
+    44021	line	want 3	clusters 3	clones 3	tree 1
+    44022	line	want 3	clusters 2	clones 2	tree 0
+    44023	line	want 3	clusters 3	clones 3	tree 1
+    44025	line	want 3	clusters 2	clones 2	tree 0
+    44026	line	want 3	clusters 2	clones 2	tree 0
+    44028	line	want 3	clusters 2	clones 2	tree 0
+    44029	line	want 3	clusters 2	clones 2	tree 0
+    44030	line	want 3	clusters 3	clones 3	tree 1
+    44031	line	want 3	clusters 2	clones 2	tree 0
+    44004	branch	want 3	clusters 3	clones 3	tree 1
+    44006	branch	want 3	clusters 3	clones 3	tree 1
+    44015	branch	want 3	clusters 3	clones 3	tree 1
+    44020	branch	want 3	clusters 3	clones 3	tree 1
+    44024	branch	want 3	clusters 3	clones 3	tree 1
+    44027	branch	want 3	clusters 2	clones 2	tree 0
+    44032	branch	want 3	clusters 3	clones 3	tree 0
+    44033	branch	want 3	clusters 3	clones 3	tree 1
+    44040	branch	want 3	clusters 3	clones 3	tree 1
+    44045	branch	want 3	clusters 3	clones 3	tree 1
+    44047	branch	want 3	clusters 3	clones 3	tree 1
+    44050	branch	want 3	clusters 3	clones 3	tree 0
+    44053	branch	want 3	clusters 3	clones 3	tree 1
+    44054	branch	want 3	clusters 3	clones 3	tree 1
+    44057	branch	want 3	clusters 2	clones 2	tree 0
+    44060	branch	want 3	clusters 3	clones 3	tree 1
+    44063	branch	want 3	clusters 3	clones 3	tree 0
+    44064	branch	want 3	clusters 3	clones 3	tree 1
+    44068	branch	want 3	clusters 3	clones 3	tree 0
+    44070	branch	want 3	clusters 3	clones 3	tree 1
+    44075	branch	want 3	clusters 3	clones 3	tree 1
+    44077	branch	want 3	clusters 3	clones 3	tree 1
+    44079	branch	want 3	clusters 3	clones 3	tree 1
+    44081	branch	want 3	clusters 3	clones 3	tree 1
+    44085	branch	want 3	clusters 3	clones 3	tree 1
+purity06	now	36	36	31/50	31	13/25	18/25	31/36	0	2:14 3:36	2:14 3:36
+    44001	line	want 3	clusters 2	clones 2	tree 0
+    44002	line	want 3	clusters 2	clones 2	tree 0
+    44003	line	want 3	clusters 3	clones 3	tree 1
+    44005	line	want 3	clusters 2	clones 2	tree 0
+    44007	line	want 3	clusters 3	clones 3	tree 1
+    44008	line	want 3	clusters 2	clones 2	tree 0
+    44009	line	want 3	clusters 3	clones 3	tree 1
+    44010	line	want 3	clusters 3	clones 3	tree 1
+    44011	line	want 3	clusters 2	clones 2	tree 0
+    44012	line	want 3	clusters 3	clones 3	tree 1
+    44013	line	want 3	clusters 2	clones 2	tree 0
+    44014	line	want 3	clusters 3	clones 3	tree 1
+    44016	line	want 3	clusters 3	clones 3	tree 1
+    44017	line	want 3	clusters 3	clones 3	tree 1
+    44018	line	want 3	clusters 3	clones 3	tree 1
+    44019	line	want 3	clusters 3	clones 3	tree 1
+    44021	line	want 3	clusters 3	clones 3	tree 1
+    44022	line	want 3	clusters 2	clones 2	tree 0
+    44023	line	want 3	clusters 3	clones 3	tree 1
+    44025	line	want 3	clusters 2	clones 2	tree 0
+    44026	line	want 3	clusters 2	clones 2	tree 0
+    44028	line	want 3	clusters 2	clones 2	tree 0
+    44029	line	want 3	clusters 2	clones 2	tree 0
+    44030	line	want 3	clusters 3	clones 3	tree 1
+    44031	line	want 3	clusters 2	clones 2	tree 0
+    44004	branch	want 3	clusters 3	clones 3	tree 1
+    44006	branch	want 3	clusters 3	clones 3	tree 1
+    44015	branch	want 3	clusters 3	clones 3	tree 1
+    44020	branch	want 3	clusters 3	clones 3	tree 1
+    44024	branch	want 3	clusters 3	clones 3	tree 1
+    44027	branch	want 3	clusters 2	clones 2	tree 0
+    44032	branch	want 3	clusters 3	clones 3	tree 0
+    44033	branch	want 3	clusters 3	clones 3	tree 1
+    44040	branch	want 3	clusters 3	clones 3	tree 1
+    44045	branch	want 3	clusters 3	clones 3	tree 1
+    44047	branch	want 3	clusters 3	clones 3	tree 0
+    44050	branch	want 3	clusters 3	clones 3	tree 0
+    44053	branch	want 3	clusters 3	clones 3	tree 1
+    44054	branch	want 3	clusters 3	clones 3	tree 1
+    44057	branch	want 3	clusters 2	clones 2	tree 0
+    44060	branch	want 3	clusters 3	clones 3	tree 1
+    44063	branch	want 3	clusters 3	clones 3	tree 0
+    44064	branch	want 3	clusters 3	clones 3	tree 1
+    44068	branch	want 3	clusters 3	clones 3	tree 0
+    44070	branch	want 3	clusters 3	clones 3	tree 1
+    44075	branch	want 3	clusters 3	clones 3	tree 1
+    44077	branch	want 3	clusters 3	clones 3	tree 1
+    44079	branch	want 3	clusters 3	clones 3	tree 1
+    44081	branch	want 3	clusters 3	clones 3	tree 1
+    44085	branch	want 3	clusters 3	clones 3	tree 1
+purity06	phy	0	0	0/50	0	0/25	0/25	0/0	50		
+    44001	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44001/phy/clusters.tsv: No such file or directory (os error 2)
+    44002	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44002/phy/clusters.tsv: No such file or directory (os error 2)
+    44003	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44003/phy/clusters.tsv: No such file or directory (os error 2)
+    44005	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44005/phy/clusters.tsv: No such file or directory (os error 2)
+    44007	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44007/phy/clusters.tsv: No such file or directory (os error 2)
+    44008	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44008/phy/clusters.tsv: No such file or directory (os error 2)
+    44009	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44009/phy/clusters.tsv: No such file or directory (os error 2)
+    44010	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44010/phy/clusters.tsv: No such file or directory (os error 2)
+    44011	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44011/phy/clusters.tsv: No such file or directory (os error 2)
+    44012	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44012/phy/clusters.tsv: No such file or directory (os error 2)
+    44013	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44013/phy/clusters.tsv: No such file or directory (os error 2)
+    44014	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44014/phy/clusters.tsv: No such file or directory (os error 2)
+    44016	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44016/phy/clusters.tsv: No such file or directory (os error 2)
+    44017	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44017/phy/clusters.tsv: No such file or directory (os error 2)
+    44018	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44018/phy/clusters.tsv: No such file or directory (os error 2)
+    44019	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44019/phy/clusters.tsv: No such file or directory (os error 2)
+    44021	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44021/phy/clusters.tsv: No such file or directory (os error 2)
+    44022	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44022/phy/clusters.tsv: No such file or directory (os error 2)
+    44023	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44023/phy/clusters.tsv: No such file or directory (os error 2)
+    44025	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44025/phy/clusters.tsv: No such file or directory (os error 2)
+    44026	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44026/phy/clusters.tsv: No such file or directory (os error 2)
+    44028	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44028/phy/clusters.tsv: No such file or directory (os error 2)
+    44029	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44029/phy/clusters.tsv: No such file or directory (os error 2)
+    44030	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44030/phy/clusters.tsv: No such file or directory (os error 2)
+    44031	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44031/phy/clusters.tsv: No such file or directory (os error 2)
+    44004	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44004/phy/clusters.tsv: No such file or directory (os error 2)
+    44006	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44006/phy/clusters.tsv: No such file or directory (os error 2)
+    44015	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44015/phy/clusters.tsv: No such file or directory (os error 2)
+    44020	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44020/phy/clusters.tsv: No such file or directory (os error 2)
+    44024	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44024/phy/clusters.tsv: No such file or directory (os error 2)
+    44027	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44027/phy/clusters.tsv: No such file or directory (os error 2)
+    44032	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44032/phy/clusters.tsv: No such file or directory (os error 2)
+    44033	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44033/phy/clusters.tsv: No such file or directory (os error 2)
+    44040	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44040/phy/clusters.tsv: No such file or directory (os error 2)
+    44045	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44045/phy/clusters.tsv: No such file or directory (os error 2)
+    44047	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44047/phy/clusters.tsv: No such file or directory (os error 2)
+    44050	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44050/phy/clusters.tsv: No such file or directory (os error 2)
+    44053	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44053/phy/clusters.tsv: No such file or directory (os error 2)
+    44054	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44054/phy/clusters.tsv: No such file or directory (os error 2)
+    44057	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44057/phy/clusters.tsv: No such file or directory (os error 2)
+    44060	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44060/phy/clusters.tsv: No such file or directory (os error 2)
+    44063	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44063/phy/clusters.tsv: No such file or directory (os error 2)
+    44064	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44064/phy/clusters.tsv: No such file or directory (os error 2)
+    44068	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44068/phy/clusters.tsv: No such file or directory (os error 2)
+    44070	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44070/phy/clusters.tsv: No such file or directory (os error 2)
+    44075	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44075/phy/clusters.tsv: No such file or directory (os error 2)
+    44077	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44077/phy/clusters.tsv: No such file or directory (os error 2)
+    44079	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44079/phy/clusters.tsv: No such file or directory (os error 2)
+    44081	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44081/phy/clusters.tsv: No such file or directory (os error 2)
+    44085	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/purity06/s44085/phy/clusters.tsv: No such file or directory (os error 2)
+snv500	h	36	36	20/50	19	18/25	2/25	20/36	0	2:14 3:35 4:1	2:14 3:35 4:1
+    45001	line	want 3	clusters 3	clones 3	tree 1
+    45002	line	want 3	clusters 2	clones 2	tree 0
+    45003	line	want 3	clusters 3	clones 3	tree 1
+    45004	line	want 3	clusters 3	clones 3	tree 1
+    45005	line	want 3	clusters 3	clones 3	tree 1
+    45008	line	want 3	clusters 3	clones 3	tree 1
+    45009	line	want 3	clusters 2	clones 2	tree 0
+    45010	line	want 3	clusters 3	clones 3	tree 1
+    45011	line	want 3	clusters 2	clones 2	tree 0
+    45013	line	want 3	clusters 3	clones 3	tree 1
+    45014	line	want 3	clusters 3	clones 3	tree 0
+    45015	line	want 3	clusters 3	clones 3	tree 1
+    45016	line	want 3	clusters 3	clones 3	tree 1
+    45018	line	want 3	clusters 3	clones 3	tree 1
+    45019	line	want 3	clusters 2	clones 2	tree 0
+    45020	line	want 3	clusters 4	clones 4	tree 0
+    45023	line	want 3	clusters 3	clones 3	tree 1
+    45026	line	want 3	clusters 3	clones 3	tree 1
+    45027	line	want 3	clusters 3	clones 3	tree 1
+    45028	line	want 3	clusters 3	clones 3	tree 1
+    45030	line	want 3	clusters 3	clones 3	tree 1
+    45031	line	want 3	clusters 3	clones 3	tree 0
+    45033	line	want 3	clusters 3	clones 3	tree 1
+    45034	line	want 3	clusters 3	clones 3	tree 1
+    45035	line	want 3	clusters 3	clones 3	tree 1
+    45006	branch	want 3	clusters 3	clones 3	tree 0
+    45007	branch	want 3	clusters 3	clones 3	tree 0
+    45012	branch	want 3	clusters 3	clones 3	tree 0
+    45017	branch	want 3	clusters 3	clones 3	tree 0
+    45021	branch	want 3	clusters 2	clones 2	tree 0
+    45022	branch	want 3	clusters 3	clones 3	tree 0
+    45024	branch	want 3	clusters 3	clones 3	tree 0
+    45025	branch	want 3	clusters 2	clones 2	tree 0
+    45029	branch	want 3	clusters 2	clones 2	tree 0
+    45032	branch	want 3	clusters 3	clones 3	tree 0
+    45037	branch	want 3	clusters 2	clones 2	tree 0
+    45039	branch	want 3	clusters 3	clones 3	tree 0
+    45041	branch	want 3	clusters 3	clones 3	tree 0
+    45042	branch	want 3	clusters 3	clones 3	tree 0
+    45043	branch	want 3	clusters 2	clones 2	tree 0
+    45048	branch	want 3	clusters 3	clones 3	tree 0
+    45052	branch	want 3	clusters 2	clones 2	tree 0
+    45054	branch	want 3	clusters 2	clones 2	tree 0
+    45055	branch	want 3	clusters 2	clones 2	tree 0
+    45057	branch	want 3	clusters 3	clones 3	tree 0
+    45058	branch	want 3	clusters 3	clones 3	tree 0
+    45060	branch	want 3	clusters 2	clones 2	tree 0
+    45063	branch	want 2	clusters 3	clones 3	tree 0
+    45071	branch	want 3	clusters 3	clones 3	tree 1
+    45075	branch	want 2	clusters 2	clones 2	tree 1
+snv500	old	36	31	27/50	26	16/25	11/25	27/31	0	2:14 3:35 4:1	2:19 3:30 4:1
+    45001	line	want 3	clusters 3	clones 3	tree 1
+    45002	line	want 3	clusters 2	clones 2	tree 0
+    45003	line	want 3	clusters 3	clones 2	tree 0
+    45004	line	want 3	clusters 3	clones 3	tree 1
+    45005	line	want 3	clusters 3	clones 3	tree 1
+    45008	line	want 3	clusters 3	clones 3	tree 1
+    45009	line	want 3	clusters 2	clones 2	tree 0
+    45010	line	want 3	clusters 3	clones 3	tree 1
+    45011	line	want 3	clusters 2	clones 2	tree 0
+    45013	line	want 3	clusters 3	clones 3	tree 1
+    45014	line	want 3	clusters 3	clones 3	tree 1
+    45015	line	want 3	clusters 3	clones 3	tree 1
+    45016	line	want 3	clusters 3	clones 3	tree 1
+    45018	line	want 3	clusters 3	clones 2	tree 0
+    45019	line	want 3	clusters 2	clones 2	tree 0
+    45020	line	want 3	clusters 4	clones 4	tree 0
+    45023	line	want 3	clusters 3	clones 3	tree 1
+    45026	line	want 3	clusters 3	clones 3	tree 1
+    45027	line	want 3	clusters 3	clones 3	tree 1
+    45028	line	want 3	clusters 3	clones 3	tree 1
+    45030	line	want 3	clusters 3	clones 2	tree 0
+    45031	line	want 3	clusters 3	clones 3	tree 1
+    45033	line	want 3	clusters 3	clones 3	tree 1
+    45034	line	want 3	clusters 3	clones 3	tree 1
+    45035	line	want 3	clusters 3	clones 2	tree 0
+    45006	branch	want 3	clusters 3	clones 3	tree 1
+    45007	branch	want 3	clusters 3	clones 3	tree 0
+    45012	branch	want 3	clusters 3	clones 3	tree 1
+    45017	branch	want 3	clusters 3	clones 3	tree 1
+    45021	branch	want 3	clusters 2	clones 2	tree 0
+    45022	branch	want 3	clusters 3	clones 3	tree 0
+    45024	branch	want 3	clusters 3	clones 2	tree 0
+    45025	branch	want 3	clusters 2	clones 2	tree 0
+    45029	branch	want 3	clusters 2	clones 2	tree 0
+    45032	branch	want 3	clusters 3	clones 3	tree 1
+    45037	branch	want 3	clusters 2	clones 2	tree 0
+    45039	branch	want 3	clusters 3	clones 3	tree 1
+    45041	branch	want 3	clusters 3	clones 3	tree 1
+    45042	branch	want 3	clusters 3	clones 3	tree 0
+    45043	branch	want 3	clusters 2	clones 2	tree 0
+    45048	branch	want 3	clusters 3	clones 3	tree 0
+    45052	branch	want 3	clusters 2	clones 2	tree 0
+    45054	branch	want 3	clusters 2	clones 2	tree 0
+    45055	branch	want 3	clusters 2	clones 2	tree 0
+    45057	branch	want 3	clusters 3	clones 3	tree 1
+    45058	branch	want 3	clusters 3	clones 3	tree 1
+    45060	branch	want 3	clusters 2	clones 2	tree 0
+    45063	branch	want 2	clusters 3	clones 3	tree 1
+    45071	branch	want 3	clusters 3	clones 3	tree 1
+    45075	branch	want 2	clusters 2	clones 2	tree 1
+snv500	new	46	44	41/50	40	22/25	19/25	41/44	0	2:5 3:45	2:7 3:43
+    45001	line	want 3	clusters 3	clones 3	tree 1
+    45002	line	want 3	clusters 3	clones 3	tree 1
+    45003	line	want 3	clusters 3	clones 2	tree 0
+    45004	line	want 3	clusters 3	clones 3	tree 1
+    45005	line	want 3	clusters 3	clones 3	tree 1
+    45008	line	want 3	clusters 3	clones 3	tree 1
+    45009	line	want 3	clusters 3	clones 3	tree 1
+    45010	line	want 3	clusters 3	clones 3	tree 1
+    45011	line	want 3	clusters 3	clones 3	tree 1
+    45013	line	want 3	clusters 3	clones 3	tree 1
+    45014	line	want 3	clusters 3	clones 3	tree 1
+    45015	line	want 3	clusters 3	clones 3	tree 1
+    45016	line	want 3	clusters 3	clones 3	tree 1
+    45018	line	want 3	clusters 3	clones 2	tree 0
+    45019	line	want 3	clusters 2	clones 2	tree 0
+    45020	line	want 3	clusters 3	clones 3	tree 1
+    45023	line	want 3	clusters 3	clones 3	tree 1
+    45026	line	want 3	clusters 3	clones 3	tree 1
+    45027	line	want 3	clusters 3	clones 3	tree 1
+    45028	line	want 3	clusters 3	clones 3	tree 1
+    45030	line	want 3	clusters 3	clones 3	tree 1
+    45031	line	want 3	clusters 3	clones 3	tree 1
+    45033	line	want 3	clusters 3	clones 3	tree 1
+    45034	line	want 3	clusters 3	clones 3	tree 1
+    45035	line	want 3	clusters 3	clones 3	tree 1
+    45006	branch	want 3	clusters 3	clones 3	tree 1
+    45007	branch	want 3	clusters 3	clones 3	tree 0
+    45012	branch	want 3	clusters 3	clones 3	tree 1
+    45017	branch	want 3	clusters 3	clones 3	tree 1
+    45021	branch	want 3	clusters 3	clones 3	tree 1
+    45022	branch	want 3	clusters 3	clones 3	tree 0
+    45024	branch	want 3	clusters 2	clones 2	tree 0
+    45025	branch	want 3	clusters 2	clones 2	tree 0
+    45029	branch	want 3	clusters 3	clones 3	tree 1
+    45032	branch	want 3	clusters 3	clones 3	tree 1
+    45037	branch	want 3	clusters 3	clones 3	tree 1
+    45039	branch	want 3	clusters 3	clones 3	tree 1
+    45041	branch	want 3	clusters 3	clones 3	tree 1
+    45042	branch	want 3	clusters 3	clones 3	tree 1
+    45043	branch	want 3	clusters 3	clones 3	tree 1
+    45048	branch	want 3	clusters 3	clones 3	tree 0
+    45052	branch	want 3	clusters 2	clones 2	tree 0
+    45054	branch	want 3	clusters 3	clones 3	tree 1
+    45055	branch	want 3	clusters 3	clones 3	tree 1
+    45057	branch	want 3	clusters 3	clones 3	tree 1
+    45058	branch	want 3	clusters 3	clones 3	tree 1
+    45060	branch	want 3	clusters 3	clones 3	tree 1
+    45063	branch	want 2	clusters 3	clones 3	tree 1
+    45071	branch	want 3	clusters 3	clones 3	tree 1
+    45075	branch	want 2	clusters 2	clones 2	tree 1
+snv500	now	46	46	40/50	39	22/25	18/25	40/46	0	2:5 3:45	2:5 3:45
+    45001	line	want 3	clusters 3	clones 3	tree 1
+    45002	line	want 3	clusters 3	clones 3	tree 1
+    45003	line	want 3	clusters 3	clones 3	tree 1
+    45004	line	want 3	clusters 3	clones 3	tree 1
+    45005	line	want 3	clusters 3	clones 3	tree 1
+    45008	line	want 3	clusters 3	clones 3	tree 1
+    45009	line	want 3	clusters 3	clones 3	tree 1
+    45010	line	want 3	clusters 3	clones 3	tree 1
+    45011	line	want 3	clusters 3	clones 3	tree 1
+    45013	line	want 3	clusters 3	clones 3	tree 1
+    45014	line	want 3	clusters 3	clones 3	tree 1
+    45015	line	want 3	clusters 3	clones 3	tree 1
+    45016	line	want 3	clusters 3	clones 3	tree 1
+    45018	line	want 3	clusters 3	clones 3	tree 1
+    45019	line	want 3	clusters 2	clones 2	tree 0
+    45020	line	want 3	clusters 3	clones 3	tree 1
+    45023	line	want 3	clusters 3	clones 3	tree 1
+    45026	line	want 3	clusters 3	clones 3	tree 1
+    45027	line	want 3	clusters 3	clones 3	tree 1
+    45028	line	want 3	clusters 3	clones 3	tree 0
+    45030	line	want 3	clusters 3	clones 3	tree 1
+    45031	line	want 3	clusters 3	clones 3	tree 0
+    45033	line	want 3	clusters 3	clones 3	tree 1
+    45034	line	want 3	clusters 3	clones 3	tree 1
+    45035	line	want 3	clusters 3	clones 3	tree 1
+    45006	branch	want 3	clusters 3	clones 3	tree 1
+    45007	branch	want 3	clusters 3	clones 3	tree 0
+    45012	branch	want 3	clusters 3	clones 3	tree 1
+    45017	branch	want 3	clusters 3	clones 3	tree 0
+    45021	branch	want 3	clusters 3	clones 3	tree 1
+    45022	branch	want 3	clusters 3	clones 3	tree 0
+    45024	branch	want 3	clusters 2	clones 2	tree 0
+    45025	branch	want 3	clusters 2	clones 2	tree 0
+    45029	branch	want 3	clusters 3	clones 3	tree 1
+    45032	branch	want 3	clusters 3	clones 3	tree 1
+    45037	branch	want 3	clusters 3	clones 3	tree 1
+    45039	branch	want 3	clusters 3	clones 3	tree 1
+    45041	branch	want 3	clusters 3	clones 3	tree 1
+    45042	branch	want 3	clusters 3	clones 3	tree 1
+    45043	branch	want 3	clusters 3	clones 3	tree 1
+    45048	branch	want 3	clusters 3	clones 3	tree 0
+    45052	branch	want 3	clusters 2	clones 2	tree 0
+    45054	branch	want 3	clusters 3	clones 3	tree 1
+    45055	branch	want 3	clusters 3	clones 3	tree 1
+    45057	branch	want 3	clusters 3	clones 3	tree 1
+    45058	branch	want 3	clusters 3	clones 3	tree 1
+    45060	branch	want 3	clusters 3	clones 3	tree 1
+    45063	branch	want 2	clusters 3	clones 3	tree 1
+    45071	branch	want 3	clusters 3	clones 3	tree 1
+    45075	branch	want 2	clusters 2	clones 2	tree 1
+snv500	phy	0	0	0/50	0	0/25	0/25	0/0	50		
+    45001	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45001/phy/clusters.tsv: No such file or directory (os error 2)
+    45002	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45002/phy/clusters.tsv: No such file or directory (os error 2)
+    45003	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45003/phy/clusters.tsv: No such file or directory (os error 2)
+    45004	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45004/phy/clusters.tsv: No such file or directory (os error 2)
+    45005	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45005/phy/clusters.tsv: No such file or directory (os error 2)
+    45008	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45008/phy/clusters.tsv: No such file or directory (os error 2)
+    45009	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45009/phy/clusters.tsv: No such file or directory (os error 2)
+    45010	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45010/phy/clusters.tsv: No such file or directory (os error 2)
+    45011	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45011/phy/clusters.tsv: No such file or directory (os error 2)
+    45013	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45013/phy/clusters.tsv: No such file or directory (os error 2)
+    45014	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45014/phy/clusters.tsv: No such file or directory (os error 2)
+    45015	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45015/phy/clusters.tsv: No such file or directory (os error 2)
+    45016	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45016/phy/clusters.tsv: No such file or directory (os error 2)
+    45018	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45018/phy/clusters.tsv: No such file or directory (os error 2)
+    45019	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45019/phy/clusters.tsv: No such file or directory (os error 2)
+    45020	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45020/phy/clusters.tsv: No such file or directory (os error 2)
+    45023	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45023/phy/clusters.tsv: No such file or directory (os error 2)
+    45026	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45026/phy/clusters.tsv: No such file or directory (os error 2)
+    45027	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45027/phy/clusters.tsv: No such file or directory (os error 2)
+    45028	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45028/phy/clusters.tsv: No such file or directory (os error 2)
+    45030	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45030/phy/clusters.tsv: No such file or directory (os error 2)
+    45031	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45031/phy/clusters.tsv: No such file or directory (os error 2)
+    45033	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45033/phy/clusters.tsv: No such file or directory (os error 2)
+    45034	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45034/phy/clusters.tsv: No such file or directory (os error 2)
+    45035	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45035/phy/clusters.tsv: No such file or directory (os error 2)
+    45006	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45006/phy/clusters.tsv: No such file or directory (os error 2)
+    45007	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45007/phy/clusters.tsv: No such file or directory (os error 2)
+    45012	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45012/phy/clusters.tsv: No such file or directory (os error 2)
+    45017	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45017/phy/clusters.tsv: No such file or directory (os error 2)
+    45021	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45021/phy/clusters.tsv: No such file or directory (os error 2)
+    45022	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45022/phy/clusters.tsv: No such file or directory (os error 2)
+    45024	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45024/phy/clusters.tsv: No such file or directory (os error 2)
+    45025	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45025/phy/clusters.tsv: No such file or directory (os error 2)
+    45029	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45029/phy/clusters.tsv: No such file or directory (os error 2)
+    45032	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45032/phy/clusters.tsv: No such file or directory (os error 2)
+    45037	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45037/phy/clusters.tsv: No such file or directory (os error 2)
+    45039	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45039/phy/clusters.tsv: No such file or directory (os error 2)
+    45041	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45041/phy/clusters.tsv: No such file or directory (os error 2)
+    45042	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45042/phy/clusters.tsv: No such file or directory (os error 2)
+    45043	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45043/phy/clusters.tsv: No such file or directory (os error 2)
+    45048	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45048/phy/clusters.tsv: No such file or directory (os error 2)
+    45052	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45052/phy/clusters.tsv: No such file or directory (os error 2)
+    45054	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45054/phy/clusters.tsv: No such file or directory (os error 2)
+    45055	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45055/phy/clusters.tsv: No such file or directory (os error 2)
+    45057	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45057/phy/clusters.tsv: No such file or directory (os error 2)
+    45058	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45058/phy/clusters.tsv: No such file or directory (os error 2)
+    45060	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45060/phy/clusters.tsv: No such file or directory (os error 2)
+    45063	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45063/phy/clusters.tsv: No such file or directory (os error 2)
+    45071	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45071/phy/clusters.tsv: No such file or directory (os error 2)
+    45075	/bip8_disk/boyu114/autoexp_runs/data/validation_20261223/snv500/s45075/phy/clusters.tsv: No such file or directory (os error 2)
+
+old -> new, tree right
+  base	31 -> 39	better 10 worse 2	p 3.86e-2	Holm 1.16e-1
+  clone5	1 -> 4	better 3 worse 0	p 2.50e-1	Holm 2.50e-1
+  uneven	29 -> 34	better 6 worse 1	p 1.25e-1	Holm 2.50e-1
+  purity06	14 -> 32	better 18 worse 0	p 7.63e-6	Holm 3.81e-5
+  snv500	27 -> 41	better 14 worse 0	p 1.22e-4	Holm 4.88e-4
+  all	102 -> 150	better 51 worse 3	p 2.92e-12
+
+old -> new, clones right
+  base	35 -> 42	better 8 worse 1	p 3.91e-2	Holm 1.17e-1
+  clone5	6 -> 9	better 4 worse 1	p 3.75e-1	Holm 4.38e-1
+  uneven	35 -> 39	better 5 worse 1	p 2.19e-1	Holm 4.38e-1
+  purity06	22 -> 36	better 14 worse 0	p 1.22e-4	Holm 6.10e-4
+  snv500	31 -> 44	better 13 worse 0	p 2.44e-4	Holm 9.77e-4
+  all	129 -> 170	better 44 worse 3	p 2.46e-10
+
+old -> new, clusters right
+  base	38 -> 44	better 8 worse 2	p 1.09e-1	Holm 2.19e-1
+  clone5	8 -> 9	better 4 worse 3	p 1.00e0	Holm 1.00e0
+  uneven	39 -> 44	better 5 worse 0	p 6.25e-2	Holm 1.88e-1
+  purity06	27 -> 36	better 9 worse 0	p 3.91e-3	Holm 1.95e-2
+  snv500	36 -> 46	better 11 worse 1	p 6.35e-3	Holm 2.54e-2
+  all	148 -> 179	better 37 worse 6	p 1.64e-6
+
+old -> now, tree right
+  base	31 -> 41	better 12 worse 2	p 1.29e-2	Holm 2.59e-2
+  clone5	1 -> 5	better 4 worse 0	p 1.25e-1	Holm 1.25e-1
+  uneven	29 -> 39	better 11 worse 1	p 6.35e-3	Holm 1.90e-2
+  purity06	14 -> 31	better 17 worse 0	p 1.53e-5	Holm 7.63e-5
+  snv500	27 -> 40	better 16 worse 3	p 4.43e-3	Holm 1.77e-2
+  all	102 -> 156	better 60 worse 6	p 2.73e-12
+
+old -> now, clones right
+  base	35 -> 44	better 10 worse 1	p 1.17e-2	Holm 2.34e-2
+  clone5	6 -> 9	better 5 worse 2	p 4.53e-1	Holm 4.53e-1
+  uneven	35 -> 44	better 9 worse 0	p 3.91e-3	Holm 1.17e-2
+  purity06	22 -> 36	better 14 worse 0	p 1.22e-4	Holm 4.88e-4
+  snv500	31 -> 46	better 15 worse 0	p 6.10e-5	Holm 3.05e-4
+  all	129 -> 179	better 53 worse 3	p 8.14e-13
+
+old -> now, clusters right
+  base	38 -> 44	better 8 worse 2	p 1.09e-1	Holm 2.19e-1
+  clone5	8 -> 9	better 4 worse 3	p 1.00e0	Holm 1.00e0
+  uneven	39 -> 44	better 5 worse 0	p 6.25e-2	Holm 1.88e-1
+  purity06	27 -> 36	better 9 worse 0	p 3.91e-3	Holm 1.95e-2
+  snv500	36 -> 46	better 11 worse 1	p 6.35e-3	Holm 2.54e-2
+  all	148 -> 179	better 37 worse 6	p 1.64e-6
+
+new -> now, tree right
+  base	39 -> 41	better 3 worse 1	p 6.25e-1	Holm 1.00e0
+  clone5	4 -> 5	better 2 worse 1	p 1.00e0	Holm 1.00e0
+  uneven	34 -> 39	better 6 worse 1	p 1.25e-1	Holm 6.25e-1
+  purity06	32 -> 31	better 0 worse 1	p 1.00e0	Holm 1.00e0
+  snv500	41 -> 40	better 2 worse 3	p 1.00e0	Holm 1.00e0
+  all	150 -> 156	better 13 worse 7	p 2.63e-1
+
+new -> now, clones right
+  base	42 -> 44	better 2 worse 0	p 5.00e-1	Holm 1.00e0
+  clone5	9 -> 9	better 1 worse 1	p 1.00e0	Holm 1.00e0
+  uneven	39 -> 44	better 5 worse 0	p 6.25e-2	Holm 3.12e-1
+  purity06	36 -> 36	better 0 worse 0	p 1.00e0	Holm 1.00e0
+  snv500	44 -> 46	better 2 worse 0	p 5.00e-1	Holm 1.00e0
+  all	170 -> 179	better 10 worse 1	p 1.17e-2
+
+new -> now, clusters right
+  base	44 -> 44	better 0 worse 0	p 1.00e0	Holm 1.00e0
+  clone5	9 -> 9	better 0 worse 0	p 1.00e0	Holm 1.00e0
+  uneven	44 -> 44	better 0 worse 0	p 1.00e0	Holm 1.00e0
+  purity06	36 -> 36	better 0 worse 0	p 1.00e0	Holm 1.00e0
+  snv500	46 -> 46	better 0 worse 0	p 1.00e0	Holm 1.00e0
+  all	179 -> 179	better 0 worse 0	p 1.00e0
+
+h -> old, tree right
+  base	20 -> 31	better 14 worse 3	p 1.27e-2	Holm 6.36e-2
+  clone5	1 -> 1	better 1 worse 1	p 1.00e0	Holm 1.00e0
+  uneven	23 -> 29	better 10 worse 4	p 1.80e-1	Holm 5.39e-1
+  purity06	9 -> 14	better 7 worse 2	p 1.80e-1	Holm 5.39e-1
+  snv500	20 -> 27	better 11 worse 4	p 1.18e-1	Holm 4.74e-1
+  all	73 -> 102	better 43 worse 14	p 1.54e-4
+
+h -> old, clones right
+  base	38 -> 35	better 0 worse 3	p 2.50e-1	Holm 5.00e-1
+  clone5	8 -> 6	better 1 worse 3	p 6.25e-1	Holm 6.25e-1
+  uneven	39 -> 35	better 0 worse 4	p 1.25e-1	Holm 3.75e-1
+  purity06	27 -> 22	better 0 worse 5	p 6.25e-2	Holm 3.12e-1
+  snv500	36 -> 31	better 0 worse 5	p 6.25e-2	Holm 3.12e-1
+  all	148 -> 129	better 1 worse 20	p 2.10e-5
+
+h -> old, clusters right
+  base	38 -> 38	better 0 worse 0	p 1.00e0	Holm 1.00e0
+  clone5	8 -> 8	better 0 worse 0	p 1.00e0	Holm 1.00e0
+  uneven	39 -> 39	better 0 worse 0	p 1.00e0	Holm 1.00e0
+  purity06	27 -> 27	better 0 worse 0	p 1.00e0	Holm 1.00e0
+  snv500	36 -> 36	better 0 worse 0	p 1.00e0	Holm 1.00e0
+  all	148 -> 148	better 0 worse 0	p 1.00e0
+
+phy -> old, tree right
+  base	0 -> 31	better 31 worse 0	p 9.31e-10	Holm 4.66e-9
+  clone5	0 -> 1	better 1 worse 0	p 1.00e0	Holm 1.00e0
+  uneven	0 -> 29	better 29 worse 0	p 3.73e-9	Holm 1.49e-8
+  purity06	0 -> 14	better 14 worse 0	p 1.22e-4	Holm 2.44e-4
+  snv500	0 -> 27	better 27 worse 0	p 1.49e-8	Holm 4.47e-8
+  all	0 -> 102	better 102 worse 0	p 3.94e-31
+
+phy -> old, clones right
+  base	0 -> 35	better 35 worse 0	p 5.82e-11	Holm 2.91e-10
+  clone5	0 -> 6	better 6 worse 0	p 3.12e-2	Holm 3.12e-2
+  uneven	0 -> 35	better 35 worse 0	p 5.82e-11	Holm 2.91e-10
+  purity06	0 -> 22	better 22 worse 0	p 4.77e-7	Holm 9.54e-7
+  snv500	0 -> 31	better 31 worse 0	p 9.31e-10	Holm 2.79e-9
+  all	0 -> 129	better 129 worse 0	p 2.94e-39
+
+phy -> old, clusters right
+  base	0 -> 38	better 38 worse 0	p 7.28e-12	Holm 2.91e-11
+  clone5	0 -> 8	better 8 worse 0	p 7.81e-3	Holm 7.81e-3
+  uneven	0 -> 39	better 39 worse 0	p 3.64e-12	Holm 1.82e-11
+  purity06	0 -> 27	better 27 worse 0	p 1.49e-8	Holm 2.98e-8
+  snv500	0 -> 36	better 36 worse 0	p 2.91e-11	Holm 8.73e-11
+  all	0 -> 148	better 148 worse 0	p 5.61e-45
+
+phy -> new, tree right
+  base	0 -> 39	better 39 worse 0	p 3.64e-12	Holm 1.46e-11
+  clone5	0 -> 4	better 4 worse 0	p 1.25e-1	Holm 1.25e-1
+  uneven	0 -> 34	better 34 worse 0	p 1.16e-10	Holm 3.49e-10
+  purity06	0 -> 32	better 32 worse 0	p 4.66e-10	Holm 9.31e-10
+  snv500	0 -> 41	better 41 worse 0	p 9.09e-13	Holm 4.55e-12
+  all	0 -> 150	better 150 worse 0	p 1.40e-45
+
+phy -> new, clones right
+  base	0 -> 42	better 42 worse 0	p 4.55e-13	Holm 1.82e-12
+  clone5	0 -> 9	better 9 worse 0	p 3.91e-3	Holm 3.91e-3
+  uneven	0 -> 39	better 39 worse 0	p 3.64e-12	Holm 1.09e-11
+  purity06	0 -> 36	better 36 worse 0	p 2.91e-11	Holm 5.82e-11
+  snv500	0 -> 44	better 44 worse 0	p 1.14e-13	Holm 5.68e-13
+  all	0 -> 170	better 170 worse 0	p 1.34e-51
+
+phy -> new, clusters right
+  base	0 -> 44	better 44 worse 0	p 1.14e-13	Holm 4.55e-13
+  clone5	0 -> 9	better 9 worse 0	p 3.91e-3	Holm 3.91e-3
+  uneven	0 -> 44	better 44 worse 0	p 1.14e-13	Holm 4.55e-13
+  purity06	0 -> 36	better 36 worse 0	p 2.91e-11	Holm 5.82e-11
+  snv500	0 -> 46	better 46 worse 0	p 2.84e-14	Holm 1.42e-13
+  all	0 -> 179	better 179 worse 0	p 2.61e-54

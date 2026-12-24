@@ -1,0 +1,170 @@
+set	arm	clusters right	clones right	tree right	strict	line	branch	tree right among clones right	missing	clusters found	clones in the tree
+base	h	38	38	20/50	20	17/25	3/25	20/38	0	2:11 3:38 4:1	2:11 3:38 4:1
+base	old	38	35	31/50	31	14/25	17/25	31/35	0	2:11 3:38 4:1	2:14 3:35 4:1
+base	new	44	42	39/50	39	17/25	22/25	39/42	0	2:6 3:44	2:8 3:42
+base	now	44	44	41/50	41	19/25	22/25	41/44	0	2:6 3:44	2:6 3:44
+base	phy	2	3	3/50	3	3/25	0/25	3/3	0	3:2 4:5 5:7 6:10 7:8 8:10 9:2 10:3 11:1 12:2	3:3 4:4 5:9 6:16 7:10 8:7 12:1
+clone5	h	8	8	1/50	0	0/3	1/47	1/8	0	2:1 3:16 4:28 5:5	2:1 3:16 4:28 5:5
+clone5	old	8	6	1/50	0	0/3	1/47	1/6	0	2:1 3:16 4:28 5:5	2:1 3:24 4:22 5:3
+clone5	new	9	9	4/50	2	0/3	4/47	4/9	0	3:7 4:37 5:6	3:15 4:30 5:5
+clone5	now	9	9	5/50	2	0/3	5/47	5/9	0	3:7 4:37 5:6	3:7 4:37 5:6
+clone5	phy	10	14	4/50	3	1/3	3/47	4/14	0	4:3 5:10 6:12 7:7 8:5 9:7 10:3 11:2 15:1	4:4 5:13 6:13 7:11 8:6 9:2 10:1
+uneven	h	39	39	23/50	21	16/25	7/25	23/39	0	2:12 3:37 4:1	2:12 3:37 4:1
+uneven	old	39	35	29/50	27	13/25	16/25	29/35	0	2:12 3:37 4:1	2:16 3:33 4:1
+uneven	new	44	39	34/50	32	15/25	19/25	34/39	0	2:8 3:42	2:13 3:37
+uneven	now	44	44	39/50	37	20/25	19/25	39/44	0	2:8 3:42	2:8 3:42
+uneven	phy	3	3	3/50	3	3/25	0/25	3/3	0	3:3 4:10 5:9 6:11 7:6 8:6 9:3 11:2	3:3 4:12 5:13 6:10 7:8 8:3 9:1
+purity06	h	27	27	9/50	9	6/25	3/25	9/27	0	1:2 2:21 3:27	1:3 2:20 3:27
+purity06	old	27	22	14/50	14	7/25	7/25	14/22	0	1:2 2:21 3:27	1:2 2:26 3:22
+purity06	new	36	36	32/50	32	13/25	19/25	32/36	0	2:14 3:36	2:14 3:36
+purity06	now	36	36	31/50	31	13/25	18/25	31/36	0	2:14 3:36	2:14 3:36
+purity06	phy	3	4	2/50	2	2/25	0/25	2/4	0	2:2 3:3 4:14 5:7 6:11 7:8 8:3 9:1 11:1	2:2 3:4 4:17 5:15 6:6 7:5 8:1
+snv500	h	36	36	20/50	19	18/25	2/25	20/36	0	2:14 3:35 4:1	2:14 3:35 4:1
+snv500	old	36	31	27/50	26	16/25	11/25	27/31	0	2:14 3:35 4:1	2:19 3:30 4:1
+snv500	new	46	44	41/50	40	22/25	19/25	41/44	0	2:5 3:45	2:7 3:43
+snv500	now	46	46	40/50	39	22/25	18/25	40/46	0	2:5 3:45	2:5 3:45
+snv500	phy	0	0	0/50	0	0/25	0/25	0/0	0	4:5 5:13 6:9 7:9 8:4 9:6 10:3 11:1	4:5 5:18 6:9 7:14 8:3 9:1
+
+old -> new, tree right
+  base	31 -> 39	better 10 worse 2	p 3.86e-2	Holm 1.16e-1
+  clone5	1 -> 4	better 3 worse 0	p 2.50e-1	Holm 2.50e-1
+  uneven	29 -> 34	better 6 worse 1	p 1.25e-1	Holm 2.50e-1
+  purity06	14 -> 32	better 18 worse 0	p 7.63e-6	Holm 3.81e-5
+  snv500	27 -> 41	better 14 worse 0	p 1.22e-4	Holm 4.88e-4
+  all	102 -> 150	better 51 worse 3	p 2.92e-12
+
+old -> new, clones right
+  base	35 -> 42	better 8 worse 1	p 3.91e-2	Holm 1.17e-1
+  clone5	6 -> 9	better 4 worse 1	p 3.75e-1	Holm 4.38e-1
+  uneven	35 -> 39	better 5 worse 1	p 2.19e-1	Holm 4.38e-1
+  purity06	22 -> 36	better 14 worse 0	p 1.22e-4	Holm 6.10e-4
+  snv500	31 -> 44	better 13 worse 0	p 2.44e-4	Holm 9.77e-4
+  all	129 -> 170	better 44 worse 3	p 2.46e-10
+
+old -> new, clusters right
+  base	38 -> 44	better 8 worse 2	p 1.09e-1	Holm 2.19e-1
+  clone5	8 -> 9	better 4 worse 3	p 1.00e0	Holm 1.00e0
+  uneven	39 -> 44	better 5 worse 0	p 6.25e-2	Holm 1.88e-1
+  purity06	27 -> 36	better 9 worse 0	p 3.91e-3	Holm 1.95e-2
+  snv500	36 -> 46	better 11 worse 1	p 6.35e-3	Holm 2.54e-2
+  all	148 -> 179	better 37 worse 6	p 1.64e-6
+
+old -> now, tree right
+  base	31 -> 41	better 12 worse 2	p 1.29e-2	Holm 2.59e-2
+  clone5	1 -> 5	better 4 worse 0	p 1.25e-1	Holm 1.25e-1
+  uneven	29 -> 39	better 11 worse 1	p 6.35e-3	Holm 1.90e-2
+  purity06	14 -> 31	better 17 worse 0	p 1.53e-5	Holm 7.63e-5
+  snv500	27 -> 40	better 16 worse 3	p 4.43e-3	Holm 1.77e-2
+  all	102 -> 156	better 60 worse 6	p 2.73e-12
+
+old -> now, clones right
+  base	35 -> 44	better 10 worse 1	p 1.17e-2	Holm 2.34e-2
+  clone5	6 -> 9	better 5 worse 2	p 4.53e-1	Holm 4.53e-1
+  uneven	35 -> 44	better 9 worse 0	p 3.91e-3	Holm 1.17e-2
+  purity06	22 -> 36	better 14 worse 0	p 1.22e-4	Holm 4.88e-4
+  snv500	31 -> 46	better 15 worse 0	p 6.10e-5	Holm 3.05e-4
+  all	129 -> 179	better 53 worse 3	p 8.14e-13
+
+old -> now, clusters right
+  base	38 -> 44	better 8 worse 2	p 1.09e-1	Holm 2.19e-1
+  clone5	8 -> 9	better 4 worse 3	p 1.00e0	Holm 1.00e0
+  uneven	39 -> 44	better 5 worse 0	p 6.25e-2	Holm 1.88e-1
+  purity06	27 -> 36	better 9 worse 0	p 3.91e-3	Holm 1.95e-2
+  snv500	36 -> 46	better 11 worse 1	p 6.35e-3	Holm 2.54e-2
+  all	148 -> 179	better 37 worse 6	p 1.64e-6
+
+new -> now, tree right
+  base	39 -> 41	better 3 worse 1	p 6.25e-1	Holm 1.00e0
+  clone5	4 -> 5	better 2 worse 1	p 1.00e0	Holm 1.00e0
+  uneven	34 -> 39	better 6 worse 1	p 1.25e-1	Holm 6.25e-1
+  purity06	32 -> 31	better 0 worse 1	p 1.00e0	Holm 1.00e0
+  snv500	41 -> 40	better 2 worse 3	p 1.00e0	Holm 1.00e0
+  all	150 -> 156	better 13 worse 7	p 2.63e-1
+
+new -> now, clones right
+  base	42 -> 44	better 2 worse 0	p 5.00e-1	Holm 1.00e0
+  clone5	9 -> 9	better 1 worse 1	p 1.00e0	Holm 1.00e0
+  uneven	39 -> 44	better 5 worse 0	p 6.25e-2	Holm 3.12e-1
+  purity06	36 -> 36	better 0 worse 0	p 1.00e0	Holm 1.00e0
+  snv500	44 -> 46	better 2 worse 0	p 5.00e-1	Holm 1.00e0
+  all	170 -> 179	better 10 worse 1	p 1.17e-2
+
+new -> now, clusters right
+  base	44 -> 44	better 0 worse 0	p 1.00e0	Holm 1.00e0
+  clone5	9 -> 9	better 0 worse 0	p 1.00e0	Holm 1.00e0
+  uneven	44 -> 44	better 0 worse 0	p 1.00e0	Holm 1.00e0
+  purity06	36 -> 36	better 0 worse 0	p 1.00e0	Holm 1.00e0
+  snv500	46 -> 46	better 0 worse 0	p 1.00e0	Holm 1.00e0
+  all	179 -> 179	better 0 worse 0	p 1.00e0
+
+h -> old, tree right
+  base	20 -> 31	better 14 worse 3	p 1.27e-2	Holm 6.36e-2
+  clone5	1 -> 1	better 1 worse 1	p 1.00e0	Holm 1.00e0
+  uneven	23 -> 29	better 10 worse 4	p 1.80e-1	Holm 5.39e-1
+  purity06	9 -> 14	better 7 worse 2	p 1.80e-1	Holm 5.39e-1
+  snv500	20 -> 27	better 11 worse 4	p 1.18e-1	Holm 4.74e-1
+  all	73 -> 102	better 43 worse 14	p 1.54e-4
+
+h -> old, clones right
+  base	38 -> 35	better 0 worse 3	p 2.50e-1	Holm 5.00e-1
+  clone5	8 -> 6	better 1 worse 3	p 6.25e-1	Holm 6.25e-1
+  uneven	39 -> 35	better 0 worse 4	p 1.25e-1	Holm 3.75e-1
+  purity06	27 -> 22	better 0 worse 5	p 6.25e-2	Holm 3.12e-1
+  snv500	36 -> 31	better 0 worse 5	p 6.25e-2	Holm 3.12e-1
+  all	148 -> 129	better 1 worse 20	p 2.10e-5
+
+h -> old, clusters right
+  base	38 -> 38	better 0 worse 0	p 1.00e0	Holm 1.00e0
+  clone5	8 -> 8	better 0 worse 0	p 1.00e0	Holm 1.00e0
+  uneven	39 -> 39	better 0 worse 0	p 1.00e0	Holm 1.00e0
+  purity06	27 -> 27	better 0 worse 0	p 1.00e0	Holm 1.00e0
+  snv500	36 -> 36	better 0 worse 0	p 1.00e0	Holm 1.00e0
+  all	148 -> 148	better 0 worse 0	p 1.00e0
+
+phy -> old, tree right
+  base	3 -> 31	better 30 worse 2	p 2.46e-7	Holm 7.39e-7
+  clone5	4 -> 1	better 1 worse 4	p 3.75e-1	Holm 3.75e-1
+  uneven	3 -> 29	better 26 worse 0	p 2.98e-8	Holm 1.19e-7
+  purity06	2 -> 14	better 14 worse 2	p 4.18e-3	Holm 8.36e-3
+  snv500	0 -> 27	better 27 worse 0	p 1.49e-8	Holm 7.45e-8
+  all	12 -> 102	better 98 worse 8	p 8.08e-21
+
+phy -> old, clones right
+  base	3 -> 35	better 34 worse 2	p 1.94e-8	Holm 5.82e-8
+  clone5	14 -> 6	better 4 worse 12	p 7.68e-2	Holm 7.68e-2
+  uneven	3 -> 35	better 32 worse 0	p 4.66e-10	Holm 2.33e-9
+  purity06	4 -> 22	better 21 worse 3	p 2.77e-4	Holm 5.54e-4
+  snv500	0 -> 31	better 31 worse 0	p 9.31e-10	Holm 3.73e-9
+  all	24 -> 129	better 122 worse 17	p 9.10e-21
+
+phy -> old, clusters right
+  base	2 -> 38	better 38 worse 2	p 1.49e-9	Holm 4.48e-9
+  clone5	10 -> 8	better 5 worse 7	p 7.74e-1	Holm 7.74e-1
+  uneven	3 -> 39	better 36 worse 0	p 2.91e-11	Holm 1.46e-10
+  purity06	3 -> 27	better 26 worse 2	p 3.03e-6	Holm 6.06e-6
+  snv500	0 -> 36	better 36 worse 0	p 2.91e-11	Holm 1.46e-10
+  all	18 -> 148	better 141 worse 11	p 6.57e-30
+
+phy -> new, tree right
+  base	3 -> 39	better 37 worse 1	p 2.84e-10	Holm 1.14e-9
+  clone5	4 -> 4	better 4 worse 4	p 1.00e0	Holm 1.00e0
+  uneven	3 -> 34	better 31 worse 0	p 9.31e-10	Holm 2.79e-9
+  purity06	2 -> 32	better 32 worse 2	p 6.94e-8	Holm 1.39e-7
+  snv500	0 -> 41	better 41 worse 0	p 9.09e-13	Holm 4.55e-12
+  all	12 -> 150	better 145 worse 7	p 1.19e-34
+
+phy -> new, clones right
+  base	3 -> 42	better 40 worse 1	p 3.82e-11	Holm 1.16e-10
+  clone5	14 -> 9	better 7 worse 12	p 3.59e-1	Holm 3.59e-1
+  uneven	3 -> 39	better 36 worse 0	p 2.91e-11	Holm 1.16e-10
+  purity06	4 -> 36	better 35 worse 3	p 6.68e-8	Holm 1.34e-7
+  snv500	0 -> 44	better 44 worse 0	p 1.14e-13	Holm 5.68e-13
+  all	24 -> 170	better 162 worse 16	p 1.40e-31
+
+phy -> new, clusters right
+  base	2 -> 44	better 43 worse 1	p 5.12e-12	Holm 1.53e-11
+  clone5	10 -> 9	better 7 worse 8	p 1.00e0	Holm 1.00e0
+  uneven	3 -> 44	better 41 worse 0	p 9.09e-13	Holm 3.64e-12
+  purity06	3 -> 36	better 35 worse 2	p 1.02e-8	Holm 2.05e-8
+  snv500	0 -> 46	better 46 worse 0	p 2.84e-14	Holm 1.42e-13
+  all	18 -> 179	better 172 worse 11	p 2.48e-38
