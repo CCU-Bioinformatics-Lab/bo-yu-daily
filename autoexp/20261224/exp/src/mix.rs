@@ -66,6 +66,11 @@ pub struct Data {
     zb: Vec<Vec<f64>>,
     /// 每個 SNV 的對數似然最大值（給定 purity 時）
     norm: Vec<f64>,
+    /// 中性尾巴（選用）：多一個狀態，SNV 不屬於任何 clone，CCF 各自不同
+    tail: Option<Tail>,
+    /// 每列對數似然的最大值；每列的一個代表 SNV（只有沒和別人相連的 SNV）
+    top: Vec<f64>,
+    rep: Vec<usize>,
     /// 平均漏讀率（細胞有突變、read 沒讀到）；0 = 不考慮
     pub drop: f64,
     /// 修正項裡最大的讀數
@@ -74,6 +79,8 @@ pub struct Data {
     pub joint: bool,
     /// 同一份資料、不看整條 read 樣式的版本：給抽樣先收斂用，不影響答案
     pub pre: Option<Box<Data>>,
+    /// 找 SNV 那一段的深度（兩段、而且第二段獨立抽時才有；尾巴成分用）
+    pub found: Vec<usize>,
     /// 為了控制計算量，被拆成單 SNV 讀數的 read 條數
     pub split: f64,
     /// 被除掉的最大值總和（各群數共用的常數）
@@ -124,6 +131,25 @@ pub fn dropout_from(own: &[(usize, usize)]) -> (f64, f64) {
     let m = v.iter().map(|x| x.0).sum::<f64>() / n.max(1.0);
     let extra = v.iter().map(|x| (x.0 - x.1 * m).powi(2) - x.1 * m * (1.0 - m)).sum::<f64>() / v.iter().map(|x| x.1 * (x.1 - 1.0)).sum::<f64>().max(1.0);
     (m, extra.max(0.0).sqrt())
+}
+
+const STEPS: usize = 200;
+
+/// 中性尾巴的累積表：CCF × purity 從 0 積到第 s 格（每格 1/STEPS），密度 ∝ 1/x²、再乘上被找到的機率。
+struct Tail {
+    z: Vec<f64>,
+    /// [格 × SNV]，除以那個 SNV 所在列的最大值（和 `tab` 同一個基準）
+    cum: Vec<f64>,
+}
+
+/// n 條 read、每條有突變的機率 x，至少 m 條有突變的機率。
+fn at_least(m: usize, n: usize, x: f64) -> f64 {
+    let (mut p, mut s) = ((n as f64 * (-x).ln_1p()).exp(), 0.0);
+    for a in 0..m.min(n + 1) {
+        s += p;
+        p *= (n - a) as f64 / (a + 1) as f64 * x / (1.0 - x);
+    }
+    (1.0 - s).max(0.0)
 }
 
 impl Data {
@@ -213,7 +239,9 @@ impl Data {
         let (comps, single) = link(m, &groups, order);
         let mut mult = vec![0.0; rows];
         single.iter().for_each(|&i| mult[row_of[i]] += 1.0);
-        Data { names, purity, purity_sd: 0.0, key, short, row_of, tab, rows, mult, groups, plans: (0..=KMAX).map(|_| Default::default()).collect(), bits, comps, most: fix.iter().flatten().map(|f: &(usize, usize, (f64, f64, f64))| f.2 .0.max(f.2 .1) as usize).max().unwrap_or(0), fix, joint: false, det, raw: false, drop: 0.0, lam: vec![], one: vec![], zb: vec![], norm: vec![], pre: None, split: 0.0, base, eps }
+        let mut rep = vec![0; rows];
+        single.iter().for_each(|&i| rep[row_of[i]] = i);
+        Data { names, purity, purity_sd: 0.0, key, short, row_of, tab, rows, mult, groups, plans: (0..=KMAX).map(|_| Default::default()).collect(), bits, comps, most: fix.iter().flatten().map(|f: &(usize, usize, (f64, f64, f64))| f.2 .0.max(f.2 .1) as usize).max().unwrap_or(0), fix, joint: false, det, raw: false, drop: 0.0, lam: vec![], one: vec![], zb: vec![], norm: vec![], tail: None, top, rep, pre: None, found: vec![], split: 0.0, base, eps }
     }
 
     /// 改用「每個 SNV 有自己的漏讀率」：單獨的讀數對 δ 積分，相連的 read 用平均值。
@@ -299,6 +327,63 @@ impl Data {
         y
     }
 
+    /// 開啟中性尾巴。`min`＝至少幾條突變 read 才會被收進來；`first`＝找 SNV 那一段的深度（空的＝只有一段，就用讀數本身的深度）。
+    /// 每個 clone 內部的中性突變，CCF 密度 ∝ π_k / x²（x < π_k）；相連的 read 裡，尾巴 SNV 的讀數當成和其他 SNV 無關。
+    pub fn set_tail(&mut self, min: usize, first: &[usize]) {
+        assert!(self.lam.is_empty() && !self.raw, "tail does not go with --raw-share or read scores");
+        let whole: Vec<(usize, usize)> = self.pre.as_deref().unwrap_or(self).key.iter().map(|k| (k.0, k.1)).collect();
+        if let Some(p) = self.pre.as_mut() {
+            p.set_tail(min, first);
+        }
+        let m = self.len();
+        let mut depth: BTreeMap<usize, f64> = BTreeMap::new();
+        (0..m).for_each(|i| *depth.entry(if first.is_empty() { whole[i].1 } else { first[i] }).or_default() += 1.0 / m as f64);
+        let (mut z, mut cum) = (vec![0.0; STEPS + 1], vec![0.0; (STEPS + 1) * m]);
+        let (mut az, mut acc) = (0.0, vec![0.0; m]);
+        for g in 1..=GRID {
+            let x = (g as f64 / GRID as f64).min(1.0 - 1e-9);
+            let found: f64 = depth.iter().map(|(n, w)| w * at_least(min, *n, x)).sum();
+            let a = 1.0 / (g * g) as f64;
+            az += a * found;
+            // 只有一段時，讀數本身就滿足 ≥ min；兩段時，讀數和「被找到」是獨立的兩件事
+            let a = if first.is_empty() { a } else { a * found };
+            let (lp, lq, sp, sq) = (x.ln(), (-x).ln_1p(), (x / 2.0).ln(), (-x / 2.0).ln_1p());
+            for (i, y) in acc.iter_mut().enumerate() {
+                let ((v, n), (s, t)) = (whole[i], self.short[i]);
+                let mut l = v as f64 * lp + (n - v) as f64 * lq;
+                if t > 0 {
+                    l += s as f64 * sp + (t - s) as f64 * sq;
+                }
+                *y += a * (l - self.top[self.row_of[i]]).exp();
+            }
+            if g % (GRID / STEPS) == 0 {
+                let s = g / (GRID / STEPS);
+                z[s] = az;
+                cum[s * m..(s + 1) * m].copy_from_slice(&acc);
+            }
+        }
+        self.tail = Some(Tail { z, cum });
+    }
+    /// 每個 SNV 屬於尾巴的似然；`t.w` 沒有多一格就是空的（沒開）。
+    pub fn tail_lik(&self, t: &Theta) -> Vec<f64> {
+        if t.w.len() == t.pi.len() {
+            return vec![];
+        }
+        let (tl, m) = (self.tail.as_ref().expect("set_tail first"), self.len());
+        let (mut o, mut z) = (vec![0.0; m], 0.0);
+        for p in &t.pi {
+            let y = p * t.rho * STEPS as f64;
+            let s = (y as usize).min(STEPS - 1);
+            let (u, v) = (p * (1.0 - y + s as f64), p * (y - s as f64));
+            z += u * tl.z[s] + v * tl.z[s + 1];
+            for ((x, a), b) in o.iter_mut().zip(&tl.cum[s * m..(s + 1) * m]).zip(&tl.cum[(s + 1) * m..(s + 2) * m]) {
+                *x += u * a + v * b;
+            }
+        }
+        o.iter_mut().for_each(|x| *x /= z.max(1e-300));
+        o
+    }
+
     pub fn len(&self) -> usize {
         self.key.len()
     }
@@ -342,6 +427,10 @@ impl Data {
                 *x += w * y;
             }
         }
+        let tl = self.tail_lik(t);
+        if !tl.is_empty() {
+            s.iter_mut().enumerate().for_each(|(r, x)| *x += w0[k] * tl[self.rep[r]]);
+        }
         let mut l: f64 = s.iter().zip(&self.mult).map(|(x, m)| if *m > 0.0 { m * x.ln() } else { 0.0 }).sum();
         if !self.comps.is_empty() {
             let f = self.factors(t);
@@ -360,7 +449,8 @@ impl Data {
 
     /// 給定樣式表的似然。只換群大小（w）時，樣式表不變，可以重用。
     pub fn with(&self, t: &Theta, tables: &Tables) -> f64 {
-        let k = t.pi.len();
+        // ks ＝狀態數：k 個 clone，有尾巴時多一個
+        let (k, ks) = (t.pi.len(), t.w.len());
         let c = t.vaf();
         let w0 = self.share(t, &c);
         let tab: &[f64] = if tables.2.is_empty() { &self.tab } else { &tables.2 };
@@ -373,25 +463,31 @@ impl Data {
                 *x += w * y;
             }
         }
+        if ks > k {
+            for (r, x) in s.iter_mut().enumerate().filter(|x| self.mult[x.0] > 0.0) {
+                *x += w0[k] * tables.3[self.rep[r]];
+            }
+        }
+        let one = |j: usize, i: usize| if j < k { w0[j] * tab[at[j] + self.row_of[i]] } else { w0[k] * tables.3[i] };
         let mut l: f64 = s.iter().zip(&self.mult).map(|(x, m)| if *m > 0.0 { m * x.ln() } else { 0.0 }).sum();
         if self.comps.is_empty() {
             return l;
         }
         let (f, off) = (&tables.0, tables.1);
         l += off;
-        let plan = self.plans[k].get_or_init(|| self.plan(k));
+        let plan = self.plans[ks].get_or_init(|| self.plan(ks));
         let (mut v, mut x) = (Vec::with_capacity(256), Vec::with_capacity(256));
         for (ci, q) in self.comps.iter().enumerate() {
             if let ([a, b], Some(g)) = (q.snv.as_slice(), plan.pair[ci]) {
                 let f = &f[g];
                 let mut ea = [0.0; KMAX];
-                for j in 0..k {
-                    ea[j] = w0[j] * tab[at[j] + self.row_of[*a]];
+                for j in 0..ks {
+                    ea[j] = one(j, *a);
                 }
                 let mut sum = 0.0;
-                for jb in 0..k {
-                    let y: f64 = ea[..k].iter().zip(&f[jb * k..(jb + 1) * k]).map(|(x, y)| x * y).sum();
-                    sum += w0[jb] * tab[at[jb] + self.row_of[*b]] * y;
+                for jb in 0..ks {
+                    let y: f64 = ea[..ks].iter().zip(&f[jb * ks..(jb + 1) * ks]).map(|(x, y)| x * y).sum();
+                    sum += one(jb, *b) * y;
                 }
                 l += if sum > 1e-250 { sum.ln() } else { self.slow(q, t, &c, &q.groups()) };
                 continue;
@@ -401,8 +497,8 @@ impl Data {
             let (mut log, mut ok) = (0.0, true);
             for (st, (step, &i)) in q.steps.iter().zip(&q.snv).enumerate() {
                 x.clear();
-                for j in 0..k {
-                    let e = w0[j] * tab[at[j] + self.row_of[i]];
+                for j in 0..ks {
+                    let e = one(j, i);
                     x.extend(v.iter().map(|o: &f64| o * e));
                 }
                 for (gi, (g, _)) in step.groups.iter().enumerate() {
@@ -412,11 +508,11 @@ impl Data {
                     }
                 }
                 for &d in &step.drop {
-                    let p = k.pow(d as u32);
-                    let n = x.len() / k;
+                    let p = ks.pow(d as u32);
+                    let n = x.len() / ks;
                     v.clear();
                     v.resize(n, 0.0);
-                    for (hi, block) in x.chunks_exact(p * k).enumerate() {
+                    for (hi, block) in x.chunks_exact(p * ks).enumerate() {
                         for part in block.chunks_exact(p) {
                             for (y, z) in v[hi * p..(hi + 1) * p].iter_mut().zip(part) {
                                 *y += z;
@@ -448,16 +544,16 @@ impl Data {
     }
 
     /// 把「一起被看到」的修正加進樣式組的對數似然表。`none[集合]`＝一條 read 不來自這些 clone 的對數機率。
-    fn add_fix(&self, g: usize, k: usize, has: &[usize], none: &[f64], y: &mut [f64]) {
+    fn add_fix(&self, g: usize, ks: usize, has: &[usize], none: &[f64], y: &mut [f64]) {
         for &(a, b, n) in &self.fix[g] {
             let mut t = [0.0; KMAX * KMAX];
             for (i, &ha) in has.iter().enumerate() {
                 for (j, &hb) in has.iter().enumerate() {
-                    t[i * k + j] = together(none[ha], none[hb], none[ha | hb], n, self.eps / 4.0);
+                    t[i * ks + j] = together(none[ha], none[hb], none[ha | hb], n, self.eps / 4.0);
                 }
             }
-            let (pa, pb) = (k.pow(a as u32), k.pow(b as u32));
-            y.iter_mut().enumerate().for_each(|(z, y)| *y += t[z / pa % k * k + z / pb % k]);
+            let (pa, pb) = (ks.pow(a as u32), ks.pow(b as u32));
+            y.iter_mut().enumerate().for_each(|(z, y)| *y += t[z / pa % ks * ks + z / pb % ks]);
         }
     }
     /// 每個 clone 集合：一條 read 不來自它們的對數機率（下限和單 SNV 的格點一致）。
@@ -482,33 +578,34 @@ impl Data {
         (one, two)
     }
     /// 和 `add_fix` 相同，但直接乘在機率上。
-    fn mul_fix(&self, g: usize, k: usize, (one, two): &(Vec<f64>, Vec<f64>), y: &mut [f64]) {
+    fn mul_fix(&self, g: usize, k: usize, ks: usize, (one, two): &(Vec<f64>, Vec<f64>), y: &mut [f64]) {
         for &(a, b, (na, nb, nab)) in &self.fix[g] {
             let (na, nb, nab) = (na as usize, nb as usize, nab as usize);
-            let mut t = [0.0; KMAX * KMAX];
+            // 尾巴的 SNV 自己算「被看到」，不用修正
+            let mut t = [1.0; KMAX * KMAX];
             for i in 0..k {
                 for j in 0..k {
                     let (x, z) = (one[na * k + i], one[nb * k + j]);
                     let both = 1.0 - x - z + two[(nab * k + i) * k + j] * one[(na - nab) * k + i] * one[(nb - nab) * k + j];
-                    t[i * k + j] = (1.0 - x) * (1.0 - z) / both.max(nab as f64 * self.eps / 4.0).max(1e-300);
+                    t[i * ks + j] = (1.0 - x) * (1.0 - z) / both.max(nab as f64 * self.eps / 4.0).max(1e-300);
                 }
             }
-            if y.len() == k * k {
-                for j in 0..k {
-                    for i in 0..k {
-                        y[j * k + i] *= t[i * k + j];
+            if y.len() == ks * ks {
+                for j in 0..ks {
+                    for i in 0..ks {
+                        y[j * ks + i] *= t[i * ks + j];
                     }
                 }
                 continue;
             }
-            let (pa, pb) = (k.pow(a as u32), k.pow(b as u32));
-            y.iter_mut().enumerate().for_each(|(z, y)| *y *= t[z / pa % k * k + z / pb % k]);
+            let (pa, pb) = (ks.pow(a as u32), ks.pow(b as u32));
+            y.iter_mut().enumerate().for_each(|(z, y)| *y *= t[z / pa % ks * ks + z / pb % ks]);
         }
     }
 
     /// 每個樣式組在每種標籤組合下的似然，除以組內最大值；第二個回傳值是所有最大值的對數和。
     pub fn tables(&self, t: &Theta) -> Tables {
-        let k = t.pi.len();
+        let (k, ks) = (t.pi.len(), t.w.len());
         // share[集合] = 這些 clone 的細胞比例總和
         let mut share = vec![0.0; 1 << k];
         for m in 1..1usize << k {
@@ -526,10 +623,10 @@ impl Data {
                 off += top;
                 y.iter_mut().for_each(|a| *a = (*a - top).exp());
                 if self.joint {
-                    self.mul_fix(gi, k, &pow, y);
+                    self.mul_fix(gi, k, ks, &pow, y);
                 }
             }
-            return (out, off, vec![]);
+            return (out, off, vec![], self.tail_lik(t));
         }
         let full = (1 << k) - 1;
         let mut ln: Vec<[Vec<f64>; 2]> = vec![[vec![], vec![]]; self.bits.len()];
@@ -544,7 +641,7 @@ impl Data {
                 ln[m] = [0.0, 1.0 - t.rho].map(|z| share.iter().map(|s| ((s * t.rho + z) * (1.0 - self.eps) + add).ln()).collect());
                 dim[m] = self.lam.iter().flat_map(|l| share.iter().map(move |s| ((s * t.rho * l + 1.0 - t.rho) * (1.0 - self.eps) + add).ln())).collect();
             }
-            let mut y = vec![0.0; k.pow(m as u32)];
+            let mut y = vec![0.0; ks.pow(m as u32)];
             if m == 2 {
                 // 最常見的情形：直接查四種樣式，不建暫存表
                 let mut n = [0.0; 4];
@@ -554,9 +651,15 @@ impl Data {
                 let soft: Vec<f64> = if self.lam.is_empty() || n[0] == 0.0 { vec![] } else { self.dimmed(gi, &dim[2], share.len()) };
                 let mut top = f64::NEG_INFINITY;
                 let mut i = 0;
-                for &hb in &has {
-                    for &ha in &has {
-                        let a = n[3] * some[ha & hb] + n[1] * some[ha & !hb] + n[2] * some[!ha & hb] + if soft.is_empty() { n[0] * zero[full & !(ha | hb)] } else { soft[full & !(ha | hb)] };
+                for jb in 0..ks {
+                    for ja in 0..ks {
+                        // 尾巴的 SNV 不限制細胞集合：只看另一個 SNV 的讀數
+                        let a = match (has.get(ja), has.get(jb)) {
+                            (Some(ha), Some(hb)) => n[3] * some[ha & hb] + n[1] * some[ha & !hb] + n[2] * some[!ha & hb] + if soft.is_empty() { n[0] * zero[full & !(ha | hb)] } else { soft[full & !(ha | hb)] },
+                            (None, Some(hb)) => (n[2] + n[3]) * some[*hb] + (n[0] + n[1]) * zero[full & !hb],
+                            (Some(ha), None) => (n[1] + n[3]) * some[*ha] + (n[0] + n[2]) * zero[full & !ha],
+                            _ => (n[0] + n[1] + n[2] + n[3]) * zero[full],
+                        };
                         y[i] = a;
                         top = top.max(a);
                         i += 1;
@@ -565,40 +668,50 @@ impl Data {
                 off += top;
                 y.iter_mut().for_each(|a| *a = if *a - top < -700.0 { 0.0 } else { (*a - top).exp() });
                 if self.joint {
-                    self.mul_fix(gi, k, &pow, &mut y);
+                    self.mul_fix(gi, k, ks, &pow, &mut y);
                 }
                 out.push(y);
                 continue;
             }
-            // sets[z]＝符合前幾個 SNV 樣式的細胞集合
+            // sets[z]＝符合前幾個 SNV 樣式的細胞集合；`big` 位＝到目前為止都沒看到突變（這條 read 也可能來自正常細胞）
+            let big = 1usize << k;
             for &(b, n) in &g.count {
-                let tab = &ln[m][(b == 0) as usize];
-                let mut sets = vec![full];
+                let mut sets = vec![full | big];
                 for s in 0..m {
                     let one = b >> s & 1 == 1;
-                    let mut next = Vec::with_capacity(sets.len() * k);
+                    let mut next = Vec::with_capacity(sets.len() * ks);
                     for h in &has {
-                        let h = if one { *h } else { full & !h };
+                        let h = if one { *h } else { (full & !h) | big };
                         next.extend(sets.iter().map(|x| x & h));
+                    }
+                    if ks > k {
+                        next.extend_from_slice(&sets);
                     }
                     sets = next;
                 }
                 if b == 0 && !self.lam.is_empty() {
                     let soft: Vec<f64> = self.dimmed(gi, &dim[m], share.len());
-                    y.iter_mut().zip(&sets).for_each(|(a, s)| *a += soft[*s]);
+                    y.iter_mut().zip(&sets).for_each(|(a, s)| *a += soft[*s & full]);
                     continue;
                 }
-                y.iter_mut().zip(&sets).for_each(|(a, s)| *a += n * tab[*s]);
+                let (some, zero) = (&ln[m][0], &ln[m][1]);
+                if ks == k {
+                    // 沒有尾巴時，整個樣式只會用到其中一張表
+                    let tab = if b == 0 { zero } else { some };
+                    y.iter_mut().zip(&sets).for_each(|(a, s)| *a += n * tab[*s & full]);
+                } else {
+                    y.iter_mut().zip(&sets).for_each(|(a, s)| *a += n * if s & big == 0 { some[*s] } else { zero[*s & full] });
+                }
             }
             let top = y.iter().copied().fold(f64::NEG_INFINITY, f64::max);
             off += top;
             y.iter_mut().for_each(|a| *a = (*a - top).exp());
             if self.joint {
-                self.mul_fix(gi, k, &pow, &mut y);
+                self.mul_fix(gi, k, ks, &pow, &mut y);
             }
             out.push(y);
         }
-        (out, off, self.columns(t))
+        (out, off, self.columns(t), self.tail_lik(t))
     }
 
     fn plan(&self, k: usize) -> Plan {
@@ -631,7 +744,7 @@ impl Data {
         self.logs(t, self.joint)
     }
     fn logs(&self, t: &Theta, joint: bool) -> Vec<Vec<f64>> {
-        let k = t.pi.len();
+        let (k, ks) = (t.pi.len(), t.w.len());
         let anc = t.ancestors();
         let has: Vec<usize> = anc.iter().map(|a| a.iter().enumerate().map(|(i, x)| (*x as usize) << i).sum()).collect();
         let share: Vec<f64> = (0..1usize << k).map(|s| (0..k).filter(|i| s >> i & 1 == 1).map(|i| t.pi[i]).sum()).collect();
@@ -642,7 +755,7 @@ impl Data {
             .enumerate()
             .map(|(gi, g)| {
                 let m = g.snv.len();
-                let size = k.pow(m as u32);
+                let size = ks.pow(m as u32);
                 let lnp = cache[m].get_or_insert_with(|| {
                     let mut p = vec![0.0; size << m];
                     for z in 0..size {
@@ -651,8 +764,8 @@ impl Data {
                         for (cl, share) in t.pi.iter().enumerate() {
                             let (mut y, mut bits) = (z, 0);
                             for s in 0..m {
-                                bits |= (anc[y % k][cl] as usize) << s;
-                                y /= k;
+                                bits |= (anc.get(y % ks).is_some_and(|a| a[cl]) as usize) << s;
+                                y /= ks;
                             }
                             row[bits] += share * t.rho;
                         }
@@ -663,6 +776,11 @@ impl Data {
                                     row[b] *= 1.0 - self.drop;
                                 }
                             }
+                        }
+                        // 尾巴的 SNV 有沒有突變都不影響這條 read 的機率
+                        let mask = (0..m).filter(|s| z / ks.pow(*s as u32) % ks == k).map(|s| 1usize << s).sum::<usize>();
+                        for b in (0..1usize << m).filter(|b| b & mask != 0) {
+                            row[b] = row[b & !mask];
                         }
                         for &b in &self.bits[m] {
                             row[b] = (row[b] * (1.0 - self.eps) + self.eps / (1 << m) as f64).ln();
@@ -678,7 +796,7 @@ impl Data {
                     })
                     .collect();
                 if joint {
-                    self.add_fix(gi, k, &has, &none, &mut y);
+                    self.add_fix(gi, ks, &has, &none, &mut y);
                 }
                 y
             })
@@ -689,7 +807,8 @@ impl Data {
     fn comp(&self, q: &Comp, t: &Theta, c: &[f64], f: &[Vec<f64>], keep: Option<&[usize]>) -> f64 {
         let w0 = self.share(t, c);
         let cols = self.columns(t);
-        let k = t.pi.len();
+        let (tl, nc) = (self.tail_lik(t), t.pi.len());
+        let k = t.w.len();
         let mut v = vec![1.0f64];
         let mut log = 0.0;
         for (step, &i) in q.steps.iter().zip(&q.snv) {
@@ -699,7 +818,7 @@ impl Data {
                 if keep.is_some_and(|z| z[i] != j) {
                     continue;
                 }
-                let e = w0[j] * self.look(&cols, i, j, c[j]);
+                let e = w0[j] * if j < nc { self.look(&cols, i, j, c[j]) } else { tl[i] };
                 for o in 0..old {
                     x[j * old + o] = v[o] * e;
                 }
@@ -745,14 +864,17 @@ impl Data {
     }
 
     /// 最可能的標籤：單獨的 SNV 直接取最大；相連的逐個改到不再變好。
+    /// 每個 SNV 最可能的群；有尾巴時，等於群數的編號代表尾巴。
     pub fn labels(&self, t: &Theta) -> Vec<usize> {
-        let k = t.pi.len();
+        let (nc, k) = (t.pi.len(), t.w.len());
         let c = t.vaf();
         // 起點用全部讀數：read 全都跨多個 SNV 時，單獨的讀數是空的，會從最小的群起步而卡住
         let full = self.pre.as_deref().unwrap_or(self);
         let w0 = self.share(t, &c);
         let cols = full.columns(t);
-        let best = |i: usize| (0..k).max_by(|&a, &b| (w0[a] * full.look(&cols, i, a, c[a])).total_cmp(&(w0[b] * full.look(&cols, i, b, c[b])))).unwrap();
+        let tl = full.tail_lik(t);
+        let like = |i: usize, j: usize| w0[j] * if j < nc { full.look(&cols, i, j, c[j]) } else { tl[i] };
+        let best = |i: usize| (0..k).max_by(|&a, &b| like(i, a).total_cmp(&like(i, b))).unwrap();
         let mut z: Vec<usize> = (0..self.len()).map(best).collect();
         let f = self.factors(t);
         for q in &self.comps {
@@ -784,7 +906,8 @@ impl Data {
 
 /// 每個樣式組在每種標籤組合下的似然（除以最大值），與最大值的對數和。
 /// (每個樣式組的似然, 最大值的對數和, 有來源分數時每群 × 每個 SNV 的似然)
-pub type Tables = (Vec<Vec<f64>>, f64, Vec<f64>);
+/// 最後一項：有中性尾巴時，每個 SNV 屬於尾巴的似然
+pub type Tables = (Vec<Vec<f64>>, f64, Vec<f64>, Vec<f64>);
 
 /// 狀態索引 → 樣式組標籤索引，依群數事先算好。
 struct Plan {
@@ -960,8 +1083,9 @@ impl Theta {
         for (j, p) in self.pi.iter().enumerate() {
             pi[up(j)] += p;
         }
-        let s: f64 = id.iter().map(|&j| self.w[j]).sum();
-        Theta { pi, w: id.iter().map(|&j| self.w[j] / s).collect(), par: id.iter().map(|&j| if j == 0 { ROOT } else { up(self.par[j]) }).collect(), rho: self.rho }
+        let extra = &self.w[self.pi.len()..];
+        let s: f64 = id.iter().map(|&j| self.w[j]).sum::<f64>() + extra.iter().sum::<f64>();
+        Theta { pi, w: id.iter().map(|&j| self.w[j] / s).chain(extra.iter().map(|x| x / s)).collect(), par: id.iter().map(|&j| if j == 0 { ROOT } else { up(self.par[j]) }).collect(), rho: self.rho }
     }
     /// 有根、不看標籤的樹形。
     pub fn shape(&self) -> String {
@@ -973,6 +1097,7 @@ impl Theta {
 /// 讀一棵樹的輸入（data_hp.tsv、reads.tsv、pos.tsv，有 short.tsv 且 `short` 為真時也讀）。不讀任何真值檔。
 /// `singles`＝不用「一條 read 蓋到多個 SNV」的樣式，每個 SNV 只看自己的讀數（消融用）。
 pub fn load(d: &str, short: bool, eps: f64, singles: bool) -> Res<Data> {
+    let path = d;
     let t = table(&format!("{d}/data_hp.tsv"))?;
     let num = |r: &Rec, c: &str| -> usize { r[c].parse::<f64>().unwrap() as usize };
     let mut names = vec![];
@@ -1090,6 +1215,13 @@ pub fn load(d: &str, short: bool, eps: f64, singles: bool) -> Res<Data> {
         d.set_source(lam, plain, zb);
     }
     d.pre = pre;
+    // 第二段獨立抽時，「被找到」由第一段決定
+    if let Ok(t) = table(&format!("{path}/found.tsv")) {
+        if !t.first().is_some_and(|r| r.contains_key("included")) {
+            let by: HashMap<&str, usize> = t.iter().map(|r| (r["mutation_id"].as_str(), r["depth"].parse().unwrap())).collect();
+            d.found = d.names.iter().map(|m| by.get(m.as_str()).copied().unwrap_or_else(|| panic!("{m} not in found.tsv"))).collect();
+        }
+    }
     d.split = split;
     Ok(d)
 }
@@ -1451,5 +1583,93 @@ mod source_tests {
             sum += (d.lnl(&t) + d.base).exp() * pn[0].powi(n(1) as i32) * pn[1].powi(n(2) as i32);
         }
         assert!((sum - 1.0).abs() < 1e-9, "{sum}");
+    }
+}
+
+#[cfg(test)]
+mod tail_tests {
+    use super::*;
+
+    fn norm(v: Vec<f64>) -> Vec<f64> {
+        let s: f64 = v.iter().sum();
+        v.into_iter().map(|x| x / s).collect()
+    }
+
+    /// 只有一段定序、單一 SNV：把「≥ 1 條突變」的所有讀數列完，clone 加尾巴的機率總和是 1。
+    #[test]
+    fn tail_sums_to_one() {
+        let t = Theta { pi: vec![0.6, 0.4], w: vec![0.5, 0.2, 0.3], par: vec![ROOT, 0], rho: 0.8 };
+        let mut sum = 0.0;
+        let mut choose = 1.0;
+        for a in 1..=12usize {
+            choose *= (13 - a) as f64 / a as f64;
+            let mut d = Data::new(vec!["a".into()], 0.8, vec![(a, 12, 12)], vec![(0, 0)], vec![], &[0], 1e-12);
+            d.set_tail(1, &[]);
+            let l = d.lnl(&t);
+            assert!((l - d.fast(&t)).abs() < 1e-9);
+            sum += choose * (l + d.base).exp();
+        }
+        assert!((sum - 1.0).abs() < 1e-6, "{sum}");
+    }
+
+    /// 尾巴的比例是 0 時，答案和沒有尾巴一樣。
+    #[test]
+    fn empty_tail_changes_nothing() {
+        let (d0, mut d1) = (data(1), data(1));
+        d1.set_tail(3, &[]);
+        let t0 = Theta { pi: vec![0.3, 0.3, 0.4], w: vec![0.5, 0.2, 0.3], par: vec![ROOT, 0, 0], rho: 0.7 };
+        let t1 = Theta { w: vec![0.5, 0.2, 0.3, 0.0], ..t0.clone() };
+        assert!((d0.fast(&t0) - d1.fast(&t1)).abs() < 1e-8);
+        assert!((d0.lnl(&t0) - d1.lnl(&t1)).abs() < 1e-8);
+    }
+
+    fn data(seed: u64) -> Data {
+        let mut r = Rng::new(seed);
+        let m = 12;
+        let key: Vec<(usize, usize, usize)> = (0..m).map(|_| { let n = 5 + r.below(20); (1 + r.below(n), n, n + r.below(10)) }).collect();
+        let (mut groups, mut at) = (vec![], 0);
+        while at + 4 < m {
+            let n = 2 + r.below(3);
+            let mut count: Vec<(usize, f64)> = (0..1usize << n).map(|b| (b, (r.unit() * 6.0).floor())).filter(|x| x.1 > 0.0).collect();
+            if count.is_empty() {
+                count.push((0, 1.0));
+            }
+            groups.push(Group { snv: (at..at + n).collect(), count });
+            at += 1 + r.below(3);
+        }
+        let mut whole = key.clone();
+        for g in &groups {
+            for (s, &i) in g.snv.iter().enumerate() {
+                for &(b, n) in &g.count {
+                    whole[i].0 += n as usize * (b >> s & 1);
+                    whole[i].1 += n as usize;
+                }
+            }
+        }
+        let names: Vec<String> = (0..m).map(|i| i.to_string()).collect();
+        let order: Vec<usize> = (0..m).collect();
+        let mut d = Data::new(names.clone(), 0.7, key, vec![(0, 0); m], groups, &order, 1e-6);
+        d.joint = seed % 2 == 1;
+        d.pre = Some(Box::new(Data::new(names, 0.7, whole, vec![(0, 0); m], vec![], &order, 1e-6)));
+        d
+    }
+
+    /// 快版和逐項版在有尾巴時相同（含多 SNV 樣式、漏讀率）。
+    #[test]
+    fn fast_equals_slow_with_tail() {
+        let mut r = Rng::new(4);
+        for round in 0..60 {
+            let k = 1 + round % 5;
+            let mut d = data(round as u64);
+            if round % 4 == 3 {
+                d.set_dropout(0.05, 0.02);
+            }
+            let first: Vec<usize> = if round % 3 == 0 { vec![] } else { (0..d.len()).map(|_| 10 + r.below(20)).collect() };
+            d.set_tail(3, &first);
+            let t = Theta { pi: norm((0..k).map(|_| r.exp()).collect()), w: norm((0..k + 1).map(|_| r.exp()).collect()), par: (0..k).map(|i| if i == 0 { ROOT } else { r.below(i) }).collect(), rho: 0.7 };
+            let (a, b) = (d.lnl(&t), d.fast(&t));
+            assert!(a.is_finite() && (a - b).abs() < 1e-8 * a.abs().max(1.0), "round {round} k {k}: {a} {b}");
+            assert!(d.labels(&t).iter().all(|z| *z <= k));
+        }
     }
 }

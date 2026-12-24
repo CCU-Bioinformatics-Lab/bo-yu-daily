@@ -108,3 +108,8 @@
 2026-12-25 04:54:03	gate check	每核負載 1.5（上限 1.5），自己還有 5 個工作在跑 → 等它們結束再啟動
 2026-12-25 04:55:28	hook 背景執行	cd /bip8_disk/boyu114/main_work; uptime; W=autoexp/20261224/outer_4/a/work; for i in $(seq 1 9); do .claude/skills/autoexp/scripts/job run diag-o4a-anchor-A01 -
 2026-12-25 05:12:20	gate outer	只有 2 個候選；每個獨立 subagent 交 1 個，至少 3 個（同機制的也各留一列，decision 寫「併入」）
+2026-12-25 05:36:54	gate close	中間量有照預期動，不是機制錯；總分沒動用「瓶頸判斷錯」
+2026-12-25 05:40:31	gate close	有 1 個評估單位在對照裡找不到（例如 s51301）；要用同一批單位配對比較
+2026-12-25 05:42:41	gate new	元件「似然」沒有宣告；目前有 群中心與歸屬、群數決定、排樹、輸入、模擬器、評分 → 選機制實際改到的那一個；真的都不是，才 gate components --add
+2026-12-25 05:42:41	gate check	N2 沒有登記 → 嘗試先 gate new；基線、診斷、對照、稽核用 pre-／diag-／ctl-／aud- 開頭
+2026-12-25 05:42:41	gate check	N2 沒有登記 → 嘗試先 gate new；基線、診斷、對照、稽核用 pre-／diag-／ctl-／aud- 開頭

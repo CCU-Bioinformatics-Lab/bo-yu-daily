@@ -22,6 +22,8 @@ pub struct Opt {
     pub reps: usize,
     pub seed: u64,
     pub trunk: Trunk,
+    /// 多一個中性尾巴成分（資料要先 `set_tail`）
+    pub tail: bool,
     /// 細胞比例的 Dirichlet 參數（1＝均勻）
     pub alpha: f64,
 }
@@ -238,7 +240,7 @@ fn particle(d: &Data, t: Theta) -> Particle {
 /// 有 `pre`（同一份資料、不看整條 read 樣式）時分兩段加溫：先驗 → 只看單 SNV 的後驗（便宜）→ 完整後驗。
 /// 兩段的對數邊際似然相加，和直接從先驗加溫是同一個量。
 pub fn run(d: &Data, k: usize, o: &Opt, r: &mut Rng) -> (f64, Vec<Particle>) {
-    if k == 1 && d.purity_sd == 0.0 {
+    if k == 1 && d.purity_sd == 0.0 && !o.tail {
         let t = Theta { pi: vec![1.0], w: vec![1.0], par: vec![ROOT], rho: d.purity };
         let l = d.fast(&t);
         return (l, vec![particle(d, t)]);
@@ -246,7 +248,7 @@ pub fn run(d: &Data, k: usize, o: &Opt, r: &mut Rng) -> (f64, Vec<Particle>) {
     let first = d.pre.as_deref().unwrap_or(d);
     let mut p: Vec<Particle> = (0..o.particles)
         .map(|_| {
-            let t = Theta { pi: cells(k, o, r), w: shares(k, o, r), par: tree(k, r), rho: purity(d, r) };
+            let t = Theta { pi: cells(k, o, r), w: if o.tail { simplex(k + 1, r) } else { shares(k, o, r) }, par: tree(k, r), rho: purity(d, r) };
             particle(first, t)
         })
         .collect();
@@ -305,7 +307,7 @@ fn stage(a: Option<&Data>, d: &Data, p: &mut Vec<Particle>, o: &Opt, r: &mut Rng
         for x in p.iter_mut() {
             for _ in 0..o.sweeps * extra {
                 let base = if k > 1 { k } else { 0 };
-                let kinds = (0..base).map(|_| 0).chain((0..base).map(|_| 1)).chain(if k > 1 { 2..8 } else { 0..0 }).chain(if d.purity_sd > 0.0 { 8..10 } else { 0..0 });
+                let kinds = (0..base).map(|_| 0).chain((0..base.max(o.tail as usize)).map(|_| 1)).chain(if k > 1 { 2..8 } else if o.tail { 3..4 } else { 0..0 }).chain(if d.purity_sd > 0.0 { 8..10 } else { 0..0 });
                 for kind in kinds {
                     let mut t = x.t.clone();
                     let prior = if kind < 8 { propose(&mut t, kind, r).then_some(0.0) } else { move_purity(d, &mut t, kind, r) };
@@ -342,7 +344,7 @@ pub fn fit(d: &Data, o: &Opt) -> Fit {
     for k in o.kmin..=o.kmax {
         let mut r = Rng::new(o.seed.wrapping_mul(1000) + k as u64);
         let (mut one, mut all) = (vec![], vec![]);
-        for _ in 0..if k == 1 { 1 } else { o.reps } {
+        for _ in 0..if k == 1 && !o.tail { 1 } else { o.reps } {
             let (a, p) = run(d, k, o, &mut r);
             one.push(a);
             all.extend(p);
@@ -381,16 +383,23 @@ impl Fit {
 /// 後驗抽一次標籤，哪些群有 ≥ `min` 個 SNV（只用各 SNV 自己的讀數；相連的 read 不影響個數多少）。
 fn visible(d: &Data, t: &Theta, min: usize, r: &mut Rng) -> Vec<bool> {
     let (k, v) = (t.pi.len(), t.vaf());
+    let m = t.w.len();
+    // 有尾巴時兩邊要用同一份讀數（含相連的 read）才能比
+    let d = if m > k { d.pre.as_deref().unwrap_or(d) } else { d };
     let w = d.share(t, &v);
-    let mut n = vec![0; k];
-    let mut p = vec![0.0; k];
+    let tail = d.tail_lik(t);
+    let mut n = vec![0; m];
+    let mut p = vec![0.0; m];
     for i in 0..d.len() {
         (0..k).for_each(|j| p[j] = w[j] * d.fits(i, v[j]));
+        if m > k {
+            p[k] = w[k] * tail[i];
+        }
         let mut u = r.unit() * p.iter().sum::<f64>();
-        let j = (0..k - 1).find(|&j| { u -= p[j]; u < 0.0 }).unwrap_or(k - 1);
+        let j = (0..m - 1).find(|&j| { u -= p[j]; u < 0.0 }).unwrap_or(m - 1);
         n[j] += 1;
     }
-    n.iter().enumerate().map(|(j, x)| j == 0 || *x >= min).collect()
+    n[..k].iter().enumerate().map(|(j, x)| j == 0 || *x >= min).collect()
 }
 
 impl Fit {
@@ -454,7 +463,7 @@ mod tests {
             s.push(p);
         }
         let want = logsum(&v) - logsum(&s);
-        let f = fit(&d, &Opt { particles: 400, sweeps: 3, kmin: 1, kmax: 1, reps: 4, seed: 2, trunk: Trunk::Same, alpha: 1.0 });
+        let f = fit(&d, &Opt { particles: 400, sweeps: 3, kmin: 1, kmax: 1, reps: 4, seed: 2, trunk: Trunk::Same, tail: false, alpha: 1.0 });
         assert!((f.z[0].1 - want).abs() < 0.1, "{} {want}", f.z[0].1);
     }
 
@@ -466,7 +475,7 @@ mod tests {
         let n = 24;
         let grid: Vec<[f64; 3]> = (0..n).flat_map(|a| (0..n).map(move |b| (a, b))).filter(|(a, b)| a + b < n).map(|(a, b)| { let (x, y) = ((a as f64 + 1.0 / 3.0) / n as f64, (b as f64 + 1.0 / 3.0) / n as f64); [1.0 - x - y, x, y] }).filter(|x| x[0] > 0.0).collect();
         for (trunk, alpha) in [(Trunk::Free, 1.0), (Trunk::Same, 0.5), (Trunk::Free, 0.5)] {
-            let o = Opt { particles: 400, sweeps: 3, kmin: 3, kmax: 3, reps: 6, seed: 9, trunk, alpha };
+            let o = Opt { particles: 400, sweeps: 3, kmin: 3, kmax: 3, reps: 6, seed: 9, trunk, tail: false, alpha };
             let (mut num, mut den) = (vec![], vec![]);
             for par in [vec![ROOT, 0, 0], vec![ROOT, 0, 1], vec![ROOT, 2, 0]] {
                 for pi in &grid {
@@ -494,7 +503,7 @@ mod tests {
         let key: Vec<(usize, usize, usize)> = (0..8).map(|i| (if i % 2 == 0 { 3 } else { 2 }, 8, 20)).collect();
         let all: Vec<(usize, usize, usize)> = (0..8).map(|i| (if i % 2 == 0 { 7 } else { 5 }, 20, 20)).collect();
         let mut d = Data::new(names.clone(), 1.0, key, vec![(0, 0); 8], groups(), &order, 1e-6);
-        let o = Opt { particles: 400, sweeps: 3, kmin: 2, kmax: 4, reps: 6, seed: 5, trunk: Trunk::Same, alpha: 1.0 };
+        let o = Opt { particles: 400, sweeps: 3, kmin: 2, kmax: 4, reps: 6, seed: 5, trunk: Trunk::Same, tail: false, alpha: 1.0 };
         let one = fit(&d, &o);
         d.pre = Some(Box::new(Data::new(names, 1.0, all, vec![(0, 0); 8], vec![], &order, 1e-6)));
         let two = fit(&d, &o);
@@ -517,7 +526,7 @@ mod tests {
             }
         }
         let want = logsum(&v) - 2.0 * (n as f64).ln();
-        let o = Opt { particles: 400, sweeps: 3, kmin: 1, kmax: 3, reps: 4, seed: 1, trunk: Trunk::Same, alpha: 1.0 };
+        let o = Opt { particles: 400, sweeps: 3, kmin: 1, kmax: 3, reps: 4, seed: 1, trunk: Trunk::Same, tail: false, alpha: 1.0 };
         let f = fit(&d, &o);
         assert!((f.z[1].1 - want).abs() < 0.15, "{} {want}", f.z[1].1);
         assert!(f.posterior()[1] > 0.5);
