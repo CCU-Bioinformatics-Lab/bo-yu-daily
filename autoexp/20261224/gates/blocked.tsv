@@ -117,3 +117,7 @@
 2026-12-25 06:09:14	hook 背景執行	cd /bip8_disk/boyu114/main_work; O=autoexp/20261224; S=.claude/skills/autoexp/scripts; D=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224 $S/job run -w dia
 2026-12-25 06:48:46	gate close	這次只跑了 100/300 個單位。小組只能用來淘汰；「資訊上限」要跑全集
 2026-12-25 07:22:23	hook 用字串比對程序	pgrep -u boyu114 -af "scout_6/data/work/a|release/oracle" | grep -v pgrep; du -sh /bip8_disk/boyu114/main_work/autoexp/20261224/scout_6/data/work/a; ls /bip8_di
+2026-12-25 07:28:51	hook 不是 Rust	cd /bip8_disk/boyu114/main_work/autoexp/20261224/outer_5/c; python3 - <<'E' s=open('src1.rs').read() head=s[:s.index('struct R {')].replace("//! src1 <site_grou
+2026-12-25 07:33:13	hook 沒登記的實驗	cd /bip8_disk/boyu114/main_work/autoexp/20261224/outer_5/a; date; for d in ont hifi; do awk -F'\t' -v d=$d 'NR>1{r+=$3+$5;o+=$6;s+=$7;a+=$8;u+=$10} END{print d,
+2026-12-25 07:37:19	hook 用字串比對程序	cat /tmp/claude-1024/-bip8-disk-boyu114-main-work/fae81bcb-dffd-43cf-ac8b-7c7128ef7d0d/tasks/b0kq56wtc.output; pgrep -u boyu114 -af 'ONT_UL/HG008.bam' | head -3
+2026-12-25 07:42:59	hook 沒登記的實驗	cd /bip8_disk/boyu114/main_work; B=/bip8_disk/boyu114/main_work/autoexp/20261224/outer_5/b; DD=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224; $B/strand/
