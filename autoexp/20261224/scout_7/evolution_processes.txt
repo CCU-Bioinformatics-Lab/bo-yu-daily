@@ -1,0 +1,3 @@
+（子代理交回，節錄；research/tumor_evolution_processes_for_sim_2026-11-26.md）
+- 第 24 行提到 1/f 尾巴，但沒有給量也沒說怎麼模擬；第 39 行寫尾巴會讓 clone 數最多高估 4 倍，40× 更難辨認
+- 第 37 行：40×、二倍體時 CCF 約 0.15 以下開始漏（推論）；第 38 行：CCF < 30% 的 subclone 平均漏 21% 的 SNV

@@ -124,3 +124,5 @@
 2026-12-25 08:41:18	hook 不是 Rust	D=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224; cd $D # per-tree: gap between top two seen-K posterior, by K truth python3 -I - <<'E' import os,csv,col
 2026-12-25 08:49:38	gate check	每核負載 1.6（上限 1.5），自己還有 9 個工作在跑 → 等它們結束再啟動
 2026-12-25 09:11:08	gate close	中間量沒有動，不能判瓶頸判斷錯；用「機制錯」
+2026-12-25 09:29:30	hook 背景執行	S=/tmp/claude-1024/s/502933171075/scratchpad/prop6b; cd $S; cat > mt.rs <<'E' // stdin: SAM (chrM). Per-position base counts by strand; args: min_reference_span
+2026-12-25 09:29:35	hook 不是 Rust	cd /tmp/claude-1024/s/502933171075/scratchpad/scout7 sed -e 's/for clean in \[true,false\]{for (o,t) in \[(1,1),(1,0),(1,2),(2,0),(2,1)\]/for clean in [false]{f

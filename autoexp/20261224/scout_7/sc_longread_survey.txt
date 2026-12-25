@@ -1,0 +1,3 @@
+（子代理交回，節錄；research/literature/surveys/sc_longread_datasets_2026-10-26/fulltext.md）
+- HG008 119 個單細胞，中位 23×（12–48×），和 bulk 同為 p23（第 14 行）；8 株 clone 在 p14／p19 分離，株內新突變不會出現在 bulk（第 91 行）
+- 可以試：中性時剛好出現在 j 個細胞的突變數 = θ×119/(j(j−1))，用單細胞獨立驗證 θ（只當驗證）

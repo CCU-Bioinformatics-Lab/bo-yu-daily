@@ -403,6 +403,20 @@ fn visible(d: &Data, t: &Theta, min: usize, r: &mut Rng) -> Vec<bool> {
 }
 
 impl Fit {
+    /// 後驗樣本：(權重, 主幹以外、至少有 `min` 個 SNV 的群的 CCF)。權重加總是 1（省略機率 < 1e-4 的群數）。
+    pub fn draws(&self, d: &Data, min: usize, seed: u64) -> Vec<(f64, Vec<f64>)> {
+        let mut r = Rng::new(seed ^ 0xD4A5);
+        let mut o = vec![];
+        for (p, q) in self.posterior().iter().zip(&self.particles).filter(|x| *x.0 > 1e-4) {
+            for x in q {
+                let on = visible(d, &x.t, min, &mut r);
+                o.push((p / q.len() as f64, x.t.ccf().into_iter().zip(on).skip(1).filter(|c| c.1).map(|c| c.0).collect()));
+            }
+        }
+        let s: f64 = o.iter().map(|x: &(f64, Vec<f64>)| x.0).sum();
+        o.iter_mut().for_each(|x| x.0 /= s);
+        o
+    }
     /// 「有 ≥ `min` 個 SNV 的群有幾個」的後驗，和每個個數下最好的參數（最常見的樹形裡似然最高的，小群已拿掉）。
     pub fn seen(&self, d: &Data, min: usize, seed: u64) -> Vec<(usize, f64, Theta)> {
         let mut r = Rng::new(seed ^ 0x5EED);

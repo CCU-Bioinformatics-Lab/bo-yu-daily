@@ -6,6 +6,7 @@
 //! `--retry N --from ARM`：先看 ARM 已算好的 post.tsv；第一名和第二名的對數證據差 ≥ 兩次重複的差就照抄，否則每個群數重複 N 次重算。
 //! `--raw-share`：群大小的先驗放在「被看到之前」，再乘上看得到的機率。
 //! `--near X`：選「剛好這個群數的機率 ＋ X ×（差一群以內的機率）」最大的群數。
+//! `--draws`：另外寫 `draws.tsv`：後驗樣本的權重，和主幹以外每一群（≥ `--min-snvs` 個 SNV）的 CCF。
 //! `--min-seen N`：SNV 至少要 N 條突變 read 才會被收進來（只有一段定序時用；不能和 --joint-seen 一起）。
 //! `--joint-seen`：相連的 SNV「一起被看到」的機率用聯合機率，不逐個相乘。
 //! `--median`：答後驗的中位數，不是機率最大的群數（要配 `--min-snvs`）。
@@ -33,6 +34,7 @@ struct Args {
     near: f64,
     tail: usize,
     least: usize,
+    draws: bool,
     retry: usize,
     from: String,
 }
@@ -138,6 +140,10 @@ fn one(set: &str, seed: u64, arm: &str, a: &Args) -> Res<f64> {
     }
     s += &format!("# secs\t{:.1}\n", t0.elapsed().as_secs_f64());
     fs::write(format!("{o}/post.tsv"), s).map_err(|e| e.to_string())?;
+    if a.draws {
+        let s: String = f.draws(&d, a.min_snvs.max(1), seed).iter().map(|(w, c)| format!("{w:.3e}\t{}\n", c.iter().map(|x| format!("{x:.4}")).collect::<Vec<_>>().join(","))).collect();
+        fs::write(format!("{o}/draws.tsv"), format!("weight\tccf\n{s}")).map_err(|e| e.to_string())?;
+    }
     let ccf = t.ccf();
     let w = d.share(t, &t.vaf());
     let rows: String = (0..k).map(|j| format!("{j}\t{}\t{:.4}\t{:.4}\n", if t.par[j] == ROOT { "root".into() } else { t.par[j].to_string() }, ccf[j], w[j])).collect();
@@ -149,14 +155,14 @@ fn one(set: &str, seed: u64, arm: &str, a: &Args) -> Res<f64> {
 
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
-    const KNOWN: [&str; 25] = ["--min-seen", "--tail", "--retry", "--from", "--drop-mean", "--drop-sd", "--dropout", "--raw-share", "--near", "--joint-seen", "--particles", "--sweeps", "--reps", "--kmin", "--kmax", "--short", "--singles", "--trunk-free", "--sim-prior", "--eps", "--first", "--purity-sd", "--min-snvs", "--median", "--help"];
+    const KNOWN: [&str; 26] = ["--draws", "--min-seen", "--tail", "--retry", "--from", "--drop-mean", "--drop-sd", "--dropout", "--raw-share", "--near", "--joint-seen", "--particles", "--sweeps", "--reps", "--kmin", "--kmax", "--short", "--singles", "--trunk-free", "--sim-prior", "--eps", "--first", "--purity-sd", "--min-snvs", "--median", "--help"];
     if let Some(x) = a.iter().find(|x| x.starts_with("--") && !KNOWN.contains(&x.as_str())) {
         panic!("unknown option {x}");
     }
     let val = |n: &str, d: f64| a.iter().position(|x| x == n).map_or(d, |i| a[i + 1].parse().unwrap());
     let has = |n: &str| a.iter().any(|x| x == n);
     let o = Opt { particles: val("--particles", 200.0) as usize, sweeps: val("--sweeps", 2.0) as usize, kmin: val("--kmin", 1.0) as usize, kmax: val("--kmax", 7.0) as usize, reps: val("--reps", 2.0) as usize, seed: 0, trunk: if has("--trunk-free") { Trunk::Free } else { Trunk::Same }, tail: val("--tail", 0.0) > 0.0, alpha: 1.0 };
-    let g = Args { o, short: has("--short"), eps: val("--eps", 1e-6), first: val("--first", 1e9) as usize, purity_sd: val("--purity-sd", PURITY_SD), min_snvs: val("--min-snvs", 0.0) as usize, singles: has("--singles"), sim: has("--sim-prior"), median: has("--median"), joint: has("--joint-seen"), dropout: has("--dropout"), drop: (val("--drop-mean", 0.0), val("--drop-sd", 0.0)), raw: has("--raw-share"), near: val("--near", 0.0), tail: val("--tail", 0.0) as usize, least: val("--min-seen", 1.0) as usize, retry: val("--retry", 0.0) as usize, from: a.iter().position(|x| x == "--from").map_or(String::new(), |i| a[i + 1].clone()) };
+    let g = Args { o, short: has("--short"), eps: val("--eps", 1e-6), first: val("--first", 1e9) as usize, purity_sd: val("--purity-sd", PURITY_SD), min_snvs: val("--min-snvs", 0.0) as usize, singles: has("--singles"), sim: has("--sim-prior"), median: has("--median"), joint: has("--joint-seen"), dropout: has("--dropout"), drop: (val("--drop-mean", 0.0), val("--drop-sd", 0.0)), raw: has("--raw-share"), near: val("--near", 0.0), tail: val("--tail", 0.0) as usize, least: val("--min-seen", 1.0) as usize, draws: has("--draws"), retry: val("--retry", 0.0) as usize, from: a.iter().position(|x| x == "--from").map_or(String::new(), |i| a[i + 1].clone()) };
     let jobs: usize = a.get(2).and_then(|x| x.parse().ok()).unwrap_or(40);
     for set in a[0].split(',') {
         let mut s = if set.starts_with('/') { vec![1] } else { seeds(set).unwrap() };
