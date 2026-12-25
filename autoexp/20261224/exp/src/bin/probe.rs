@@ -1,6 +1,7 @@
-//! probe <twin|k1|trunk80|tail|m3> <輸出組> <前 N 棵> [jobs]
+//! probe <twin|k1|trunk80|tail|m3|more:倍數> <輸出組> <前 N 棵> [jobs]
 //! 審查用的對照資料。同一批 dev.pe4 的樹、同樣的 purity（含誤差）、40×、20 kb、每 Mb 5 個 SNV、無讀錯。
 //! twin：把 CCF 最近的一對 clone 併成一個（少一群的雙胞胎），SNV 總數不變。k1：只有主幹。trunk80：主幹占 80% 的 SNV，子群等比例縮小。
+//! more:X：每個 clone 的標記數乘 X、同一段基因組（密度也乘 X）；用來模擬把 indel 也當標記。
 //! tail：加中性尾巴（θ = 2，CCF 下限 0.005），輸出 `<組>.on`、`<組>.off`（同一批 read，拿掉尾巴的 SNV）。m3：dev.pe4 只留自己 HP 上 ≥ 3 條突變 read 的 SNV。
 use exp::mix::{keep, trim_reads};
 use exp::sets::*;
@@ -95,6 +96,7 @@ fn copy(from: &str, to: &str, ok: &dyn Fn(&str) -> bool, given: &str) {
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let (mode, name, first) = (a[0].as_str(), a[1].as_str(), a[2].parse::<usize>().unwrap());
+    let times: f64 = mode.strip_prefix("more:").map_or(1.0, |x| x.parse().unwrap());
     let jobs: usize = a.get(3).map_or(8, |x| x.parse().unwrap());
     let info = table(&format!("{DATA}/dev.pe4/list.tsv")).unwrap();
     let pool = Mutex::new((0..jobs).map(|i| format!("{DATA}/tmp/probe_{name}_{i}")).collect::<Vec<_>>());
@@ -124,6 +126,7 @@ fn main() {
             "k1" => vec![Node { snvs: tree.iter().map(|x| x.snvs).sum(), ..tree.iter().find(|x| x.up == "root").unwrap().clone() }],
             "trunk80" => trunk80(&tree),
             "tail" => tree.clone(),
+            m if m.starts_with("more:") => tree.iter().map(|x| Node { snvs: ((x.snvs as f64 * times).round() as usize).max(1), ..x.clone() }).collect(),
             x => panic!("unknown mode {x}"),
         };
         let mut rows: String = new.iter().map(|n| format!("clone c{} {} {} {}\n", n.id, if n.up == "root" { "root".into() } else { format!("c{}", n.up) }, n.ccf, n.snvs)).collect();
@@ -143,7 +146,7 @@ fn main() {
         let w = pool.lock().unwrap().pop().unwrap();
         fs::create_dir_all(&w).unwrap();
         fs::write(format!("{w}/design.tsv"), rows).unwrap();
-        let cmd = format!("--design {w}/design.tsv --seed {seed} --read-seed {} --coverage 40 --min-tumour-purity {p} --max-tumour-purity {p} --read-length 20000 --snvs-per-mb 5 --read-patterns --bad-read-frac 0.000001 --bad-read-alt-to-ref 0 --bad-read-ref-to-alt 0 --out {w}/sim", 9_000_000 + seed, p = i["purity"]);
+        let cmd = format!("--design {w}/design.tsv --seed {seed} --read-seed {} --coverage 40 --min-tumour-purity {p} --max-tumour-purity {p} --read-length 20000 --snvs-per-mb {} --read-patterns --bad-read-frac 0.000001 --bad-read-alt-to-ref 0 --bad-read-ref-to-alt 0 --out {w}/sim", 9_000_000 + seed, 5.0 * times, p = i["purity"]);
         let o = Command::new(format!("{DATA}/bin/diplosim_rs")).args(cmd.split(' ')).output().unwrap();
         let r = if !o.status.success() {
             Err(format!("{seed}: {}", String::from_utf8_lossy(&o.stderr).chars().take(200).collect::<String>()))
