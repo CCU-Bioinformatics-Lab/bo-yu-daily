@@ -332,12 +332,35 @@ impl Data {
         y
     }
 
-    /// 收 SNV 的門檻是至少 `n` 條突變 read（只有一段定序）：分母從「≥ 1 條」改成「≥ n 條」。相連 SNV 的聯合修正只適用 1 條，要關掉。
+    /// 收 SNV 的門檻是至少 `n` 條突變 read（只有一段定序）：每個 SNV 的似然改成以「至少 n 條」為條件（原本是至少 1 條）。
+    /// 要在 `set_tail` 之前呼叫。相連 SNV 的聯合修正只推導過 1 條的情形，要關掉。
     pub fn set_least(&mut self, n: usize) {
-        assert!(!self.joint, "--min-seen 不能和 --joint-seen 一起用");
+        assert!(!self.joint && self.lam.is_empty() && self.drop == 0.0 && self.tail.is_none(), "--min-seen 不能和 --joint-seen、read 分數、漏讀率一起用");
         if let Some(p) = self.pre.as_mut() {
             p.set_least(n);
         }
+        let mut uniq = vec![((0, 0, 0), (0, 0)); self.rows];
+        self.row_of.iter().enumerate().for_each(|(i, &r)| uniq[r] = (self.key[i], self.short[i]));
+        let mut top = vec![f64::NEG_INFINITY; self.rows];
+        for g in 1..=GRID {
+            let c = (g as f64 / GRID as f64).min(1.0 - 1e-9);
+            let (lp, lq, sp, sq) = (c.ln(), (-c).ln_1p(), (c / 2.0).ln(), (-c / 2.0).ln_1p());
+            for (r, ((a, d, all), (x, t))) in uniq.iter().enumerate() {
+                let mut l = *a as f64 * lp + (d - a) as f64 * lq - at_least(n, *all, c).max(1e-300).ln();
+                if *t > 0 {
+                    l += *x as f64 * sp + (t - x) as f64 * sq;
+                }
+                self.tab[g * self.rows + r] = l;
+                top[r] = top[r].max(l);
+            }
+        }
+        for g in 1..=GRID {
+            for r in 0..self.rows {
+                self.tab[g * self.rows + r] = (self.tab[g * self.rows + r] - top[r]).exp();
+            }
+        }
+        self.base = self.row_of.iter().map(|&r| top[r]).sum();
+        self.top = top;
         let mut depth: BTreeMap<usize, f64> = BTreeMap::new();
         self.key.iter().for_each(|k| *depth.entry(k.2).or_default() += 1.0 / self.key.len() as f64);
         self.det = (0..=GRID).map(|g| depth.iter().map(|(d, w)| w * at_least(n, *d, (g as f64 / GRID as f64).min(1.0 - 1e-9))).sum()).collect();
@@ -1411,14 +1434,26 @@ mod tests {
 
     #[test]
     fn at_least_by_hand() {
-        // 4 條 read、比例 0.5：至少 1 條 15/16、至少 3 條 5/16；設成 1 條時和原本的分母相同
+        // 4 條 read、比例 0.5：至少 1 條 15/16、至少 3 條 5/16
         assert!((at_least(1, 4, 0.5) - 15.0 / 16.0).abs() < 1e-12 && (at_least(3, 4, 0.5) - 5.0 / 16.0).abs() < 1e-12);
-        let mut d = toy(1e-6);
-        let old = d.det.clone();
+        // 設成 1 條時和原本的似然表相同
+        let (mut d, old) = (toy(1e-6), toy(1e-6));
         d.set_least(1);
-        assert!(d.det.iter().zip(&old).all(|(a, b)| (a - b).abs() < 1e-9));
-        d.set_least(3);
-        assert!(d.det.iter().zip(&old).all(|(a, b)| *a <= *b + 1e-12));
+        assert!(d.tab.iter().zip(&old.tab).all(|(a, b)| (a - b).abs() < 1e-7) && (d.base - old.base).abs() < 1e-7);
+        // 窮舉：12 條 read 裡至少 n 條有突變的所有讀數，機率加起來是 1
+        for n in [1, 3] {
+            for c in [0.05, 0.3, 0.9] {
+                let s: f64 = (n..=12usize)
+                    .map(|a| {
+                        let mut d = Data::new(vec!["a".into()], 1.0, vec![(a, 12, 12)], vec![(0, 0)], vec![], &[0], 1e-6);
+                        d.set_least(n);
+                        let ways: f64 = (0..a).map(|i| (12 - i) as f64 / (a - i) as f64).product();
+                        ways * d.fits(0, c) * d.base.exp()
+                    })
+                    .sum();
+                assert!((s - 1.0).abs() < 1e-6, "n {n} c {c}: {s}");
+            }
+        }
     }
     fn toy(eps: f64) -> Data {
         let g = vec![
