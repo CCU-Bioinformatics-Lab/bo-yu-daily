@@ -121,3 +121,4 @@
 2026-12-25 07:33:13	hook 沒登記的實驗	cd /bip8_disk/boyu114/main_work/autoexp/20261224/outer_5/a; date; for d in ont hifi; do awk -F'\t' -v d=$d 'NR>1{r+=$3+$5;o+=$6;s+=$7;a+=$8;u+=$10} END{print d,
 2026-12-25 07:37:19	hook 用字串比對程序	cat /tmp/claude-1024/-bip8-disk-boyu114-main-work/fae81bcb-dffd-43cf-ac8b-7c7128ef7d0d/tasks/b0kq56wtc.output; pgrep -u boyu114 -af 'ONT_UL/HG008.bam' | head -3
 2026-12-25 07:42:59	hook 沒登記的實驗	cd /bip8_disk/boyu114/main_work; B=/bip8_disk/boyu114/main_work/autoexp/20261224/outer_5/b; DD=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224; $B/strand/
+2026-12-25 08:41:18	hook 不是 Rust	D=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224; cd $D # per-tree: gap between top two seen-K posterior, by K truth python3 -I - <<'E' import os,csv,col

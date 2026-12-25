@@ -332,6 +332,13 @@ impl Data {
         y
     }
 
+    /// 收 SNV 的門檻是至少 `n` 條突變 read（只有一段定序）：分母從「≥ 1 條」改成「≥ n 條」。相連 SNV 的聯合修正只適用 1 條，要關掉。
+    pub fn set_least(&mut self, n: usize) {
+        assert!(!self.joint, "--min-seen 不能和 --joint-seen 一起用");
+        let mut depth: BTreeMap<usize, f64> = BTreeMap::new();
+        self.key.iter().for_each(|k| *depth.entry(k.2).or_default() += 1.0 / self.key.len() as f64);
+        self.det = (0..=GRID).map(|g| depth.iter().map(|(d, w)| w * at_least(n, *d, (g as f64 / GRID as f64).min(1.0 - 1e-9))).sum()).collect();
+    }
     /// 開啟中性尾巴。`min`＝至少幾條突變 read 才會被收進來；`first`＝找 SNV 那一段的深度（空的＝只有一段，就用讀數本身的深度）。
     /// 每個 clone 內部的中性突變，CCF 密度 ∝ π_k / x²（x < π_k）。狀態 k＋j＝「在 clone j 裡的尾巴」：
     /// 只有 clone j 的一部分細胞帶這個突變，那一部分的比例由 SNV 自己的讀數代入。
@@ -1399,6 +1406,17 @@ mod tests {
         assert_eq!((a.len(), b.len()), (3, 0));
     }
 
+    #[test]
+    fn at_least_by_hand() {
+        // 4 條 read、比例 0.5：至少 1 條 15/16、至少 3 條 5/16；設成 1 條時和原本的分母相同
+        assert!((at_least(1, 4, 0.5) - 15.0 / 16.0).abs() < 1e-12 && (at_least(3, 4, 0.5) - 5.0 / 16.0).abs() < 1e-12);
+        let mut d = toy(1e-6);
+        let old = d.det.clone();
+        d.set_least(1);
+        assert!(d.det.iter().zip(&old).all(|(a, b)| (a - b).abs() < 1e-9));
+        d.set_least(3);
+        assert!(d.det.iter().zip(&old).all(|(a, b)| *a <= *b + 1e-12));
+    }
     fn toy(eps: f64) -> Data {
         let g = vec![
             Group { snv: vec![0, 1], count: vec![(3, 2.0), (1, 1.0), (0, 4.0)] },
