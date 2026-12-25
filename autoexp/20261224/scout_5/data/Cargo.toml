@@ -1,0 +1,10 @@
+[package]
+name = "scout5"
+version = "0.1.0"
+edition = "2021"
+[workspace]
+[dependencies]
+flate2 = "1"
+[profile.release]
+opt-level = 3
+debug = false

@@ -27,6 +27,7 @@
 | 把兩次模擬（`--read-seed` 不同或深度不同）的 read 接在一起當成同一份資料 | 每次抽 read 都會重抽 SNV 位置，兩份的 read pair 互相矛盾、幾乎全被拆掉。要分兩段定序，從同一份深的資料把 read 分開（`autoexp/20261224/exp/src/bin/deal.rs`） | 20261224 的 G4、G6（已作廢） | 12-25，`autoexp/20261224/LOG.md`「hold3 判定；G4、G6 作廢」 |
 | 20261224 的評分把尾巴突變算進真 clone | 看 `truth.tsv` 第 5 欄排除；正確數字在 `verify_3/REPORT.md` | 20261224 所有「有尾巴」的分數（差 1–6 棵，判定不變） | 12-25，同上 |
 | 似然以「至少 N 條突變 read」為條件（`--min-seen 3`、`--side 3`），卻把群大小直接放在「看得到的突變」上 | 加 `--raw-share`（群大小放在被看到之前）。否則 CCF 接近 0 的假群會把剛好 3 條的突變全吸走 | 20261224 的 hold3（有尾巴 152 → 145，p 0.008 → 0.048；沒有尾巴 150 → 154）、`rv.m3`、H1；判定不變 | 12-25，`autoexp/20261224/verify_4/REPORT.md`、`score/near_zero.txt` |
+| 用 `snv2000` 這種設定比較「SNV 加倍有沒有幫助」 | 只改 `--n-snv` 會連樹與 CCF 一起換掉，同編號也不是同一棵樹，不能逐棵配對。要用 `--design` 固定樹與 CCF，只改 SNV 數（做法見 `haploclone_reconstruction/2026-12-24_clone5_undersplit/`） | 20261224 的 300×「突變加倍」比較（263 對 265，原寫 p 0.89 作廢；各組自己的成績不變） | 12-25，`autoexp/20261224/REVIEW.md`「保留組」 |
 | `--noise-profile ont` 的假 SNV（5%、VAF 0.1、75% 跨兩條 HP） | HG008：約 15%，大多只在一條 HP；用 `--artifact-frac 0.153 --artifact-from` | 20261221 的 ONT 樹；`2026-12-22_cn_fix` 的 ONT 樹；`2026-12-22_proof_split` 第一輪 | 12-13 校準，`autoexp/20261213/REVIEW.md` |
 
 ## 每次的題目與結論
@@ -73,7 +74,7 @@
 | 20261215 | `autoexp_20261215_data/` | 6.7 G | `sets`（6.1 G：tune／hold／hold2／h3 等各組模擬與 A7／M2／M2b 輸出）、`audit`（乾淨 worktree 重現）、`eda`（HG008 逐 read 掃描）、`indel`、`meth`、`real`（HG008 抽樣）、`src`（diplosim `siteout-20261215` worktree）、`tmp_cal`、`tmp_cmp`、`scratch`、`bin` |
 | 20261218 | `autoexp_20261218_data/` | 15 G（12-22 刪除 1 Gb 模擬 `sets/g1`、`g5`、`g15`） | `sets`（模擬與各方法答案：固定 50 棵 fix／nfix／cfix／cfs1–4、新樹 hold／nhold／chold／alt／mhold、審查 v_*）、`audit`（乾淨 worktree 重現）、`hg008_reads`（HG008 主幹 SNV 的逐 read 表）、`b1_out`、`verify_agent`、`dir2_agent`、`scratch_agent`、`src`（diplosim worktree）、`bin` |
 | 20261221 | `autoexp_20261221_data/` | 6.7 G（12-22 刪除 `sets`、`sets_var`；`protected.sha256` 中這部分不再能核對） | `sets`（0.9 G，評估資料 D1–D3、H1–H3、G）、`sets_cl`（0.9 G，copy 連鎖 read）、`sets_var`（3.5 G：rl3、dp2、dp4、seg、den4、art1 變體）、`runs`（4.1 G，各做法輸出）、`bin`（凍結執行檔）、`audit_wt`（重現用 worktree）、`scratch_*`（subagent 試探，約 0.9 G）；另有 worktree `/bip8_disk/boyu114/haploclone_jointcn`、`/bip8_disk/boyu114/diplosim_cl` |
-| 20261224 | `autoexp_runs/data/autoexp_20261224/` | 34 G（含可刪的 `tmp/` 8.8 G） | `dev.*`（調整用的 300 棵與各種資料組合）、`hold1.*`、`hold2.*`、`hold3.*`（保留組，已用完）、`rv.*`（審查用）、`tail*`（尾巴突變）、`dealt.a`／`r`／`v`（集中加深，還沒跑）、`dev.side300*`（重新找突變）、`tailr.*`（同上，有尾巴）、`hg008`（HG008 讀數表）、`bin`（各版執行檔）、`verify_1`；worktree 在 `autoexp_runs/src/audit_1224` |
+| 20261224 | `autoexp_runs/data/autoexp_20261224/` | 23 G（12-25 已刪暫存 12 G；其中加深的資料約 10 G，使用者 12-25 決定先保留，清單在 `autoexp/20261224/clean_2_deep.txt`） | `dev.*`（調整用的 300 棵與各種資料組合）、`hold1.*`、`hold2.*`、`hold3.*`（保留組，已用完）、`rv.*`（審查用）、`tail*`（尾巴突變）、`dealt.a`／`r`／`v`（集中加深，還沒跑）、`dev.side300*`（重新找突變）、`tailr.*`（同上，有尾巴）、`hg008`（HG008 讀數表）、`bin`（各版執行檔）、`verify_1`；worktree 在 `autoexp_runs/src/audit_1224` |
 
 數字仍可從 `autoexp/<日期>/` 的摘要讀到；要重跑照 `LOG.md` 的重跑指令（模擬由 seed 決定，可重產）。
 

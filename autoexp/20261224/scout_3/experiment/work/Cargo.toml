@@ -1,0 +1,16 @@
+[package]
+name = "scout3_exp"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+subclonal_loss = { path = "/bip8_disk/boyu114/main_work/lab_report/sim_vs_real/2026-12-22_subclonal_loss_frequency" }
+
+[profile.release]
+overflow-checks = true
+
+[dependencies.flate2]
+version = "1"
+[dependencies.tar]
+version = "0.4"
+default-features = false

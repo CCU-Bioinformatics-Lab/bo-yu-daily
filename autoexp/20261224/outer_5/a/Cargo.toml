@@ -1,0 +1,12 @@
+[package]
+name = "o5a"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+exp = { path = "../../exp" }
+
+[profile.release]
+overflow-checks = true
+
+[workspace]
