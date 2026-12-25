@@ -253,3 +253,5 @@
 {"t": 1798163697.6550045, "e": "idea", "id": "I23", "decide": "新增"}
 {"t": 1798163697.7806127, "e": "idea", "id": "I24", "decide": "新增"}
 {"t": 1798163698.029985, "e": "idea", "id": "I25", "decide": "新增"}
+{"t": 1798163887.7564633, "e": "new", "id": "D6", "line": "第二線", "source": "S77", "parent": "D5", "component": "輸入", "mech": "同 D5，第二段加深到 3000×，只跑 1000× 答錯的 17 棵和 CCF 差最小的 17 棵對的", "expect": "答錯的變對 5–6 棵，對照變錯 ≤ 1 棵", "trigger": "跑完的棵數", "kill": "變對減變錯 < 3 棵", "why": null}
+{"t": 1798164630.2297714, "e": "close", "id": "G6", "type": "實作或資源", "trigger_n": 100, "iv": "00e3a8c1afde", "progress": false, "units_unused": 10, "file": "G6.tsv", "sha": "24fbcf4cad153b7e1c35091a79c65014d0a3ad64283f0fe33a170f37cd6dc06f", "ok": 79, "n": 100, "d": 24, "p": 0.00038813090293388086, "vs": "T1", "mid_d": -0.03989691906054132, "near": false, "units_wrong": 21}
