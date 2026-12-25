@@ -1,0 +1,18 @@
+rv.m3 R1: 300 scored, 0 missing
+K right 159	off by <= 1 279	tree right 115	too few 111	too many 30	separation 0.3083
+  clones 3	K right 70/100	off<=1 98	tree 62
+  clones 4	K right 51/100	off<=1 93	tree 34
+  clones 5	K right 38/100	off<=1 88	tree 19
+  purity 1	K right 108/191	off<=1 183	tree 86
+  purity 0.6	K right 51/109	off<=1 96	tree 29
+  snvs 1000	K right 89/169	off<=1 157	tree 65
+  snvs 500	K right 70/131	off<=1 122	tree 50
+  alpha 1	K right 96/185	off<=1 172	tree 71
+  alpha 0.5	K right 63/115	off<=1 107	tree 44
+  shape line	K right 63/124	off<=1 113	tree 58
+  shape branch	K right 96/176	off<=1 166	tree 57
+  min gap 0-0.02	K right 26/73
+  min gap 0.02-0.05	K right 27/51
+  min gap 0.05-0.1	K right 36/73
+  min gap 0.1-1.1	K right 70/103
+  K minus truth: {-3: 1, -2: 18, -1: 92, 0: 159, 1: 28, 2: 2}

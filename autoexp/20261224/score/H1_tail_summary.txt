@@ -1,0 +1,6 @@
+trees	count	A right	B right	better	worse	p	A within 1	B within 1	A too many	B too many
+all	42	13	2	1	12	0.0034	32	7	28	40
+every clone already listed	26	5	1	0	4	0.1250	20	3	21	25
+more clones listed in B	9	4	0	0	4	0.1250	5	2	5	9
+still missing, same number	7	4	1	1	4	0.3750	7	2	2	6
+not finished in both: 17 [51026, 51030, 51039, 51040, 51041, 51044, 51046, 51049, 51051, 51052, 51053, 51054, 51056, 51057, 51058, 51059, 51060]

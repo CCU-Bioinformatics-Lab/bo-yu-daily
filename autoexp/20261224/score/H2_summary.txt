@@ -1,0 +1,6 @@
+trees	count	A right	B right	better	worse	p	A within 1	B within 1	A too many	B too many
+all	298	187	230	48	5	0.0000	281	295	4	7
+every clone already listed	221	185	196	16	5	0.0266	220	221	4	6
+more clones listed in B	38	0	27	27	0	0.0000	27	37	0	1
+still missing, same number	39	2	7	5	0	0.0625	34	37	0	0
+not finished in both: 0 []

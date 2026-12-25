@@ -21,11 +21,13 @@ fn main() {
     for arm in arms {
         let (mut n, mut hit) = (0, [0; 6]);
         for s in seeds(&a[0]).unwrap().into_iter().filter(|s| known.contains(s)) {
+            // arm 名稱加「+3」：至少答 3 群
+            let (file, least) = arm.strip_suffix("+3").map_or((arm, 0), |x| (x, 3));
             let k = if arm == "always 4" {
                 4
             } else {
-                match table(&format!("{}/{arm}/tree.tsv", dir(&a[0], s))) {
-                    Ok(t) => t.len(),
+                match table(&format!("{}/{file}/tree.tsv", dir(&a[0], s))) {
+                    Ok(t) => t.len().max(least),
                     Err(_) => continue,
                 }
             };

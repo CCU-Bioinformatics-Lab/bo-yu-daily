@@ -81,6 +81,8 @@ pub struct Data {
     pub pre: Option<Box<Data>>,
     /// 找 SNV 那一段的深度（兩段、而且第二段獨立抽時才有；尾巴成分用）
     pub found: Vec<usize>,
+    /// 兩條路進清單時，每個 SNV 的（第一段深度、是不是第一段找到、旁邊深度）；給 `set_two_ways` 用
+    pub how: Vec<(usize, bool, usize)>,
     /// 為了控制計算量，被拆成單 SNV 讀數的 read 條數
     pub split: f64,
     /// 被除掉的最大值總和（各群數共用的常數）
@@ -246,7 +248,7 @@ impl Data {
         single.iter().for_each(|&i| mult[row_of[i]] += 1.0);
         let mut rep = vec![0; rows];
         single.iter().for_each(|&i| rep[row_of[i]] = i);
-        Data { names, purity, purity_sd: 0.0, key, short, row_of, tab, rows, mult, groups, plans: (0..=2 * KMAX).map(|_| Default::default()).collect(), bits, comps, most: fix.iter().flatten().map(|f: &(usize, usize, (f64, f64, f64))| f.2 .0.max(f.2 .1) as usize).max().unwrap_or(0), fix, joint: false, det, raw: false, drop: 0.0, lam: vec![], one: vec![], zb: vec![], norm: vec![], tail: None, top, rep, pre: None, found: vec![], split: 0.0, base, eps }
+        Data { names, purity, purity_sd: 0.0, key, short, row_of, tab, rows, mult, groups, plans: (0..=2 * KMAX).map(|_| Default::default()).collect(), bits, comps, most: fix.iter().flatten().map(|f: &(usize, usize, (f64, f64, f64))| f.2 .0.max(f.2 .1) as usize).max().unwrap_or(0), fix, joint: false, det, raw: false, drop: 0.0, lam: vec![], one: vec![], zb: vec![], norm: vec![], tail: None, top, rep, pre: None, found: vec![], how: vec![], split: 0.0, base, eps }
     }
 
     /// 改用「每個 SNV 有自己的漏讀率」：單獨的讀數對 δ 積分，相連的 read 用平均值。
@@ -364,6 +366,39 @@ impl Data {
         let mut depth: BTreeMap<usize, f64> = BTreeMap::new();
         self.key.iter().for_each(|k| *depth.entry(k.2).or_default() += 1.0 / self.key.len() as f64);
         self.det = (0..=GRID).map(|g| depth.iter().map(|(d, w)| w * at_least(n, *d, (g as f64 / GRID as f64).min(1.0 - 1e-9))).sum()).collect();
+    }
+    /// SNV 可以由兩條路進清單：第一段定序至少 `min` 條突變 read（`how` = (第一段深度, true, 旁邊深度)），
+    /// 或第一段沒找到、但第二段「因為蓋到別的目標而留下來」的 read 裡至少 `min` 條（false）。兩段獨立。
+    /// 第一段找到的用全部第二段讀數（至少 1 條才留下）；旁邊找到的只用那些留下來的 read。似然以「進了清單」為條件。
+    pub fn set_two_ways(&mut self, min: usize, how: &[(usize, bool, usize)]) {
+        assert!(!self.joint && self.lam.is_empty() && self.drop == 0.0 && self.tail.is_none() && self.rows == self.key.len());
+        let mut det = vec![0.0; GRID + 1];
+        if let Some(p) = self.pre.as_mut() {
+            p.set_two_ways(min, how);
+        }
+        let mut top = vec![f64::NEG_INFINITY; self.rows];
+        for g in 1..=GRID {
+            let c = (g as f64 / GRID as f64).min(1.0 - 1e-9);
+            let (lp, lq) = (c.ln(), (-c).ln_1p());
+            for i in 0..self.key.len() {
+                let (r, (a, d, all), (n1, first, side)) = (self.row_of[i], self.key[i], how[i]);
+                let p1 = at_least(min, n1, c);
+                let listed = p1 * at_least(1, all, c) + (1.0 - p1) * at_least(min, side, c);
+                det[g] += listed / self.key.len() as f64;
+                let way = if first { p1 } else { 1.0 - p1 };
+                let l = a as f64 * lp + (d - a) as f64 * lq + way.max(1e-300).ln() - listed.max(1e-300).ln();
+                self.tab[g * self.rows + r] = l;
+                top[r] = top[r].max(l);
+            }
+        }
+        for g in 1..=GRID {
+            for r in 0..self.rows {
+                self.tab[g * self.rows + r] = (self.tab[g * self.rows + r] - top[r]).exp();
+            }
+        }
+        self.base = self.row_of.iter().map(|&r| top[r]).sum();
+        self.det = det;
+        self.top = top;
     }
     /// 開啟中性尾巴。`min`＝至少幾條突變 read 才會被收進來；`first`＝找 SNV 那一段的深度（空的＝只有一段，就用讀數本身的深度）。
     /// 每個 clone 內部的中性突變，CCF 密度 ∝ π_k / x²（x < π_k）。狀態 k＋j＝「在 clone j 裡的尾巴」：
@@ -1391,17 +1426,19 @@ pub fn load(d: &str, short: bool, eps: f64, singles: bool) -> Res<Data> {
             }
         }
     }
-    let each = !lam.is_empty();
+    let side = table(&format!("{path}/found.tsv")).is_ok_and(|t| t.first().is_some_and(|r| r.contains_key("side")));
+    // 有兩條路進清單時（found.tsv 有 side 欄），每個 SNV 的條件不同，不能合併成同一列
+    let each = !lam.is_empty() || side;
     let zb: Vec<Vec<f64>> = groups.iter().map(|g| zero_by.get(&g.snv).cloned().unwrap_or_else(|| vec![0.0; lam.len()])).collect();
     let pre = (!groups.is_empty()).then(|| {
         let mut p = Data::build(names.clone(), purity, own.clone(), sr.clone(), vec![], &order, eps, each);
-        if each {
+        if !lam.is_empty() {
             p.set_source(lam.clone(), whole, vec![]);
         }
         Box::new(p)
     });
     let mut d = Data::build(names, purity, key, sr, groups, &order, eps, each);
-    if each {
+    if !lam.is_empty() {
         d.set_source(lam, plain, zb);
     }
     d.pre = pre;
@@ -1410,6 +1447,10 @@ pub fn load(d: &str, short: bool, eps: f64, singles: bool) -> Res<Data> {
         if !t.first().is_some_and(|r| r.contains_key("included")) {
             let by: HashMap<&str, usize> = t.iter().map(|r| (r["mutation_id"].as_str(), r["depth"].parse().unwrap())).collect();
             d.found = d.names.iter().map(|m| by.get(m.as_str()).copied().unwrap_or_else(|| panic!("{m} not in found.tsv"))).collect();
+            if side {
+                let by: HashMap<&str, &Rec> = t.iter().map(|r| (r["mutation_id"].as_str(), r)).collect();
+                d.how = d.names.iter().map(|m| by[m.as_str()]).map(|r| (r["depth"].parse().unwrap(), r["first"] == "1", r["side"].parse().unwrap())).collect();
+            }
         }
     }
     d.split = split;
@@ -1453,6 +1494,27 @@ mod tests {
                     .sum();
                 assert!((s - 1.0).abs() < 1e-6, "n {n} c {c}: {s}");
             }
+        }
+    }
+    /// 兩條路進清單：第一段 6 條；第一段找到時第二段有 8 條可用，沒找到時只有 5 條。所有「怎麼進清單 × 讀數」的機率加起來是 1。
+    #[test]
+    fn two_ways_by_hand() {
+        for c in [0.05, 0.3, 0.9] {
+            let one = |a: usize, n: usize, first: bool| {
+                let mut d = Data::build(vec!["a".into()], 1.0, vec![(a, n, 8)], vec![(0, 0)], vec![], &[0], 1e-6, true);
+                d.set_two_ways(3, &[(6, first, 5)]);
+                let ways: f64 = (0..a).map(|i| (n - i) as f64 / (a - i) as f64).product();
+                ways * d.fits(0, c) * d.base.exp()
+            };
+            let s = (1..=8).map(|a| one(a, 8, true)).sum::<f64>() + (3..=5).map(|a| one(a, 5, false)).sum::<f64>();
+            assert!((s - 1.0).abs() < 1e-6, "c {c}: {s}");
+        }
+        // 旁邊沒有 read 時，只剩第一段這條路：和「至少 1 條」的原本似然相同
+        let k = || Data::build(vec!["a".into()], 1.0, vec![(4, 20, 20)], vec![(0, 0)], vec![], &[0], 1e-6, true);
+        let (mut d, old) = (k(), k());
+        d.set_two_ways(3, &[(20, true, 0)]);
+        for c in [0.1, 0.2, 0.5] {
+            assert!((d.fits(0, c) * d.base.exp() / (old.fits(0, c) * old.base.exp()) - 1.0).abs() < 1e-6);
         }
     }
     fn toy(eps: f64) -> Data {

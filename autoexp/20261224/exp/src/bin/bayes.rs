@@ -34,6 +34,7 @@ struct Args {
     near: f64,
     tail: usize,
     least: usize,
+    side: usize,
     draws: bool,
     retry: usize,
     from: String,
@@ -83,6 +84,11 @@ fn one(set: &str, seed: u64, arm: &str, a: &Args) -> Res<f64> {
     let drop = if a.drop.0 > 0.0 { a.drop } else if a.dropout && d.purity >= 0.95 { dropout_from(&own) } else { (0.0, 0.0) };
     if drop.0 > 0.0 {
         d.set_dropout(drop.0, drop.1);
+    }
+    assert!(d.how.is_empty() == (a.side == 0), "有 side 欄的資料要配 --side N，反過來也是");
+    if a.side > 0 {
+        let how = d.how.clone();
+        d.set_two_ways(a.side, &how);
     }
     if a.least > 1 {
         d.set_least(a.least);
@@ -155,14 +161,14 @@ fn one(set: &str, seed: u64, arm: &str, a: &Args) -> Res<f64> {
 
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
-    const KNOWN: [&str; 26] = ["--draws", "--min-seen", "--tail", "--retry", "--from", "--drop-mean", "--drop-sd", "--dropout", "--raw-share", "--near", "--joint-seen", "--particles", "--sweeps", "--reps", "--kmin", "--kmax", "--short", "--singles", "--trunk-free", "--sim-prior", "--eps", "--first", "--purity-sd", "--min-snvs", "--median", "--help"];
+    const KNOWN: [&str; 27] = ["--side", "--draws", "--min-seen", "--tail", "--retry", "--from", "--drop-mean", "--drop-sd", "--dropout", "--raw-share", "--near", "--joint-seen", "--particles", "--sweeps", "--reps", "--kmin", "--kmax", "--short", "--singles", "--trunk-free", "--sim-prior", "--eps", "--first", "--purity-sd", "--min-snvs", "--median", "--help"];
     if let Some(x) = a.iter().find(|x| x.starts_with("--") && !KNOWN.contains(&x.as_str())) {
         panic!("unknown option {x}");
     }
     let val = |n: &str, d: f64| a.iter().position(|x| x == n).map_or(d, |i| a[i + 1].parse().unwrap());
     let has = |n: &str| a.iter().any(|x| x == n);
     let o = Opt { particles: val("--particles", 200.0) as usize, sweeps: val("--sweeps", 2.0) as usize, kmin: val("--kmin", 1.0) as usize, kmax: val("--kmax", 7.0) as usize, reps: val("--reps", 2.0) as usize, seed: 0, trunk: if has("--trunk-free") { Trunk::Free } else { Trunk::Same }, tail: val("--tail", 0.0) > 0.0, alpha: 1.0 };
-    let g = Args { o, short: has("--short"), eps: val("--eps", 1e-6), first: val("--first", 1e9) as usize, purity_sd: val("--purity-sd", PURITY_SD), min_snvs: val("--min-snvs", 0.0) as usize, singles: has("--singles"), sim: has("--sim-prior"), median: has("--median"), joint: has("--joint-seen"), dropout: has("--dropout"), drop: (val("--drop-mean", 0.0), val("--drop-sd", 0.0)), raw: has("--raw-share"), near: val("--near", 0.0), tail: val("--tail", 0.0) as usize, least: val("--min-seen", 1.0) as usize, draws: has("--draws"), retry: val("--retry", 0.0) as usize, from: a.iter().position(|x| x == "--from").map_or(String::new(), |i| a[i + 1].clone()) };
+    let g = Args { o, short: has("--short"), eps: val("--eps", 1e-6), first: val("--first", 1e9) as usize, purity_sd: val("--purity-sd", PURITY_SD), min_snvs: val("--min-snvs", 0.0) as usize, singles: has("--singles"), sim: has("--sim-prior"), median: has("--median"), joint: has("--joint-seen"), dropout: has("--dropout"), drop: (val("--drop-mean", 0.0), val("--drop-sd", 0.0)), raw: has("--raw-share"), near: val("--near", 0.0), tail: val("--tail", 0.0) as usize, least: val("--min-seen", 1.0) as usize, side: val("--side", 0.0) as usize, draws: has("--draws"), retry: val("--retry", 0.0) as usize, from: a.iter().position(|x| x == "--from").map_or(String::new(), |i| a[i + 1].clone()) };
     let jobs: usize = a.get(2).and_then(|x| x.parse().ok()).unwrap_or(40);
     for set in a[0].split(',') {
         let mut s = if set.starts_with('/') { vec![1] } else { seeds(set).unwrap() };

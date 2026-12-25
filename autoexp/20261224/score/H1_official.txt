@@ -1,0 +1,16 @@
+dev.side300.l100.pe4 L1: 298 scored, 0 missing
+K right 260	off by <= 1 295	tree right 250	too few 23	too many 15	separation 0.5673
+  clones 3	K right 94/99	off<=1 97	tree 94
+  clones 4	K right 89/100	off<=1 99	tree 85
+  clones 5	K right 77/99	off<=1 99	tree 71
+  purity 1	K right 174/189	off<=1 187	tree 168
+  purity 0.6	K right 86/109	off<=1 108	tree 82
+  alpha 1	K right 165/182	off<=1 180	tree 161
+  alpha 0.5	K right 95/116	off<=1 115	tree 89
+  shape line	K right 111/124	off<=1 123	tree 109
+  shape branch	K right 149/174	off<=1 172	tree 141
+  min gap 0-0.02	K right 44/64
+  min gap 0.02-0.05	K right 46/55
+  min gap 0.05-0.1	K right 66/70
+  min gap 0.1-1.1	K right 104/109
+  K minus truth: {-1: 23, 0: 260, 1: 12, 2: 3}

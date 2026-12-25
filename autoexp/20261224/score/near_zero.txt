@@ -1,0 +1,16 @@
+rv.m3 L3b: trees 300; with a near-zero clone 35 (counted right 18); right 151, near-zero clones removed 145
+hold1.pe4 final: trees 300; with a near-zero clone 6 (counted right 6); right 154, near-zero clones removed 148
+hold2.pe4 F: trees 300; with a near-zero clone 9 (counted right 5); right 142, near-zero clones removed 137
+hold2.t300.l100.pe4 F: trees 300; with a near-zero clone 3 (counted right 2); right 263, near-zero clones removed 261
+hold2.snv2000.t300.l100.pe4 F: trees 300; with a near-zero clone 2 (counted right 1); right 265, near-zero clones removed 265
+hold2.snv2000.t300m3.l100.pe4 F: trees 300; with a near-zero clone 0 (counted right 0); right 256, near-zero clones removed 256
+dev.pe4 T1: trees 300; with a near-zero clone 18 (counted right 7); right 153, near-zero clones removed 151
+dev.snv2000.t1000.l100.pe4 F1: trees 298; with a near-zero clone 3 (counted right 2); right 281, near-zero clones removed 279
+dev.side300.l100.pe4 L1: trees 298; with a near-zero clone 35 (counted right 22); right 223, near-zero clones removed 206
+  against L1: 187; as is +48 -12 p 0.0000; removed +32 -13 p 0.0066
+hold3.tm3.off L3b: trees 298; with a near-zero clone 26 (counted right 8); right 150, near-zero clones removed 154
+  against now: 115; as is +55 -20 p 0.0001; removed +57 -18 p 0.0000
+hold3.tm3.on L3b: trees 298; with a near-zero clone 35 (counted right 19); right 152, near-zero clones removed 145
+  against now: 126; as is +58 -32 p 0.0080; removed +51 -32 p 0.0475
+hold3.t5m3.on L3b: trees 297; with a near-zero clone 41 (counted right 16); right 126, near-zero clones removed 125
+  against now: 131; as is +53 -58 p 0.7044; removed +50 -56 p 0.6274

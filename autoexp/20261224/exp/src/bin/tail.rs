@@ -1,6 +1,7 @@
 //! tail <θ> <最少幾條突變 read 才收> <前 N 棵> <輸出名> [jobs] [跳過幾棵] [第二段深度] [SNV 倍數]
 //! 在 dev 的樹上加「中性尾巴」：clone 擴張時一直產生的突變，每個 SNV 的 CCF 各自不同。CCF > x 的尾巴 SNV，每 1000 個 clone SNV 期望有 θ·Σπ_k/x 個（x < π_k）。
 //! 同一次模擬輸出兩組：`<輸出名>.on`（有尾巴）、`<輸出名>.off`（拿掉尾巴的 SNV，其他 read 完全相同）。
+//! 第 9 個參數寫 raw：不照第一段的清單過濾，另外輸出 `<輸出名>.first.on/.off`（第一段）與 `<輸出名>.deep.on/.off`（第二段），給 target 和 side 用。
 //! 定序：100 kb、40× 找 SNV，再獨立抽 300×；purity 誤差沿用 dev.pe4。尾巴的 SNV 在真值裡歸給它所在的 clone，樹不變，所以不算新的 clone。
 use exp::mix::{keep, trim_reads};
 use exp::sets::*;
@@ -60,6 +61,7 @@ fn main() {
     // 第 7、8 個參數：第二段深度、SNV 數的倍數（同一段基因組，密度也乘上去）
     let deep: u32 = a.get(6).map_or(300, |x| x.parse().unwrap());
     let times: usize = a.get(7).map_or(1, |x| x.parse().unwrap());
+    let raw = a.get(8).is_some_and(|x| x == "raw");
     let done = parallel(&info[skip..skip + first], jobs, |i| {
         let seed: u64 = i["seed"].parse().unwrap();
         let w = pool.lock().unwrap().pop().unwrap();
@@ -113,9 +115,17 @@ fn main() {
         // purity 給方法的值（含誤差）沿用 dev.pe4
         let given = table(&format!("{old}/data_hp.tsv")).unwrap()[0]["tumour_content"].clone();
         for (arm, all) in [("on", true), ("off", false)] {
-            let z = format!("{DATA}/{}.{arm}/s{seed}/in", a[3]);
+            if raw {
+                let p = format!("{DATA}/{}.first.{arm}/s{seed}/in", a[3]);
+                fs::create_dir_all(&p).unwrap();
+                let t = fs::read_to_string(format!("{w}/x/data_hp.tsv")).unwrap();
+                let col = t.lines().next().unwrap().split('\t').position(|x| x.trim() == "mutation_id").unwrap();
+                fs::write(format!("{p}/data_hp.tsv"), keep(&t, col, &|m: &str| truth.contains_key(m) && (all || !is_tail(m)))).unwrap();
+                fs::write(format!("{p}/truth_tree.tsv"), fs::read_to_string(format!("{old}/truth_tree.tsv")).unwrap()).unwrap();
+            }
+            let z = format!("{DATA}/{}{}.{arm}/s{seed}/in", a[3], if raw { ".deep" } else { "" });
             fs::create_dir_all(&z).unwrap();
-            let ok = |m: &str| found.contains_key(m) && (all || !is_tail(m));
+            let ok = |m: &str| (raw || found.contains_key(m)) && (all || !is_tail(m));
             let read = |f: &str| fs::read_to_string(format!("{w}/y/{f}")).unwrap();
             for f in ["data_hp.tsv", "pos.tsv"] {
                 let t = read(f);
@@ -141,7 +151,7 @@ fn main() {
     });
     let bad: Vec<&String> = done.iter().filter_map(|x| x.as_ref().err()).collect();
     let good: Vec<_> = done.iter().filter_map(|x| x.as_ref().ok()).collect();
-    for arm in ["on", "off"] {
+    for arm in if raw { vec!["first.on", "first.off", "deep.on", "deep.off"] } else { vec!["on", "off"] } {
         let t: String = list.lines().enumerate().filter(|(i, l)| *i == 0 || good.iter().any(|g| l.starts_with(&format!("{}\t", g.0)))).map(|x| format!("{}\n", x.1)).collect();
         fs::write(format!("{DATA}/{}.{arm}/list.tsv", a[3]), t).unwrap();
     }
