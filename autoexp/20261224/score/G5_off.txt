@@ -1,0 +1,4 @@
+nominal	trees	all ranges hold	no range	ranges per tree	mean width	single ranges hold	ranges below 0.3 hold	matched to the next tree	fixed ranges
+0.9	100	83	2	1.60	0.106	143/160	41/46	15	44
+0.95	100	89	2	1.55	0.119	146/155	40/44	18	44
+0.99	100	94	3	1.42	0.141	139/142	36/39	25	44

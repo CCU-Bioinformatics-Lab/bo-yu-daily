@@ -127,3 +127,4 @@
 2026-12-25 09:29:30	hook 背景執行	S=/tmp/claude-1024/s/502933171075/scratchpad/prop6b; cd $S; cat > mt.rs <<'E' // stdin: SAM (chrM). Per-position base counts by strand; args: min_reference_span
 2026-12-25 09:29:35	hook 不是 Rust	cd /tmp/claude-1024/s/502933171075/scratchpad/scout7 sed -e 's/for clean in \[true,false\]{for (o,t) in \[(1,1),(1,0),(1,2),(2,0),(2,1)\]/for clean in [false]{f
 2026-12-25 09:34:50	gate new	--parent 要是 base 或已結案的嘗試（N6 不是）
+2026-12-25 09:51:40	gate close	中間量有照預期動，不是機制錯；總分沒動用「瓶頸判斷錯」

@@ -1,4 +1,4 @@
-//! probe <twin|k1|trunk80|tail|m3[:組]|more:倍數> <輸出組> <前 N 棵> [jobs]
+//! probe <twin|k1|trunk80|tail[:組:θ]|m3[:組]|more:倍數> <輸出組> <前 N 棵> [jobs]
 //! 審查用的對照資料。同一批 dev.pe4 的樹、同樣的 purity（含誤差）、40×、20 kb、每 Mb 5 個 SNV、無讀錯。
 //! twin：把 CCF 最近的一對 clone 併成一個（少一群的雙胞胎），SNV 總數不變。k1：只有主幹。trunk80：主幹占 80% 的 SNV，子群等比例縮小。
 //! more:X：每個 clone 的標記數乘 X、同一段基因組（密度也乘 X）；用來模擬把 indel 也當標記。
@@ -10,7 +10,7 @@ use std::collections::HashMap;
 use std::{fs, process::Command, sync::Mutex};
 
 const LOW: f64 = 0.005;
-const THETA: f64 = 2.0;
+
 
 #[derive(Clone, Debug, PartialEq)]
 struct Node {
@@ -99,7 +99,12 @@ fn main() {
     let times: f64 = mode.strip_prefix("more:").map_or(1.0, |x| x.parse().unwrap());
     let jobs: usize = a.get(3).map_or(8, |x| x.parse().unwrap());
     // m3:組 ＝從哪一組篩（不寫就是 dev.pe4）
-    let from = mode.strip_prefix("m3:").unwrap_or("dev.pe4");
+    // tail:組:θ ＝用哪一組的樹、尾巴多強（不寫就是 dev.pe4、2）
+    let part: Vec<&str> = mode.split(':').collect();
+    let from = if ["m3", "tail"].contains(&part[0]) && part.len() > 1 { part[1] } else { "dev.pe4" };
+    let theta: f64 = if part[0] == "tail" { part.get(2).map_or(2.0, |x| x.parse().unwrap()) } else { 0.0 };
+    let mode = if part[0] == "tail" { "tail" } else { mode };
+    let deep = format!("{}.r1.d1000.l100.pe4", from.strip_suffix(".pe4").unwrap_or(from));
     let info = table(&format!("{DATA}/{from}/list.tsv")).unwrap();
     let pool = Mutex::new((0..jobs).map(|i| format!("{DATA}/tmp/probe_{name}_{i}")).collect::<Vec<_>>());
     // 第 5 個參數：跳過前幾棵
@@ -120,7 +125,7 @@ fn main() {
         }
         let mut count: HashMap<String, usize> = HashMap::new();
         // 模擬器不輸出完全沒看到的 SNV，所以用同一批樹的 1000× 那組數每個 clone 有幾個
-        table(&format!("{}/in/truth.tsv", dir("dev.r1.d1000.l100.pe4", seed))).unwrap().iter().for_each(|t| *count.entry(t["clone"].clone()).or_default() += 1);
+        table(&format!("{}/in/truth.tsv", dir(&deep, seed))).unwrap().iter().for_each(|t| *count.entry(t["clone"].clone()).or_default() += 1);
         let tree: Vec<Node> = table(&format!("{old}/truth_tree.tsv")).unwrap().iter().map(|t| Node { id: t["clone"].clone(), up: t["parent"].trim().into(), ccf: t["true_ccf"].trim().parse().unwrap(), snvs: count.get(&t["clone"]).copied().unwrap_or(1) }).collect();
         let new = match mode {
             "twin" => match merge(&tree) {
@@ -141,7 +146,7 @@ fn main() {
             for n in &new {
                 let own = n.ccf - new.iter().filter(|x| x.up == n.id).map(|x| x.ccf).sum::<f64>();
                 let at = host.len();
-                for (up, x) in tail(own, THETA * i["snvs"].parse::<f64>().unwrap() / 1000.0, &mut r) {
+                for (up, x) in tail(own, theta * i["snvs"].parse::<f64>().unwrap() / 1000.0, &mut r) {
                     rows += &format!("clone t{} {} {x:.6} 1\n", host.len(), up.map_or(format!("c{}", n.id), |u| format!("t{}", at + u)));
                     host.push(n.id.clone());
                 }
