@@ -128,3 +128,9 @@
 2026-12-25 09:29:35	hook 不是 Rust	cd /tmp/claude-1024/s/502933171075/scratchpad/scout7 sed -e 's/for clean in \[true,false\]{for (o,t) in \[(1,1),(1,0),(1,2),(2,0),(2,1)\]/for clean in [false]{f
 2026-12-25 09:34:50	gate new	--parent 要是 base 或已結案的嘗試（N6 不是）
 2026-12-25 09:51:40	gate close	中間量有照預期動，不是機制錯；總分沒動用「瓶頸判斷錯」
+2026-12-25 09:52:32	hook 背景執行	cd /bip8_disk/boyu114/main_work; O=autoexp/20261224; S=.claude/skills/autoexp/scripts; D=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224; ls -d $D/dev.snv
+2026-12-25 09:53:45	hook 沒登記的實驗	cd /bip8_disk/boyu114/main_work; O=autoexp/20261224; D=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224; cat > $O/exp/src/bin/kin.rs <<'EOF' //! kin <結果表 1
+2026-12-25 09:54:57	gate idea	I2 已延後 2 次，不能再延後 → 這次排一個便宜的試探（排入），或寫清楚為什麼不做（不做）
+2026-12-25 09:55:13	gate audit	稽核沒過： - 嘗試 G6 沒有結案 - 嘗試 S2 有 14 個單位「有證據沒用到」，REVIEW 沒提到 S2 - 嘗試 N3 有 27 個單位「有證據沒用到」，REVIEW 沒提到 N3 - 外圈候選 O6.C1 決定要做卻沒做 → REVIEW 說明，並 gate idea --add - 外圈候選 O6.C2
+2026-12-25 09:55:23	gate audit	稽核沒過： - 嘗試 G6 沒有結案 - 嘗試 S2 有 14 個單位「有證據沒用到」，REVIEW 沒提到 S2 - 嘗試 N3 有 27 個單位「有證據沒用到」，REVIEW 沒提到 N3 - 外圈候選 O6.C1 決定要做卻沒做 → REVIEW 說明，並 gate idea --add - 外圈候選 O6.C2
+2026-12-25 09:56:31	gate audit	稽核沒過： - 嘗試 G6 沒有結案

@@ -240,3 +240,16 @@
 {"t": 1798162505.055319, "e": "new", "id": "G5", "line": "探索", "source": "S73", "parent": "T1", "component": "群數決定", "mech": "不答總群數，用後驗樣本答哪幾段 CCF 範圍裡至少有一個子群", "expect": "每段都成立的樹 ≥ 95%，平均至少 1 段，寬度 ≤ 0.30", "trigger": "報得出至少一段的樹數", "kill": "驗證時有尾巴的樹成立 < 95%，或報不到 1 段，或寬度 > 0.30，或比配到別棵樹高不到 25 個百分點", "why": null}
 {"t": 1798163264.3819125, "e": "close", "id": "N6", "type": "機制錯", "trigger_n": 99, "iv": "00e3a8c1afde", "progress": false, "units_unused": 23, "file": "N6.tsv", "sha": "edc9988d636a7c97f77914d64203da38201b8435b493fd06e449f74548ba9c3b", "ok": 33, "n": 100, "d": -22, "p": 0.0016414913408482334, "vs": "T1", "mid_d": -0.35290392351063743, "near": false, "units_wrong": 67}
 {"t": 1798163264.4808228, "e": "close", "id": "G5", "type": "機制錯", "trigger_n": 99, "iv": "00e3a8c1afde", "progress": false, "units_unused": 0, "evidence": "/bip8_disk/boyu114/main_work/autoexp/20261224/jobs/G5-A01.log"}
+{"t": 1798163515.0653882, "e": "close", "id": "G4", "type": "瓶頸判斷錯", "trigger_n": 300, "iv": "00e3a8c1afde", "progress": true, "units_unused": 29, "file": "G4.tsv", "sha": "cb4865f3f8ebbeb044da9e2fe0c559065d5923600403c8fd5086a4237c6069ef", "ok": 245, "n": 300, "d": 92, "p": 5.322966858469463e-17, "vs": "T1", "mid_d": 0.21552361174603604, "near": true, "units_wrong": 55}
+{"t": 1798163566.3158755, "e": "new", "id": "G6", "line": "探索", "source": "S76", "parent": "G4", "component": "輸入", "mech": "約 2000 個 SNV 時，同樣的第二段 read 總數集中加深 30% 的 SNV 到 1000×", "expect": "多報不變多，群數對淨多 ≥ 4／100", "trigger": "被加深的 SNV 比例", "kill": "淨多 < 4 棵，或多報多 3 棵以上（前 100 棵）", "why": null}
+{"t": 1798163696.2173357, "e": "idea", "id": "I13", "decide": "不做", "reason": "這次已做：N1、審查 2、N6 都在有尾巴的樹上測過（20261224 REVIEW「尾巴突變」）"}
+{"t": 1798163696.3190465, "e": "idea", "id": "I16", "decide": "不做", "reason": "這次已做：N2–N6；有尾巴大幅進步、沒有尾巴會退步，要不要當正式條件由使用者決定"}
+{"t": 1798163696.4247062, "e": "idea", "id": "I18", "decide": "不做", "reason": "這次已做：score/hold2_kin.tsv，REVIEW「剩下的錯在哪裡」"}
+{"t": 1798163696.5551333, "e": "idea", "id": "I17", "decide": "延後", "reason": "等於換評分定義，要使用者先決定（REVIEW 需要使用者決定的事 2）"}
+{"t": 1798163696.7081192, "e": "idea", "id": "I21", "decide": "延後", "reason": "M3 顯示不穩的樹重算沒有變準；要標出不可靠的答案時再做"}
+{"t": 1798163696.855387, "e": "idea", "id": "I19", "decide": "延後", "reason": "等使用者決定"}
+{"t": 1798163697.0159268, "e": "idea", "id": "I20", "decide": "延後", "reason": "真實 BAM 才有兩股，要先決定漏讀率模型"}
+{"t": 1798163697.2361605, "e": "idea", "id": "I6", "decide": "延後", "reason": "這次只做到依 CCF 差與親子關係報對的比例（hold2_kin）；還沒做成每個答案旁邊的偵測下限"}
+{"t": 1798163697.6550045, "e": "idea", "id": "I23", "decide": "新增"}
+{"t": 1798163697.7806127, "e": "idea", "id": "I24", "decide": "新增"}
+{"t": 1798163698.029985, "e": "idea", "id": "I25", "decide": "新增"}

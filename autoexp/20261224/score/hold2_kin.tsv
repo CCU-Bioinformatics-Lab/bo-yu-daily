@@ -1,0 +1,41 @@
+set	relation	gap	trees	right	percent
+hold2.pe4	different branches	0.02-0.05	16	7	44
+hold2.pe4	different branches	< 0.02	14	6	43
+hold2.pe4	different branches	>= 0.05	40	18	45
+hold2.pe4	different branches	all	70	31	44
+hold2.pe4	parent-child	0.02-0.05	41	18	44
+hold2.pe4	parent-child	< 0.02	49	8	16
+hold2.pe4	parent-child	>= 0.05	140	85	61
+hold2.pe4	parent-child	all	230	111	48
+hold2.sr1000.pe4	different branches	0.02-0.05	16	12	75
+hold2.sr1000.pe4	different branches	< 0.02	14	9	64
+hold2.sr1000.pe4	different branches	>= 0.05	40	38	95
+hold2.sr1000.pe4	different branches	all	70	59	84
+hold2.sr1000.pe4	parent-child	0.02-0.05	41	28	68
+hold2.sr1000.pe4	parent-child	< 0.02	49	14	29
+hold2.sr1000.pe4	parent-child	>= 0.05	140	128	91
+hold2.sr1000.pe4	parent-child	all	230	170	74
+hold2.l100.sr3000.pe4	different branches	0.02-0.05	16	15	94
+hold2.l100.sr3000.pe4	different branches	< 0.02	14	13	93
+hold2.l100.sr3000.pe4	different branches	>= 0.05	40	39	98
+hold2.l100.sr3000.pe4	different branches	all	70	67	96
+hold2.l100.sr3000.pe4	parent-child	0.02-0.05	41	35	85
+hold2.l100.sr3000.pe4	parent-child	< 0.02	49	16	33
+hold2.l100.sr3000.pe4	parent-child	>= 0.05	140	139	99
+hold2.l100.sr3000.pe4	parent-child	all	230	190	83
+hold2.t300.l100.pe4	different branches	0.02-0.05	16	13	81
+hold2.t300.l100.pe4	different branches	< 0.02	14	11	79
+hold2.t300.l100.pe4	different branches	>= 0.05	40	36	90
+hold2.t300.l100.pe4	different branches	all	70	60	86
+hold2.t300.l100.pe4	parent-child	0.02-0.05	41	36	88
+hold2.t300.l100.pe4	parent-child	< 0.02	49	29	59
+hold2.t300.l100.pe4	parent-child	>= 0.05	140	138	99
+hold2.t300.l100.pe4	parent-child	all	230	203	88
+hold2.snv2000.t300.l100.pe4	different branches	0.02-0.05	14	13	93
+hold2.snv2000.t300.l100.pe4	different branches	< 0.02	24	20	83
+hold2.snv2000.t300.l100.pe4	different branches	>= 0.05	42	39	93
+hold2.snv2000.t300.l100.pe4	different branches	all	80	72	90
+hold2.snv2000.t300.l100.pe4	parent-child	0.02-0.05	41	35	85
+hold2.snv2000.t300.l100.pe4	parent-child	< 0.02	46	32	70
+hold2.snv2000.t300.l100.pe4	parent-child	>= 0.05	133	126	95
+hold2.snv2000.t300.l100.pe4	parent-child	all	220	193	88
