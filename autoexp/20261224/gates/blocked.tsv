@@ -140,3 +140,5 @@
 2026-12-25 10:10:30	gate new	元件「輸入」會變成 9/17 個沒有進步的嘗試（超過 3 個時不得過半）→ 改別的元件，或 flow outer 換方向
 2026-12-25 10:10:45	gate check	G4 已結案；改過的做法要登記成新嘗試
 2026-12-25 10:16:15	hook 沒登記的實驗	date; O=/bip8_disk/boyu114/main_work/autoexp/20261224; D=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224; W=$O/verify_3/work; cd $W; timeout 58 target/rel
+2026-12-25 10:52:40	gate scout	這個證據檔已經給別的來源用過
+2026-12-25 10:52:40	gate scout	這個證據檔已經給別的來源用過

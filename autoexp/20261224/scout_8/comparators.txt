@@ -1,0 +1,3 @@
+bulk_tree_comparators：11 篇裡最常比 PhyloWGS 7、Pairtree 5。沒有記各篇有沒有報「群數完全對」的比例 → 95% 沒有外部參考值。
+  可試：M07（SMC-Het，31 份參賽方法）有沒有群數分數；同一批樹跑 PyClone-VI。
+HG008 參考樹材料：檔名深度是 diploid 推算值，平均深度只有 68–72%（ONT 63×→45×、PacBio 116×→79×，L37）。
