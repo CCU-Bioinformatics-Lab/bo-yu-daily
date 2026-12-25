@@ -1,6 +1,6 @@
 # autoexp 20261224 總結
 
-期間：2026-12-24 23:53～2026-12-25（截止 13:00）（branch `autoexp/20261224`，起點 tag `autoexp-start-20261224`；12-25 使用者同意後已 push branch，未合併回 main）
+期間：2026-12-24 23:53～2026-12-25（截止 13:00）（branch `autoexp/20261224`，起點 tag `autoexp-start-20261224`；12-25 使用者同意後已合併回 main 並 push）
 
 ## 結果
 

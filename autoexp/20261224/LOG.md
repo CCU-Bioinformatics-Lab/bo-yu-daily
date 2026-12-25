@@ -768,3 +768,4 @@
 ### 使用者同意 commit 與 push
 - 使用者 12-25 要求把 main_work、haploclone、diplosim 的紀錄全部 commit 並 push。提案者與探勘者寫的程式（162 個原始碼檔）一併收進來；它們的資料表、執行檔、論文補充表格不收
 - `report/` 的未存檔修改照先前的決定不動。沒有合併回 main
+- 之後使用者同意合併：快轉合併回 `main` 並 push（`main` 沒有分岔）
