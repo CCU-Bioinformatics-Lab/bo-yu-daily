@@ -335,6 +335,9 @@ impl Data {
     /// 收 SNV 的門檻是至少 `n` 條突變 read（只有一段定序）：分母從「≥ 1 條」改成「≥ n 條」。相連 SNV 的聯合修正只適用 1 條，要關掉。
     pub fn set_least(&mut self, n: usize) {
         assert!(!self.joint, "--min-seen 不能和 --joint-seen 一起用");
+        if let Some(p) = self.pre.as_mut() {
+            p.set_least(n);
+        }
         let mut depth: BTreeMap<usize, f64> = BTreeMap::new();
         self.key.iter().for_each(|k| *depth.entry(k.2).or_default() += 1.0 / self.key.len() as f64);
         self.det = (0..=GRID).map(|g| depth.iter().map(|(d, w)| w * at_least(n, *d, (g as f64 / GRID as f64).min(1.0 - 1e-9))).sum()).collect();

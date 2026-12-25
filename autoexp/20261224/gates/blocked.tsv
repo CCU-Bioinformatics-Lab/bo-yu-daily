@@ -123,3 +123,4 @@
 2026-12-25 07:42:59	hook 沒登記的實驗	cd /bip8_disk/boyu114/main_work; B=/bip8_disk/boyu114/main_work/autoexp/20261224/outer_5/b; DD=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224; $B/strand/
 2026-12-25 08:41:18	hook 不是 Rust	D=/bip8_disk/boyu114/autoexp_runs/data/autoexp_20261224; cd $D # per-tree: gap between top two seen-K posterior, by K truth python3 -I - <<'E' import os,csv,col
 2026-12-25 08:49:38	gate check	每核負載 1.6（上限 1.5），自己還有 9 個工作在跑 → 等它們結束再啟動
+2026-12-25 09:11:08	gate close	中間量沒有動，不能判瓶頸判斷錯；用「機制錯」

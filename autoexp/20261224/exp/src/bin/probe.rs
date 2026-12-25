@@ -1,4 +1,4 @@
-//! probe <twin|k1|trunk80|tail|m3|more:倍數> <輸出組> <前 N 棵> [jobs]
+//! probe <twin|k1|trunk80|tail|m3[:組]|more:倍數> <輸出組> <前 N 棵> [jobs]
 //! 審查用的對照資料。同一批 dev.pe4 的樹、同樣的 purity（含誤差）、40×、20 kb、每 Mb 5 個 SNV、無讀錯。
 //! twin：把 CCF 最近的一對 clone 併成一個（少一群的雙胞胎），SNV 總數不變。k1：只有主幹。trunk80：主幹占 80% 的 SNV，子群等比例縮小。
 //! more:X：每個 clone 的標記數乘 X、同一段基因組（密度也乘 X）；用來模擬把 indel 也當標記。
@@ -98,15 +98,19 @@ fn main() {
     let (mode, name, first) = (a[0].as_str(), a[1].as_str(), a[2].parse::<usize>().unwrap());
     let times: f64 = mode.strip_prefix("more:").map_or(1.0, |x| x.parse().unwrap());
     let jobs: usize = a.get(3).map_or(8, |x| x.parse().unwrap());
-    let info = table(&format!("{DATA}/dev.pe4/list.tsv")).unwrap();
+    // m3:組 ＝從哪一組篩（不寫就是 dev.pe4）
+    let from = mode.strip_prefix("m3:").unwrap_or("dev.pe4");
+    let info = table(&format!("{DATA}/{from}/list.tsv")).unwrap();
     let pool = Mutex::new((0..jobs).map(|i| format!("{DATA}/tmp/probe_{name}_{i}")).collect::<Vec<_>>());
-    let info = &info[..first.min(info.len())];
+    // 第 5 個參數：跳過前幾棵
+    let skip: usize = a.get(4).map_or(0, |x| x.parse().unwrap());
+    let info = &info[skip.min(info.len())..(skip + first).min(info.len())];
     let done = parallel(info, jobs, |i| -> Res<Option<String>> {
         let seed: u64 = i["seed"].parse().unwrap();
-        let old = format!("{}/in", dir("dev.pe4", seed));
+        let old = format!("{}/in", dir(from, seed));
         let given = table(&format!("{old}/data_hp.tsv")).unwrap()[0]["tumour_content"].trim().to_string();
         let line = |n: usize, shape: &str, gap: f64| format!("{seed}\t{n}\t{}\t{}\t{}\t{shape}\t{gap:.4}\n", i["purity"], i["snvs"], i["alpha"]);
-        if mode == "m3" {
+        if mode.starts_with("m3") {
             let ok: HashMap<String, bool> = table(&format!("{old}/data_hp.tsv")).unwrap().iter().map(|t| {
                 let h = t["snv_hp"].to_lowercase();
                 (t["mutation_id"].clone(), h != "na" && t[&format!("alt_{h}")].parse::<usize>().unwrap() >= 3)
